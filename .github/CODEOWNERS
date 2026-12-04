@@ -1,10 +1,10 @@
 # Default owner — every change requires a review from the maintainer.
-*                       @RealThanhNguyxn
+*                       @ThanhNguyxnOrg/owner
 
 # Critical infrastructure
-/.github/workflows/     @RealThanhNguyxn
-/bank/schema.json       @RealThanhNguyxn
-/tools/                 @RealThanhNguyxn
+/.github/workflows/     @ThanhNguyxnOrg/owner
+/bank/schema.json       @ThanhNguyxnOrg/owner
+/tools/                 @ThanhNguyxnOrg/owner
 
 # Site code
-/website/               @RealThanhNguyxn
+/website/               @ThanhNguyxnOrg/owner
