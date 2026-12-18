@@ -3,10 +3,12 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "LICENSE"
-      - ".github/ISSUE_TEMPLATE/**"
+    paths:
+      - "**"
+      - "!**.md"
+      - "!LICENSE"
+      - "!.github/ISSUE_TEMPLATE/**"
+      - "bank/**"
   pull_request:
     branches: [main]
   workflow_dispatch:
