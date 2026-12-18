@@ -7,7 +7,7 @@
 > Community-driven IT certification prep — curated resources, original practice questions, and an anti-dump pledge stitched into every card.
 
 [![Deploy to GitHub Pages](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/deploy.yml/badge.svg)](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/deploy.yml)
-[![Validate Question Bank](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/validate-bank.yml/badge.svg)](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/validate-bank.yml)
+[![CI](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/ci.yml/badge.svg)](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Questions](https://img.shields.io/badge/Questions-1%2C632%2B-0e5a8a)](https://thanhnguyxnorg.github.io/awesome-cert-sherpa/practice)
 [![Certifications](https://img.shields.io/badge/Certifications-16-2b6e5a)](https://thanhnguyxnorg.github.io/awesome-cert-sherpa/practice)
