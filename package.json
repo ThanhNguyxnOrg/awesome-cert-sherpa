@@ -11,7 +11,8 @@
     "serve": "pnpm --filter website preview",
     "validate:bank": "tsx tools/validate-bank.ts",
     "validate:resources": "tsx tools/validate-resources.ts",
-    "validate": "pnpm validate:bank && pnpm validate:resources && pnpm exec tsx --test website/tests/attempt.test.ts"
+    "validate": "pnpm validate:bank && pnpm validate:resources && pnpm exec tsx --test website/tests/attempt.test.ts",
+    "typecheck": "pnpm --filter website exec tsc --noEmit"
   },
   "engines": {
     "node": ">=20.0"
