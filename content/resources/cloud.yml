@@ -70,8 +70,8 @@ resources:
     tags: [exam-guide, associate, architecture, pdf]
     difficulty: intermediate
     language: [en]
-    notes: "Direct PDF download of the SAA-C03 exam guide with domain breakdowns and weightings."
-    last_verified: "2026-02-14"
+    notes: "Official direct PDF for SAA-C03. The current guide revision history lists version 1.1 published 2026-10-29; AWS states published guide changes are reflected on the exam approximately one month later."
+    last_verified: "2026-12-21"
 
   - title: "AWS SAA-C03 Exam Guide (HTML)"
     type: exam-guide
@@ -81,8 +81,8 @@ resources:
     tags: [exam-guide, associate, architecture]
     difficulty: intermediate
     language: [en]
-    notes: "HTML version of the SAA-C03 exam guide with detailed domain objectives."
-    last_verified: "2026-02-14"
+    notes: "Official HTML SAA-C03 guide. Pair it with the revision history, which lists version 1.1 published 2026-10-29; check in-scope services and changes before using older notes."
+    last_verified: "2026-12-21"
 
   # ──────────────────────────────────────────────
   # AWS — Free Training & Study
@@ -214,8 +214,8 @@ resources:
     tags: [exam-guide, foundational]
     difficulty: beginner
     language: [en]
-    notes: "Official AZ-900 cert page with study guide, learning paths, and practice assessment."
-    last_verified: "2026-02-14"
+    notes: "Official AZ-900 certification page. The current skills-measured blueprint is dated 2026-07-20; Microsoft now points candidates to the upgraded AI Skills Navigator practice assessment."
+    last_verified: "2026-12-21"
 
   - title: "AZ-900 Study Guide (Skills Measured)"
     type: study-guide
@@ -236,8 +236,8 @@ resources:
     tags: [training, foundational, official, free-modules]
     difficulty: beginner
     language: [en]
-    notes: "Official AZ-900 course outline with free self-paced learning modules."
-    last_verified: "2026-02-14"
+    notes: "Official AZ-900 course page. Use the skills-measured study guide dated 2026-07-20 as the exam blueprint; the legacy Learn practice assessment is no longer the recommended assessment experience."
+    last_verified: "2026-12-21"
 
   - title: "AZ-104: Azure Administrator – Study Guide"
     type: exam-guide
@@ -247,7 +247,7 @@ resources:
     tags: [exam-guide, associate, administration]
     difficulty: intermediate
     language: [en]
-    notes: "Official AZ-104 skills-measured guide as of 2026-04-17. Microsoft now recommends the AI Skills Navigator practice assessment; the legacy Learn practice assessment is no longer updated."
+    notes: "Official AZ-104 certification page. The current skills-measured blueprint is dated 2026-04-17; Microsoft now points candidates to the upgraded AI Skills Navigator practice assessment."
     last_verified: "2026-12-21"
 
   - title: "AZ-204: Azure Developer – Study Guide"
@@ -377,8 +377,8 @@ resources:
     tags: [exam-guide, associate]
     difficulty: intermediate
     language: [en]
-    notes: "Official ACE exam page with topics, sample questions, and study resources."
-    last_verified: "2026-02-14"
+    notes: "Official Google Cloud ACE certification page. The current public exam guide describes five weighted sections: environment setup 20%, planning/configuration 17.5%, deployment/implementation 25%, operations 20%, and access/security 17.5%."
+    last_verified: "2026-12-21"
 
   - title: "Associate Cloud Engineer Exam Guide (PDF)"
     type: exam-guide
@@ -388,8 +388,8 @@ resources:
     tags: [exam-guide, associate, pdf]
     difficulty: intermediate
     language: [en]
-    notes: "Direct PDF download of the ACE exam guide with domain objectives and weightings."
-    last_verified: "2026-02-14"
+    notes: "Official Google Cloud ACE exam guide PDF. The current online guide lists the five section weights 20%, 17.5%, 25%, 20%, and 17.5%; use the online guide when topic details change."
+    last_verified: "2026-12-21"
 
   - title: "Professional Cloud Architect Certification"
     type: exam-guide
