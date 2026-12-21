@@ -3,6 +3,8 @@ meta:
   cert: "CCNA"
   vendor: "Cisco"
   version: 1
+  domainWeights: {"Network Fundamentals":20,"Network Access":20,"IP Connectivity":25,"IP Services":10,"Security Fundamentals":15,"Automation and Programmability":10}
+  nextDomainWeights: {"Network Infrastructure and Connectivity":25,"Switching and Network Access":25,"IP Routing":20,"Network Services and Security":20,"AI and Network Operations and Management":10}
   examCode: "200-301"
   examStatus: "transition"
   examVersion: "v1.1"
