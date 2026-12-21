@@ -193,8 +193,7 @@ function normalizeChoice(value: string): string {
   return value
     .trim()
     .replace(/^[A-D]\.\s*/i, "")
-    .replace(/\s+/g, " ")
-    .toLocaleLowerCase();
+    .replace(/\s+/g, " ");
 }
 
 function normalizePrompt(value: string): string {
