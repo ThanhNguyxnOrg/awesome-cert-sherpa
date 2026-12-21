@@ -3,6 +3,11 @@ meta:
   cert: "CKA"
   vendor: "CNCF"
   version: 1
+  examCode: "CKA"
+  examStatus: "current"
+  examVersion: "current"
+  platformVersion: "Kubernetes 1.37"
+  lastVerified: "2026-12-21"
   description: "Original practice questions for Certified Kubernetes Administrator (CKA)"
 questions:
   - id: "cka-v1-d1-001"
