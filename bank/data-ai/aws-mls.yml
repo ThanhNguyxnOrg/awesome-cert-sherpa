@@ -15,6 +15,7 @@ questions:
     difficulty: "easy"
     tags: ["s3", "glue", "partitioning", "data-catalog"]
     question: "A data science team stores daily clickstream logs in Amazon S3 and queries them using Amazon Athena. Query costs are increasing and queries are slow. The team can change the S3 layout but wants to keep Athena. What should they do first?"
+    choices:
       - "A. Partition the S3 dataset by common query keys (for example, dt=YYYY-MM-DD) and register partitions in the AWS Glue Data Catalog."
       - "B. Convert all logs to JSON Lines and store each day in a single large object to reduce the number of S3 requests."
       - "C. Move the data to an Amazon EFS file system so Athena can scan files with lower latency."
@@ -30,12 +31,13 @@ questions:
     difficulty: "medium"
     tags: ["kinesis", "firehose", "streaming", "near-real-time"]
     question: "An e-commerce company wants to capture user events in near real time and land them in Amazon S3 in compressed files with minimal custom code. Occasional bursts occur, but sub-second processing is not required. Which service combination best fits?"
+    choices:
       - "A. Amazon Kinesis Data Streams with a fleet of custom consumers that write individual events to S3 objects."
       - "B. AWS Glue ETL jobs scheduled every minute to poll an API and write results to S3."
       - "C. Amazon Kinesis Data Firehose delivering directly to Amazon S3 with buffering and compression enabled."
       - "D. Amazon EMR cluster running a long-lived Spark job that writes every record to S3 immediately."
     answerIndex: 2
-    explanation: "Kinesis Data Firehose is designed for managed delivery into S3 and supports buffering, compression, and automatic scaling with minimal code. Option B is incorrect because writing individual events to S3 with custom consumers creates many small objects and adds significant operational overhead."
+    explanation: "Kinesis Data Firehose is designed for managed delivery into S3 and supports buffering, compression, and automatic scaling with minimal code. Option A is incorrect because writing individual events to S3 with custom consumers creates many small objects and adds significant operational overhead."
     refs:
       - "https://docs.aws.amazon.com/firehose/latest/dev/"
       - "https://docs.aws.amazon.com/kinesis/latest/dev/"
@@ -45,6 +47,7 @@ questions:
     difficulty: "medium"
     tags: ["glue", "etl", "job-bookmarks", "incremental"]
     question: "A machine learning team runs a daily AWS Glue job to transform new CSV files arriving in S3 into Parquet. The job sometimes reprocesses the same files, creating duplicates. The team wants an incremental approach without building a custom tracking database. What should they use?"
+    choices:
       - "A. Enable AWS Glue job bookmarks to process only new data since the last successful run."
       - "B. Disable retries and fail the job whenever it encounters a previously processed object."
       - "C. Use S3 Transfer Acceleration to ensure new objects arrive faster and prevent duplicates."
@@ -60,6 +63,7 @@ questions:
     difficulty: "hard"
     tags: ["lake-formation", "cross-account", "governance", "glue-data-catalog"]
     question: "A company has a central data lake account that owns S3 data and the AWS Glue Data Catalog. Multiple analytics accounts must query curated tables, but only specific teams should see certain columns (for example, PII). The company wants centralized governance with least privilege. What should they implement?"
+    choices:
       - "A. Make the curated S3 prefixes public-read and rely on Athena workgroup settings to hide sensitive columns."
       - "B. Copy the curated datasets into each analytics account and manage permissions independently per account."
       - "C. Use AWS Lake Formation to grant table and column-level permissions to principals in other accounts through cross-account sharing."
@@ -75,6 +79,7 @@ questions:
     difficulty: "easy"
     tags: ["s3", "event-driven", "sqs", "lambda"]
     question: "A data ingestion pipeline triggers preprocessing when new files arrive in an S3 bucket. The team must avoid losing events during downstream outages and wants at-least-once processing with simple retry behavior. What architecture best meets these requirements?"
+    choices:
       - "A. Configure S3 event notifications directly to AWS Lambda with no intermediary and rely on manual re-uploads if processing fails."
       - "B. Use Amazon CloudWatch Logs subscription filters to capture S3 object creation events and trigger processing."
       - "C. Configure S3 event notifications to an Amazon SQS queue, and have AWS Lambda poll the queue to process messages."
@@ -90,6 +95,7 @@ questions:
     difficulty: "hard"
     tags: ["kinesis", "exactly-once", "feature-engineering", "streaming"]
     question: "A fraud team builds features from streaming payment events. Features must be computed continuously (for example, 5-minute rolling counts per card) and served to an online inference endpoint. Duplicate events can occur, and the team needs consistent stateful aggregation. Which approach is most appropriate?"
+    choices:
       - "A. Use Amazon Kinesis Data Firehose to deliver raw events to S3 and run nightly batch SQL to compute rolling features."
       - "B. Use AWS Glue crawlers to infer schema from the stream and let Athena compute rolling windows on demand for each inference request."
       - "C. Use Amazon Kinesis Data Analytics for Apache Flink to compute stateful aggregates with checkpointing, and write features to an online store (for example, Amazon DynamoDB or SageMaker Feature Store online)."
@@ -105,12 +111,13 @@ questions:
     difficulty: "easy"
     tags: ["feature-engineering", "missing-values", "data-wrangler", "sagemaker"]
     question: "A team prepares a tabular dataset in Amazon SageMaker Studio and sees many missing values across numeric and categorical columns. They want a repeatable, visual workflow to impute values and export a training-ready dataset. Which tool should they use?"
+    choices:
       - "A. Amazon CloudWatch dashboards to visualize null counts and automatically fill missing values."
       - "B. AWS Lambda with environment variables to store default values for each column."
       - "C. SageMaker Data Wrangler to perform imputations and export the transformed data to S3 or a SageMaker Processing job."
       - "D. Amazon S3 Select to rewrite the source objects in place with imputed values."
     answerIndex: 2
-    explanation: "Data Wrangler provides interactive data preparation steps such as imputing missing values and can export reproducible flows for processing and training. Option B is incorrect because CloudWatch is for metrics and logs, not for transforming datasets or applying imputation logic."
+    explanation: "Data Wrangler provides interactive data preparation steps such as imputing missing values and can export reproducible flows for processing and training. Option A is incorrect because CloudWatch is for metrics and logs, not for transforming datasets or applying imputation logic."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -120,6 +127,7 @@ questions:
     difficulty: "medium"
     tags: ["categorical", "high-cardinality", "feature-hashing", "sagemaker-processing"]
     question: "A click prediction model uses a feature like user_id with millions of unique values. One-hot encoding would create an extremely wide sparse matrix. The team needs a memory-efficient encoding that works for streaming and batch. What should they do?"
+    choices:
       - "A. Use feature hashing (the hashing trick) to map high-cardinality categorical values into a fixed-size feature space."
       - "B. Drop the user_id feature entirely because high-cardinality features are always harmful."
       - "C. One-hot encode user_id and increase training instance memory until it fits."
@@ -134,12 +142,13 @@ questions:
     difficulty: "hard"
     tags: ["time-series", "data-leakage", "validation", "forecasting"]
     question: "A team builds a demand forecasting model using two years of daily sales data. They randomly shuffle rows to create train and test sets and report excellent accuracy, but production performance is poor. What is the most likely problem and the best fix?"
+    choices:
       - "A. Too many partitions in S3; store all records in a single file to stabilize the model."
       - "B. Using Parquet instead of CSV; switch to CSV to improve generalization."
       - "C. Data leakage from future information due to random splitting; use a chronological split or rolling-window backtesting."
       - "D. Not enough IAM permissions; grant SageMaker FullAccess to the training role."
     answerIndex: 2
-    explanation: "Random shuffling in time series can leak future patterns into training, making offline metrics overly optimistic while failing in forward-looking production predictions. Option C is incorrect because file format choices affect performance and cost, but they do not fix the fundamental evaluation error caused by temporal leakage."
+    explanation: "Random shuffling in time series can leak future patterns into training, making offline metrics overly optimistic while failing in forward-looking production predictions. Option B is incorrect because file format choices affect performance and cost, but they do not fix the fundamental evaluation error caused by temporal leakage."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
     author: "ThanhNguyxn"
@@ -148,12 +157,13 @@ questions:
     difficulty: "easy"
     tags: ["imbalanced-data", "metrics", "precision-recall", "evaluation"]
     question: "A fraud detection dataset has 0.3% positive cases. A model achieves 99.7% accuracy but still misses most fraud. Which metric is generally more informative for this situation?"
+    choices:
       - "A. Overall accuracy because it is threshold-independent and robust to imbalance."
       - "B. Mean squared error because it penalizes classification mistakes more heavily."
       - "C. Precision and recall (or PR AUC) because they focus on the minority class performance."
       - "D. Training loss only because it always correlates with business outcomes."
     answerIndex: 2
-    explanation: "With extreme class imbalance, accuracy can be dominated by the majority class, so precision/recall-based metrics better reflect minority detection performance. Option B is incorrect because accuracy is not threshold-independent and often masks poor minority-class recall in highly imbalanced datasets."
+    explanation: "With extreme class imbalance, accuracy can be dominated by the majority class, so precision/recall-based metrics better reflect minority detection performance. Option A is incorrect because accuracy is not threshold-independent and often masks poor minority-class recall in highly imbalanced datasets."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
     author: "ThanhNguyxn"
@@ -162,6 +172,7 @@ questions:
     difficulty: "easy"
     tags: ["scaling", "normalization", "linear-models", "tree-models"]
     question: "A team compares a linear classifier and a gradient-boosted tree model on the same dataset. The numeric features have very different scales (for example, age vs. annual revenue). Which statement is most accurate?"
+    choices:
       - "A. Feature scaling is required for all models because AWS services reject unscaled inputs."
       - "B. Feature scaling is usually important for the linear model, but tree-based models are typically less sensitive to feature scale."
       - "C. Feature scaling only helps if the dataset is stored in Parquet rather than CSV."
@@ -176,6 +187,7 @@ questions:
     difficulty: "hard"
     tags: ["multicollinearity", "regularization", "linear-regression", "feature-selection"]
     question: "A team trains a linear regression model to predict subscription revenue. Two engineered features are highly correlated, causing unstable coefficients and large variance across retrains. The team wants to keep both features but reduce coefficient instability. What is the best approach?"
+    choices:
       - "A. Apply L2 regularization (ridge) to shrink coefficients and reduce variance from multicollinearity."
       - "B. Increase the learning rate so the optimizer reaches a solution faster."
       - "C. Switch to one-hot encoding for the correlated numeric features."
@@ -190,12 +202,13 @@ questions:
     difficulty: "easy"
     tags: ["sagemaker", "linear-learner", "sparse-data", "classification"]
     question: "A company needs a binary classifier for click-through prediction using millions of sparse features (for example, hashed categories). The team wants a scalable built-in SageMaker algorithm optimized for linear models. Which should they choose?"
+    choices:
       - "A. SageMaker K-means"
       - "B. SageMaker Linear Learner"
       - "C. SageMaker Principal Component Analysis (PCA)"
       - "D. SageMaker Neural Topic Model (NTM)"
     answerIndex: 1
-    explanation: "Linear Learner is designed for large-scale linear classification and regression and works well with sparse, high-dimensional feature spaces common in CTR problems. Option B is incorrect because K-means is an unsupervised clustering algorithm and does not produce a supervised binary classifier."
+    explanation: "Linear Learner is designed for large-scale linear classification and regression and works well with sparse, high-dimensional feature spaces common in CTR problems. Option A is incorrect because K-means is an unsupervised clustering algorithm and does not produce a supervised binary classifier."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -205,6 +218,7 @@ questions:
     difficulty: "medium"
     tags: ["xgboost", "tabular", "nonlinear", "sagemaker"]
     question: "A retailer trains a model on tabular data with nonlinear interactions (for example, promotions, seasonality flags, and customer segments). The team wants strong performance on structured data with limited feature engineering. Which algorithm is typically a good starting point in SageMaker?"
+    choices:
       - "A. XGBoost"
       - "B. Random Cut Forest"
       - "C. Neural Topic Model (NTM)"
@@ -220,12 +234,13 @@ questions:
     difficulty: "medium"
     tags: ["recommendation", "factorization-machines", "sparse", "ranking"]
     question: "A streaming service wants recommendations based on implicit feedback (for example, views) and metadata (for example, genre). The dataset is sparse with many users and items, and the team wants a model that can learn user-item interactions efficiently. Which SageMaker algorithm best fits?"
+    choices:
       - "A. Image Classification"
       - "B. K-nearest neighbors (KNN)"
       - "C. Factorization Machines"
       - "D. Sequence-to-sequence"
     answerIndex: 2
-    explanation: "Factorization Machines are well-suited for sparse datasets and can model pairwise interactions between users, items, and additional features, which is common in recommender systems. Option C is incorrect because KNN can struggle at large scale with high-dimensional sparse data and typically requires expensive nearest-neighbor searches at inference time."
+    explanation: "Factorization Machines are well-suited for sparse datasets and can model pairwise interactions between users, items, and additional features, which is common in recommender systems. Option B is incorrect because KNN can struggle at large scale with high-dimensional sparse data and typically requires expensive nearest-neighbor searches at inference time."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/fact-machines.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -235,12 +250,13 @@ questions:
     difficulty: "hard"
     tags: ["forecasting", "deepar", "probabilistic", "time-series"]
     question: "A company forecasts demand for 20,000 products across hundreds of stores. They need probabilistic forecasts (prediction intervals), and many time series are sparse with intermittent demand. The team wants a managed algorithm in SageMaker. Which should they choose?"
+    choices:
       - "A. K-means clustering"
       - "B. DeepAR forecasting"
       - "C. BlazingText"
       - "D. Principal Component Analysis (PCA)"
     answerIndex: 1
-    explanation: "DeepAR is designed for forecasting large collections of related time series and produces probabilistic forecasts, which is useful for uncertainty-aware planning. Option B is incorrect because clustering groups similar items but does not directly produce next-period numeric forecasts with uncertainty bounds."
+    explanation: "DeepAR is designed for forecasting large collections of related time series and produces probabilistic forecasts, which is useful for uncertainty-aware planning. Option A is incorrect because clustering groups similar items but does not directly produce next-period numeric forecasts with uncertainty bounds."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/deepar.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -250,12 +266,13 @@ questions:
     difficulty: "medium"
     tags: ["dimensionality-reduction", "pca", "anomaly-detection", "sagemaker"]
     question: "An operations team wants to reduce 200 sensor features into a smaller set of components before training downstream models. They also want to visualize variance explained to decide how many components to keep. Which SageMaker built-in algorithm is most appropriate?"
+    choices:
       - "A. Random Cut Forest"
       - "B. Neural Topic Model (NTM)"
       - "C. Principal Component Analysis (PCA)"
       - "D. Object2Vec"
     answerIndex: 2
-    explanation: "PCA performs dimensionality reduction by projecting data into orthogonal components and helps quantify explained variance for component selection. Option B is incorrect because Random Cut Forest focuses on anomaly scoring rather than providing a low-dimensional representation for general feature reduction."
+    explanation: "PCA performs dimensionality reduction by projecting data into orthogonal components and helps quantify explained variance for component selection. Option A is incorrect because Random Cut Forest focuses on anomaly scoring rather than providing a low-dimensional representation for general feature reduction."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/pca.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -265,12 +282,13 @@ questions:
     difficulty: "easy"
     tags: ["clustering", "kmeans", "segmentation", "unsupervised"]
     question: "A marketing team wants to segment customers into groups based on behavior features without labeled outcomes. They need a simple baseline unsupervised algorithm available in SageMaker. Which should they choose?"
+    choices:
       - "A. Linear Learner"
       - "B. XGBoost"
       - "C. K-means"
       - "D. Logistic Regression"
     answerIndex: 2
-    explanation: "K-means is a standard unsupervised clustering algorithm used for segmentation when labels are not available. Option B is incorrect because Linear Learner is supervised and requires labeled targets for training."
+    explanation: "K-means is a standard unsupervised clustering algorithm used for segmentation when labels are not available. Option A is incorrect because Linear Learner is supervised and requires labeled targets for training."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/k-means.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -280,6 +298,7 @@ questions:
     difficulty: "hard"
     tags: ["computer-vision", "transfer-learning", "jumpstart", "fine-tuning"]
     question: "A startup needs an image classifier for product photos but has only 5,000 labeled images. They want strong accuracy quickly and prefer not to train a deep network from scratch. What is the best approach in SageMaker?"
+    choices:
       - "A. Use SageMaker JumpStart to fine-tune a pre-trained image model on the labeled dataset."
       - "B. Train a new convolutional network from random initialization with a very high learning rate to compensate for limited data."
       - "C. Use K-means on raw pixel values to learn clusters and treat clusters as classes."
@@ -295,12 +314,13 @@ questions:
     difficulty: "medium"
     tags: ["explainability", "clarify", "shap", "governance"]
     question: "A bank deploys a credit risk model and must provide local explanations for individual decisions to meet internal governance requirements. The team wants a managed way to compute feature attributions during evaluation. What should they use?"
+    choices:
       - "A. Amazon Kinesis Data Firehose to stream model predictions into S3 for later review."
       - "B. AWS Glue crawlers to automatically label which features are important."
       - "C. Amazon S3 Object Lock to prevent changes to the training dataset."
       - "D. Amazon SageMaker Clarify to generate SHAP-based feature attributions for predictions."
     answerIndex: 3
-    explanation: "SageMaker Clarify supports model explainability by computing feature attributions (including SHAP) that help explain individual predictions in a consistent workflow. Option D is incorrect because Object Lock helps with immutability and retention but does not generate any explanation of model behavior."
+    explanation: "SageMaker Clarify supports model explainability by computing feature attributions (including SHAP) that help explain individual predictions in a consistent workflow. Option C is incorrect because Object Lock helps with immutability and retention but does not generate any explanation of model behavior."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -310,12 +330,13 @@ questions:
     difficulty: "medium"
     tags: ["hyperparameter-tuning", "sagemaker", "bayesian-optimization", "automation"]
     question: "A team trains an XGBoost model in SageMaker and wants to automatically search hyperparameters like max_depth and eta while optimizing validation AUC. They want SageMaker to orchestrate multiple training jobs and pick the best model. What should they use?"
+    choices:
       - "A. SageMaker Batch Transform"
       - "B. AWS Glue job bookmarks"
       - "C. SageMaker Automatic Model Tuning (hyperparameter tuning jobs)"
       - "D. Amazon Athena prepared statements"
     answerIndex: 2
-    explanation: "Automatic Model Tuning runs multiple training jobs with different hyperparameters and can use strategies such as Bayesian optimization to find better configurations based on a defined objective metric. Option B is incorrect because Batch Transform is an inference option and does not perform hyperparameter search or manage training experiments."
+    explanation: "Automatic Model Tuning runs multiple training jobs with different hyperparameters and can use strategies such as Bayesian optimization to find better configurations based on a defined objective metric. Option A is incorrect because Batch Transform is an inference option and does not perform hyperparameter search or manage training experiments."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -325,12 +346,13 @@ questions:
     difficulty: "easy"
     tags: ["regularization", "l1", "l2", "overfitting"]
     question: "A model overfits and the team adds regularization. Which statement best describes L1 regularization compared to L2 regularization?"
+    choices:
       - "A. L1 regularization always increases model variance compared to no regularization."
       - "B. L2 regularization removes all correlated features automatically without affecting coefficients."
       - "C. L2 regularization can only be used for neural networks, not linear models."
       - "D. L1 regularization can drive some weights exactly to zero, acting like implicit feature selection."
     answerIndex: 3
-    explanation: "L1 penalizes absolute weight values and often yields sparse solutions where some coefficients become exactly zero, which can simplify models. Option D is incorrect because L2 regularization (ridge) is widely used in linear models and many other model families, not only neural networks."
+    explanation: "L1 penalizes absolute weight values and often yields sparse solutions where some coefficients become exactly zero, which can simplify models. Option C is incorrect because L2 regularization (ridge) is widely used in linear models and many other model families, not only neural networks."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
     author: "ThanhNguyxn"
@@ -339,6 +361,7 @@ questions:
     difficulty: "hard"
     tags: ["hyperparameter-tuning", "hyperband", "cost-optimization", "early-stopping"]
     question: "A team runs large hyperparameter searches and wants to reduce cost by quickly stopping poorly performing training jobs while continuing promising ones. They still want automated orchestration in SageMaker. Which tuning strategy should they choose?"
+    choices:
       - "A. Use SageMaker Automatic Model Tuning with the Hyperband strategy to allocate resources and stop underperforming runs early."
       - "B. Run all training jobs to completion and pick the best model by training loss only."
       - "C. Use AWS Glue crawlers to infer hyperparameters from the training data schema."
@@ -354,12 +377,13 @@ questions:
     difficulty: "hard"
     tags: ["generalization", "cross-validation", "model-selection", "pipelines"]
     question: "A small medical dataset has high variance in validation scores depending on how the train/validation split is done. The team wants a more reliable estimate of generalization performance before approving a model. What should they do?"
+    choices:
       - "A. Train on the full dataset and evaluate on the same data to remove split variance."
       - "B. Increase the model complexity until training accuracy is near 100%."
       - "C. Use k-fold cross-validation (for example, via SageMaker Processing) and aggregate metrics across folds."
       - "D. Disable data shuffling to ensure the same split is used forever."
     answerIndex: 2
-    explanation: "K-fold cross-validation evaluates the model across multiple splits, reducing sensitivity to any single partition and providing a more stable performance estimate. Option B is incorrect because evaluating on the training data produces optimistically biased metrics and does not measure generalization."
+    explanation: "K-fold cross-validation evaluates the model across multiple splits, reducing sensitivity to any single partition and providing a more stable performance estimate. Option A is incorrect because evaluating on the training data produces optimistically biased metrics and does not measure generalization."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -369,12 +393,13 @@ questions:
     difficulty: "easy"
     tags: ["deployment", "batch-transform", "inference", "sagemaker"]
     question: "A team needs to generate predictions for 50 million historical records once per day and store outputs in S3. Low latency is not required, and they want a managed inference option. What should they use?"
+    choices:
       - "A. A real-time SageMaker endpoint with a single instance"
       - "B. A client application that runs predictions from a developer laptop"
       - "C. SageMaker Batch Transform"
       - "D. Amazon Athena to run SQL that invokes the model directly for each row"
     answerIndex: 2
-    explanation: "Batch Transform is designed for large-scale offline inference and writes results to S3 without requiring a long-lived endpoint. Option B is incorrect because keeping a real-time endpoint running for a once-daily batch job can be unnecessarily expensive and is not optimized for bulk batch throughput."
+    explanation: "Batch Transform is designed for large-scale offline inference and writes results to S3 without requiring a long-lived endpoint. Option A is incorrect because keeping a real-time endpoint running for a once-daily batch job can be unnecessarily expensive and is not optimized for bulk batch throughput."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -384,12 +409,13 @@ questions:
     difficulty: "medium"
     tags: ["multi-model-endpoints", "cost-optimization", "hosting", "sagemaker"]
     question: "A company serves thousands of small customer-specific models (one per tenant). Traffic per tenant is low and unpredictable. The team wants to reduce hosting cost and avoid thousands of separate endpoints. What should they use?"
+    choices:
       - "A. One real-time endpoint per tenant to isolate traffic and keep each model always loaded."
       - "B. Train a separate model per request and delete it after returning a prediction."
       - "C. Use AWS Glue to deploy models into the Glue Data Catalog for online inference."
       - "D. SageMaker multi-model endpoints to host many models behind a single endpoint and load models on demand."
     answerIndex: 3
-    explanation: "Multi-model endpoints let you host many models behind one endpoint and dynamically load them as needed, which is cost-effective for many low-traffic models. Option B is incorrect because maintaining thousands of always-on endpoints typically increases cost and management overhead significantly."
+    explanation: "Multi-model endpoints let you host many models behind one endpoint and dynamically load them as needed, which is cost-effective for many low-traffic models. Option A is incorrect because maintaining thousands of always-on endpoints typically increases cost and management overhead significantly."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -399,6 +425,7 @@ questions:
     difficulty: "hard"
     tags: ["ab-testing", "production-variants", "canary", "sagemaker-endpoints"]
     question: "A team wants to compare a new model to the current production model using real user traffic. They need to route 10% of requests to the new model, measure performance, and roll back instantly if errors increase. Which SageMaker deployment feature should they use?"
+    choices:
       - "A. Configure a single SageMaker endpoint with multiple production variants and set variant weights (for example, 90/10) for traffic shifting."
       - "B. Replace the production endpoint with the new model and keep a copy of the old model artifact in S3 for manual rollback."
       - "C. Use Batch Transform on a small sample and assume it represents production traffic patterns."
@@ -414,12 +441,13 @@ questions:
     difficulty: "medium"
     tags: ["model-monitor", "data-drift", "monitoring", "cloudwatch"]
     question: "After deploying a model, a team worries that production feature distributions may drift from training data, causing degraded accuracy. They want automated monitoring that captures data, compares to a baseline, and publishes alerts. What should they use?"
+    choices:
       - "A. AWS Glue crawlers to detect drift by updating the table schema daily."
       - "B. Amazon S3 Lifecycle rules to move old inference logs to Glacier."
       - "C. Amazon Kinesis Data Firehose to compress logs before storing them."
       - "D. SageMaker Model Monitor with baseline constraints and a monitoring schedule that publishes metrics to Amazon CloudWatch."
     answerIndex: 3
-    explanation: "Model Monitor can establish baselines from training data, run scheduled monitoring jobs, and emit drift and constraint metrics to CloudWatch for alerting. Option B is incorrect because schema inference does not measure statistical drift in feature values or detect shifts in distributions that affect model performance."
+    explanation: "Model Monitor can establish baselines from training data, run scheduled monitoring jobs, and emit drift and constraint metrics to CloudWatch for alerting. Option A is incorrect because schema inference does not measure statistical drift in feature values or detect shifts in distributions that affect model performance."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -429,12 +457,13 @@ questions:
     difficulty: "hard"
     tags: ["mlops", "model-registry", "approval", "pipelines"]
     question: "A regulated team must ensure that only approved models can be deployed to production. They want an auditable workflow where a model is registered after training, evaluated, and then requires a manual approval step before deployment automation runs. Which SageMaker capability best meets this requirement?"
+    choices:
       - "A. Store model artifacts in an open S3 bucket so anyone can deploy quickly."
       - "B. Use AWS Glue to copy the model to multiple buckets and assume that implies approval."
       - "C. SageMaker Model Registry with an approval status gate integrated into a CI/CD pipeline."
       - "D. Disable CloudTrail so deployments cannot be changed after the fact."
     answerIndex: 2
-    explanation: "Model Registry supports model versioning, metadata, and an approval status that can be used as a control point before automated deployment proceeds, creating an auditable release process. Option B is incorrect because making artifacts broadly accessible undermines least privilege and does not enforce an approval workflow."
+    explanation: "Model Registry supports model versioning, metadata, and an approval status that can be used as a control point before automated deployment proceeds, creating an auditable release process. Option A is incorrect because making artifacts broadly accessible undermines least privilege and does not enforce an approval workflow."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -444,6 +473,7 @@ questions:
     difficulty: "easy"
     tags: ["async-inference", "spiky-traffic", "large-payloads", "sagemaker"]
     question: "A model endpoint receives unpredictable bursts of requests and some requests include large payloads that may take several seconds to process. The team wants to avoid request timeouts and handle backpressure. Which SageMaker inference option is best?"
+    choices:
       - "A. Batch Transform because it requires manual start/stop for every request."
       - "B. SageMaker Asynchronous Inference to queue requests and return results when ready."
       - "C. Serverless endpoints with a hard-coded 50 MB synchronous request body limit for all cases."
@@ -459,6 +489,7 @@ questions:
     difficulty: "easy"
     tags: ["data-engineering", "s3", "data-lake"]
     question: "A data engineering team needs a central, scalable repository for raw, semi-structured data that will be consumed by multiple ML training pipelines. Which AWS service is the most appropriate foundation?"
+    choices:
       - "A. Amazon RDS"
       - "B. Amazon ElastiCache"
       - "C. Amazon S3"
@@ -474,6 +505,7 @@ questions:
     difficulty: "easy"
     tags: ["data-engineering", "glue", "etl"]
     question: "Which AWS service provides a serverless ETL platform that can crawl data sources, infer schemas, and transform data for ML pipelines?"
+    choices:
       - "A. AWS Glue"
       - "B. Amazon Kinesis Data Streams"
       - "C. Amazon SQS"
@@ -488,6 +520,7 @@ questions:
     difficulty: "easy"
     tags: ["data-engineering", "kinesis", "streaming"]
     question: "A company needs to collect and process real-time clickstream data for an ML recommendation model. Which service ingests streaming data at scale?"
+    choices:
       - "A. Amazon Kinesis Data Streams"
       - "B. Amazon S3 Glacier"
       - "C. AWS Snowball"
@@ -502,6 +535,7 @@ questions:
     difficulty: "easy"
     tags: ["data-engineering", "athena", "querying"]
     question: "A data scientist wants to run ad-hoc SQL queries on CSV files stored in S3 without loading them into a database. Which service should they use?"
+    choices:
       - "A. Amazon DynamoDB"
       - "B. Amazon RDS"
       - "C. Amazon Athena"
@@ -516,6 +550,7 @@ questions:
     difficulty: "easy"
     tags: ["data-engineering", "data-wrangler", "preparation"]
     question: "A data scientist wants a visual, low-code tool in SageMaker Studio to explore, clean, and transform tabular data before training. Which feature should they use?"
+    choices:
       - "A. SageMaker Data Wrangler"
       - "B. SageMaker Debugger"
       - "C. SageMaker Neo"
@@ -530,6 +565,7 @@ questions:
     difficulty: "medium"
     tags: ["data-engineering", "feature-store", "reuse"]
     question: "Multiple ML teams need to share and reuse curated feature sets across training and real-time inference. Which SageMaker capability provides a centralised feature repository?"
+    choices:
       - "A. SageMaker Model Registry"
       - "B. SageMaker Experiments"
       - "C. SageMaker Canvas"
@@ -544,6 +580,7 @@ questions:
     difficulty: "medium"
     tags: ["data-engineering", "glue-databrew", "profiling"]
     question: "A team needs to profile and clean a large dataset without writing code, using a visual interface with 250+ built-in transformations. Which service should they use?"
+    choices:
       - "A. Amazon EMR"
       - "B. Amazon Kinesis Data Analytics"
       - "C. AWS Glue DataBrew"
@@ -558,6 +595,7 @@ questions:
     difficulty: "medium"
     tags: ["data-engineering", "emr", "spark"]
     question: "A team processes petabytes of log data using Apache Spark for feature extraction before ML training. Which AWS service provides managed Spark clusters?"
+    choices:
       - "A. Amazon EMR"
       - "B. AWS Lambda"
       - "C. Amazon SQS"
@@ -572,6 +610,7 @@ questions:
     difficulty: "medium"
     tags: ["data-engineering", "lake-formation", "governance"]
     question: "An organisation wants centralised access control and governance over their S3-based data lake, with fine-grained column-level permissions. Which service should they use?"
+    choices:
       - "A. Amazon Macie"
       - "B. AWS Lake Formation"
       - "C. AWS IAM policies on S3"
@@ -586,6 +625,7 @@ questions:
     difficulty: "hard"
     tags: ["data-engineering", "kinesis-firehose", "delivery"]
     question: "Streaming sensor data needs to be automatically batched, optionally transformed, and delivered to S3 in near-real-time without managing consumers. Which service should be used?"
+    choices:
       - "A. Amazon Kinesis Data Streams"
       - "B. AWS Glue crawlers"
       - "C. Amazon SQS"
@@ -600,6 +640,7 @@ questions:
     difficulty: "easy"
     tags: ["eda", "statistics", "distributions"]
     question: "During exploratory data analysis, a data scientist discovers that a numerical feature is heavily right-skewed. Which transformation is commonly applied to reduce skewness?"
+    choices:
       - "A. One-hot encoding"
       - "B. Label encoding"
       - "C. Log transformation"
@@ -614,6 +655,7 @@ questions:
     difficulty: "easy"
     tags: ["eda", "missing-values", "imputation"]
     question: "A dataset has 15% missing values in a numeric column. Which approach is a simple first step to handle these before training?"
+    choices:
       - "A. Drop the entire column"
       - "B. Impute missing values with the column median"
       - "C. Replace missing values with the string 'N/A'"
@@ -628,6 +670,7 @@ questions:
     difficulty: "easy"
     tags: ["eda", "correlation", "feature-selection"]
     question: "Two features in a dataset have a Pearson correlation coefficient of 0.98. What does this suggest?"
+    choices:
       - "A. The features are highly correlated and one may be redundant"
       - "B. The features are unrelated"
       - "C. Both features should be removed"
@@ -642,6 +685,7 @@ questions:
     difficulty: "medium"
     tags: ["eda", "class-imbalance", "sampling"]
     question: "A fraud detection dataset has 99% legitimate and 1% fraudulent transactions. Which technique helps address this class imbalance during training?"
+    choices:
       - "A. Remove 99% of the majority class randomly"
       - "B. Increase the learning rate"
       - "C. Convert to an unsupervised problem"
@@ -656,6 +700,7 @@ questions:
     difficulty: "medium"
     tags: ["eda", "outliers", "detection"]
     question: "A data scientist uses box plots and finds data points beyond 3 standard deviations from the mean. What are these points typically called?"
+    choices:
       - "A. Null values"
       - "B. Categorical features"
       - "C. Outliers"
@@ -670,6 +715,7 @@ questions:
     difficulty: "medium"
     tags: ["eda", "feature-engineering", "encoding"]
     question: "A categorical feature has 5 unordered categories (Red, Blue, Green, Yellow, Black). Which encoding method is most appropriate for a tree-based model?"
+    choices:
       - "A. Ordinal encoding with arbitrary integer assignment"
       - "B. Normalisation"
       - "C. Principal Component Analysis"
@@ -684,6 +730,7 @@ questions:
     difficulty: "medium"
     tags: ["eda", "dimensionality-reduction", "pca"]
     question: "A dataset has 500 features and a data scientist suspects many are redundant. Which technique reduces dimensionality while retaining most variance?"
+    choices:
       - "A. Principal Component Analysis (PCA)"
       - "B. K-means clustering"
       - "C. Random forest classification"
@@ -698,6 +745,7 @@ questions:
     difficulty: "medium"
     tags: ["eda", "visualization", "sagemaker-studio"]
     question: "A data scientist wants to create interactive visualisations of feature distributions and correlations within SageMaker Studio notebooks. Which Python library is most commonly used?"
+    choices:
       - "A. AWS CloudFormation"
       - "B. boto3"
       - "C. AWS CDK"
@@ -712,6 +760,7 @@ questions:
     difficulty: "hard"
     tags: ["eda", "feature-engineering", "time-series"]
     question: "When preparing time-series data for an ML model, which feature engineering technique extracts useful signals from timestamp columns?"
+    choices:
       - "A. Creating lag features, rolling averages, and extracting day-of-week, hour, and month components"
       - "B. Dropping the timestamp column entirely"
       - "C. Converting timestamps to random integers"
@@ -726,6 +775,7 @@ questions:
     difficulty: "hard"
     tags: ["eda", "data-leakage", "validation"]
     question: "A model achieves 99.9% accuracy on the test set but performs poorly in production. After investigation, the team discovers a feature derived from the target variable was included. What is this problem called?"
+    choices:
       - "A. Underfitting"
       - "B. Regularisation"
       - "C. Data leakage"
@@ -740,6 +790,7 @@ questions:
     difficulty: "easy"
     tags: ["modeling", "supervised", "classification"]
     question: "A model predicts whether an email is spam or not spam. What type of ML problem is this?"
+    choices:
       - "A. Regression"
       - "B. Clustering"
       - "C. Binary classification"
@@ -754,6 +805,7 @@ questions:
     difficulty: "easy"
     tags: ["modeling", "supervised", "regression"]
     question: "Predicting the price of a house based on features like square footage and location is an example of which type of ML problem?"
+    choices:
       - "A. Classification"
       - "B. Clustering"
       - "C. Anomaly detection"
@@ -768,6 +820,7 @@ questions:
     difficulty: "easy"
     tags: ["modeling", "xgboost", "algorithms"]
     question: "Which SageMaker built-in algorithm is a popular choice for tabular classification and regression tasks due to its handling of missing values and built-in regularisation?"
+    choices:
       - "A. XGBoost"
       - "B. Seq2Seq"
       - "C. DeepAR"
@@ -782,6 +835,7 @@ questions:
     difficulty: "easy"
     tags: ["modeling", "deepar", "time-series"]
     question: "A company needs to forecast daily sales for 1,000 products simultaneously using an algorithm that learns across all time series. Which SageMaker built-in algorithm should they use?"
+    choices:
       - "A. K-means"
       - "B. DeepAR"
       - "C. Random Cut Forest"
@@ -796,6 +850,7 @@ questions:
     difficulty: "medium"
     tags: ["modeling", "random-cut-forest", "anomaly"]
     question: "A manufacturing company wants to detect anomalous sensor readings in real-time. Which SageMaker built-in algorithm is designed for anomaly detection?"
+    choices:
       - "A. Random Cut Forest (RCF)"
       - "B. Linear Learner"
       - "C. Factorization Machines"
@@ -810,6 +865,7 @@ questions:
     difficulty: "medium"
     tags: ["modeling", "blazingtext", "nlp"]
     question: "A team needs to train word embeddings on a large text corpus and also perform fast text classification. Which SageMaker built-in algorithm supports both use cases?"
+    choices:
       - "A. Image Classification"
       - "B. K-Nearest Neighbors"
       - "C. IP Insights"
@@ -824,6 +880,7 @@ questions:
     difficulty: "medium"
     tags: ["modeling", "object-detection", "computer-vision"]
     question: "An application needs to identify and locate multiple objects in images with bounding boxes. Which SageMaker built-in algorithm should be used?"
+    choices:
       - "A. Semantic Segmentation"
       - "B. K-means"
       - "C. LDA"
@@ -838,6 +895,7 @@ questions:
     difficulty: "medium"
     tags: ["modeling", "factorization-machines", "recommendations"]
     question: "A team builds a recommendation system using sparse user-item interaction data. Which SageMaker algorithm is designed for this type of sparse feature interaction learning?"
+    choices:
       - "A. XGBoost"
       - "B. Factorization Machines"
       - "C. PCA"
@@ -852,6 +910,7 @@ questions:
     difficulty: "medium"
     tags: ["modeling", "training", "distributed"]
     question: "Training a large deep learning model on a single GPU takes 2 weeks. The team wants to speed up training using multiple instances. Which SageMaker feature enables this?"
+    choices:
       - "A. Distributed training with data parallelism or model parallelism"
       - "B. Batch Transform"
       - "C. SageMaker Autopilot"
@@ -866,6 +925,7 @@ questions:
     difficulty: "medium"
     tags: ["modeling", "metrics", "evaluation"]
     question: "For a binary classification model, which metric is most appropriate when the cost of false negatives is much higher than false positives?"
+    choices:
       - "A. Recall (Sensitivity)"
       - "B. Precision"
       - "C. Specificity"
@@ -880,6 +940,7 @@ questions:
     difficulty: "medium"
     tags: ["modeling", "metrics", "auc-roc"]
     question: "What does the Area Under the ROC Curve (AUC-ROC) measure for a binary classifier?"
+    choices:
       - "A. The training speed of the model"
       - "B. The model's ability to discriminate between positive and negative classes across all threshold values"
       - "C. The number of features used"
@@ -894,6 +955,7 @@ questions:
     difficulty: "medium"
     tags: ["modeling", "overfitting", "bias-variance"]
     question: "A model has very low training error but significantly higher validation error. What does this indicate?"
+    choices:
       - "A. Underfitting"
       - "B. Overfitting (high variance)"
       - "C. The model is perfect"
@@ -908,6 +970,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "ensembles", "boosting"]
     question: "How does gradient boosting differ from bagging in ensemble learning?"
+    choices:
       - "A. Boosting and bagging are identical"
       - "B. Bagging trains models sequentially; boosting trains in parallel"
       - "C. Boosting trains models sequentially, each correcting errors of the previous; bagging trains models independently in parallel"
@@ -922,6 +985,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "neural-networks", "activation"]
     question: "In a deep neural network for classification, which activation function is typically used in the output layer for multi-class problems?"
+    choices:
       - "A. ReLU"
       - "B. Sigmoid"
       - "C. Tanh"
@@ -936,6 +1000,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "transfer-learning", "fine-tuning"]
     question: "A team has a small labelled image dataset and wants to leverage a model pre-trained on ImageNet. Which technique adapts the pre-trained model to the new task?"
+    choices:
       - "A. Training a new model from scratch with random initialisation"
       - "B. Transfer learning via fine-tuning the last few layers on the new dataset"
       - "C. Using K-means on the image pixels"
@@ -950,6 +1015,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "sagemaker-autopilot", "automl"]
     question: "A business analyst with limited ML experience needs to build a classification model from a CSV file. Which SageMaker feature automatically explores algorithms and hyperparameters?"
+    choices:
       - "A. SageMaker Autopilot"
       - "B. SageMaker Debugger"
       - "C. SageMaker Clarify"
@@ -964,6 +1030,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "loss-functions", "optimization"]
     question: "For a regression model, which loss function penalises large errors more heavily, making the model sensitive to outliers?"
+    choices:
       - "A. Mean Absolute Error (MAE)"
       - "B. Huber loss"
       - "C. Mean Squared Error (MSE)"
@@ -978,6 +1045,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "sagemaker-debugger", "training"]
     question: "During training, a team wants to automatically detect vanishing gradients and trigger an early stop. Which SageMaker feature monitors training in real-time?"
+    choices:
       - "A. SageMaker Model Monitor"
       - "B. SageMaker Debugger"
       - "C. CloudWatch Logs"
@@ -992,6 +1060,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "semantic-segmentation", "computer-vision"]
     question: "An autonomous driving system needs to classify every pixel in camera images into categories like road, car, pedestrian, and sky. Which ML task is this?"
+    choices:
       - "A. Object detection"
       - "B. Image classification"
       - "C. Text classification"
@@ -1006,6 +1075,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "lda", "topic-modeling"]
     question: "A news aggregator wants to automatically discover topics from millions of articles without predefined labels. Which SageMaker algorithm performs topic modelling?"
+    choices:
       - "A. XGBoost"
       - "B. Linear Learner"
       - "C. Object Detection"
@@ -1020,6 +1090,7 @@ questions:
     difficulty: "easy"
     tags: ["mlops", "endpoints", "real-time"]
     question: "Which SageMaker deployment option provides a persistent HTTPS endpoint for low-latency, synchronous predictions?"
+    choices:
       - "A. Real-time inference endpoint"
       - "B. Batch Transform"
       - "C. SageMaker Processing job"
@@ -1034,6 +1105,7 @@ questions:
     difficulty: "easy"
     tags: ["mlops", "serverless-inference", "cost"]
     question: "A model receives sporadic traffic with long idle periods. The team wants to avoid paying for always-on instances. Which endpoint type should they choose?"
+    choices:
       - "A. Real-time endpoint with a single ml.m5.xlarge instance"
       - "B. Batch Transform"
       - "C. SageMaker Processing job"
@@ -1048,6 +1120,7 @@ questions:
     difficulty: "medium"
     tags: ["mlops", "sagemaker-neo", "edge"]
     question: "A model needs to run on edge devices with limited compute. Which SageMaker feature compiles and optimises models for target hardware?"
+    choices:
       - "A. SageMaker Neo"
       - "B. SageMaker Debugger"
       - "C. SageMaker Clarify"
@@ -1062,6 +1135,7 @@ questions:
     difficulty: "medium"
     tags: ["mlops", "pipelines", "automation"]
     question: "A team wants to automate the end-to-end ML workflow — from data processing through training to model deployment — with a DAG-based orchestration. Which SageMaker feature should they use?"
+    choices:
       - "A. SageMaker Data Wrangler"
       - "B. SageMaker Canvas"
       - "C. SageMaker JumpStart"
@@ -1076,6 +1150,7 @@ questions:
     difficulty: "medium"
     tags: ["mlops", "autoscaling", "endpoint"]
     question: "A production endpoint experiences variable traffic throughout the day. How should the team ensure the endpoint scales instances based on demand?"
+    choices:
       - "A. Manually add instances during peak hours"
       - "B. Configure Application Auto Scaling with a target tracking policy on InvocationsPerInstance"
       - "C. Use Batch Transform instead"
@@ -1090,6 +1165,7 @@ questions:
     difficulty: "medium"
     tags: ["mlops", "model-monitor", "bias"]
     question: "After deployment, a team needs to detect if prediction bias drifts over time compared to training data statistics. Which SageMaker feature provides this?"
+    choices:
       - "A. SageMaker Autopilot"
       - "B. SageMaker Ground Truth"
       - "C. AWS Glue"
@@ -1104,6 +1180,7 @@ questions:
     difficulty: "medium"
     tags: ["mlops", "inference-pipeline", "preprocessing"]
     question: "A model requires the same feature transformations at inference time as during training. How can you ensure consistency between training preprocessing and real-time inference?"
+    choices:
       - "A. Ask users to preprocess data before sending requests"
       - "B. Store transformation code in a README"
       - "C. Deploy an inference pipeline that chains a preprocessing container and the model container in a single endpoint"
@@ -1118,6 +1195,7 @@ questions:
     difficulty: "hard"
     tags: ["mlops", "shadow-testing", "deployment"]
     question: "Before replacing the production model, a team wants to send a copy of live traffic to the new model to compare responses without affecting users. Which SageMaker feature supports this?"
+    choices:
       - "A. Batch Transform"
       - "B. Shadow testing with production variants"
       - "C. SageMaker Ground Truth"
@@ -1132,6 +1210,7 @@ questions:
     difficulty: "hard"
     tags: ["mlops", "model-lineage", "governance"]
     question: "A compliance team needs to trace every deployed model back to its exact training data, code version, and hyperparameters. Which SageMaker capability supports this?"
+    choices:
       - "A. SageMaker Canvas"
       - "B. Amazon Textract"
       - "C. SageMaker ML Lineage Tracking"
@@ -1146,6 +1225,7 @@ questions:
     difficulty: "hard"
     tags: ["mlops", "multi-model-endpoint", "cost"]
     question: "A SaaS company hosts 10,000 customer-specific models with very low individual traffic. They want to minimise cost. Which SageMaker endpoint strategy is most cost-effective?"
+    choices:
       - "A. 10,000 individual real-time endpoints"
       - "B. One Batch Transform job per customer request"
       - "C. Store models in DynamoDB"
@@ -1160,6 +1240,7 @@ questions:
     difficulty: "easy"
     tags: ["ai-services", "rekognition", "vision"]
     question: "A media company wants to automatically detect faces and recognise celebrities in uploaded photos without training a custom model. Which AWS service provides this?"
+    choices:
       - "A. Amazon SageMaker"
       - "B. Amazon Rekognition"
       - "C. Amazon Polly"
@@ -1174,6 +1255,7 @@ questions:
     difficulty: "easy"
     tags: ["ai-services", "comprehend", "nlp"]
     question: "Which AWS service uses NLP to extract sentiment, entities, and key phrases from text without building custom models?"
+    choices:
       - "A. Amazon Transcribe"
       - "B. Amazon Comprehend"
       - "C. Amazon Translate"
@@ -1188,6 +1270,7 @@ questions:
     difficulty: "easy"
     tags: ["ai-services", "transcribe", "speech"]
     question: "Which AWS service converts spoken audio into text (speech-to-text)?"
+    choices:
       - "A. Amazon Polly"
       - "B. Amazon Transcribe"
       - "C. Amazon Lex"
@@ -1202,6 +1285,7 @@ questions:
     difficulty: "medium"
     tags: ["ai-services", "textract", "documents"]
     question: "An insurance company needs to extract text, forms, and tables from scanned PDF documents. Which AWS service should they use?"
+    choices:
       - "A. Amazon Comprehend"
       - "B. Amazon Translate"
       - "C. Amazon Kendra"
@@ -1216,6 +1300,7 @@ questions:
     difficulty: "medium"
     tags: ["ai-services", "personalize", "recommendations"]
     question: "An e-commerce platform wants to provide personalised product recommendations to users in real-time. Which AWS service offers managed recommendation models?"
+    choices:
       - "A. Amazon Forecast"
       - "B. Amazon Personalize"
       - "C. Amazon SageMaker"
@@ -1230,6 +1315,7 @@ questions:
     difficulty: "medium"
     tags: ["ai-services", "forecast", "time-series"]
     question: "A retail chain wants to forecast demand for inventory planning using historical sales data. Which managed AWS service specialises in time-series forecasting?"
+    choices:
       - "A. Amazon Personalize"
       - "B. Amazon Rekognition"
       - "C. Amazon Lex"
@@ -1244,6 +1330,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "encryption", "kms"]
     question: "A team needs to encrypt ML training data at rest in S3 using keys they control. Which AWS service manages these encryption keys?"
+    choices:
       - "A. AWS IAM"
       - "B. AWS KMS"
       - "C. AWS Secrets Manager"
@@ -1258,6 +1345,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "vpc", "network-isolation"]
     question: "A security team requires that SageMaker training jobs cannot access the internet. Which configuration ensures network isolation?"
+    choices:
       - "A. Deploy the training job in a public subnet"
       - "B. Use an S3 VPC endpoint and NAT gateway"
       - "C. Disable CloudWatch logging"
@@ -1272,6 +1360,7 @@ questions:
     difficulty: "hard"
     tags: ["mlops", "sagemaker-experiments", "tracking"]
     question: "A research team runs hundreds of training experiments and needs to compare metrics, hyperparameters, and artifacts across runs. Which SageMaker feature organises this?"
+    choices:
       - "A. SageMaker Data Wrangler"
       - "B. SageMaker Experiments"
       - "C. SageMaker Canvas"
@@ -1286,6 +1375,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "ground-truth", "labeling"]
     question: "A team needs to label 100,000 images for object detection. They want a managed labelling service that combines human labelers with automated labelling. Which service should they use?"
+    choices:
       - "A. Amazon Mechanical Turk directly"
       - "B. SageMaker Ground Truth"
       - "C. SageMaker Autopilot"
@@ -1300,6 +1390,7 @@ questions:
     difficulty: "hard"
     tags: ["data-engineering", "redshift", "warehouse"]
     question: "A data team needs to run complex analytical SQL queries across terabytes of structured data for ML feature extraction. Which AWS service provides a managed data warehouse?"
+    choices:
       - "A. Amazon Redshift"
       - "B. Amazon DynamoDB"
       - "C. Amazon ElastiCache"
@@ -1314,6 +1405,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "ip-insights", "security"]
     question: "A security team wants to detect anomalous login attempts by identifying when user-IP address associations deviate from learned patterns. Which SageMaker algorithm is purpose-built for this?"
+    choices:
       - "A. XGBoost"
       - "B. Linear Learner"
       - "C. BlazingText"
@@ -1328,6 +1420,7 @@ questions:
     difficulty: "easy"
     tags: ["modeling", "metrics", "rmse"]
     question: "Which regression metric measures the average magnitude of prediction errors in the same units as the target variable?"
+    choices:
       - "A. AUC-ROC"
       - "B. Root Mean Squared Error (RMSE)"
       - "C. F1 Score"
@@ -1342,6 +1435,7 @@ questions:
     difficulty: "easy"
     tags: ["data-engineering", "s3", "formats"]
     question: "Which data format is commonly recommended for ML training data on AWS due to its columnar compression and efficient read performance?"
+    choices:
       - "A. Plain text"
       - "B. Parquet"
       - "C. JPEG"
@@ -1356,6 +1450,7 @@ questions:
     difficulty: "medium"
     tags: ["modeling", "knn", "algorithms"]
     question: "Which SageMaker built-in algorithm classifies data points based on the labels of their k nearest neighbors in feature space?"
+    choices:
       - "A. K-means"
       - "B. K-Nearest Neighbors (KNN)"
       - "C. Linear Learner"
@@ -1370,6 +1465,7 @@ questions:
     difficulty: "medium"
     tags: ["mlops", "cloudwatch", "monitoring"]
     question: "Which AWS service is used to set alarms on SageMaker endpoint invocation metrics like Invocations, ModelLatency, and OverheadLatency?"
+    choices:
       - "A. AWS CloudTrail"
       - "B. AWS Config"
       - "C. Amazon Inspector"
@@ -1384,6 +1480,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "iam", "sagemaker-roles"]
     question: "Which IAM entity does a SageMaker training job assume to access S3 training data and write model artifacts?"
+    choices:
       - "A. An IAM execution role with policies granting S3 access"
       - "B. The root account credentials"
       - "C. An API key"
@@ -1398,6 +1495,7 @@ questions:
     difficulty: "hard"
     tags: ["modeling", "clarify", "bias-detection"]
     question: "Before training, a team wants to detect if there is pre-existing bias in the training dataset related to a protected attribute (e.g., gender). Which SageMaker tool provides pre-training bias metrics?"
+    choices:
       - "A. SageMaker Debugger"
       - "B. SageMaker Clarify pre-training bias analysis"
       - "C. SageMaker Autopilot"
@@ -1412,6 +1510,7 @@ questions:
     difficulty: "hard"
     tags: ["mlops", "containers", "bring-your-own"]
     question: "A team has a proprietary ML framework not available as a SageMaker built-in algorithm. How can they train and deploy using this framework in SageMaker?"
+    choices:
       - "A. Build a custom Docker container with the framework and use it with SageMaker training and hosting"
       - "B. Convert the framework to XGBoost format"
       - "C. Use SageMaker Canvas to import the framework"
@@ -1426,6 +1525,7 @@ questions:
     difficulty: "hard"
     tags: ["data-engineering", "step-functions", "orchestration"]
     question: "A team needs to orchestrate a complex ML pipeline that includes data processing in Glue, training in SageMaker, model evaluation, and conditional deployment. Which AWS service provides visual workflow orchestration with branching logic?"
+    choices:
       - "A. Amazon SQS"
       - "B. Amazon SNS"
       - "C. AWS CloudFormation"
