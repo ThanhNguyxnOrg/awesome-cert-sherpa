@@ -3,6 +3,11 @@ meta:
   cert: "AWS-SAA"
   vendor: "AWS"
   version: 1
+  examCode: "SAA-C03"
+  examStatus: "current"
+  examVersion: "SAA-C03"
+  blueprintVersion: "1.1"
+  lastVerified: "2026-12-21"
   description: "Original practice questions for AWS Certified Solutions Architect – Associate (SAA-C03)"
 questions:
   - id: "saa-secure-001"
