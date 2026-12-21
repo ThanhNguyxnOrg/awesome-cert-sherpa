@@ -1,0 +1,217 @@
+meta:
+  category: "data-ai"
+  cert: "AWS-ML-Engineer"
+  vendor: "AWS"
+  version: 1
+  examCode: "MLA-C02"
+  examStatus: "transition"
+  examVersion: "MLA-C02 beta (AWS certification page also labels the update ME1-C02)"
+  blueprintVersion: "Updated 2026 beta outline"
+  effectiveDate: "2026-09-29"
+  lastVerified: "2026-12-21"
+  domainWeights: {"Data Preparation for ML and AI":28,"ML Model and Foundation Model Development":24,"Deployment and Orchestration of ML and AI Workflows":24,"Operating, Monitoring, and Securing ML and AI Solutions":24}
+  alignmentNote: "Beta/transition bank based on AWS's official comparison guide. The comparison guide labels the successor MLA-C02, while the public certification landing page labels the updated beta ME1-C02; this issuer naming discrepancy is recorded rather than silently normalized. General availability date remains TBD."
+questions:
+  - id: "mlac02-d1-001"
+    difficulty: "hard"
+    tags: ["domain-1","vector-database","embeddings"]
+    objectiveIds: ["MLA-C02-D1"]
+    question: "A retrieval application needs semantic search over documents and images at production scale. Which data-preparation capability is explicitly added to the updated AWS ML Engineer exam outline?"
+    choices:
+      - "A. Prepare source data and configure a scalable vector database with suitable embeddings and metadata for retrieval."
+      - "B. Replace the source corpus with a single manually maintained CSV file."
+      - "C. Use an IAM access key as the vector representation of each document."
+      - "D. Store only the model's endpoint URL and omit the source data."
+    answerIndex: 0
+    explanation: "The updated outline adds scalable vector database configuration, diverse data ingestion, embeddings, and RAG document preparation. Credentials and endpoint URLs are not semantic representations or retrieval indexes."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d1-002"
+    difficulty: "medium"
+    tags: ["domain-1","rag","document-chunking"]
+    objectiveIds: ["MLA-C02-D1"]
+    question: "A team prepares long technical manuals for a RAG pipeline. Retrieval returns irrelevant passages because chunks span unrelated topics and lack useful context. Which change is most appropriate?"
+    choices:
+      - "A. Concatenate every manual into one very large chunk."
+      - "B. Design chunking strategies around document structure, preserve useful metadata, and evaluate retrieval quality against representative queries."
+      - "C. Remove section headings and metadata before embedding all content."
+      - "D. Increase the model's output token limit without changing the index."
+    answerIndex: 1
+    explanation: "RAG preparation includes chunking and metadata extraction. Document-aware segmentation and retrieval evaluation improve context quality; output-token changes do not fix an inaccurate retrieval index."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d1-003"
+    difficulty: "hard"
+    tags: ["domain-1","privacy","data-anonymization"]
+    objectiveIds: ["MLA-C02-D1"]
+    question: "A dataset for model fine-tuning contains names, email addresses, and account identifiers that are not required for the learning objective. Which preprocessing action best reduces privacy risk?"
+    choices:
+      - "A. Keep all identifiers because the data will only be used for training."
+      - "B. Move the dataset to a different AWS Region without changing its contents."
+      - "C. Apply approved masking, redaction, or anonymization and validate that the resulting training examples remain useful."
+      - "D. Disable audit logging so the identifiers are less visible."
+    answerIndex: 2
+    explanation: "The revised outline explicitly includes masking, redacting, and anonymizing data. Regional relocation and disabling audit logging do not minimize unnecessary personal data."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d2-001"
+    difficulty: "medium"
+    tags: ["domain-2","foundation-model","model-selection"]
+    objectiveIds: ["MLA-C02-D2"]
+    question: "A product team needs to classify support messages and generate short summaries. Several Amazon Bedrock foundation models are available with different latency, quality, and cost profiles. What should the ML engineer do?"
+    choices:
+      - "A. Select the largest model because it will always be most accurate and cheapest per request."
+      - "B. Choose a model randomly and skip evaluation because the vendor manages it."
+      - "C. Fine-tune every available model before comparing the business requirements."
+      - "D. Evaluate candidate foundation models against the use-case requirements and representative quality, latency, and cost measurements before selecting one."
+    answerIndex: 3
+    explanation: "The updated domain requires selecting and evaluating foundation models for task fit and tradeoffs. Model size alone does not determine suitability, latency, or cost."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d2-002"
+    difficulty: "hard"
+    tags: ["domain-2","rag","architecture"]
+    objectiveIds: ["MLA-C02-D2"]
+    question: "A customer knowledge assistant must answer from frequently changing policies while keeping the foundation model's general capabilities. Which architecture is the most defensible starting point?"
+    choices:
+      - "A. Fine-tune a model once on a snapshot of the policies and never refresh the knowledge."
+      - "B. Use RAG with an indexed knowledge base, retrieval and reranking as appropriate, and generated answers grounded in retrieved source material."
+      - "C. Train a new foundation model from scratch for every policy revision."
+      - "D. Store policy files in S3 but do not connect them to the inference workflow."
+    answerIndex: 1
+    explanation: "RAG supplies changing factual context at inference time and supports knowledge-base refreshes. Fine-tuning a static snapshot is not a reliable substitute for retrieving current policies."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d2-003"
+    difficulty: "medium"
+    tags: ["domain-2","model-evaluation","responsible-ai"]
+    objectiveIds: ["MLA-C02-D2"]
+    question: "A team compares two fine-tuned models. One has higher overall accuracy but performs substantially worse for a protected subgroup. Which evaluation approach is best?"
+    choices:
+      - "A. Select the model with the highest aggregate accuracy and ignore subgroup results."
+      - "B. Remove subgroup labels from the report so the issue is not visible."
+      - "C. Assess task performance and relevant bias metrics across representative subgroups, then select or revise the model against the organization's responsible-AI requirements."
+      - "D. Choose the model with the lowest training loss without evaluating outcomes."
+    answerIndex: 2
+    explanation: "The updated outline emphasizes model evaluation and bias detection. Aggregate accuracy alone can hide harmful subgroup performance differences."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d3-001"
+    difficulty: "hard"
+    tags: ["domain-3","bedrock","agent-deployment"]
+    objectiveIds: ["MLA-C02-D3"]
+    question: "An agent must call approved tools, retain conversation state, and coordinate multi-step work. Which production design is most appropriate?"
+    choices:
+      - "A. Allow the agent to issue arbitrary AWS API calls with administrator credentials."
+      - "B. Store the agent's state only in an unversioned local process variable."
+      - "C. Use a static HTML page as the entire agent orchestration layer."
+      - "D. Deploy the agent with narrowly scoped tool permissions, explicit state management, validated tool contracts, and monitoring of agent execution."
+    answerIndex: 3
+    explanation: "The new outline adds agent deployment, tool integration, communication protocols, and agent state management. Production agents require constrained permissions and observable, reliable workflow state."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d3-002"
+    difficulty: "medium"
+    tags: ["domain-3","knowledge-base","vector-store"]
+    objectiveIds: ["MLA-C02-D3"]
+    question: "A Bedrock knowledge base retrieves stale passages after the source documentation has changed. Which operational change most directly addresses the issue?"
+    choices:
+      - "A. Run the document ingestion and indexing refresh workflow and verify that the vector store reflects the latest source versions."
+      - "B. Increase the foundation model's temperature to make it prefer newer information."
+      - "C. Change the endpoint's DNS TTL and leave the retrieval index unchanged."
+      - "D. Delete all source metadata so retrieval can infer the newest version."
+    answerIndex: 0
+    explanation: "A knowledge base depends on current document ingestion, indexing, and retrieval configuration. Generation parameters and DNS do not refresh stale vectors or metadata."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d3-003"
+    difficulty: "hard"
+    tags: ["domain-3","ci-cd","prompt-testing"]
+    objectiveIds: ["MLA-C02-D3"]
+    question: "A team releases prompt templates and agent configuration changes frequently. It needs automated regression checks and controlled deployment across environments. What should the engineer implement?"
+    choices:
+      - "A. Edit production prompts manually and rely on chat transcripts to reveal regressions."
+      - "B. Disable automated tests because prompt behavior cannot be evaluated."
+      - "C. Add versioned prompt and agent artifacts to a CI/CD pipeline with automated prompt tests, evaluation gates, and staged promotion."
+      - "D. Deploy every change directly to all users before collecting results."
+    answerIndex: 2
+    explanation: "The updated exam outline explicitly adds prompt management, prompt testing frameworks, agent version management, and automated deployment pipelines. Versioned artifacts and evaluation gates reduce regression risk."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d4-001"
+    difficulty: "medium"
+    tags: ["domain-4","model-monitoring","agent-performance"]
+    objectiveIds: ["MLA-C02-D4"]
+    question: "An agent workflow begins to fail because tool calls time out and some responses are truncated. Which monitoring signals should the engineer add?"
+    choices:
+      - "A. Track only whether the API endpoint returns HTTP 200."
+      - "B. Track only the number of prompt tokens sent, ignoring action outcomes."
+      - "C. Disable traces and logs to keep the agent's output concise."
+      - "D. Track tool invocation success and latency, agent step failures, truncated outputs, coordination errors, and end-to-end task success."
+    answerIndex: 3
+    explanation: "Updated domain tasks include monitoring agent performance and coordination, including tool failures and truncated streaming. HTTP status alone cannot describe end-to-end agent reliability."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d4-002"
+    difficulty: "hard"
+    tags: ["domain-4","cost-optimization","token-usage"]
+    objectiveIds: ["MLA-C02-D4"]
+    question: "An agentic RAG service's inference bill increases sharply. Usage reports show repeated long prompts, unnecessary retrieval calls, and growing vector-store costs. What is the best response?"
+    choices:
+      - "A. Measure token, embedding, retrieval, and vector-storage costs separately, then optimize context reuse, retrieval depth, model selection, and retention."
+      - "B. Increase the model output limit and add more retrieval calls to reduce the number of user sessions."
+      - "C. Delete all cost metrics and rely on the monthly invoice."
+      - "D. Switch every request to the largest model regardless of quality requirements."
+    answerIndex: 0
+    explanation: "The updated outline includes inference cost evaluation, agent resource monitoring, token optimization, embedding costs, and vector database storage optimization. Cost drivers should be measured separately before targeted changes."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
+
+  - id: "mlac02-d4-003"
+    difficulty: "hard"
+    tags: ["domain-4","supply-chain-security","guardrails"]
+    objectiveIds: ["MLA-C02-D4"]
+    question: "A production ML and AI workload imports a third-party container and accesses a foundation model. Which control set best addresses workload and endpoint security?"
+    choices:
+      - "A. Trust every container image if it is publicly available and use a shared root key."
+      - "B. Scan code and images in the CI/CD path, use least-privilege credentials, protect sensitive data, and enforce application-appropriate safeguards."
+      - "C. Disable image scanning to avoid slowing down deployment."
+      - "D. Rely only on transport encryption while granting all workloads broad permissions."
+    answerIndex: 1
+    explanation: "The revised outline adds CI/CD code and image vulnerability checks, credential selection, and sensitive-data safeguards. Encryption in transit alone does not address vulnerable artifacts or excessive permissions."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html"
+      - "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+    author: "CertSherpa maintainers"
