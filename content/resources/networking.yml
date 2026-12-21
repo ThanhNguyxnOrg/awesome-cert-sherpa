@@ -178,8 +178,8 @@ resources:
     tags: [official, certification, resources]
     difficulty: beginner-intermediate
     language: [en]
-    notes: "Official CompTIA Network+ certification page with exam objectives summary and career paths."
-    last_verified: "2026-02-14"
+    notes: "Official CompTIA resource for the current Network+ N10-009 exam. This remains the active blueprint checked on 2026-12-21; continue using the published N10-009 objectives unless CompTIA publishes a final replacement exam guide and effective date."
+    last_verified: "2026-12-21"
 
   # ──────────────────────────────────────────────
   # COMPTIA NETWORK+ (N10-009) — Study Resources
@@ -452,8 +452,8 @@ resources:
     tags: [acronyms, reference, official, pdf]
     difficulty: beginner
     language: [en]
-    notes: "Official CompTIA acronym list for Network+ N10-009. Must-know abbreviations for exam day."
-    last_verified: "2026-02-14"
+    notes: "Official CompTIA resource for the current Network+ N10-009 exam. This remains the active blueprint checked on 2026-12-21; continue using the published N10-009 objectives unless CompTIA publishes a final replacement exam guide and effective date."
+    last_verified: "2026-12-21"
 
   - title: "r/CompTIA - Reddit CompTIA Community"
     type: community
