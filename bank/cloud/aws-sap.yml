@@ -3,6 +3,13 @@ meta:
   cert: "AWS-SAP"
   vendor: "AWS"
   version: 1
+  examCode: "SAP-C02"
+  examStatus: "retired"
+  examVersion: "SAP-C02"
+  lastExamDate: "2026-11-16"
+  supersededBy: "SAP-C03"
+  lastVerified: "2026-12-21"
+  alignmentNote: "Historical SAP-C02 question set. Do not use as current SAP-C03 preparation."
   description: "Original practice questions for AWS Certified Solutions Architect – Professional (SAP-C02)"
 questions:
   - id: "sap-v1-d1-001"
