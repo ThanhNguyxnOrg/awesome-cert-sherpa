@@ -30,7 +30,7 @@ CertSherpa is the field journal for climbing IT certifications — a hand-curate
 
 | Domain | Certifications | Bank size |
 |---|---|---|
-| Cloud | AWS SAA · AWS SAP-C03 · AZ-900 · AZ-104 · GCP ACE | 590 |
+| Cloud | AWS SAA · AWS SAP-C03 · AZ-900 · AZ-104 · GCP ACE | 605 |
 | Security | CompTIA Security+ (SY0-701) · CISSP | 220 |
 | Networking | CCNA · Network+ | 230 |
 | DevOps | CKA · Terraform Associate (004) | 265 |
@@ -103,7 +103,7 @@ All tokens live in [`website/src/css/tokens.css`](website/src/css/tokens.css) as
 | Phase | Status | Description |
 |---|---|---|
 | 1 — Scaffold | ✅ | Docusaurus portal, Pages config, category structure |
-| 2 — Content | ✅ | 1,632+ practice questions, 460+ curated resources |
+| 2 — Content | ✅ | 1,647 practice questions, 467 curated resources |
 | 3 — Community | ✅ | Issue/PR templates, Discussions, contribution workflow |
 | 4 — Practice Engine | ✅ | Picker → Quiz → Summit log with localStorage stats |
 | 5 — Visual rebuild | ✅ | Topographic Expedition design system |
