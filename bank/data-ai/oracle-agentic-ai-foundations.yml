@@ -13,12 +13,11 @@ questions:
     difficulty: "easy"
     tags: ["agent-architecture", "agent-loop"]
     question: "A workflow interprets a request, chooses a tool, observes the result, and repeats until its goal is met. Which pattern describes it?"
-    choices:
-      - "A. An agent loop"
-      - "B. A static export"
+      - "A. A static export"
+      - "B. An agent loop"
       - "C. A DNS lookup"
       - "D. A database backup"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "An agent loop combines model reasoning, action selection, tool execution, and observations until a stopping condition is reached."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
@@ -27,12 +26,11 @@ questions:
     difficulty: "medium"
     tags: ["agentic-ai", "tool-security"]
     question: "An assistant needs to look up a shipment status in a logistics system. What is the safest way to provide this capability?"
-    choices:
-      - "A. Expose a constrained tool with a defined schema and authorization"
-      - "B. Paste yesterday's shipment list in the prompt"
-      - "C. Store an API password in the model prompt"
-      - "D. Grant unrestricted access to every endpoint"
-    answerIndex: 0
+      - "A. Paste yesterday's shipment list in the prompt"
+      - "B. Store an API password in the model prompt"
+      - "C. Grant unrestricted access to every endpoint"
+      - "D. Expose a constrained tool with a defined schema and authorization"
+    answerIndex: 3
     explanation: "A tool provides a bounded interface to an external operation; its schema, authorization, and execution policy should be controlled by the application."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
@@ -41,7 +39,6 @@ questions:
     difficulty: "medium"
     tags: ["agentic-ai", "planning", "approval"]
     question: "An agent must compare travel options and request approval before purchasing a ticket. Which design is safest?"
-    choices:
       - "A. Decompose the task into steps and require explicit approval before purchase"
       - "B. Purchase immediately and ask questions later"
       - "C. Give the agent unrestricted payment access"
@@ -55,12 +52,11 @@ questions:
     difficulty: "easy"
     tags: ["langchain", "tools"]
     question: "In LangChain, what is the main role of a tool provided to an agent?"
-    choices:
-      - "A. Expose a callable capability with a defined purpose and input"
-      - "B. Store neural-network weights"
+      - "A. Store neural-network weights"
+      - "B. Expose a callable capability with a defined purpose and input"
       - "C. Replace the tokenizer"
       - "D. Grant access to every external service"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "A LangChain tool wraps an operation an agent can choose to call and describes the operation and its input contract."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
@@ -70,12 +66,11 @@ questions:
     difficulty: "medium"
     tags: ["langchain", "tool-validation"]
     question: "An agent repeatedly sends an invalid date to a booking tool. What is the best improvement?"
-    choices:
-      - "A. Define a typed input schema and validate the date before execution"
-      - "B. Remove the tool description"
-      - "C. Guess the date silently"
-      - "D. Expose the database connection string"
-    answerIndex: 0
+      - "A. Remove the tool description"
+      - "B. Guess the date silently"
+      - "C. Expose the database connection string"
+      - "D. Define a typed input schema and validate the date before execution"
+    answerIndex: 3
     explanation: "Typed schemas and validation constrain tool inputs and make invalid requests explicit before side effects occur."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
@@ -85,7 +80,6 @@ questions:
     difficulty: "easy"
     tags: ["openai-agents-sdk", "agent"]
     question: "In the OpenAI Agents SDK, what is an Agent primarily configured with?"
-    choices:
       - "A. Instructions, a model, and optional tools or runtime behavior"
       - "B. Only a database username"
       - "C. A CSS theme"
@@ -100,7 +94,6 @@ questions:
     difficulty: "medium"
     tags: ["openai-agents-sdk", "handoffs"]
     question: "A triage agent should pass a billing question to a specialist agent. Which SDK concept is designed for this delegation?"
-    choices:
       - "A. Handoff"
       - "B. Tokenizer override"
       - "C. Image preprocessing"
@@ -115,7 +108,6 @@ questions:
     difficulty: "easy"
     tags: ["mcp", "protocol"]
     question: "Which description best captures Model Context Protocol (MCP)?"
-    choices:
       - "A. An open protocol standardizing how AI applications connect to external tools and context"
       - "B. A vector database engine"
       - "C. A model-training optimizer"
@@ -130,12 +122,11 @@ questions:
     difficulty: "medium"
     tags: ["mcp", "tools", "resources"]
     question: "An MCP server exposes a read-only document for an assistant to use as context. Which capability is the best fit?"
-    choices:
-      - "A. Resource"
-      - "B. Tool execution"
+      - "A. Tool execution"
+      - "B. Resource"
       - "C. Handoff"
       - "D. Model fine-tuning"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "MCP resources expose data or context for a client to read; tools represent callable operations that perform actions."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
@@ -145,12 +136,11 @@ questions:
     difficulty: "hard"
     tags: ["mcp", "security", "authorization"]
     question: "A third-party MCP server offers a tool that can transfer money. What is the safest integration approach?"
-    choices:
-      - "A. Review the capability, apply scoped authorization, require confirmation, and audit transfers"
-      - "B. Trust every tool because it uses MCP"
-      - "C. Grant unrestricted account access"
+      - "A. Trust every tool because it uses MCP"
+      - "B. Grant unrestricted account access"
+      - "C. Review the capability, apply scoped authorization, require confirmation, and audit transfers"
       - "D. Disable logging"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "MCP standardizes communication, not trust. Sensitive actions still need least privilege, user confirmation, and auditable execution."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
@@ -160,12 +150,11 @@ questions:
     difficulty: "easy"
     tags: ["oci-generative-ai", "foundation-models"]
     question: "A team wants managed foundation-model capabilities on Oracle Cloud Infrastructure. Which service area is most relevant?"
-    choices:
-      - "A. OCI Generative AI"
-      - "B. OCI DNS"
-      - "C. OCI FastConnect"
-      - "D. Object Storage lifecycle rules only"
-    answerIndex: 0
+      - "A. OCI DNS"
+      - "B. OCI FastConnect"
+      - "C. Object Storage lifecycle rules only"
+      - "D. OCI Generative AI"
+    answerIndex: 3
     explanation: "OCI Generative AI provides managed foundation-model capabilities and building blocks for generative AI applications."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
@@ -175,12 +164,11 @@ questions:
     difficulty: "medium"
     tags: ["oci-agentic-ai", "rag", "knowledge-base"]
     question: "An OCI agent must answer questions using a private knowledge corpus. Which capability is the best match?"
-    choices:
-      - "A. A RAG tool connected to an authorized knowledge base"
-      - "B. Unrestricted public web search"
+      - "A. Unrestricted public web search"
+      - "B. A RAG tool connected to an authorized knowledge base"
       - "C. A DNS load balancer"
       - "D. A block-volume backup policy"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "A retrieval-augmented generation tool retrieves relevant content from an authorized knowledge base and supplies it as context for the agent."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
@@ -190,12 +178,11 @@ questions:
     difficulty: "easy"
     tags: ["oracle-ai-database", "vector-search", "embeddings"]
     question: "What is stored in a vector column to support semantic similarity search over text?"
-    choices:
-      - "A. Numeric embedding vectors representing semantic features"
-      - "B. Raw passwords"
-      - "C. DNS hostnames only"
+      - "A. Raw passwords"
+      - "B. DNS hostnames only"
+      - "C. Numeric embedding vectors representing semantic features"
       - "D. Video files"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Embeddings are numeric vector representations of content. Vector search compares these representations to retrieve semantically similar items."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
@@ -205,12 +192,11 @@ questions:
     difficulty: "medium"
     tags: ["oracle-ai-database", "rag", "chunking"]
     question: "A long handbook is indexed as one giant text record and retrieval results are imprecise. What is a sensible improvement?"
-    choices:
-      - "A. Split the text into meaningful chunks, preserve metadata, and index chunk embeddings"
-      - "B. Index only the filename"
-      - "C. Increase the database connection pool only"
+      - "A. Index only the filename"
+      - "B. Increase the database connection pool only"
+      - "C. Split the text into meaningful chunks, preserve metadata, and index chunk embeddings"
       - "D. Put the full handbook into every prompt"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Chunking creates focused retrieval units, while metadata can help filter and attribute results returned to the RAG workflow."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
@@ -220,12 +206,11 @@ questions:
     difficulty: "hard"
     tags: ["oracle-ai-database", "security", "least-privilege"]
     question: "An agent accesses an Oracle database through an MCP server. Which configuration best limits unintended data access?"
-    choices:
-      - "A. Use a dedicated least-privilege identity, restrict exposed tools, and audit requests"
-      - "B. Connect as SYSDBA for every user"
-      - "C. Allow unrestricted SQL against every schema"
+      - "A. Connect as SYSDBA for every user"
+      - "B. Allow unrestricted SQL against every schema"
+      - "C. Use a dedicated least-privilege identity, restrict exposed tools, and audit requests"
       - "D. Store credentials in the system prompt"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "A least-privilege identity, constrained tool surface, and audit controls reduce the impact of prompt or tool misuse."
     refs:
       - "https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239"
