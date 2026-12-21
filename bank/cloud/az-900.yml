@@ -46,7 +46,7 @@ questions:
     question: "A development team wants to deploy web code without managing operating systems, patching, or runtime updates. Which cloud service model is the best fit?"
     choices: ["A. IaaS", "B. PaaS", "C. SaaS", "D. Colocation" ]
     answerIndex: 1
-    explanation: "PaaS provides managed runtime and infrastructure so developers can focus on application code. Option B is wrong because IaaS still requires the customer to manage OS-level maintenance."
+    explanation: "PaaS provides managed runtime and infrastructure so developers can focus on application code. Option A is wrong because IaaS still requires the customer to manage OS-level maintenance."
     refs: ["https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/"]
     author: "ThanhNguyxn"
 
@@ -136,7 +136,7 @@ questions:
     question: "A company stores backup files that are rarely accessed but must still be available quickly when needed. Which Azure Blob access tier is most appropriate?"
     choices: ["A. Cool", "B. Archive", "C. Hot", "D. Premium" ]
     answerIndex: 0
-    explanation: "The Cool tier is optimized for infrequent access while still supporting relatively quick online retrieval. Option A is wrong because Archive has lower cost but higher retrieval latency and is not intended for immediate access scenarios."
+    explanation: "The Cool tier is optimized for infrequent access while still supporting relatively quick online retrieval. Option B is wrong because Archive has lower cost but higher retrieval latency and is not intended for immediate access scenarios."
     refs: ["https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"]
     author: "ThanhNguyxn"
 
@@ -166,7 +166,7 @@ questions:
     question: "A contact center wants to deliver secure Windows desktops and apps to remote agents with centralized management. Which Azure service is the best fit?"
     choices: ["A. Azure Virtual Desktop", "B. Azure App Service", "C. Azure Functions", "D. Virtual Machine Scale Sets" ]
     answerIndex: 0
-    explanation: "Azure Virtual Desktop is designed to deliver managed virtual desktops and remote applications to end users. Option C is wrong because scale sets provide VM scaling primitives but not a complete virtual desktop platform."
+    explanation: "Azure Virtual Desktop is designed to deliver managed virtual desktops and remote applications to end users. Option D is wrong because scale sets provide VM scaling primitives but not a complete virtual desktop platform."
     refs: ["https://learn.microsoft.com/en-us/azure/virtual-desktop/overview"]
     author: "ThanhNguyxn"
 
@@ -186,7 +186,7 @@ questions:
     question: "An IT lead needs to allow only the Finance-Admins group to delete storage accounts in one resource group. Which Azure mechanism should be configured?"
     choices: ["A. Create a Conditional Access policy for compliant devices.", "B. Assign an Azure RBAC role at the resource group scope.", "C. Configure an NSG rule for outbound HTTPS.", "D. Enable Defender for Cloud recommendations." ]
     answerIndex: 1
-    explanation: "Azure RBAC controls what actions identities can perform on resources at defined scopes, which is exactly needed for delete permissions. Option B is wrong because Conditional Access controls sign-in conditions, not fine-grained Azure resource authorization actions."
+    explanation: "Azure RBAC controls what actions identities can perform on resources at defined scopes, which is exactly needed for delete permissions. Option A is wrong because Conditional Access controls sign-in conditions, not fine-grained Azure resource authorization actions."
     refs: ["https://learn.microsoft.com/en-us/azure/role-based-access-control/overview", "https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview"]
     author: "ThanhNguyxn"
 
@@ -216,7 +216,7 @@ questions:
     question: "Which factor most directly affects the monthly compute cost of an Azure virtual machine?"
     choices: ["A. Number of management groups", "B. Number of resource locks", "C. Number of tags on the VM", "D. VM size and total running hours" ]
     answerIndex: 3
-    explanation: "VM pricing is primarily driven by the selected SKU and the amount of time the VM runs. Option D is wrong because tags help with organization and reporting but do not directly change compute pricing."
+    explanation: "VM pricing is primarily driven by the selected SKU and the amount of time the VM runs. Option C is wrong because tags help with organization and reporting but do not directly change compute pricing."
     refs: ["https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/", "https://learn.microsoft.com/en-us/azure/virtual-machines/"]
     author: "ThanhNguyxn"
 
@@ -226,7 +226,7 @@ questions:
     question: "A solution architect needs a pre-deployment estimate for monthly Azure costs across several services and regions. Which tool should be used?"
     choices: ["A. Azure Service Health", "B. Azure Pricing Calculator", "C. Azure Cost Management anomaly detection", "D. Microsoft Purview" ]
     answerIndex: 1
-    explanation: "The Azure Pricing Calculator is intended for estimating costs before deployment based on selected services and configurations. Option B is wrong because Cost Management analyzes and optimizes spend after resources are already in use."
+    explanation: "The Azure Pricing Calculator is intended for estimating costs before deployment based on selected services and configurations. Option C is wrong because Cost Management analyzes and optimizes spend after resources are already in use."
     refs: ["https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview", "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/"]
     author: "ThanhNguyxn"
 
@@ -246,7 +246,7 @@ questions:
     question: "An organization requires all new storage accounts to enforce secure transfer (HTTPS) and wants non-compliant resources flagged automatically. Which Azure service should be used?"
     choices: ["A. Azure Policy", "B. Resource locks", "C. RBAC role assignments", "D. Application Insights" ]
     answerIndex: 0
-    explanation: "Azure Policy can enforce or audit configuration standards and report compliance across scopes. Option A is wrong because locks prevent modification or deletion but do not evaluate configuration compliance rules."
+    explanation: "Azure Policy can enforce or audit configuration standards and report compliance across scopes. Option B is wrong because locks prevent modification or deletion but do not evaluate configuration compliance rules."
     refs: ["https://learn.microsoft.com/en-us/azure/governance/policy/overview"]
     author: "ThanhNguyxn"
 
@@ -256,7 +256,7 @@ questions:
     question: "A production database server must be protected from accidental deletion while still allowing administrators to view and update settings. What is the best control?"
     choices: ["A. Assign all admins the Reader role", "B. Move the resource to another region", "C. Use autoscale rules", "D. Apply a CanNotDelete lock" ]
     answerIndex: 3
-    explanation: "A CanNotDelete lock blocks accidental deletion while allowing authorized updates, which matches the requirement. Option B is wrong because Reader role also blocks configuration updates and is therefore too restrictive for this scenario."
+    explanation: "A CanNotDelete lock blocks accidental deletion while allowing authorized updates, which matches the requirement. Option A is wrong because Reader role also blocks configuration updates and is therefore too restrictive for this scenario."
     refs: ["https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"]
     author: "ThanhNguyxn"
 
@@ -286,7 +286,7 @@ questions:
     question: "A platform team wants repeatable, version-controlled deployment of identical environments while avoiding verbose JSON authoring. Which approach best fits?"
     choices: ["A. Author Bicep files and deploy through Azure Resource Manager", "B. Build resources manually in Azure portal each time", "C. Use Azure Arc-enabled servers", "D. Rely on Service Health alerts" ]
     answerIndex: 0
-    explanation: "Bicep is a higher-level, readable language for ARM-based infrastructure as code and supports repeatable deployments. Option A is wrong because manual portal creation is not version-controlled and is prone to configuration drift."
+    explanation: "Bicep is a higher-level, readable language for ARM-based infrastructure as code and supports repeatable deployments. Option B is wrong because manual portal creation is not version-controlled and is prone to configuration drift."
     refs: ["https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview", "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"]
     author: "ThanhNguyxn"
 
@@ -296,7 +296,7 @@ questions:
     question: "A web application team needs request rates, dependency failures, and distributed performance traces from the application layer. Which Azure component should they enable first?"
     choices: ["A. Azure Service Health", "B. Azure Cost Management", "C. Azure Policy", "D. Application Insights" ]
     answerIndex: 3
-    explanation: "Application Insights collects application performance telemetry such as requests, dependencies, failures, and response times. Option B is wrong because Service Health reports Azure platform issues, not app-level telemetry from your code."
+    explanation: "Application Insights collects application performance telemetry such as requests, dependencies, failures, and response times. Option A is wrong because Service Health reports Azure platform issues, not app-level telemetry from your code."
     refs: ["https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview", "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"]
     author: "ThanhNguyxn"
 
@@ -386,7 +386,7 @@ questions:
     question: "A web app is deployed on a single VM in one Azure region. The business needs higher availability and wants to reduce the impact of a datacenter outage. Which design change best improves availability?"
     choices: ["A. Add a delete lock to the VM", "B. Increase the VM size", "C. Use Azure Pricing Calculator", "D. Deploy two or more instances across Availability Zones and load balance them" ]
     answerIndex: 3
-    explanation: "Availability Zones provide datacenter-level isolation within a region, and deploying multiple instances across zones behind a load balancer improves resiliency. Option C is wrong because scaling up one VM does not protect against a datacenter or zonal failure."
+    explanation: "Availability Zones provide datacenter-level isolation within a region, and deploying multiple instances across zones behind a load balancer improves resiliency. Option B is wrong because scaling up one VM does not protect against a datacenter or zonal failure."
     refs: ["https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
     author: "ThanhNguyxn"
 
@@ -396,7 +396,7 @@ questions:
     question: "A finance team wants to analyze last month's Azure spend by service and resource group to find the top cost drivers. Which Azure capability should they use?"
     choices: ["A. Azure Service Health", "B. Cost analysis in Azure Cost Management", "C. Azure Advisor security recommendations only", "D. Azure Firewall" ]
     answerIndex: 1
-    explanation: "Cost analysis in Azure Cost Management provides views and filters for historical spend by dimensions such as service, resource group, and subscription. Option B is wrong because Service Health reports platform incidents and maintenance, not cost breakdowns."
+    explanation: "Cost analysis in Azure Cost Management provides views and filters for historical spend by dimensions such as service, resource group, and subscription. Option A is wrong because Service Health reports platform incidents and maintenance, not cost breakdowns."
     refs: ["https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/cost-analysis-common-uses"]
     author: "ThanhNguyxn"
 
@@ -416,7 +416,7 @@ questions:
     question: "A product owner wants to manage backlogs, track work items, and visualize sprint progress with Kanban boards. Which Azure DevOps service supports these needs?"
     choices: ["A. Azure Pipelines", "B. Azure Boards", "C. Azure Repos", "D. Azure DNS" ]
     answerIndex: 1
-    explanation: "Azure Boards is used for Agile planning, work item tracking, and dashboards/boards for managing delivery. Option B is wrong because Pipelines is for CI/CD automation and does not provide backlog and sprint planning features."
+    explanation: "Azure Boards is used for Agile planning, work item tracking, and dashboards/boards for managing delivery. Option A is wrong because Pipelines is for CI/CD automation and does not provide backlog and sprint planning features."
     refs: ["https://learn.microsoft.com/en-us/azure/devops/boards/get-started/what-is-azure-boards?view=azure-devops"]
     author: "ThanhNguyxn"
 
@@ -426,7 +426,7 @@ questions:
     question: "A region does not support Availability Zones for the VM SKU you need. You still want protection from planned maintenance and single-rack hardware failures for a two-VM application. What should you use?"
     choices: ["A. Resource group", "B. Availability set", "C. Azure Advisor", "D. Azure Arc" ]
     answerIndex: 1
-    explanation: "Availability sets distribute VMs across fault and update domains to reduce the impact of planned maintenance and localized hardware failures. Option B is wrong because resource groups are administrative containers and do not influence physical placement or fault isolation."
+    explanation: "Availability sets distribute VMs across fault and update domains to reduce the impact of planned maintenance and localized hardware failures. Option A is wrong because resource groups are administrative containers and do not influence physical placement or fault isolation."
     refs: ["https://learn.microsoft.com/en-us/azure/virtual-machines/availability"]
     author: "ThanhNguyxn"
 
@@ -456,7 +456,7 @@ questions:
     question: "An Azure service has a 99.9% monthly SLA. Approximately how much total downtime does that allow in a 30-day month?"
     choices: ["A. About 4.3 hours", "B. About 1 day", "C. About 4 minutes", "D. About 43 minutes" ]
     answerIndex: 3
-    explanation: "A 99.9% SLA allows 0.1% downtime. In a 30-day month there are about 43,200 minutes, and 0.1% of that is about 43.2 minutes, so option A is the closest. Option B is wrong because 4.3 hours is closer to a 99% SLA, not 99.9%."
+    explanation: "A 99.9% SLA allows 0.1% downtime. In a 30-day month there are about 43,200 minutes, and 0.1% of that is about 43.2 minutes, so option D is the closest. Option A is wrong because 4.3 hours is closer to a 99% SLA, not 99.9%."
     refs: ["https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/reliability"]
     author: "ThanhNguyxn"
 
@@ -496,7 +496,7 @@ questions:
     question: "A solutions architect wants to estimate monthly costs for a planned deployment before any resources are created. Which capability is most appropriate?"
     choices: ["A. Cost analysis for last month", "B. Azure Service Health", "C. Azure Pricing Calculator", "D. Azure Advisor" ]
     answerIndex: 2
-    explanation: "The Azure Pricing Calculator is intended for pre-deployment cost estimates based on selected services and configurations. Option B is wrong because cost analysis is used for analyzing costs after resources are running."
+    explanation: "The Azure Pricing Calculator is intended for pre-deployment cost estimates based on selected services and configurations. Option A is wrong because cost analysis is used for analyzing costs after resources are running."
     refs: ["https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview"]
     author: "ThanhNguyxn"
 
@@ -514,6 +514,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "high-availability"]
     question: "Which cloud characteristic ensures that a service remains available even when individual components fail?"
+    choices:
       - "A. Scalability"
       - "B. High availability"
       - "C. Elasticity"
@@ -528,6 +529,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "capex-opex"]
     question: "A company migrates from on-premises servers to Azure VMs. How does this affect their spending model?"
+    choices:
       - "A. All costs become capital expenditures"
       - "B. There is no change in cost classification"
       - "C. Azure requires upfront hardware purchases"
@@ -542,6 +544,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "shared-responsibility"]
     question: "In the shared responsibility model for Azure SQL Database (PaaS), who is responsible for patching the operating system?"
+    choices:
       - "A. Microsoft"
       - "B. The customer"
       - "C. A third-party vendor"
@@ -556,6 +559,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "cloud-models"]
     question: "An organisation runs sensitive workloads on-premises but wants to use Azure for non-sensitive web apps. Which cloud model best describes this approach?"
+    choices:
       - "A. Hybrid cloud"
       - "B. Public cloud only"
       - "C. Private cloud only"
@@ -570,6 +574,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "elasticity"]
     question: "A retail website experiences a traffic spike during a holiday sale and automatically adds more VM instances to handle load. Which cloud benefit does this demonstrate?"
+    choices:
       - "A. Elasticity"
       - "B. Disaster recovery"
       - "C. Predictability"
@@ -584,6 +589,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "iaas"]
     question: "Which Azure service is an example of Infrastructure as a Service (IaaS)?"
+    choices:
       - "A. Azure App Service"
       - "B. Azure Virtual Machines"
       - "C. Azure Logic Apps"
@@ -598,6 +604,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "consumption-model"]
     question: "What is the primary financial benefit of the cloud consumption-based model?"
+    choices:
       - "A. Fixed monthly billing regardless of usage"
       - "B. All services are free during the first year"
       - "C. You only pay for resources you actually use"
@@ -612,6 +619,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "fault-tolerance"]
     question: "Which concept describes a system's ability to continue operating correctly even when some of its components fail?"
+    choices:
       - "A. Geo-redundancy"
       - "B. Load balancing"
       - "C. Scalability"
@@ -626,6 +634,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "economies-of-scale"]
     question: "Why can cloud providers like Microsoft offer services at lower per-unit costs than most individual companies?"
+    choices:
       - "A. Economies of scale allow them to spread costs over millions of customers"
       - "B. They use older, cheaper hardware"
       - "C. They do not pay for electricity"
@@ -640,6 +649,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "serverless"]
     question: "Which characteristic distinguishes serverless computing from traditional IaaS?"
+    choices:
       - "A. Serverless requires you to manage the operating system"
       - "B. Serverless does not support event-driven architectures"
       - "C. Serverless runs only on dedicated physical hardware"
@@ -654,6 +664,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "saas"]
     question: "Microsoft 365 is an example of which cloud service type?"
+    choices:
       - "A. IaaS"
       - "B. PaaS"
       - "C. FaaS"
@@ -668,6 +679,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "reliability"]
     question: "What does the term 'reliability' mean in the context of Azure cloud services?"
+    choices:
       - "A. The ability to grow compute capacity on demand"
       - "B. The speed at which data travels across the network"
       - "C. The cost savings achieved by migrating to the cloud"
@@ -682,6 +694,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "governance"]
     question: "Which cloud benefit allows an organisation to enforce corporate standards and regulatory compliance across all deployed resources?"
+    choices:
       - "A. Scalability"
       - "B. Elasticity"
       - "C. Agility"
@@ -696,6 +709,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "manageability"]
     question: "Which statement best describes 'manageability of the cloud'?"
+    choices:
       - "A. The ability to deploy resources only through the Azure portal"
       - "B. The automatic patching of all customer applications"
       - "C. Management tools like the portal, CLI, PowerShell, and APIs to create, configure, and monitor resources"
@@ -710,6 +724,7 @@ questions:
     difficulty: "easy"
     tags: ["azure-services", "regions"]
     question: "What is an Azure region?"
+    choices:
       - "A. A single datacenter"
       - "B. A logical container for billing"
       - "C. A DNS zone"
@@ -724,6 +739,7 @@ questions:
     difficulty: "easy"
     tags: ["azure-services", "availability-zones"]
     question: "What is the purpose of Azure Availability Zones?"
+    choices:
       - "A. To provide discounted pricing for reserved instances"
       - "B. To enable multi-region deployments"
       - "C. To automatically encrypt data at rest"
@@ -738,6 +754,7 @@ questions:
     difficulty: "easy"
     tags: ["azure-services", "resource-groups"]
     question: "Which statement about Azure resource groups is correct?"
+    choices:
       - "A. A resource can belong to multiple resource groups simultaneously"
       - "B. Deleting a resource group does not affect the resources inside it"
       - "C. Resource groups must be in the same region as their resources"
@@ -752,6 +769,7 @@ questions:
     difficulty: "easy"
     tags: ["azure-services", "virtual-machines"]
     question: "Which Azure service allows you to create and run Windows or Linux virtual machines in the cloud?"
+    choices:
       - "A. Azure App Service"
       - "B. Azure Container Instances"
       - "C. Azure Virtual Machines"
@@ -766,6 +784,7 @@ questions:
     difficulty: "easy"
     tags: ["azure-services", "storage", "blob"]
     question: "Azure Blob Storage is optimised for storing which type of data?"
+    choices:
       - "A. Relational tables"
       - "B. Active Directory objects"
       - "C. DNS records"
@@ -780,6 +799,7 @@ questions:
     difficulty: "easy"
     tags: ["azure-services", "networking", "vnet"]
     question: "What is the purpose of Azure Virtual Network (VNet)?"
+    choices:
       - "A. To enable Azure resources to securely communicate with each other, the internet, and on-premises networks"
       - "B. To store files in the cloud"
       - "C. To manage user identities"
@@ -794,6 +814,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "compute", "app-service"]
     question: "A developer wants to deploy a Python web API without managing virtual machines or container orchestration. Which service is most appropriate?"
+    choices:
       - "A. Azure Virtual Machines"
       - "B. Azure Virtual Machine Scale Sets"
       - "C. Azure Dedicated Host"
@@ -808,6 +829,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "containers", "aci"]
     question: "A team needs to quickly run a containerised batch job without setting up a Kubernetes cluster. Which Azure service should they use?"
+    choices:
       - "A. Azure Kubernetes Service"
       - "B. Azure Virtual Machines"
       - "C. Azure Batch"
@@ -822,6 +844,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "networking", "load-balancer"]
     question: "Which Azure service distributes inbound traffic across multiple VMs to ensure high availability at the transport layer (Layer 4)?"
+    choices:
       - "A. Azure Application Gateway"
       - "B. Azure Front Door"
       - "C. Azure Traffic Manager"
@@ -836,6 +859,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "database", "cosmos-db"]
     question: "A global e-commerce company needs a database that supports multi-region writes with single-digit millisecond latency for reads worldwide. Which Azure service is most appropriate?"
+    choices:
       - "A. Azure SQL Database"
       - "B. Azure Database for MySQL"
       - "C. Azure Cosmos DB"
@@ -850,6 +874,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "compute", "functions"]
     question: "An organisation wants to run code that triggers whenever a new file is uploaded to Azure Blob Storage. They want to pay only when the code executes. Which service should they use?"
+    choices:
       - "A. Azure Virtual Machines"
       - "B. Azure Functions"
       - "C. Azure App Service"
@@ -864,6 +889,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "storage", "access-tiers"]
     question: "A hospital needs to retain medical imaging data for 7 years but rarely accesses it after the first month. Which storage access tier minimises cost for this scenario?"
+    choices:
       - "A. Hot"
       - "B. Archive"
       - "C. Cool"
@@ -878,6 +904,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "networking", "expressroute"]
     question: "A financial institution needs a private, dedicated connection between its on-premises datacenter and Azure that does not traverse the public internet. Which service should they use?"
+    choices:
       - "A. Azure VPN Gateway"
       - "B. Azure ExpressRoute"
       - "C. Azure CDN"
@@ -892,6 +919,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "database", "sql"]
     question: "Which Azure service provides a fully managed relational database engine compatible with the Microsoft SQL Server engine?"
+    choices:
       - "A. Azure Cosmos DB"
       - "B. Azure Blob Storage"
       - "C. Azure SQL Database"
@@ -906,6 +934,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "ai", "cognitive-services"]
     question: "A company wants to add image recognition capabilities to their mobile app without building machine learning models from scratch. Which Azure service should they use?"
+    choices:
       - "A. Azure Machine Learning"
       - "B. Azure AI Vision (Computer Vision)"
       - "C. Azure HDInsight"
@@ -920,6 +949,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "iot", "iot-hub"]
     question: "Which Azure service provides bi-directional communication between an IoT application and millions of connected devices?"
+    choices:
       - "A. Azure Event Hubs"
       - "B. Azure Notification Hubs"
       - "C. Azure IoT Hub"
@@ -934,6 +964,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "networking", "dns"]
     question: "An organisation wants to host its public DNS domain in Azure and manage DNS records alongside other Azure resources. Which service should they use?"
+    choices:
       - "A. Azure Traffic Manager"
       - "B. Azure Front Door"
       - "C. Azure Firewall"
@@ -948,6 +979,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "storage", "files"]
     question: "A company needs a fully managed cloud file share accessible via the SMB protocol from both Windows and Linux machines. Which service should they choose?"
+    choices:
       - "A. Azure Blob Storage"
       - "B. Azure Queue Storage"
       - "C. Azure Disk Storage"
@@ -962,6 +994,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "compute", "vmss"]
     question: "Which Azure service automatically increases or decreases the number of VM instances based on demand or a defined schedule?"
+    choices:
       - "A. Azure Virtual Machines"
       - "B. Azure Dedicated Host"
       - "C. Azure Bastion"
@@ -976,6 +1009,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "networking", "application-gateway"]
     question: "A company hosts multiple web applications behind a single public IP address and wants to route traffic to different backend pools based on the URL path. Which service should they use?"
+    choices:
       - "A. Azure Load Balancer"
       - "B. Azure Traffic Manager"
       - "C. Azure Bastion"
@@ -990,6 +1024,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "devops", "azure-devops"]
     question: "A development team needs CI/CD pipelines, Git repositories, and agile planning tools all in one integrated platform within Azure. Which service should they use?"
+    choices:
       - "A. GitHub only"
       - "B. Azure Monitor"
       - "C. Azure DevOps Services"
@@ -1004,6 +1039,7 @@ questions:
     difficulty: "medium"
     tags: ["management", "azure-monitor"]
     question: "Which Azure service collects, analyses, and acts on telemetry from Azure and on-premises environments?"
+    choices:
       - "A. Azure Monitor"
       - "B. Azure Advisor"
       - "C. Azure Policy"
@@ -1018,6 +1054,7 @@ questions:
     difficulty: "easy"
     tags: ["management", "azure-advisor"]
     question: "Which Azure service provides personalised recommendations for high availability, security, performance, operational excellence, and cost?"
+    choices:
       - "A. Azure Monitor"
       - "B. Azure Policy"
       - "C. Azure Service Health"
@@ -1032,6 +1069,7 @@ questions:
     difficulty: "easy"
     tags: ["management", "service-health"]
     question: "Which Azure service alerts you about Azure service incidents and planned maintenance that might affect your resources?"
+    choices:
       - "A. Azure Advisor"
       - "B. Azure Cost Management"
       - "C. Azure Service Health"
@@ -1046,6 +1084,7 @@ questions:
     difficulty: "medium"
     tags: ["management", "arm-templates"]
     question: "A team wants to deploy the same set of Azure resources consistently across dev, staging, and production. Which approach should they use?"
+    choices:
       - "A. Use Azure Resource Manager (ARM) templates or Bicep to define infrastructure as code"
       - "B. Manually create resources in the portal for each environment"
       - "C. Clone VMs from one environment to another"
@@ -1060,6 +1099,7 @@ questions:
     difficulty: "easy"
     tags: ["management", "azure-policy"]
     question: "Which Azure service can automatically enforce organisational standards and assess compliance at scale across all resources?"
+    choices:
       - "A. Azure Advisor"
       - "B. Azure Active Directory"
       - "C. Azure Policy"
@@ -1074,6 +1114,7 @@ questions:
     difficulty: "medium"
     tags: ["management", "rbac"]
     question: "An administrator wants to grant a user the ability to restart VMs in a specific resource group but not delete them. Which Azure feature should they use?"
+    choices:
       - "A. Azure Policy"
       - "B. Azure RBAC with a custom role"
       - "C. Network Security Groups"
@@ -1088,6 +1129,7 @@ questions:
     difficulty: "medium"
     tags: ["management", "resource-locks"]
     question: "A company wants to prevent accidental deletion of a production database. Which Azure feature should they apply?"
+    choices:
       - "A. Azure Policy"
       - "B. Network Security Group"
       - "C. Resource lock (Delete lock)"
@@ -1102,6 +1144,7 @@ questions:
     difficulty: "medium"
     tags: ["management", "cost-management"]
     question: "Which Azure tool allows you to set spending limits and receive alerts when costs approach a defined threshold?"
+    choices:
       - "A. Azure Pricing Calculator"
       - "B. Azure Cost Management + Billing budgets"
       - "C. Azure Advisor"
@@ -1116,6 +1159,7 @@ questions:
     difficulty: "easy"
     tags: ["management", "tags"]
     question: "What is the primary purpose of applying tags to Azure resources?"
+    choices:
       - "A. To restrict who can access the resource"
       - "B. To organise resources and track costs by metadata such as department, project, or environment"
       - "C. To encrypt data at rest"
@@ -1130,6 +1174,7 @@ questions:
     difficulty: "medium"
     tags: ["management", "blueprints"]
     question: "An enterprise needs to set up new Azure subscriptions with predefined policies, RBAC roles, and ARM templates every time a new project starts. Which service automates this?"
+    choices:
       - "A. Azure Policy"
       - "B. Azure Blueprints"
       - "C. Azure Advisor"
@@ -1144,6 +1189,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "key-vault"]
     question: "A development team needs a centralised, secure store for API keys, certificates, and connection strings. Which Azure service should they use?"
+    choices:
       - "A. Azure Storage Account"
       - "B. Azure Active Directory"
       - "C. Azure Key Vault"
@@ -1158,6 +1204,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "nsg"]
     question: "Which Azure resource filters network traffic to and from Azure resources within a virtual network using security rules?"
+    choices:
       - "A. Network Security Group (NSG)"
       - "B. Azure Firewall"
       - "C. Azure DDoS Protection"
@@ -1172,6 +1219,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "mfa"]
     question: "Which security feature requires users to provide two or more verification methods before they can sign in to Azure resources?"
+    choices:
       - "A. Multi-factor authentication (MFA)"
       - "B. Single sign-on (SSO)"
       - "C. Conditional Access"
@@ -1186,6 +1234,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "defender-for-cloud"]
     question: "Which Azure service provides a unified security management system that strengthens the security posture of cloud and on-premises workloads?"
+    choices:
       - "A. Azure Monitor"
       - "B. Azure Policy"
       - "C. Microsoft Defender for Cloud"
@@ -1200,6 +1249,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "ddos"]
     question: "Which Azure service provides always-on traffic monitoring and automatic mitigation of network-layer DDoS attacks?"
+    choices:
       - "A. Azure Firewall"
       - "B. Web Application Firewall"
       - "C. Azure DDoS Protection"
@@ -1214,6 +1264,7 @@ questions:
     difficulty: "easy"
     tags: ["security", "entra-id"]
     question: "What is Microsoft Entra ID (formerly Azure Active Directory)?"
+    choices:
       - "A. A cloud-based identity and access management service"
       - "B. A NoSQL database service"
       - "C. A virtual networking service"
@@ -1228,6 +1279,7 @@ questions:
     difficulty: "easy"
     tags: ["security", "defense-in-depth"]
     question: "Which security strategy uses multiple layers of protection so that if one layer fails, others are still in place?"
+    choices:
       - "A. Zero trust"
       - "B. Single sign-on"
       - "C. Least privilege"
@@ -1242,6 +1294,7 @@ questions:
     difficulty: "hard"
     tags: ["management", "management-groups"]
     question: "A multinational corporation has 200 Azure subscriptions across 10 business units. They want to apply a consistent set of policies across all subscriptions in a specific business unit. Which Azure feature should they use?"
+    choices:
       - "A. Management groups"
       - "B. Resource groups"
       - "C. Azure Blueprints"
@@ -1256,6 +1309,7 @@ questions:
     difficulty: "hard"
     tags: ["azure-services", "networking", "vpn-gateway"]
     question: "A company needs an encrypted tunnel between their on-premises network and Azure that travels over the public internet. Which service should they configure?"
+    choices:
       - "A. Azure ExpressRoute"
       - "B. Azure VPN Gateway"
       - "C. Azure CDN"
@@ -1270,6 +1324,7 @@ questions:
     difficulty: "hard"
     tags: ["azure-services", "compute", "aks"]
     question: "A company wants to run a microservices architecture using containers with automated orchestration, scaling, and management. Which Azure service is best suited?"
+    choices:
       - "A. Azure Container Instances"
       - "B. Azure Functions"
       - "C. Azure App Service"
@@ -1284,6 +1339,7 @@ questions:
     difficulty: "easy"
     tags: ["cloud-concepts", "paas"]
     question: "Which of the following is a characteristic of Platform as a Service (PaaS)?"
+    choices:
       - "A. The customer manages the physical servers"
       - "B. The customer has no access to their application code"
       - "C. The cloud provider manages the infrastructure and operating system while the customer manages applications and data"
@@ -1298,6 +1354,7 @@ questions:
     difficulty: "easy"
     tags: ["azure-services", "marketplace"]
     question: "What is the Azure Marketplace?"
+    choices:
       - "A. A service for managing domain names"
       - "B. An online store for buying and selling solutions and services certified to run on Azure"
       - "C. A billing portal for Azure subscriptions"
@@ -1312,6 +1369,7 @@ questions:
     difficulty: "medium"
     tags: ["management", "compliance", "trust-center"]
     question: "Where can an organisation find details about how Microsoft meets regulatory and compliance standards for Azure services?"
+    choices:
       - "A. Azure Advisor"
       - "B. Azure Monitor"
       - "C. Microsoft Trust Center"
@@ -1326,6 +1384,7 @@ questions:
     difficulty: "hard"
     tags: ["management", "sla"]
     question: "If two Azure services each have an SLA of 99.9% availability and both must be running for the application to function, what is the composite SLA?"
+    choices:
       - "A. 99.9%"
       - "B. 99.99%"
       - "C. 99.81%"
@@ -1340,6 +1399,7 @@ questions:
     difficulty: "hard"
     tags: ["management", "tco-calculator"]
     question: "A CFO wants to compare the cost of running existing on-premises workloads versus migrating them to Azure over three years. Which tool provides this analysis?"
+    choices:
       - "A. Azure Pricing Calculator"
       - "B. Azure Cost Management"
       - "C. Azure Total Cost of Ownership (TCO) Calculator"
@@ -1354,6 +1414,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "conditional-access"]
     question: "An organisation wants to require MFA only when users sign in from outside the corporate network or from unmanaged devices. Which feature enables this?"
+    choices:
       - "A. Conditional Access policies in Microsoft Entra ID"
       - "B. Azure RBAC"
       - "C. Network Security Groups"
@@ -1368,6 +1429,7 @@ questions:
     difficulty: "hard"
     tags: ["azure-services", "data", "synapse"]
     question: "A data engineering team needs to combine big data analytics and enterprise data warehousing in a single unified service. Which Azure service should they evaluate?"
+    choices:
       - "A. Azure SQL Database"
       - "B. Azure Cosmos DB"
       - "C. Azure Synapse Analytics"
@@ -1382,6 +1444,7 @@ questions:
     difficulty: "easy"
     tags: ["management", "subscription"]
     question: "What is an Azure subscription?"
+    choices:
       - "A. A logical unit of Azure services that is linked to an Azure account and is a billing boundary"
       - "B. A physical datacenter location"
       - "C. A type of virtual machine"
@@ -1396,6 +1459,7 @@ questions:
     difficulty: "easy"
     tags: ["azure-services", "compute", "windows-virtual-desktop"]
     question: "Which Azure service enables a full desktop virtualisation experience hosted in the cloud?"
+    choices:
       - "A. Azure App Service"
       - "B. Azure Functions"
       - "C. Azure Virtual Desktop"
@@ -1410,6 +1474,7 @@ questions:
     difficulty: "easy"
     tags: ["management", "portal"]
     question: "Which tool provides a web-based, unified console for building, managing, and monitoring all Azure resources?"
+    choices:
       - "A. Azure CLI"
       - "B. Azure PowerShell"
       - "C. Azure Cloud Shell"
@@ -1424,6 +1489,7 @@ questions:
     difficulty: "medium"
     tags: ["azure-services", "networking", "cdn"]
     question: "A media company wants to deliver video content to users worldwide with low latency by caching content at edge locations. Which Azure service should they use?"
+    choices:
       - "A. Azure ExpressRoute"
       - "B. Azure DNS"
       - "C. Azure CDN"
@@ -1438,6 +1504,7 @@ questions:
     difficulty: "medium"
     tags: ["management", "cloud-shell"]
     question: "What is a key benefit of Azure Cloud Shell compared to installing Azure CLI locally?"
+    choices:
       - "A. Cloud Shell requires no installation and is accessible from any browser with Azure authentication"
       - "B. Cloud Shell can only run PowerShell commands"
       - "C. Cloud Shell does not support file storage"
@@ -1452,6 +1519,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "sovereign-regions"]
     question: "A government agency requires that all data and services remain within a specific country to meet data sovereignty requirements. Which Azure concept addresses this?"
+    choices:
       - "A. Azure Sovereign Regions (e.g., Azure Government, Azure China)"
       - "B. Availability Zones"
       - "C. Resource groups"
@@ -1466,6 +1534,7 @@ questions:
     difficulty: "hard"
     tags: ["azure-services", "integration", "logic-apps"]
     question: "A company wants to automate a workflow that integrates Salesforce, Office 365, and an on-premises SQL Server without writing code. Which Azure service should they use?"
+    choices:
       - "A. Azure Functions"
       - "B. Azure Batch"
       - "C. Azure Logic Apps"
@@ -1480,6 +1549,7 @@ questions:
     difficulty: "hard"
     tags: ["management", "arc"]
     question: "An organisation runs servers on-premises and in AWS. They want to manage all servers from the Azure portal using Azure Policy and Azure Monitor. Which service enables this?"
+    choices:
       - "A. Azure Migrate"
       - "B. Azure Site Recovery"
       - "C. Azure Arc"
