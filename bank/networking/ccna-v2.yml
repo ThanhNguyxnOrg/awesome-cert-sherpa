@@ -18,6 +18,7 @@ questions:
     tags: ["domain-1", "physical-layer", "cabling", "troubleshooting"]
     objectiveIds: ["CCNA-200-301-V2-D1"]
     question: "A copper Ethernet link negotiates at 100 Mb/s even though both devices support 1 Gb/s. The switch reports increasing CRC errors, and the cable run includes a damaged pair. What should the technician check first?"
+    choices:
       - "A. Verify the cable category, pinout, termination, length, and physical pair condition before changing interface settings."
       - "B. Change the default gateway on both devices."
       - "C. Configure a static IPv6 route to the switch."
@@ -34,6 +35,7 @@ questions:
     tags: ["domain-1", "ipv6", "addressing", "prefix"]
     objectiveIds: ["CCNA-200-301-V2-D1"]
     question: "A host has IPv6 address 2001:db8:12:34::25/64 and needs to communicate with another host at 2001:db8:12:35::10. Which statement is correct?"
+    choices:
       - "A. Both addresses are in the same /64 because the first three hextets match."
       - "B. IPv6 addresses do not use prefixes, so no routing decision is needed."
       - "C. The hosts are in different /64 prefixes, so communication requires a router or another Layer 3 path."
@@ -50,6 +52,7 @@ questions:
     tags: ["domain-1", "wireless", "rf", "interference"]
     objectiveIds: ["CCNA-200-301-V2-D1"]
     question: "Users in a conference room report unstable Wi-Fi when a neighboring wireless network becomes busy. The access point is configured on a crowded channel with overlapping adjacent-channel interference. Which action is the best first step?"
+    choices:
       - "A. Change the IPv4 default route on all wireless clients."
       - "B. Disable WPA security to increase throughput."
       - "C. Perform a site survey and select a suitable non-overlapping channel and band based on local RF conditions."
@@ -66,6 +69,7 @@ questions:
     tags: ["domain-1", "dhcp", "dhcp-relay", "ip-connectivity"]
     objectiveIds: ["CCNA-200-301-V2-D1"]
     question: "A DHCP server is located in a central data center. Clients in a remote VLAN cannot obtain addresses because broadcast DHCP discovery messages do not cross the router. What should be configured on the client VLAN gateway?"
+    choices:
       - "A. A static ARP entry for every possible client address."
       - "B. A DNS MX record pointing to the DHCP server."
       - "C. A default route on the DHCP server toward each individual client."
@@ -82,6 +86,7 @@ questions:
     tags: ["domain-2", "vlans", "trunking", "802.1q"]
     objectiveIds: ["CCNA-200-301-V2-D2"]
     question: "Two switches must carry VLAN 10 and VLAN 20 traffic across a single inter-switch link. End devices on each VLAN must remain in separate broadcast domains. Which configuration is appropriate?"
+    choices:
       - "A. Configure the link as an access port in VLAN 1 only."
       - "B. Configure an 802.1Q trunk on the inter-switch link and ensure both VLANs are permitted on the trunk."
       - "C. Disable VLAN tagging and place all devices in one subnet."
@@ -98,6 +103,7 @@ questions:
     tags: ["domain-2", "etherchannel", "lacp", "switching"]
     objectiveIds: ["CCNA-200-301-V2-D2"]
     question: "A pair of switches needs additional bandwidth and link redundancy between them. The team wants a standards-based method to bundle multiple compatible Ethernet links into one logical channel. Which protocol should be used?"
+    choices:
       - "A. HSRP to aggregate physical switch links."
       - "B. Link Aggregation Control Protocol (LACP) to negotiate an EtherChannel."
       - "C. DHCP snooping to bundle interfaces."
@@ -114,6 +120,7 @@ questions:
     tags: ["domain-2", "rapid-pvst", "spanning-tree", "root-bridge"]
     objectiveIds: ["CCNA-200-301-V2-D2"]
     question: "A campus network has several Layer 2 switches. The network engineer wants a predictable root bridge for a user VLAN rather than allowing an arbitrary switch to become root. What is the appropriate action?"
+    choices:
       - "A. Increase every switch's bridge priority to the maximum value."
       - "B. Disable BPDU processing on all access ports."
       - "C. Set the intended distribution switch to the lowest spanning-tree bridge priority for that VLAN."
@@ -130,6 +137,7 @@ questions:
     tags: ["domain-2", "port-security", "dhcp-snooping", "layer-2-security"]
     objectiveIds: ["CCNA-200-301-V2-D2"]
     question: "A user-facing switch port should learn no more than two endpoint MAC addresses. Any additional source MAC address should cause the port to stop forwarding and notify the administrator. Which feature meets this requirement?"
+    choices:
       - "A. OSPF authentication with a shorter dead interval."
       - "B. Port security with a maximum of two secure MAC addresses and a restrictive violation action."
       - "C. NAT overload on the access switch."
@@ -146,6 +154,7 @@ questions:
     tags: ["domain-3", "routing-table", "longest-prefix-match", "ip-routing"]
     objectiveIds: ["CCNA-200-301-V2-D3"]
     question: "A router has two routes that match a destination: 10.20.0.0/16 and 10.20.30.0/24. A packet is destined for 10.20.30.45. Which route is selected?"
+    choices:
       - "A. The 10.20.30.0/24 route because longest-prefix match selects the most specific matching prefix."
       - "B. The 10.20.0.0/16 route because it contains fewer bits."
       - "C. Both routes are selected in every case, regardless of metrics."
@@ -162,6 +171,7 @@ questions:
     tags: ["domain-3", "static-routing", "floating-static", "route-preference"]
     objectiveIds: ["CCNA-200-301-V2-D3"]
     question: "A branch router uses a primary static route through its preferred WAN circuit and should use a secondary circuit only if the primary route disappears. What is the usual way to configure the backup static route?"
+    choices:
       - "A. Configure the backup route with a lower administrative distance than the primary route."
       - "B. Remove the next-hop address from both static routes."
       - "C. Configure a floating static route with a higher administrative distance than the primary route."
@@ -178,6 +188,7 @@ questions:
     tags: ["domain-3", "ospf", "adjacency", "fhrp"]
     objectiveIds: ["CCNA-200-301-V2-D3"]
     question: "Two routers on the same Ethernet segment fail to form an OSPFv2 neighbor relationship. Their IP addresses are in the same subnet, but their OSPF area IDs differ. What should the engineer do?"
+    choices:
       - "A. Change the DNS MX record for the routers."
       - "B. Configure matching OSPF area IDs on the shared link and verify other adjacency parameters."
       - "C. Disable IP routing on both routers."
@@ -194,6 +205,7 @@ questions:
     tags: ["domain-4", "aaa", "tacacs", "radius", "device-management"]
     objectiveIds: ["CCNA-200-301-V2-D4"]
     question: "An organization wants centralized device administrator authentication and command authorization. Network operators also need accounting records for administrative activity. Which approach best meets these requirements?"
+    choices:
       - "A. Configure AAA with a centralized TACACS+ server for device administration and accounting."
       - "B. Use DNS A records as the only authentication control."
       - "C. Allow all administrators to share the local enable password and disable logs."
@@ -210,6 +222,7 @@ questions:
     tags: ["domain-4", "acl", "vpn", "network-security"]
     objectiveIds: ["CCNA-200-301-V2-D4"]
     question: "A router must permit HTTPS from a trusted subnet to an internal web server and deny other inbound traffic to that server subnet. The organization also uses IPsec site-to-site VPN for branch connectivity. Which control is used to filter the routed traffic?"
+    choices:
       - "A. A DNS PTR record that matches the user's hostname."
       - "B. An SNMP community string on the web server."
       - "C. A VLAN name configured on the access switch."
@@ -226,6 +239,7 @@ questions:
     tags: ["domain-5", "agentic-ai", "network-operations", "prompt-engineering"]
     objectiveIds: ["CCNA-200-301-V2-D5"]
     question: "A network engineer uses an agentic AI assistant to analyze interface errors and propose a remediation plan. The network contains production routers, and the assistant can generate configuration commands. What is the safest operational approach?"
+    choices:
       - "A. Give the agent unrestricted credentials and let it apply changes immediately to every router."
       - "B. Remove all device and user context so the AI can infer the network topology."
       - "C. Ask the AI to disable logging and monitoring before troubleshooting."
@@ -242,6 +256,7 @@ questions:
     tags: ["domain-5", "ansible", "automation", "network-operations"]
     objectiveIds: ["CCNA-200-301-V2-D5"]
     question: "A team must apply a consistent interface description and VLAN configuration to dozens of switches while preserving an auditable execution record. Which approach is most appropriate?"
+    choices:
       - "A. Use a version-controlled Ansible playbook with inventory, scoped variables, pre-checks, and post-change validation."
       - "B. Manually paste commands into every switch with no saved record."
       - "C. Use SNMP traps as a substitute for configuration management."
