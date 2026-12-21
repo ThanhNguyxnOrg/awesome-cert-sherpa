@@ -3,6 +3,14 @@ meta:
   cert: "CISSP"
   vendor: "ISC2"
   version: 1
+  examCode: "CISSP"
+  examStatus: "transition"
+  examVersion: "2024"
+  effectiveDate: "2024-04-15"
+  nextExamVersion: "2027"
+  nextEffectiveDate: "2027-04-15"
+  lastVerified: "2026-12-21"
+  alignmentNote: "This set remains on the 2024 outline until the 2027 transition. Review questions against the updated outline before changing the exam version."
   description: "Original practice questions for ISC2 Certified Information Systems Security Professional (CISSP)"
 questions:
   - id: "cissp-risk-001"
