@@ -3,6 +3,13 @@ meta:
   cert: "PMP"
   vendor: "PMI"
   version: 1
+  examCode: "PMP"
+  examStatus: "current"
+  examVersion: "2026"
+  effectiveDate: "2026-07"
+  lastVerified: "2026-12-21"
+  domainWeights: {"People":33,"Process":41,"Business Environment":26}
+  alignmentNote: "Domain weights describe the July 2026 PMI blueprint. Existing questions still need a full task-level coverage audit against the updated outline."
   description: "Original practice questions for PMI Project Management Professional (PMP)"
 
 questions:
