@@ -3,6 +3,11 @@ meta:
   cert: "Network+"
   vendor: "CompTIA"
   version: 1
+  examCode: "N10-009"
+  examStatus: "current"
+  examVersion: "N10-009"
+  lastVerified: "2026-12-21"
+  alignmentNote: "N10-009 remains the current Network+ exam version in the official resources checked on 2026-12-21. A future N10-010 draft is not treated as an active exam blueprint until CompTIA publishes final objectives and an effective date."
   description: "Original practice questions for CompTIA Network+ (N10-009)"
 questions:
   - id: "nplus-osi-001"
