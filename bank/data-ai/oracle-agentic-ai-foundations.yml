@@ -3,6 +3,10 @@ meta:
   cert: "Oracle-Agentic-AI-Foundations"
   vendor: "Oracle"
   version: 1
+  examCode: "1Z0-1157-26"
+  examStatus: "current"
+  examVersion: "1Z0-1157-26"
+  lastVerified: "2026-12-21"
   description: "Original practice questions for Oracle Agentic AI Foundations Associate (1Z0-1157-26)."
 questions:
   - id: "oai-core-001"
