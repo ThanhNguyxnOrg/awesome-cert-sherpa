@@ -813,7 +813,7 @@ questions:
       - "C. The size of the project team"
       - "D. The project's technical complexity"
     answerIndex: 0
-    explanation: "Portfolio selection prioritizes strategic alignment — projects should support the organization's strategic goals and deliver maximum value. PM availability and team size are execution concerns, not selection criteria."
+    explanation: "Portfolio selection prioritizes strategic alignment — projects should support the organization's strategic goals and deliver maximum value. PM availability and team size are execution concerns, not selection Criteria."
     refs:
       - "https://www.pmi.org/learning/library"
     author: "ThanhNguyxn"
