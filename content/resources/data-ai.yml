@@ -938,7 +938,7 @@ resources:
     notes: "Free repeatable assessments with answers, rationales, and further-reading links. Availability varies by exam; the catalog currently lists AB-100, AB-730, AB-731, AB-900, AI-103, and AI-300. These are samples, not live exam questions."
     last_verified: "2026-11-09"
 
-# ──────────────────────────────────────────────
+  # ──────────────────────────────────────────────
   # Hosted LLM inference APIs — free access verified 2026-12-21
   # Free is not the same as unlimited: inspect each provider's account quota,
   # data policy, region restrictions, and model-level access before production use.
@@ -952,7 +952,7 @@ resources:
     tags: [official, free, free-api, llm-inference, reasoning, coding, multimodal, tool-calling]
     difficulty: intermediate
     language: [en]
-    notes: "Official NIM catalog exposes hosted Free Endpoint models (28 endpoints were listed on 2026-12-21; availability and quotas are account/model dependent). Strong general-purpose candidates observed: Z.ai GLM-5.3 Flash (reasoning and tool calling), NVIDIA Nemotron 3.5 Super VL 120B-A12B (agentic coding, tool use, and multimodal input), Nemotron 3.5 Bolt E4B (compact reasoning/tool calling), MiniMax M3.1 Flash (multimodal coding and agentic workflows), and Step 5 Preview (multimodal reasoning and tool calling). Do not confuse a hosted Free Endpoint with a Downloadable Free Endpoint, which may require self-hosting. Preview and trial terms can change."
+    notes: "Official NIM catalog exposes hosted Free Endpoint models (28 endpoints were listed on 2026-12-21; availability and quotas are account/model dependent). Strong general-purpose candidates observed: Z.ai GLM-5.3 Flash (reasoning and tool calling), NVIDIA Nemotron 3.5 Super VL 120B-A12B (agentic coding, tool use, and multimodal input), Nemotron 3.5 Bolt E4B (compact reasoning/tool calling), MiniMax M3.1 Flash (multimodal coding and agentic workflows), and Step 5 Preview (multimodal reasoning and tool calling). Treat Downloadable and Free Endpoint as separate catalog capabilities; check the model card for an actual managed API endpoint before counting a downloadable checkpoint as hosted free inference. Preview and trial terms can change."
     last_verified: "2026-12-21"
 
   - title: "OpenRouter – Free Model Catalog and Automatic Free Router"
