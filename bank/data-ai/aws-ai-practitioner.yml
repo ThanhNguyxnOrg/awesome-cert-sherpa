@@ -14,6 +14,7 @@ questions:
     difficulty: "easy"
     tags: ["supervised-learning", "regression"]
     question: "A retailer has labeled monthly sales and wants to predict next month's revenue for each store. Which approach best fits?"
+    choices:
       - "A. Unsupervised clustering"
       - "B. Speech synthesis"
       - "C. Keyword search"
@@ -27,6 +28,7 @@ questions:
     difficulty: "easy"
     tags: ["unsupervised-learning", "clustering"]
     question: "A streaming service wants to group viewers by similar watch behavior but has no predefined audience labels. Which technique is most direct?"
+    choices:
       - "A. Clustering"
       - "B. Regression"
       - "C. Binary classification"
@@ -40,6 +42,7 @@ questions:
     difficulty: "easy"
     tags: ["transformers", "attention"]
     question: "Which transformer mechanism lets a token use information from other positions in the input sequence?"
+    choices:
       - "A. DNS routing"
       - "B. Database normalization"
       - "C. Image quantization"
@@ -54,6 +57,7 @@ questions:
     difficulty: "medium"
     tags: ["context-window", "tokens"]
     question: "A long conversation request fails because it exceeds a model's context limit. What should the application team inspect?"
+    choices:
       - "A. The number of database indexes"
       - "B. The combined input tokens and reserved output tokens"
       - "C. The DNS TTL"
@@ -67,6 +71,7 @@ questions:
     difficulty: "medium"
     tags: ["rag", "grounding", "hallucinations"]
     question: "A support assistant invents a return policy when its approved policy source contains no answer. What response design is safest?"
+    choices:
       - "A. Ask the model to guess a likely policy"
       - "B. Raise temperature to improve accuracy"
       - "C. Ground answers in approved sources and abstain when evidence is missing"
@@ -81,6 +86,7 @@ questions:
     difficulty: "easy"
     tags: ["amazon-bedrock", "foundation-models"]
     question: "A developer wants to experiment with multiple foundation models through a managed AWS service and a consistent API. Which service is designed for this?"
+    choices:
       - "A. Amazon Route 53"
       - "B. AWS Direct Connect"
       - "C. Amazon EBS"
@@ -95,6 +101,7 @@ questions:
     difficulty: "medium"
     tags: ["knowledge-bases", "rag"]
     question: "A company has internal policy PDFs and wants a managed retrieval workflow for a Bedrock application. Which capability is most relevant?"
+    choices:
       - "A. Amazon Bedrock Knowledge Bases"
       - "B. CloudFront invalidations"
       - "C. EC2 placement groups"
@@ -109,6 +116,7 @@ questions:
     difficulty: "medium"
     tags: ["agents", "tool-use", "function-calling"]
     question: "An assistant must check live inventory in an order system before answering. What capability should the design provide?"
+    choices:
       - "A. A longer static prompt with yesterday's inventory"
       - "B. A higher temperature"
       - "C. A controlled tool or function call to the inventory API"
@@ -123,6 +131,7 @@ questions:
     difficulty: "medium"
     tags: ["responsible-ai", "bias"]
     question: "A hiring model performs worse for one demographic group. What should the team do before choosing a mitigation?"
+    choices:
       - "A. Hide the scores from reviewers"
       - "B. Measure outcomes across groups and investigate training-data representativeness"
       - "C. Remove validation data"
@@ -136,6 +145,7 @@ questions:
     difficulty: "hard"
     tags: ["responsible-ai", "human-oversight"]
     question: "A model drafts decisions that could deny someone access to an essential service. Which deployment control is most appropriate?"
+    choices:
       - "A. Require qualified human review before finalizing consequential decisions"
       - "B. Publish every prediction automatically"
       - "C. Disable audit records"
@@ -149,6 +159,7 @@ questions:
     difficulty: "easy"
     tags: ["iam", "least-privilege"]
     question: "A Bedrock application only needs to invoke one approved model. What is the best IAM design?"
+    choices:
       - "A. Attach AdministratorAccess to every developer"
       - "B. Grant the application role only the required invocation permissions"
       - "C. Use the root account in the application"
@@ -163,6 +174,7 @@ questions:
     difficulty: "medium"
     tags: ["privacy", "data-minimization"]
     question: "A prompt pipeline contains customer identifiers that are not needed to complete the task. What should happen before the request is sent?"
+    choices:
       - "A. Include every customer record for more context"
       - "B. Put identifiers in the system prompt permanently"
       - "C. Minimize or redact unnecessary sensitive data and follow approved data-handling rules"
