@@ -13,12 +13,11 @@ questions:
     difficulty: "hard"
     tags: ["system-architecture", "boot", "grub"]
     question: "A server fails to boot after a kernel update. You can still reach the GRUB menu. Which action is the safest first step to restore service quickly?"
-    choices:
-      - "A. Select the previous kernel entry from GRUB and boot it"
-      - "B. Run fsck on the root filesystem from GRUB"
+      - "A. Run fsck on the root filesystem from GRUB"
+      - "B. Select the previous kernel entry from GRUB and boot it"
       - "C. Reinstall the OS immediately to avoid downtime"
       - "D. Delete the new kernel files from /boot before rebooting"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Booting the previous known-good kernel from GRUB is the quickest low-risk rollback and validates whether the new kernel is the cause. Running fsck is not the first step because it addresses filesystem corruption rather than a likely boot regression, and deleting kernel files can make recovery harder."
     refs:
       - "https://learning.lpi.org/en/learning-materials/101-500/"
@@ -29,12 +28,11 @@ questions:
     difficulty: "medium"
     tags: ["systemd", "runlevels", "targets"]
     question: "You need to boot a system into a non-graphical multi-user environment for maintenance. Which systemd target should you set as default?"
-    choices:
-      - "A. multi-user.target"
-      - "B. graphical.target"
+      - "A. graphical.target"
+      - "B. multi-user.target"
       - "C. rescue.target"
       - "D. reboot.target"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "multi-user.target corresponds to the traditional runlevel-3 style state with networking and services but without a GUI. rescue.target is a more restricted single-user style mode, and graphical.target would start the display stack which you explicitly want to avoid."
     refs:
       - "https://learning.lpi.org/en/learning-materials/101-500/"
@@ -45,12 +43,11 @@ questions:
     difficulty: "easy"
     tags: ["package-management", "apt", "debian"]
     question: "A Debian-based host cannot install packages because the package index is outdated. Which command refreshes package metadata without upgrading installed packages?"
-    choices:
-      - "A. apt-get update"
-      - "B. apt-get upgrade"
-      - "C. apt-get dist-upgrade"
-      - "D. dpkg -i"
-    answerIndex: 0
+      - "A. apt-get upgrade"
+      - "B. apt-get dist-upgrade"
+      - "C. dpkg -i"
+      - "D. apt-get update"
+    answerIndex: 3
     explanation: "apt-get update downloads the latest package lists so dependency resolution uses current repository metadata. apt-get upgrade and dist-upgrade change installed packages, and dpkg -i installs a local .deb without updating repository package lists."
     refs:
       - "https://man7.org/linux/man-pages/man8/apt-get.8.html"
@@ -60,12 +57,11 @@ questions:
     difficulty: "medium"
     tags: ["package-management", "dpkg", "debian"]
     question: "A .deb package installation was interrupted, leaving dpkg in a broken state. Which command is typically used to configure unpacked packages and finish the pending work?"
-    choices:
-      - "A. dpkg --configure -a"
-      - "B. dpkg --purge -a"
-      - "C. apt-get source -a"
-      - "D. rpm --rebuilddb"
-    answerIndex: 0
+      - "A. dpkg --purge -a"
+      - "B. apt-get source -a"
+      - "C. rpm --rebuilddb"
+      - "D. dpkg --configure -a"
+    answerIndex: 3
     explanation: "dpkg --configure -a completes configuration of packages that were unpacked but not fully configured, which commonly fixes interrupted installs. Purging removes packages (not repair), and rpm database tools do not apply to Debian's dpkg state."
     refs:
       - "https://man7.org/linux/man-pages/man1/dpkg.1.html"
@@ -75,12 +71,11 @@ questions:
     difficulty: "easy"
     tags: ["package-management", "rpm", "redhat"]
     question: "On an RPM-based system, you want to verify which package installed the file /usr/bin/rsync. Which command is appropriate?"
-    choices:
-      - "A. rpm -qf /usr/bin/rsync"
-      - "B. rpm -qi /usr/bin/rsync"
-      - "C. rpm -ql /usr/bin/rsync"
-      - "D. rpm -qa /usr/bin/rsync"
-    answerIndex: 0
+      - "A. rpm -qi /usr/bin/rsync"
+      - "B. rpm -ql /usr/bin/rsync"
+      - "C. rpm -qa /usr/bin/rsync"
+      - "D. rpm -qf /usr/bin/rsync"
+    answerIndex: 3
     explanation: "rpm -qf queries the owning package for a given file path. -qi expects a package name for info output, and -ql lists files contained in a package rather than finding the owner of a specific path."
     refs:
       - "https://man7.org/linux/man-pages/man8/rpm.8.html"
@@ -90,12 +85,11 @@ questions:
     difficulty: "hard"
     tags: ["package-management", "dnf", "yum"]
     question: "A RHEL-like system needs only security updates during a maintenance window to minimize change risk. Which approach is most appropriate using dnf?"
-    choices:
-      - "A. Use 'dnf update --security' to apply updates tied to security advisories"
-      - "B. Use 'dnf clean all' and reboot to apply security patches"
-      - "C. Use 'rpm -Uvh --security' to upgrade from repositories"
+      - "A. Use 'dnf clean all' and reboot to apply security patches"
+      - "B. Use 'rpm -Uvh --security' to upgrade from repositories"
+      - "C. Use 'dnf update --security' to apply updates tied to security advisories"
       - "D. Remove and reinstall openssl to ensure security compliance"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "dnf update --security filters updates to packages with security advisories, aligning with the requirement to apply only security-related changes. Cleaning caches does not install updates, and rpm does not manage advisory filtering the way dnf does."
     refs:
       - "https://man7.org/linux/man-pages/man8/dnf.8.html"
@@ -106,12 +100,11 @@ questions:
     difficulty: "easy"
     tags: ["gnu-unix", "pipes", "redirects"]
     question: "You need to count only the lines containing the word 'ERROR' in a log stream produced by a command. Which pipeline does this correctly?"
-    choices:
-      - "A. command | grep 'ERROR' | wc -l"
-      - "B. command > grep 'ERROR' > wc -l"
+      - "A. command > grep 'ERROR' > wc -l"
+      - "B. command | grep 'ERROR' | wc -l"
       - "C. command | wc -l | grep 'ERROR'"
       - "D. command 2> grep 'ERROR' | wc -l"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "This pipeline filters the stream with grep first and then counts matching lines with wc -l. Redirection operators do not feed output into commands, and counting before filtering counts all lines rather than just the error lines."
     refs:
       - "https://man7.org/linux/man-pages/man1/grep.1.html"
@@ -121,12 +114,11 @@ questions:
     difficulty: "medium"
     tags: ["gnu-unix", "redirects", "stderr"]
     question: "A script should capture both stdout and stderr from a command into the same file for troubleshooting. Which redirection is correct in POSIX-like shells?"
-    choices:
-      - "A. command > out.log 2>&1"
-      - "B. command 2> out.log >1&2"
-      - "C. command < out.log 2>&1"
-      - "D. command |& out.log"
-    answerIndex: 0
+      - "A. command 2> out.log >1&2"
+      - "B. command < out.log 2>&1"
+      - "C. command |& out.log"
+      - "D. command > out.log 2>&1"
+    answerIndex: 3
     explanation: "command > out.log 2>&1 redirects stdout to the file and then points stderr to the same destination as stdout. Using input redirection is the wrong direction, and |& is not portable across all POSIX shells."
     refs:
       - "https://man7.org/linux/man-pages/man1/bash.1.html"
@@ -136,12 +128,11 @@ questions:
     difficulty: "hard"
     tags: ["gnu-unix", "regex", "grep"]
     question: "You need to match lines that start with 'UID=' followed by exactly 4 digits (e.g., UID=0123). Which grep command is correct using extended regular expressions?"
-    choices:
-      - "A. grep -E '^UID=[0-9]{4}$' file"
-      - "B. grep '^UID=[0-9]{4}$' file"
-      - "C. grep -E '^UID=[0-9][4]$' file"
+      - "A. grep '^UID=[0-9]{4}$' file"
+      - "B. grep -E '^UID=[0-9][4]$' file"
+      - "C. grep -E '^UID=[0-9]{4}$' file"
       - "D. grep -E 'UID=[0-9]{4}' file | grep -v '^'"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "With -E enabled, {4} is treated as a repetition operator, so '^UID=[0-9]{4}$' enforces exactly four digits and anchors the whole line. Without -E, braces may be treated literally, and the other options either mis-specify the repetition or drop anchoring."
     refs:
       - "https://man7.org/linux/man-pages/man1/grep.1.html"
@@ -152,7 +143,6 @@ questions:
     difficulty: "easy"
     tags: ["process-management", "signals", "kill"]
     question: "A process is stuck and ignores SIGTERM. You need to force it to stop immediately. Which signal is most appropriate?"
-    choices:
       - "A. SIGKILL (kill -9)"
       - "B. SIGSTOP (kill -19)"
       - "C. SIGHUP (kill -1)"
@@ -167,12 +157,11 @@ questions:
     difficulty: "easy"
     tags: ["filesystems", "fhs", "layout"]
     question: "You are deploying a third-party application installed by the admin and not managed by the distribution package manager. According to the FHS, where should its locally installed binaries typically go?"
-    choices:
-      - "A. /usr/local/bin"
-      - "B. /bin"
+      - "A. /bin"
+      - "B. /usr/local/bin"
       - "C. /sbin"
       - "D. /usr/bin"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "/usr/local/bin is intended for locally installed software and helps keep admin-managed binaries separate from distribution-managed packages. /usr/bin is generally for vendor packages, and /sbin is for system administration utilities rather than general application binaries."
     refs:
       - "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html"
@@ -182,7 +171,6 @@ questions:
     difficulty: "medium"
     tags: ["filesystems", "mount", "fstab"]
     question: "A new data disk must mount persistently at /data after reboot. You prefer a stable identifier that does not change if device names (like /dev/sdb) reorder. What should you use in /etc/fstab?"
-    choices:
       - "A. The filesystem UUID (e.g., UUID=...)"
       - "B. The current device node (e.g., /dev/sdb1)"
       - "C. The major:minor device numbers"
@@ -197,12 +185,11 @@ questions:
     difficulty: "easy"
     tags: ["security", "permissions", "chmod"]
     question: "A shared script should be readable and executable by everyone, but writable only by the owner. Which numeric mode matches this requirement?"
-    choices:
-      - "A. 755"
-      - "B. 777"
+      - "A. 777"
+      - "B. 755"
       - "C. 644"
       - "D. 700"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "755 sets rwx for owner and r-x for group/others, allowing execution without allowing others to modify the file. 777 would allow anyone to write, and 644 is not executable for group/others."
     refs:
       - "https://man7.org/linux/man-pages/man1/chmod.1.html"
@@ -212,12 +199,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "permissions", "umask"]
     question: "A user has umask 027. If a program creates a new regular file with requested mode 666, what permissions will the file actually have?"
-    choices:
-      - "A. 640"
-      - "B. 666"
-      - "C. 600"
-      - "D. 650"
-    answerIndex: 0
+      - "A. 666"
+      - "B. 600"
+      - "C. 650"
+      - "D. 640"
+    answerIndex: 3
     explanation: "umask removes permission bits from the requested mode, so 666 & ~027 results in 640 for a regular file. 666 ignores umask entirely, and 650 is not produced because the requested mode 666 does not include any execute bits."
     refs:
       - "https://man7.org/linux/man-pages/man2/umask.2.html"
@@ -227,12 +213,11 @@ questions:
     difficulty: "hard"
     tags: ["devices", "udev", "hardware"]
     question: "A USB serial adapter appears as /dev/ttyUSB0 sometimes and /dev/ttyUSB1 other times, breaking an application. What is the best practice to provide a stable device path?"
-    choices:
-      - "A. Create a udev rule that assigns a persistent symlink based on device attributes"
-      - "B. Hardcode /dev/ttyUSB0 in the application"
-      - "C. Disable hotplug so the device name never changes"
+      - "A. Hardcode /dev/ttyUSB0 in the application"
+      - "B. Disable hotplug so the device name never changes"
+      - "C. Create a udev rule that assigns a persistent symlink based on device attributes"
       - "D. Rename the kernel module to force a fixed name"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "udev rules can match stable attributes (like serial or vendor/product IDs) and create a consistent symlink such as /dev/myserial. Hardcoding /dev/ttyUSB0 is fragile because enumeration order can change, and disabling hotplug does not reliably prevent renumbering."
     refs:
       - "https://man7.org/linux/man-pages/man7/udev.7.html"
@@ -243,12 +228,11 @@ questions:
     difficulty: "easy"
     tags: ["shell", "expansion", "quoting"]
     question: "A script must preserve spaces in a variable when passing it as a single argument. Which is correct?"
-    choices:
-      - "A. command \"$VAR\""
-      - "B. command $VAR"
-      - "C. command '$VAR'"
+      - "A. command $VAR"
+      - "B. command '$VAR'"
+      - "C. command \\\"$VAR\\\""
       - "D. command `VAR`"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Double-quoting expands the variable while preserving it as one word, so spaces are not split by the shell. Unquoted $VAR is subject to word splitting, and single quotes prevent expansion so '$VAR' passes the literal characters."
     refs:
       - "https://man7.org/linux/man-pages/man1/bash.1.html"
@@ -258,12 +242,11 @@ questions:
     difficulty: "medium"
     tags: ["shell", "scripting", "exit-status"]
     question: "A deployment script should stop immediately if any command fails to avoid partial changes. Which bash option best enforces this behavior?"
-    choices:
-      - "A. set -e"
-      - "B. set -u"
-      - "C. set -x"
+      - "A. set -u"
+      - "B. set -x"
+      - "C. set -e"
       - "D. set -o noclobber"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "set -e makes the shell exit when a simple command returns a non-zero status, helping the script fail fast. set -u is about unset variables, and set -x only enables tracing output without changing failure handling."
     refs:
       - "https://man7.org/linux/man-pages/man1/bash.1.html"
@@ -273,12 +256,11 @@ questions:
     difficulty: "medium"
     tags: ["user-interfaces", "display-manager", "systemd"]
     question: "A workstation should boot into a graphical login screen by default. On a systemd host, what is the most appropriate default target?"
-    choices:
-      - "A. graphical.target"
-      - "B. multi-user.target"
-      - "C. emergency.target"
-      - "D. halt.target"
-    answerIndex: 0
+      - "A. multi-user.target"
+      - "B. emergency.target"
+      - "C. halt.target"
+      - "D. graphical.target"
+    answerIndex: 3
     explanation: "graphical.target includes the services needed for a GUI and display manager, which matches the requirement for a graphical login. multi-user.target is non-graphical, and emergency/halt targets are for recovery or shutdown rather than normal desktop operation."
     refs:
       - "https://man7.org/linux/man-pages/man1/systemctl.1.html"
@@ -288,12 +270,11 @@ questions:
     difficulty: "easy"
     tags: ["administration", "users", "groups"]
     question: "A new employee needs an account with a home directory and default shell /bin/bash. Which command is the most typical approach?"
-    choices:
-      - "A. useradd -m -s /bin/bash username"
-      - "B. addgroup -m -s /bin/bash username"
+      - "A. addgroup -m -s /bin/bash username"
+      - "B. useradd -m -s /bin/bash username"
       - "C. passwd -m -s /bin/bash username"
       - "D. groupadd -m -s /bin/bash username"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "useradd creates a user, -m creates the home directory, and -s sets the login shell. groupadd/addgroup manage groups, and passwd changes passwords rather than creating accounts with a home directory and shell."
     refs:
       - "https://man7.org/linux/man-pages/man8/useradd.8.html"
@@ -303,12 +284,11 @@ questions:
     difficulty: "medium"
     tags: ["administration", "cron", "scheduling"]
     question: "A maintenance job must run every day at 03:30 as root. Which file location is the most direct place to configure this without editing a user's crontab?"
-    choices:
-      - "A. /etc/crontab"
-      - "B. /var/log/cron"
-      - "C. /etc/profile"
-      - "D. /etc/rc.local"
-    answerIndex: 0
+      - "A. /var/log/cron"
+      - "B. /etc/profile"
+      - "C. /etc/rc.local"
+      - "D. /etc/crontab"
+    answerIndex: 3
     explanation: "/etc/crontab is the system-wide crontab and includes a user field, making it a direct place to schedule a root-run task. Log files do not configure scheduling, and rc.local runs at boot rather than at a specific time of day."
     refs:
       - "https://man7.org/linux/man-pages/man5/crontab.5.html"
@@ -318,7 +298,6 @@ questions:
     difficulty: "hard"
     tags: ["administration", "logging", "journalctl"]
     question: "A systemd-based server rebooted unexpectedly. You need to view logs from the previous boot only to correlate events leading up to the reboot. Which journalctl invocation is designed for this?"
-    choices:
       - "A. journalctl -b -1"
       - "B. journalctl -k -1"
       - "C. journalctl --vacuum-time=1d"
@@ -334,7 +313,6 @@ questions:
     difficulty: "medium"
     tags: ["system-services", "time", "timedatectl"]
     question: "After migrating a VM, the system time drifts. You want to confirm whether network time synchronization is enabled and whether the clock is currently synchronized on a systemd host. Which command is most appropriate?"
-    choices:
       - "A. timedatectl status"
       - "B. date --ntp"
       - "C. hwclock --systohc --status"
@@ -349,12 +327,11 @@ questions:
     difficulty: "hard"
     tags: ["system-services", "mta", "mail"]
     question: "A monitoring script calls 'mail' to send alerts, but messages never leave the host. You suspect no Mail Transfer Agent is running. Which local check most directly confirms an MTA is listening for SMTP on the standard port?"
-    choices:
-      - "A. ss -lntp | grep ':25'"
-      - "B. cat /etc/aliases"
-      - "C. ls /var/mail"
-      - "D. echo test | mail -s test root"
-    answerIndex: 0
+      - "A. cat /etc/aliases"
+      - "B. ls /var/mail"
+      - "C. echo test | mail -s test root"
+      - "D. ss -lntp | grep ':25'"
+    answerIndex: 3
     explanation: "A listening TCP socket on port 25 indicates an SMTP service is available to accept mail for delivery, which is a core MTA function. /etc/aliases and /var/mail relate to local delivery configuration, and sending a test mail does not conclusively show whether an SMTP daemon is listening."
     refs:
       - "https://man7.org/linux/man-pages/man8/ss.8.html"
@@ -365,12 +342,11 @@ questions:
     difficulty: "medium"
     tags: ["system-services", "printing", "cups"]
     question: "A user reports that print jobs are stuck in the queue on a CUPS-managed system. Which command lists queued print jobs for the current user?"
-    choices:
-      - "A. lpq"
-      - "B. lprm -a"
+      - "A. lprm -a"
+      - "B. lpq"
       - "C. lpc status"
       - "D. pr"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "lpq displays printer queue status and pending jobs, which is the first step to diagnose stuck jobs. lprm removes jobs rather than listing them, and pr formats text for printing and does not manage the CUPS queue."
     refs:
       - "https://man7.org/linux/man-pages/man1/lpq.1.html"
@@ -380,12 +356,11 @@ questions:
     difficulty: "easy"
     tags: ["networking", "iproute2", "troubleshooting"]
     question: "A host has no network connectivity. You want to quickly view the IPv4 addresses assigned to all interfaces. Which command is appropriate?"
-    choices:
-      - "A. ip -4 addr show"
-      - "B. ifconfig -a4"
+      - "A. ifconfig -a4"
+      - "B. ip -4 addr show"
       - "C. route -4 show"
       - "D. netstat --ip"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "ip -4 addr show displays IPv4 addressing for all interfaces using iproute2, the modern networking toolset. route prints routing tables rather than interface addresses, and legacy tools like ifconfig/netstat may be absent or differ across systems."
     refs:
       - "https://man7.org/linux/man-pages/man8/ip.8.html"
@@ -395,12 +370,11 @@ questions:
     difficulty: "medium"
     tags: ["networking", "dns", "name-resolution"]
     question: "Users can ping 8.8.8.8 but cannot resolve domain names. Which file is the most direct place to check for configured DNS resolvers on a traditional Linux system?"
-    choices:
-      - "A. /etc/resolv.conf"
-      - "B. /etc/hosts.allow"
-      - "C. /etc/nsswitch.conf"
+      - "A. /etc/hosts.allow"
+      - "B. /etc/nsswitch.conf"
+      - "C. /etc/resolv.conf"
       - "D. /etc/hostname"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "/etc/resolv.conf contains nameserver entries used by the resolver to query DNS servers, so it directly affects name resolution. /etc/nsswitch.conf controls lookup order but does not define DNS server IPs, and hosts.allow/hostname are unrelated to resolver configuration."
     refs:
       - "https://man7.org/linux/man-pages/man5/resolv.conf.5.html"
@@ -410,12 +384,11 @@ questions:
     difficulty: "hard"
     tags: ["networking", "troubleshooting", "traceroute"]
     question: "A remote service is intermittently unreachable. You want to see the network path and identify where packets stop. Which tool is specifically designed to display hop-by-hop routing path?"
-    choices:
-      - "A. traceroute"
-      - "B. dig"
+      - "A. dig"
+      - "B. traceroute"
       - "C. arp"
       - "D. ethtool"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "traceroute shows the sequence of hops between the source and destination, helping pinpoint where connectivity fails. dig is for DNS queries, and arp/ethtool focus on local link-layer information and NIC settings rather than end-to-end routing behavior."
     refs:
       - "https://wiki.archlinux.org/title/Network_tools"
@@ -426,7 +399,6 @@ questions:
     difficulty: "easy"
     tags: ["security", "ssh", "remote-access"]
     question: "An admin wants to disable direct root logins over SSH while keeping key-based access for normal users. Which sshd_config directive controls this?"
-    choices:
       - "A. PermitRootLogin"
       - "B. PasswordAuthentication"
       - "C. AuthorizedKeysFile"
@@ -441,7 +413,6 @@ questions:
     difficulty: "hard"
     tags: ["security", "gpg", "integrity"]
     question: "A vendor provides an installer file and a detached signature (installer.sig). You already imported the vendor's public key. Which command verifies that the signature matches the file?"
-    choices:
       - "A. gpg --verify installer.sig installer"
       - "B. gpg --decrypt installer.sig installer"
       - "C. gpg --sign installer.sig installer"
@@ -457,12 +428,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "iptables", "firewall"]
     question: "A host firewall should allow incoming SSH (TCP/22) but drop all other inbound traffic by default. Assuming a clean ruleset, which rule best allows SSH while leaving the default policy to handle the rest?"
-    choices:
-      - "A. iptables -A INPUT -p tcp --dport 22 -j ACCEPT"
-      - "B. iptables -A OUTPUT -p tcp --dport 22 -j ACCEPT"
-      - "C. iptables -A INPUT -p udp --dport 22 -j ACCEPT"
+      - "A. iptables -A OUTPUT -p tcp --dport 22 -j ACCEPT"
+      - "B. iptables -A INPUT -p udp --dport 22 -j ACCEPT"
+      - "C. iptables -A INPUT -p tcp --dport 22 -j ACCEPT"
       - "D. iptables -A FORWARD -p tcp --dport 22 -j ACCEPT"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Inbound SSH hits the INPUT chain and uses TCP port 22, so accepting TCP/22 there enables remote access while the default policy can drop the rest. OUTPUT affects outbound traffic, UDP is the wrong protocol for SSH, and FORWARD applies to routed packets rather than local host traffic."
     refs:
       - "https://man7.org/linux/man-pages/man8/iptables.8.html"
@@ -473,12 +443,11 @@ questions:
     difficulty: "easy"
     tags: ["system-architecture", "bios-uefi", "boot"]
     question: "What is the primary difference between BIOS and UEFI firmware?"
-    choices:
-      - "A. UEFI supports GPT partition tables and larger disks natively, while BIOS uses MBR"
-      - "B. BIOS is faster than UEFI for modern hardware"
+      - "A. BIOS is faster than UEFI for modern hardware"
+      - "B. UEFI supports GPT partition tables and larger disks natively, while BIOS uses MBR"
       - "C. UEFI cannot boot from USB devices"
       - "D. BIOS supports Secure Boot while UEFI does not"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "UEFI (Unified Extensible Firmware Interface) supports GPT partition tables enabling disks larger than 2TB, provides a Secure Boot feature, and offers a more modern boot process. BIOS relies on MBR which limits disk size to 2TB."
     refs:
       - "https://learning.lpi.org/en/learning-materials/101-500/101/101.1/"
@@ -488,7 +457,6 @@ questions:
     difficulty: "easy"
     tags: ["system-architecture", "kernel", "modules"]
     question: "Which command lists all currently loaded kernel modules?"
-    choices:
       - "A. lsmod"
       - "B. modinfo"
       - "C. insmod --list"
@@ -503,12 +471,11 @@ questions:
     difficulty: "easy"
     tags: ["system-architecture", "dmesg", "hardware"]
     question: "Which command displays kernel ring buffer messages, useful for diagnosing hardware detection at boot?"
-    choices:
-      - "A. dmesg"
-      - "B. syslog"
-      - "C. journalctl --hardware"
+      - "A. syslog"
+      - "B. journalctl --hardware"
+      - "C. dmesg"
       - "D. lshw"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "dmesg prints the kernel ring buffer which contains messages from boot, including hardware detection, driver loading, and kernel errors. journalctl can show similar data but dmesg is the traditional direct interface."
     refs:
       - "https://man7.org/linux/man-pages/man1/dmesg.1.html"
@@ -518,12 +485,11 @@ questions:
     difficulty: "medium"
     tags: ["system-architecture", "udev", "devices"]
     question: "What is the role of udev in a Linux system?"
-    choices:
-      - "A. It dynamically creates and manages device nodes in /dev when hardware is detected"
-      - "B. It schedules cron jobs for device maintenance"
-      - "C. It manages network interface IP addresses"
-      - "D. It compiles kernel modules on demand"
-    answerIndex: 0
+      - "A. It schedules cron jobs for device maintenance"
+      - "B. It manages network interface IP addresses"
+      - "C. It compiles kernel modules on demand"
+      - "D. It dynamically creates and manages device nodes in /dev when hardware is detected"
+    answerIndex: 3
     explanation: "udev is the device manager for the Linux kernel. It dynamically creates, removes, and renames device nodes in /dev based on rules when hardware events (hotplug) occur. It replaces the old static /dev approach."
     refs:
       - "https://man7.org/linux/man-pages/man7/udev.7.html"
@@ -533,12 +499,11 @@ questions:
     difficulty: "medium"
     tags: ["system-architecture", "proc", "pseudo-filesystem"]
     question: "What type of information does the /proc filesystem provide?"
-    choices:
-      - "A. Runtime information about the kernel, processes, and hardware configuration"
-      - "B. Permanent storage for user configuration files"
+      - "A. Permanent storage for user configuration files"
+      - "B. Runtime information about the kernel, processes, and hardware configuration"
       - "C. Backup copies of system binaries"
       - "D. Log files from all system services"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "/proc is a virtual (pseudo) filesystem that provides an interface to kernel data structures. It contains process information (/proc/PID/), CPU info (/proc/cpuinfo), memory info (/proc/meminfo), and kernel parameters."
     refs:
       - "https://man7.org/linux/man-pages/man5/proc.5.html"
@@ -548,12 +513,11 @@ questions:
     difficulty: "easy"
     tags: ["linux-install", "package-management", "apt"]
     question: "Which command installs a package named 'nginx' on a Debian-based system?"
-    choices:
-      - "A. apt install nginx"
-      - "B. yum install nginx"
-      - "C. pacman -S nginx"
+      - "A. yum install nginx"
+      - "B. pacman -S nginx"
+      - "C. apt install nginx"
       - "D. zypper install nginx"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "apt is the package manager for Debian-based distributions (Debian, Ubuntu, Mint). yum/dnf is for Red Hat-based, pacman for Arch, and zypper for SUSE."
     refs:
       - "https://man7.org/linux/man-pages/man8/apt.8.html"
@@ -563,7 +527,6 @@ questions:
     difficulty: "easy"
     tags: ["linux-install", "package-management", "rpm"]
     question: "Which command queries whether the package 'httpd' is installed on an RPM-based system?"
-    choices:
       - "A. rpm -q httpd"
       - "B. rpm -i httpd"
       - "C. rpm -e httpd"
@@ -578,7 +541,6 @@ questions:
     difficulty: "medium"
     tags: ["linux-install", "package-management", "dpkg"]
     question: "Which command lists all files installed by a specific .deb package?"
-    choices:
       - "A. dpkg -L <package-name>"
       - "B. dpkg -l <package-name>"
       - "C. dpkg -S <package-name>"
@@ -593,12 +555,11 @@ questions:
     difficulty: "medium"
     tags: ["linux-install", "grub", "bootloader"]
     question: "After modifying /etc/default/grub, which command regenerates the GRUB2 configuration file?"
-    choices:
-      - "A. grub-mkconfig -o /boot/grub/grub.cfg"
-      - "B. grub-install /dev/sda"
-      - "C. update-rc.d grub defaults"
-      - "D. grub-reboot 0"
-    answerIndex: 0
+      - "A. grub-install /dev/sda"
+      - "B. update-rc.d grub defaults"
+      - "C. grub-reboot 0"
+      - "D. grub-mkconfig -o /boot/grub/grub.cfg"
+    answerIndex: 3
     explanation: "grub-mkconfig reads /etc/default/grub and scripts in /etc/grub.d/ to generate the GRUB configuration file. grub-install installs the bootloader to a disk's boot sector but does not regenerate the configuration."
     refs:
       - "https://learning.lpi.org/en/learning-materials/101-500/102/102.2/"
@@ -608,12 +569,11 @@ questions:
     difficulty: "medium"
     tags: ["linux-install", "shared-libraries", "ldconfig"]
     question: "Which command updates the dynamic linker cache after installing a new shared library?"
-    choices:
-      - "A. ldconfig"
-      - "B. ldd"
-      - "C. ld"
-      - "D. ldmod"
-    answerIndex: 0
+      - "A. ldd"
+      - "B. ld"
+      - "C. ldmod"
+      - "D. ldconfig"
+    answerIndex: 3
     explanation: "ldconfig creates the necessary links and cache for the most recent shared libraries found in /etc/ld.so.conf directories. ldd shows shared library dependencies of a binary but does not update the cache."
     refs:
       - "https://man7.org/linux/man-pages/man8/ldconfig.8.html"
@@ -623,12 +583,11 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "ls", "files"]
     question: "Which option makes 'ls' display hidden files (those starting with a dot)?"
-    choices:
-      - "A. -a"
-      - "B. -l"
+      - "A. -l"
+      - "B. -a"
       - "C. -h"
       - "D. -r"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "ls -a shows all files including hidden ones (names starting with '.') and the special '.' and '..' entries. -l shows long format, -h makes sizes human-readable, and -r reverses sort order."
     refs:
       - "https://man7.org/linux/man-pages/man1/ls.1.html"
@@ -638,7 +597,6 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "cp", "files"]
     question: "Which 'cp' option copies directories recursively?"
-    choices:
       - "A. -r"
       - "B. -f"
       - "C. -v"
@@ -653,12 +611,11 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "grep", "text-processing"]
     question: "Which grep option makes the search case-insensitive?"
-    choices:
-      - "A. -i"
-      - "B. -v"
+      - "A. -v"
+      - "B. -i"
       - "C. -c"
       - "D. -n"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "grep -i performs a case-insensitive match. -v inverts the match (shows non-matching lines), -c counts matching lines, and -n prefixes output with line numbers."
     refs:
       - "https://man7.org/linux/man-pages/man1/grep.1.html"
@@ -668,7 +625,6 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "find", "file-search"]
     question: "Which command finds all files larger than 100MB in the /var directory?"
-    choices:
       - "A. find /var -size +100M"
       - "B. find /var -maxsize 100M"
       - "C. locate /var --size 100M"
@@ -683,12 +639,11 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "sed", "text-processing"]
     question: "Which sed command replaces all occurrences of 'foo' with 'bar' in a file and edits it in place?"
-    choices:
-      - "A. sed -i 's/foo/bar/g' file.txt"
-      - "B. sed 's/foo/bar/' file.txt"
-      - "C. sed -e 'replace foo bar' file.txt"
-      - "D. sed --modify 's/foo/bar/g' file.txt"
-    answerIndex: 0
+      - "A. sed 's/foo/bar/' file.txt"
+      - "B. sed -e 'replace foo bar' file.txt"
+      - "C. sed --modify 's/foo/bar/g' file.txt"
+      - "D. sed -i 's/foo/bar/g' file.txt"
+    answerIndex: 3
     explanation: "sed -i edits the file in place. The 's/foo/bar/g' expression substitutes all occurrences (g flag) of 'foo' with 'bar'. Without -i, sed only prints to stdout. Without g, only the first occurrence per line is replaced."
     refs:
       - "https://man7.org/linux/man-pages/man1/sed.1.html"
@@ -698,12 +653,11 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "awk", "text-processing"]
     question: "Which awk command prints the third field of each line in a colon-delimited file?"
-    choices:
-      - "A. awk -F: '{print $3}' file"
-      - "B. awk '{print $3}' file"
-      - "C. awk -d: '{print $3}' file"
+      - "A. awk '{print $3}' file"
+      - "B. awk -d: '{print $3}' file"
+      - "C. awk -F: '{print $3}' file"
       - "D. awk --field 3 file"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "awk -F: sets the field separator to colon. {print $3} prints the third field. Without -F:, awk defaults to whitespace as the delimiter, which would produce incorrect results for colon-delimited files like /etc/passwd."
     refs:
       - "https://man7.org/linux/man-pages/man1/gawk.1.html"
@@ -713,12 +667,11 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "pipe", "redirection"]
     question: "What does the command 'ls -l | wc -l' do?"
-    choices:
-      - "A. Counts the number of lines in the output of ls -l"
-      - "B. Lists files and counts their total size"
-      - "C. Lists files sorted by line count"
-      - "D. Counts the number of words in file names"
-    answerIndex: 0
+      - "A. Lists files and counts their total size"
+      - "B. Lists files sorted by line count"
+      - "C. Counts the number of words in file names"
+      - "D. Counts the number of lines in the output of ls -l"
+    answerIndex: 3
     explanation: "The pipe (|) sends the stdout of ls -l to stdin of wc -l, which counts lines. This effectively counts the number of entries listed (plus one header line from ls -l)."
     refs:
       - "https://man7.org/linux/man-pages/man1/wc.1.html"
@@ -728,12 +681,11 @@ questions:
     difficulty: "hard"
     tags: ["gnu-commands", "xargs", "pipeline"]
     question: "What does the command 'find /tmp -name '*.log' -print0 | xargs -0 rm' accomplish?"
-    choices:
-      - "A. Safely deletes all .log files in /tmp, handling filenames with spaces correctly"
-      - "B. Lists all .log files and then removes the xargs command"
-      - "C. Compresses all .log files in /tmp"
-      - "D. Moves all .log files to the trash"
-    answerIndex: 0
+      - "A. Lists all .log files and then removes the xargs command"
+      - "B. Compresses all .log files in /tmp"
+      - "C. Moves all .log files to the trash"
+      - "D. Safely deletes all .log files in /tmp, handling filenames with spaces correctly"
+    answerIndex: 3
     explanation: "-print0 and -0 use null characters as delimiters instead of newlines, safely handling filenames containing spaces, quotes, or special characters. xargs builds and executes rm commands from the input."
     refs:
       - "https://man7.org/linux/man-pages/man1/xargs.1.html"
@@ -743,12 +695,11 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "tar", "archiving"]
     question: "Which command creates a gzip-compressed tar archive of the /etc directory?"
-    choices:
-      - "A. tar czf etc-backup.tar.gz /etc"
-      - "B. tar xzf etc-backup.tar.gz /etc"
+      - "A. tar xzf etc-backup.tar.gz /etc"
+      - "B. tar czf etc-backup.tar.gz /etc"
       - "C. gzip /etc > etc-backup.tar.gz"
       - "D. tar -list /etc > etc-backup.tar.gz"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "tar czf creates (c) a gzip-compressed (z) archive file (f). x extracts instead of creating. The order czf means: create, gzip, filename. The archive contains the directory structure of /etc."
     refs:
       - "https://man7.org/linux/man-pages/man1/tar.1.html"
@@ -758,12 +709,11 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "sort-uniq", "text-processing"]
     question: "Which command pipeline counts the number of unique lines in a file?"
-    choices:
-      - "A. sort file.txt | uniq -c"
-      - "B. uniq -c file.txt"
-      - "C. cat file.txt | count --unique"
+      - "A. uniq -c file.txt"
+      - "B. cat file.txt | count --unique"
+      - "C. sort file.txt | uniq -c"
       - "D. wc -u file.txt"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "uniq requires sorted input to detect duplicates. sort | uniq -c sorts first, then counts occurrences of each unique line. Running uniq without sort only removes adjacent duplicates."
     refs:
       - "https://man7.org/linux/man-pages/man1/uniq.1.html"
@@ -773,12 +723,11 @@ questions:
     difficulty: "easy"
     tags: ["devices-filesystems", "fdisk", "partitions"]
     question: "Which command is traditionally used to create and manage MBR partition tables on a disk?"
-    choices:
-      - "A. fdisk"
-      - "B. mkfs"
+      - "A. mkfs"
+      - "B. fdisk"
       - "C. mount"
       - "D. lsblk"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "fdisk is the classic interactive partitioning tool for MBR disks. mkfs creates filesystems on partitions, mount attaches filesystems, and lsblk lists block devices."
     refs:
       - "https://man7.org/linux/man-pages/man8/fdisk.8.html"
@@ -788,7 +737,6 @@ questions:
     difficulty: "easy"
     tags: ["devices-filesystems", "mkfs", "filesystem"]
     question: "Which command creates an ext4 filesystem on /dev/sdb1?"
-    choices:
       - "A. mkfs.ext4 /dev/sdb1"
       - "B. format /dev/sdb1 ext4"
       - "C. fsck.ext4 /dev/sdb1"
@@ -803,12 +751,11 @@ questions:
     difficulty: "medium"
     tags: ["devices-filesystems", "mount", "fstab"]
     question: "In /etc/fstab, what does the 'noatime' mount option do?"
-    choices:
-      - "A. Prevents updating the file access timestamp on reads, improving performance"
-      - "B. Disables all timestamps on the filesystem"
-      - "C. Mounts the filesystem as read-only"
+      - "A. Disables all timestamps on the filesystem"
+      - "B. Mounts the filesystem as read-only"
+      - "C. Prevents updating the file access timestamp on reads, improving performance"
       - "D. Prevents automatic mounting at boot"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "noatime skips updating the access time (atime) metadata on file reads, reducing disk writes and improving performance. The modification time (mtime) is still updated when files are written."
     refs:
       - "https://man7.org/linux/man-pages/man8/mount.8.html"
@@ -818,12 +765,11 @@ questions:
     difficulty: "medium"
     tags: ["devices-filesystems", "lvm", "storage"]
     question: "What is the correct order of LVM components from physical storage to usable filesystem?"
-    choices:
-      - "A. Physical Volume (PV) → Volume Group (VG) → Logical Volume (LV)"
-      - "B. Volume Group (VG) → Physical Volume (PV) → Logical Volume (LV)"
+      - "A. Volume Group (VG) → Physical Volume (PV) → Logical Volume (LV)"
+      - "B. Physical Volume (PV) → Volume Group (VG) → Logical Volume (LV)"
       - "C. Logical Volume (LV) → Volume Group (VG) → Physical Volume (PV)"
       - "D. Physical Volume (PV) → Logical Volume (LV) → Volume Group (VG)"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "LVM layers are: PVs (physical disks/partitions) are combined into VGs (storage pools), from which LVs (logical partitions) are allocated. Filesystems are then created on LVs."
     refs:
       - "https://man7.org/linux/man-pages/man8/lvm.8.html"
@@ -833,12 +779,11 @@ questions:
     difficulty: "medium"
     tags: ["devices-filesystems", "df-du", "disk-usage"]
     question: "What is the difference between 'df' and 'du' commands?"
-    choices:
-      - "A. df shows filesystem-level disk usage while du shows directory/file-level usage"
-      - "B. df shows directory usage while du shows filesystem usage"
-      - "C. Both commands show identical information"
-      - "D. df works only on ext4 while du works on all filesystems"
-    answerIndex: 0
+      - "A. df shows directory usage while du shows filesystem usage"
+      - "B. Both commands show identical information"
+      - "C. df works only on ext4 while du works on all filesystems"
+      - "D. df shows filesystem-level disk usage while du shows directory/file-level usage"
+    answerIndex: 3
     explanation: "df (disk free) reports usage at the filesystem/mount level — total, used, and available space. du (disk usage) calculates the actual space used by files and directories. They can show different values due to deleted-but-open files."
     refs:
       - "https://man7.org/linux/man-pages/man1/df.1.html"
@@ -848,12 +793,11 @@ questions:
     difficulty: "easy"
     tags: ["shells-scripting", "bash", "variables"]
     question: "How do you assign the value 'hello' to a variable named 'greeting' in bash?"
-    choices:
-      - "A. greeting=hello"
-      - "B. set greeting = hello"
+      - "A. set greeting = hello"
+      - "B. greeting=hello"
       - "C. $greeting = hello"
       - "D. var greeting = hello"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "In bash, variable assignment uses the format name=value with no spaces around the equals sign. Using spaces causes bash to interpret it as a command. The $ prefix is used for referencing variables, not assigning them."
     refs:
       - "https://man7.org/linux/man-pages/man1/bash.1.html"
@@ -863,12 +807,11 @@ questions:
     difficulty: "easy"
     tags: ["shells-scripting", "bash", "shebang"]
     question: "What does the first line '#!/bin/bash' in a script indicate?"
-    choices:
-      - "A. It specifies the interpreter that should execute the script"
-      - "B. It is a comment that can be safely removed"
-      - "C. It sets the script's file permissions"
+      - "A. It is a comment that can be safely removed"
+      - "B. It sets the script's file permissions"
+      - "C. It specifies the interpreter that should execute the script"
       - "D. It imports the bash library functions"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "The shebang (#!) followed by the path to an interpreter tells the kernel which program should execute the script. Without it, the system uses the current shell, which may not be bash."
     refs:
       - "https://man7.org/linux/man-pages/man2/execve.2.html"
@@ -878,12 +821,11 @@ questions:
     difficulty: "medium"
     tags: ["shells-scripting", "bash", "exit-codes"]
     question: "What does an exit code of 0 mean when a command finishes?"
-    choices:
-      - "A. The command executed successfully"
-      - "B. The command encountered a fatal error"
+      - "A. The command encountered a fatal error"
+      - "B. The command executed successfully"
       - "C. The command was not found"
       - "D. The command is still running in the background"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "By convention, exit code 0 indicates success. Non-zero codes indicate various types of failure (1 for general errors, 2 for misuse, 126 for not executable, 127 for not found, etc.)."
     refs:
       - "https://man7.org/linux/man-pages/man1/bash.1.html"
@@ -893,12 +835,11 @@ questions:
     difficulty: "medium"
     tags: ["shells-scripting", "bash", "conditionals"]
     question: "In a bash script, which construct tests if a file exists?"
-    choices:
-      - "A. if [ -f /path/to/file ]; then"
-      - "B. if [ -x /path/to/file ]; then"
-      - "C. if [ -d /path/to/file ]; then"
+      - "A. if [ -x /path/to/file ]; then"
+      - "B. if [ -d /path/to/file ]; then"
+      - "C. if [ -f /path/to/file ]; then"
       - "D. if [ -w /path/to/file ]; then"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "-f tests if a path exists and is a regular file. -x tests if a file is executable, -d tests if it is a directory, and -w tests if it is writable. All require the test/[ command."
     refs:
       - "https://man7.org/linux/man-pages/man1/test.1.html"
@@ -908,7 +849,6 @@ questions:
     difficulty: "medium"
     tags: ["shells-scripting", "bash", "loops"]
     question: "Which bash loop iterates over each file in the current directory?"
-    choices:
       - "A. for f in *; do echo $f; done"
       - "B. while f in *; do echo $f; done"
       - "C. foreach f (*) echo $f end"
@@ -923,12 +863,11 @@ questions:
     difficulty: "hard"
     tags: ["shells-scripting", "regex", "text-processing"]
     question: "In an extended regular expression, what does the pattern '^[0-9]{3}-[0-9]{4}$' match?"
-    choices:
-      - "A. A string consisting of exactly 3 digits, a hyphen, and exactly 4 digits"
-      - "B. Any string containing digits and hyphens"
+      - "A. Any string containing digits and hyphens"
+      - "B. A string consisting of exactly 3 digits, a hyphen, and exactly 4 digits"
       - "C. A string starting with 3 zeros"
       - "D. A phone number in any format"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "^ anchors to the start, [0-9]{3} matches exactly 3 digits, - matches a literal hyphen, [0-9]{4} matches exactly 4 digits, and $ anchors to the end. The entire string must match this exact pattern."
     refs:
       - "https://man7.org/linux/man-pages/man7/regex.7.html"
@@ -938,12 +877,11 @@ questions:
     difficulty: "medium"
     tags: ["shells-scripting", "bash", "environment"]
     question: "What is the difference between 'export VAR=value' and 'VAR=value' in bash?"
-    choices:
-      - "A. export makes the variable available to child processes; without export, it is only available in the current shell"
-      - "B. export writes the variable to a configuration file"
-      - "C. export makes the variable read-only"
-      - "D. There is no difference in modern bash"
-    answerIndex: 0
+      - "A. export writes the variable to a configuration file"
+      - "B. export makes the variable read-only"
+      - "C. There is no difference in modern bash"
+      - "D. export makes the variable available to child processes; without export, it is only available in the current shell"
+    answerIndex: 3
     explanation: "export marks a variable for export to the environment, making it available to all child processes spawned from the shell. Without export, the variable is a shell variable visible only in the current shell session."
     refs:
       - "https://man7.org/linux/man-pages/man1/bash.1.html"
@@ -953,12 +891,11 @@ questions:
     difficulty: "easy"
     tags: ["ui-desktops", "display-server", "x11"]
     question: "What is the DISPLAY environment variable used for in X11?"
-    choices:
-      - "A. It specifies which X server and screen to use for graphical output"
-      - "B. It sets the screen resolution"
-      - "C. It controls the desktop wallpaper"
-      - "D. It defines the default terminal emulator"
-    answerIndex: 0
+      - "A. It sets the screen resolution"
+      - "B. It controls the desktop wallpaper"
+      - "C. It defines the default terminal emulator"
+      - "D. It specifies which X server and screen to use for graphical output"
+    answerIndex: 3
     explanation: "The DISPLAY variable (format: [host]:display[.screen]) tells X11 clients which display server to connect to. For local displays, it is typically :0. For remote displays, it includes the hostname."
     refs:
       - "https://learning.lpi.org/en/learning-materials/101-500/106/106.1/"
@@ -968,12 +905,11 @@ questions:
     difficulty: "medium"
     tags: ["ui-desktops", "wayland", "display-server"]
     question: "What is Wayland's primary architectural difference from X11?"
-    choices:
-      - "A. Wayland's compositor acts as the display server directly, removing the need for a separate X server"
-      - "B. Wayland requires a dedicated GPU while X11 does not"
+      - "A. Wayland requires a dedicated GPU while X11 does not"
+      - "B. Wayland's compositor acts as the display server directly, removing the need for a separate X server"
       - "C. Wayland cannot handle multiple monitors"
       - "D. Wayland only works with GNOME desktop environment"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "In Wayland, the compositor IS the display server — it directly manages windows, input, and rendering. X11 has a separate X server between clients and the compositor, adding complexity and latency."
     refs:
       - "https://learning.lpi.org/en/learning-materials/101-500/106/106.1/"
@@ -983,12 +919,11 @@ questions:
     difficulty: "easy"
     tags: ["admin-tasks", "useradd", "user-management"]
     question: "Which command creates a new user account named 'developer' with a home directory?"
-    choices:
-      - "A. useradd -m developer"
-      - "B. adduser -create developer"
-      - "C. usercreate developer"
+      - "A. adduser -create developer"
+      - "B. usercreate developer"
+      - "C. useradd -m developer"
       - "D. passwd developer"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "useradd -m creates the user and their home directory. Without -m, the home directory may not be created on some distributions. passwd sets or changes a password for an existing user."
     refs:
       - "https://man7.org/linux/man-pages/man8/useradd.8.html"
@@ -998,12 +933,11 @@ questions:
     difficulty: "easy"
     tags: ["admin-tasks", "crontab", "scheduling"]
     question: "What does the cron expression '0 3 * * 1' mean?"
-    choices:
-      - "A. Run at 3:00 AM every Monday"
-      - "B. Run every 3 minutes on the first day of the month"
+      - "A. Run every 3 minutes on the first day of the month"
+      - "B. Run at 3:00 AM every Monday"
       - "C. Run at 3:00 AM on January 1st"
       - "D. Run every Monday at 1:00 AM"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Cron format is: minute hour day-of-month month day-of-week. 0=minute 0, 3=hour 3 (3AM), *=every day, *=every month, 1=Monday. So it runs at 03:00 every Monday."
     refs:
       - "https://man7.org/linux/man-pages/man5/crontab.5.html"
@@ -1013,12 +947,11 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "chmod", "permissions"]
     question: "What permission does the octal value 755 represent?"
-    choices:
-      - "A. Owner: rwx, Group: r-x, Others: r-x"
-      - "B. Owner: rwx, Group: rwx, Others: r--"
+      - "A. Owner: rwx, Group: rwx, Others: r--"
+      - "B. Owner: rwx, Group: r-x, Others: r-x"
       - "C. Owner: rw-, Group: r-x, Others: r-x"
       - "D. Owner: rwx, Group: rw-, Others: rw-"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "7=rwx (4+2+1), 5=r-x (4+0+1). Owner gets full access (read, write, execute), while group and others get read and execute. This is the standard permission for scripts and directories."
     refs:
       - "https://man7.org/linux/man-pages/man1/chmod.1.html"
@@ -1028,7 +961,6 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "chown", "ownership"]
     question: "Which command changes the owner of file.txt to user 'alice' and group 'developers'?"
-    choices:
       - "A. chown alice:developers file.txt"
       - "B. chmod alice:developers file.txt"
       - "C. chgrp alice:developers file.txt"
@@ -1043,12 +975,11 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "cat", "files"]
     question: "Which command displays the contents of a file to standard output?"
-    choices:
-      - "A. cat"
-      - "B. echo"
-      - "C. write"
-      - "D. type"
-    answerIndex: 0
+      - "A. echo"
+      - "B. write"
+      - "C. type"
+      - "D. cat"
+    answerIndex: 3
     explanation: "cat (concatenate) reads files and outputs their contents to stdout. echo outputs its arguments as text, write sends messages to other users, and type is a shell builtin that shows command type."
     refs:
       - "https://man7.org/linux/man-pages/man1/cat.1.html"
@@ -1058,12 +989,11 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "head-tail", "text-processing"]
     question: "Which command displays the last 20 lines of a log file and continues to follow new output?"
-    choices:
-      - "A. tail -n 20 -f logfile"
-      - "B. head -n 20 -f logfile"
-      - "C. cat -n 20 -f logfile"
-      - "D. less -f logfile"
-    answerIndex: 0
+      - "A. head -n 20 -f logfile"
+      - "B. cat -n 20 -f logfile"
+      - "C. less -f logfile"
+      - "D. tail -n 20 -f logfile"
+    answerIndex: 3
     explanation: "tail -n 20 shows the last 20 lines, and -f (follow) keeps the output open, displaying new lines as they are appended. This is invaluable for monitoring log files in real time."
     refs:
       - "https://man7.org/linux/man-pages/man1/tail.1.html"
@@ -1073,12 +1003,11 @@ questions:
     difficulty: "hard"
     tags: ["gnu-commands", "redirection", "file-descriptors"]
     question: "What does the redirection '2>&1' accomplish in bash?"
-    choices:
-      - "A. Redirects standard error (fd 2) to the same destination as standard output (fd 1)"
-      - "B. Redirects standard output to standard error"
-      - "C. Creates a new file descriptor numbered 2"
+      - "A. Redirects standard output to standard error"
+      - "B. Creates a new file descriptor numbered 2"
+      - "C. Redirects standard error (fd 2) to the same destination as standard output (fd 1)"
       - "D. Pipes the output of command 2 to command 1"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "2>&1 duplicates file descriptor 1 (stdout) onto file descriptor 2 (stderr), causing error output to go to the same place as standard output. This is commonly used to capture all output in a single stream."
     refs:
       - "https://man7.org/linux/man-pages/man1/bash.1.html"
@@ -1088,7 +1017,6 @@ questions:
     difficulty: "medium"
     tags: ["devices-filesystems", "swap", "memory"]
     question: "Which commands are used to enable a swap partition?"
-    choices:
       - "A. mkswap to format it, then swapon to activate it"
       - "B. fdisk to create it, then mount to activate it"
       - "C. mkfs.swap to format it, then enable-swap to activate it"
@@ -1103,12 +1031,11 @@ questions:
     difficulty: "hard"
     tags: ["devices-filesystems", "fsck", "repair"]
     question: "Why should fsck NOT be run on a mounted filesystem?"
-    choices:
-      - "A. It may corrupt data because the filesystem state can change while fsck operates"
-      - "B. fsck cannot detect the filesystem type when mounted"
+      - "A. fsck cannot detect the filesystem type when mounted"
+      - "B. It may corrupt data because the filesystem state can change while fsck operates"
       - "C. The kernel prevents fsck from running on mounted filesystems entirely"
       - "D. fsck is slower on mounted filesystems"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Running fsck on a mounted filesystem risks data corruption because active writes can change the filesystem structure while fsck is checking and repairing it. Always unmount first or run on read-only mounted root from initramfs."
     refs:
       - "https://man7.org/linux/man-pages/man8/fsck.8.html"
@@ -1118,12 +1045,11 @@ questions:
     difficulty: "easy"
     tags: ["system-architecture", "runlevels", "systemd"]
     question: "In systemd, what is the equivalent of the traditional SysVinit runlevel 3 (multi-user, no GUI)?"
-    choices:
-      - "A. multi-user.target"
-      - "B. graphical.target"
-      - "C. rescue.target"
+      - "A. graphical.target"
+      - "B. rescue.target"
+      - "C. multi-user.target"
       - "D. emergency.target"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "multi-user.target is the systemd equivalent of runlevel 3 — a fully operational multi-user system without a graphical desktop. graphical.target corresponds to runlevel 5 (with GUI)."
     refs:
       - "https://learning.lpi.org/en/learning-materials/101-500/101/101.3/"
@@ -1133,12 +1059,11 @@ questions:
     difficulty: "medium"
     tags: ["system-architecture", "systemd", "services"]
     question: "Which systemctl command enables a service to start automatically at boot?"
-    choices:
-      - "A. systemctl enable <service>"
-      - "B. systemctl start <service>"
-      - "C. systemctl activate <service>"
+      - "A. systemctl start <service>"
+      - "B. systemctl activate <service>"
+      - "C. systemctl enable <service>"
       - "D. systemctl autostart <service>"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "systemctl enable creates symbolic links so the service is started at boot. systemctl start starts it immediately but does not persist across reboots. Both are often used together."
     refs:
       - "https://man7.org/linux/man-pages/man1/systemctl.1.html"
@@ -1148,12 +1073,11 @@ questions:
     difficulty: "medium"
     tags: ["system-architecture", "journalctl", "logging"]
     question: "Which command shows only error-level messages from the systemd journal?"
-    choices:
-      - "A. journalctl -p err"
-      - "B. journalctl --level=error"
-      - "C. journalctl -f error"
-      - "D. journalctl --errors-only"
-    answerIndex: 0
+      - "A. journalctl --level=error"
+      - "B. journalctl -f error"
+      - "C. journalctl --errors-only"
+      - "D. journalctl -p err"
+    answerIndex: 3
     explanation: "journalctl -p err filters journal entries by priority level 'err' (error) and above. The -p flag accepts priority names (emerg, alert, crit, err, warning, notice, info, debug) or numeric values."
     refs:
       - "https://man7.org/linux/man-pages/man1/journalctl.1.html"
@@ -1163,7 +1087,6 @@ questions:
     difficulty: "easy"
     tags: ["linux-install", "disk-layout", "partitions"]
     question: "Which directory is required to be on the root (/) partition in a Linux system?"
-    choices:
       - "A. /etc"
       - "B. /home"
       - "C. /var"
@@ -1178,12 +1101,11 @@ questions:
     difficulty: "hard"
     tags: ["admin-tasks", "sudo", "security"]
     question: "In /etc/sudoers, what does the line 'alice ALL=(ALL:ALL) NOPASSWD: /usr/bin/systemctl restart nginx' allow?"
-    choices:
-      - "A. User alice can restart nginx via systemctl on any host without entering a password"
-      - "B. User alice has full root access without a password"
+      - "A. User alice has full root access without a password"
+      - "B. User alice can restart nginx via systemctl on any host without entering a password"
       - "C. User alice can run any systemctl command without a password"
       - "D. User alice can restart any service without entering a password"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "This sudoers entry grants alice passwordless sudo access to only the specific command '/usr/bin/systemctl restart nginx'. The full path restricts it to that exact binary and arguments. It does not grant broader privileges."
     refs:
       - "https://man7.org/linux/man-pages/man5/sudoers.5.html"
@@ -1193,12 +1115,11 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "processes", "signals"]
     question: "What signal does 'kill -9' send to a process?"
-    choices:
-      - "A. SIGKILL — forces immediate termination that cannot be caught or ignored"
-      - "B. SIGTERM — requests graceful shutdown"
+      - "A. SIGTERM — requests graceful shutdown"
+      - "B. SIGKILL — forces immediate termination that cannot be caught or ignored"
       - "C. SIGHUP — reloads configuration"
       - "D. SIGSTOP — pauses the process"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Signal 9 is SIGKILL, which immediately terminates a process. Unlike SIGTERM (15), SIGKILL cannot be caught, blocked, or ignored by the process. It should be used as a last resort after SIGTERM fails."
     refs:
       - "https://man7.org/linux/man-pages/man7/signal.7.html"
@@ -1208,7 +1129,6 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "processes", "background"]
     question: "How do you move a currently running foreground process to the background in bash?"
-    choices:
       - "A. Press Ctrl+Z to suspend it, then type 'bg' to resume in background"
       - "B. Press Ctrl+C then restart with '&'"
       - "C. Type 'background' while the process is running"
@@ -1223,12 +1143,11 @@ questions:
     difficulty: "hard"
     tags: ["gnu-commands", "process-substitution", "advanced"]
     question: "What does the bash syntax 'diff <(sort file1) <(sort file2)' accomplish?"
-    choices:
-      - "A. Compares the sorted contents of file1 and file2 without creating temporary files"
-      - "B. Sorts both files in place and then deletes them"
-      - "C. Creates a diff patch for both files simultaneously"
+      - "A. Sorts both files in place and then deletes them"
+      - "B. Creates a diff patch for both files simultaneously"
+      - "C. Compares the sorted contents of file1 and file2 without creating temporary files"
       - "D. Merges the sorted output of both files"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Process substitution <(...) creates a temporary file descriptor containing the command's output. diff then compares the sorted versions of both files without needing intermediate temporary files."
     refs:
       - "https://man7.org/linux/man-pages/man1/bash.1.html"
@@ -1238,12 +1157,11 @@ questions:
     difficulty: "easy"
     tags: ["shells-scripting", "alias", "customization"]
     question: "Which command creates a temporary alias 'll' for 'ls -la' in the current shell session?"
-    choices:
-      - "A. alias ll='ls -la'"
-      - "B. set ll='ls -la'"
-      - "C. shortcut ll='ls -la'"
+      - "A. set ll='ls -la'"
+      - "B. shortcut ll='ls -la'"
+      - "C. alias ll='ls -la'"
       - "D. define ll='ls -la'"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "The alias command creates command shortcuts. alias ll='ls -la' makes 'll' equivalent to 'ls -la' for the current session. To make it permanent, add it to ~/.bashrc or ~/.bash_aliases."
     refs:
       - "https://man7.org/linux/man-pages/man1/bash.1.html"
@@ -1253,12 +1171,11 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "networking", "ip-command"]
     question: "Which command displays all network interfaces and their IP addresses using the modern ip utility?"
-    choices:
-      - "A. ip addr show"
-      - "B. ifconfig -a"
-      - "C. netstat -i"
+      - "A. ifconfig -a"
+      - "B. netstat -i"
+      - "C. ip addr show"
       - "D. ip route list"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "ip addr show (or ip a) displays all network interfaces with their addresses using the modern iproute2 suite. ifconfig is deprecated on many distributions. ip route shows the routing table, not interface addresses."
     refs:
       - "https://man7.org/linux/man-pages/man8/ip-address.8.html"
@@ -1268,7 +1185,6 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "networking", "ss"]
     question: "Which command lists all listening TCP ports on the system?"
-    choices:
       - "A. ss -tlnp"
       - "B. netstat -r"
       - "C. ip port list"
@@ -1283,12 +1199,11 @@ questions:
     difficulty: "hard"
     tags: ["admin-tasks", "pam", "authentication"]
     question: "What is the role of PAM (Pluggable Authentication Modules) in Linux?"
-    choices:
-      - "A. It provides a flexible framework for authenticating users across different services"
-      - "B. It manages network packet filtering"
-      - "C. It schedules automated tasks"
+      - "A. It manages network packet filtering"
+      - "B. It schedules automated tasks"
+      - "C. It provides a flexible framework for authenticating users across different services"
       - "D. It manages disk encryption keys"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "PAM provides a modular authentication framework that separates authentication logic from applications. Services like sshd, login, and sudo use PAM configuration files in /etc/pam.d/ to define authentication requirements."
     refs:
       - "https://man7.org/linux/man-pages/man8/pam.8.html"
@@ -1298,12 +1213,11 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "which-whereis", "commands"]
     question: "Which command shows the full path of an executable command?"
-    choices:
-      - "A. which"
-      - "B. where"
-      - "C. locate"
+      - "A. where"
+      - "B. locate"
+      - "C. which"
       - "D. file"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "which searches the PATH environment variable and shows the full path of the command that would be executed. 'file' identifies file types, 'locate' searches a database, and 'where' is not a standard Linux command."
     refs:
       - "https://man7.org/linux/man-pages/man1/which.1.html"
@@ -1313,12 +1227,11 @@ questions:
     difficulty: "medium"
     tags: ["linux-install", "package-management", "yum-dnf"]
     question: "Which command lists all available updates on a Red Hat-based system using dnf?"
-    choices:
-      - "A. dnf check-update"
-      - "B. dnf list-updates"
-      - "C. dnf show available"
+      - "A. dnf list-updates"
+      - "B. dnf show available"
+      - "C. dnf check-update"
       - "D. dnf refresh"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "dnf check-update checks for available package updates without installing them. It returns exit code 100 if updates are available, making it useful in scripts. dnf update/upgrade actually installs the updates."
     refs:
       - "https://man7.org/linux/man-pages/man8/dnf.8.html"
@@ -1328,12 +1241,11 @@ questions:
     difficulty: "hard"
     tags: ["shells-scripting", "bash", "functions"]
     question: "In a bash function, how are positional parameters different from the script's positional parameters?"
-    choices:
-      - "A. Inside a function, $1, $2, etc. refer to the function's arguments, not the script's"
-      - "B. Functions cannot access any positional parameters"
-      - "C. Functions share the same positional parameters as the script"
-      - "D. Functions use $arg1, $arg2 instead of $1, $2"
-    answerIndex: 0
+      - "A. Functions cannot access any positional parameters"
+      - "B. Functions share the same positional parameters as the script"
+      - "C. Functions use $arg1, $arg2 instead of $1, $2"
+      - "D. Inside a function, $1, $2, etc. refer to the function's arguments, not the script's"
+    answerIndex: 3
     explanation: "When a function is called, its positional parameters ($1, $2, etc.) are set to the function's arguments, temporarily shadowing the script's parameters. The script's parameters are restored when the function returns."
     refs:
       - "https://man7.org/linux/man-pages/man1/bash.1.html"
@@ -1343,7 +1255,6 @@ questions:
     difficulty: "medium"
     tags: ["devices-filesystems", "symlinks", "hardlinks"]
     question: "What is the key difference between a hard link and a symbolic link?"
-    choices:
       - "A. A hard link shares the same inode as the original; a symbolic link is a separate file pointing to a path"
       - "B. Hard links work across filesystems; symbolic links do not"
       - "C. Symbolic links share inodes; hard links use separate inodes"
@@ -1358,7 +1269,6 @@ questions:
     difficulty: "easy"
     tags: ["admin-tasks", "passwd", "user-management"]
     question: "Which file stores the encrypted user passwords on most modern Linux systems?"
-    choices:
       - "A. /etc/shadow"
       - "B. /etc/passwd"
       - "C. /etc/security/passwords"
@@ -1373,12 +1283,11 @@ questions:
     difficulty: "hard"
     tags: ["system-architecture", "initramfs", "boot"]
     question: "What is the purpose of initramfs in the Linux boot process?"
-    choices:
-      - "A. It provides a temporary root filesystem with tools needed to mount the real root filesystem"
-      - "B. It permanently stores the kernel image"
-      - "C. It manages the GRUB bootloader configuration"
-      - "D. It initializes the swap partition"
-    answerIndex: 0
+      - "A. It permanently stores the kernel image"
+      - "B. It manages the GRUB bootloader configuration"
+      - "C. It initializes the swap partition"
+      - "D. It provides a temporary root filesystem with tools needed to mount the real root filesystem"
+    answerIndex: 3
     explanation: "initramfs (initial RAM filesystem) is loaded by the bootloader alongside the kernel. It contains essential drivers and tools needed to mount the actual root filesystem, especially when the root is on LVM, RAID, or encrypted volumes."
     refs:
       - "https://learning.lpi.org/en/learning-materials/101-500/101/101.2/"
@@ -1388,7 +1297,6 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "groups", "user-management"]
     question: "Which command adds an existing user 'bob' to the supplementary group 'docker' without removing existing group memberships?"
-    choices:
       - "A. usermod -aG docker bob"
       - "B. usermod -G docker bob"
       - "C. groupadd docker bob"
@@ -1403,12 +1311,11 @@ questions:
     difficulty: "hard"
     tags: ["devices-filesystems", "raid", "storage"]
     question: "What is the minimum number of disks required for a RAID 5 array?"
-    choices:
-      - "A. 3"
-      - "B. 2"
-      - "C. 4"
-      - "D. 5"
-    answerIndex: 0
+      - "A. 2"
+      - "B. 4"
+      - "C. 5"
+      - "D. 3"
+    answerIndex: 3
     explanation: "RAID 5 requires a minimum of 3 disks. It stripes data across all disks with distributed parity, allowing the array to survive the loss of any single disk. RAID 1 requires only 2 disks (mirroring)."
     refs:
       - "https://learning.lpi.org/en/learning-materials/101-500/104/104.3/"
@@ -1418,7 +1325,6 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "man", "documentation"]
     question: "Which command displays the manual page for the 'ls' command?"
-    choices:
       - "A. man ls"
       - "B. help ls"
       - "C. info ls"
@@ -1433,12 +1339,11 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "at", "scheduling"]
     question: "Which command schedules a one-time task to run at 2:30 PM today?"
-    choices:
-      - "A. at 14:30"
-      - "B. cron 14:30"
-      - "C. schedule 14:30"
-      - "D. batch 14:30"
-    answerIndex: 0
+      - "A. cron 14:30"
+      - "B. schedule 14:30"
+      - "C. batch 14:30"
+      - "D. at 14:30"
+    answerIndex: 3
     explanation: "The 'at' command schedules one-time jobs. After typing 'at 14:30', you enter commands interactively and press Ctrl+D. cron is for recurring jobs, not one-time tasks. batch runs jobs when system load is low."
     refs:
       - "https://man7.org/linux/man-pages/man1/at.1.html"
@@ -1448,7 +1353,6 @@ questions:
     difficulty: "hard"
     tags: ["shells-scripting", "bash", "traps"]
     question: "What does 'trap cleanup EXIT' do in a bash script?"
-    choices:
       - "A. Calls the 'cleanup' function whenever the script exits, regardless of how it exits"
       - "B. Prevents the script from exiting"
       - "C. Traps only SIGTERM signals"
@@ -1463,12 +1367,11 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "touch", "files"]
     question: "What does the 'touch' command do when the specified file does not exist?"
-    choices:
-      - "A. Creates an empty file with the specified name"
-      - "B. Displays an error message"
-      - "C. Creates a directory with the specified name"
-      - "D. Opens the file in a text editor"
-    answerIndex: 0
+      - "A. Displays an error message"
+      - "B. Creates a directory with the specified name"
+      - "C. Opens the file in a text editor"
+      - "D. Creates an empty file with the specified name"
+    answerIndex: 3
     explanation: "touch creates an empty file if it does not exist. If the file already exists, touch updates its access and modification timestamps without modifying the contents."
     refs:
       - "https://man7.org/linux/man-pages/man1/touch.1.html"
@@ -1478,7 +1381,6 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "locale", "internationalization"]
     question: "Which environment variable sets the default locale for all categories in Linux?"
-    choices:
       - "A. LANG"
       - "B. LOCALE"
       - "C. LC_DEFAULT"
@@ -1493,12 +1395,11 @@ questions:
     difficulty: "hard"
     tags: ["system-architecture", "systemd", "timers"]
     question: "What is the systemd equivalent of a cron job?"
-    choices:
-      - "A. A .timer unit file paired with a .service unit file"
-      - "B. A .cron unit file"
-      - "C. A .schedule unit file"
+      - "A. A .cron unit file"
+      - "B. A .schedule unit file"
+      - "C. A .timer unit file paired with a .service unit file"
       - "D. A .job unit file in /etc/systemd/jobs/"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Systemd timers use a .timer unit that defines when to trigger, paired with a .service unit that defines what to run. Timer units support calendar-based and monotonic schedules, offering more flexibility than cron."
     refs:
       - "https://man7.org/linux/man-pages/man5/systemd.timer.5.html"
@@ -1508,7 +1409,6 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "cut", "text-processing"]
     question: "Which command extracts the first and third fields from a comma-delimited file?"
-    choices:
       - "A. cut -d, -f1,3 file.csv"
       - "B. awk '{print $1,$3}' file.csv"
       - "C. cut -c1,3 file.csv"
