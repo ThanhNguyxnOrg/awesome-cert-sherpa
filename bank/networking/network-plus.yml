@@ -200,7 +200,7 @@ questions:
       - "C. Shorten the DHCP lease duration"
       - "D. Turn off NAT on the router"
     answerIndex: 2
-    explanation: "Shortening the lease duration can free addresses faster, reducing the chance of scope exhaustion during peak times. It does not increase the total address pool, but it is a practical immediate mitigation. Replacing APs or changing NAT will not create more DHCP leases, so C and D are wrong."
+    explanation: "Shortening the lease duration can free addresses faster, reducing the chance of scope exhaustion during peak times. It does not increase the total address pool, but it is a practical immediate mitigation. Replacing APs or changing NAT will not create more DHCP leases, so B and D are wrong."
     refs:
       - "https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol"
     author: "ThanhNguyxn"
@@ -215,7 +215,7 @@ questions:
       - "C. Link aggregation"
       - "D. Spanning tree root guard"
     answerIndex: 1
-    explanation: "PAT (often called NAT overload) multiplexes multiple internal sessions onto a single public IP by tracking unique source port translations. Static routing affects path selection but does not rewrite addresses, so A is wrong. Link aggregation and root guard are Layer 2 features unrelated to sharing a public IP."
+    explanation: "PAT (often called NAT overload) multiplexes multiple internal sessions onto a single public IP by tracking unique source port translations. Static routing affects path selection Aut does not rewrite addresses, so A is wrong. Link aggregation and root guard are Layer 2 features unrelated to sharing a public IP."
     refs:
       - "https://en.wikipedia.org/wiki/Network_address_translation"
     author: "ThanhNguyxn"
@@ -230,7 +230,7 @@ questions:
       - "C. RADIUS"
       - "D. SIP"
     answerIndex: 2
-    explanation: "802.1X commonly uses RADIUS between the authenticator (switch) and the authentication server for centralized AAA decisions. FTP and TFTP transfer files and do not provide authentication policies for port access, so B and B are wrong. SIP is used for VoIP signaling, not network access control."
+    explanation: "802.1X commonly uses RADIUS between the authenticator (switch) and the authentication server for centralized AAA decisions. FTP and TFTP transfer files and do not provide authentication policies for port access, so A and B are wrong. SIP is used for VoIP signaling, not network access control."
     refs:
       - "https://www.rfc-editor.org/rfc/rfc2865"
       - "https://en.wikipedia.org/wiki/IEEE_802.1X"
@@ -291,7 +291,7 @@ questions:
       - "C. Static routes"
       - "D. EIGRP with route summarization"
     answerIndex: 2
-    explanation: "With a single exit path, static routes are simple, stable, and add virtually no protocol overhead. BGP and multi-area OSPF add complexity that is unnecessary for a single-path branch, so B and B are wrong. Dynamic protocols can be valuable, but the scenario specifically prioritizes minimal overhead and predictability."
+    explanation: "With a single exit path, static routes are simple, stable, and add virtually no protocol overhead. BGP and multi-area OSPF add complexity that is unnecessary for a single-path branch, so A and B are wrong. Dynamic protocols can be valuable, but the scenario specifically prioritizes minimal overhead and predictability."
     refs:
       - "https://en.wikipedia.org/wiki/Static_routing"
     author: "ThanhNguyxn"
@@ -400,7 +400,7 @@ questions:
       - "C. Convert all static routes to dynamic routes"
       - "D. Mark and queue voice with DSCP EF and enforce QoS policies at the WAN edge"
     answerIndex: 3
-    explanation: "Voice quality during congestion improves when voice packets are marked (commonly DSCP EF) and placed into priority queues on congested interfaces like the WAN edge. STP priority affects Layer 2 path selection and does not solve WAN queuing problems, so A is wrong. Changing routing protocols does not directly provide traffic prioritization under congestion, making D incorrect."
+    explanation: "Voice quality during congestion improves when voice packets are marked (commonly DSCP EF) and placed into priority queues on congested interfaces like the WAN edge. STP priority affects Layer 2 path selection Dnd does not solve WAN queuing problems, so A is wrong. Changing routing protocols does not directly provide traffic prioritization under congestion, making D incorrect."
     refs:
       - "https://en.wikipedia.org/wiki/Differentiated_services"
     author: "ThanhNguyxn"
@@ -446,7 +446,7 @@ questions:
       - "C. The DHCP scope is too small"
       - "D. The access point is using the wrong SSID"
     answerIndex: 0
-    explanation: "High NEXT is commonly caused by poor termination practices, such as untwisting too much of the twisted pairs, which increases crosstalk. Routing or DHCP issues would not create physical-layer crosstalk measurements, so B and C are wrong. The SSID selection affects wireless connectivity, not CRC errors on a wired Cat6 link."
+    explanation: "High NEXT is commonly caused by poor termination practices, such as untwisting too much of the twisted pairs, which increases crosstalk. Routing or DHCP issues would not create physical-layer crosstalk measurements, so B and C are wrong. The SSID selection Affects wireless connectivity, not CRC errors on a wired Cat6 link."
     refs:
       - "https://en.wikipedia.org/wiki/Near-end_crosstalk"
     author: "ThanhNguyxn"
