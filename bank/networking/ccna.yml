@@ -19,6 +19,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "network-components"]
     question: "A branch office is adding a direct internet circuit and requires stateful inspection between user VLANs and the ISP handoff. Which device best fits this edge requirement?"
+    choices:
       - "A. Layer 2 access switch"
       - "B. Wireless access point"
       - "C. Next-generation firewall"
@@ -33,6 +34,7 @@ questions:
     difficulty: "medium"
     tags: ["topology", "spine-leaf"]
     question: "A data center team is scaling east-west application traffic and wants predictable low-latency forwarding with many equal-cost paths. Which architecture should they choose?"
+    choices:
       - "A. Two-tier collapsed core"
       - "B. Three-tier campus core-distribution-access"
       - "C. Spine-leaf fabric"
@@ -47,6 +49,7 @@ questions:
     difficulty: "medium"
     tags: ["physical-layer", "cabling"]
     question: "Two distribution switches with SFP+ ports must be linked at 10 Gbps across 300 meters in the same building. Which media/transceiver choice is most appropriate?"
+    choices:
       - "A. Cat5e copper with 10GBASE-T RJ45"
       - "B. Single-mode fiber with 1000BASE-LX"
       - "C. Multimode fiber with 10GBASE-SR"
@@ -61,6 +64,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "osi-model"]
     question: "A technician captures traffic between a workstation and a web server. The capture shows TCP three-way handshake packets. At which OSI layer does TCP operate?"
+    choices:
       - "A. Layer 4 – Transport"
       - "B. Layer 1 – Physical"
       - "C. Layer 3 – Network"
@@ -75,6 +79,7 @@ questions:
     difficulty: "medium"
     tags: ["network-fundamentals", "ipv6", "addressing"]
     question: "A server interface is configured with the IPv6 address 2001:0db8:0000:0000:0000:0000:0000:0001/64. Which compressed form is correct?"
+    choices:
       - "A. 2001:db8:0:0:0:0:0:1/64"
       - "B. 2001:db8:::1/64"
       - "C. 2001:db8::1/64"
@@ -89,6 +94,7 @@ questions:
     difficulty: "hard"
     tags: ["network-fundamentals", "subnetting", "vlsm"]
     question: "You are given 172.16.0.0/16 and must create four subnets: one with 4000 hosts, one with 1000 hosts, one with 200 hosts, and one point-to-point link. Using VLSM, what is the correct mask for the 4000-host subnet?"
+    choices:
       - "A. /20"
       - "B. /19"
       - "C. /21"
@@ -103,6 +109,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "wireless", "wlan"]
     question: "A retail store deploys lightweight access points managed by a WLC. Store managers report that APs in a new wing are not joining the controller. The APs obtain IP addresses via DHCP but cannot discover the WLC. What should be checked first?"
+    choices:
       - "A. Whether WPA3 is enabled on the SSID"
       - "B. Whether PortFast is disabled on AP switch ports"
       - "C. Whether DHCP Option 43 or DNS resolution for CISCO-CAPWAP-CONTROLLER is configured"
@@ -117,6 +124,7 @@ questions:
     difficulty: "easy"
     tags: ["network-access", "vlan", "switching"]
     question: "A network administrator creates VLAN 50 on Switch A but forgets to create it on Switch B. A trunk exists between the two switches. What happens to VLAN 50 traffic crossing the trunk?"
+    choices:
       - "A. Traffic is forwarded normally because trunks carry all VLANs"
       - "B. Traffic tagged with VLAN 50 is dropped by Switch B because the VLAN does not exist locally"
       - "C. Switch B automatically creates VLAN 50 via VTP transparent mode"
@@ -131,6 +139,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "stp", "rapid-spanning-tree"]
     question: "After migrating from PVST+ to Rapid PVST+, a network engineer notices that a newly connected switch port takes only a few seconds to start forwarding instead of the previous 30-second delay. Which RSTP mechanism is responsible for this faster convergence?"
+    choices:
       - "A. MaxAge timer reduction to 2 seconds"
       - "B. Automatic root bridge election change"
       - "C. Proposal-agreement handshake on point-to-point links"
@@ -145,6 +154,7 @@ questions:
     difficulty: "hard"
     tags: ["ip-connectivity", "ospfv2", "troubleshooting"]
     question: "Two directly connected routers are configured for OSPFv2 on their shared /30 link. The adjacency is stuck in EXSTART state. Interface MTUs are 1500 on R1 and 9000 on R2. What is the root cause?"
+    choices:
       - "A. Mismatched OSPF hello timers"
       - "B. Mismatched interface MTU values preventing DBD exchange"
       - "C. Mismatched OSPF area IDs"
@@ -159,6 +169,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "routing", "ipv6"]
     question: "A dual-stack router runs OSPFv3 for IPv6 routing. An engineer notices that all OSPFv3 neighbor relationships use link-local addresses as next hops. Why does OSPFv3 behave this way?"
+    choices:
       - "A. Link-local addresses are always preferred as next hops for IPv6 routing on multi-access segments"
       - "B. OSPFv3 cannot use global unicast addresses"
       - "C. OSPFv3 does not support adjacency formation"
@@ -173,6 +184,7 @@ questions:
     difficulty: "easy"
     tags: ["ip-services", "dhcp"]
     question: "A small office router is configured as a DHCP server. Users in VLAN 10 receive addresses, but users in VLAN 20 on a different subnet do not. The VLAN 20 gateway SVI is on the same router. What is most likely missing?"
+    choices:
       - "A. A static route to the DHCP server"
       - "B. A DHCP pool with a network statement matching the VLAN 20 subnet"
       - "C. An access list permitting DHCP on VLAN 20"
@@ -187,6 +199,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "nat", "troubleshooting"]
     question: "After configuring PAT, internal users can browse the internet, but an external partner cannot reach an internally hosted web server at 10.0.1.50. A static NAT entry mapping the public IP to 10.0.1.50 exists but traffic is still blocked. What should the engineer verify?"
+    choices:
       - "A. Whether the inside and outside NAT interfaces are correctly designated"
       - "B. Whether OSPF is redistributing NAT entries"
       - "C. Whether the web server has a DHCP reservation"
@@ -201,6 +214,7 @@ questions:
     difficulty: "hard"
     tags: ["ip-services", "qos", "marking"]
     question: "A hospital network must prioritize patient telemetry traffic (DSCP EF) over bulk imaging transfers (DSCP AF11) during congestion while ensuring best-effort traffic is not completely starved. Which queuing strategy meets all three requirements?"
+    choices:
       - "A. FIFO queuing with no classification"
       - "B. Priority queue for all three classes equally"
       - "C. Strict priority queue for EF, CBWFQ bandwidth guarantee for AF11, and a default class with remaining bandwidth"
@@ -215,6 +229,7 @@ questions:
     difficulty: "hard"
     tags: ["security-fundamentals", "acl", "extended-acl"]
     question: "An extended ACL must permit HTTP and HTTPS from subnet 10.10.10.0/24 to server 192.168.1.100, deny all other traffic from that subnet to the server, but allow everything else. Which ACL logic is correct?"
+    choices:
       - "A. permit tcp 10.10.10.0 0.0.0.255 host 192.168.1.100 eq 80; permit tcp 10.10.10.0 0.0.0.255 host 192.168.1.100 eq 443; deny ip 10.10.10.0 0.0.0.255 host 192.168.1.100; permit ip any any"
       - "B. deny ip any any; permit tcp 10.10.10.0 0.0.0.255 host 192.168.1.100 eq 80"
       - "C. permit ip any any; deny tcp 10.10.10.0 0.0.0.255 host 192.168.1.100 eq 80"
@@ -229,6 +244,7 @@ questions:
     difficulty: "easy"
     tags: ["security-fundamentals", "wireless-security"]
     question: "A coffee shop wants to provide the strongest available Wi-Fi security for its customers. Which wireless security standard should be deployed on the access points?"
+    choices:
       - "A. WEP with a 64-bit key"
       - "B. WPA3-Personal with SAE"
       - "C. Open authentication with no encryption"
@@ -243,6 +259,7 @@ questions:
     difficulty: "medium"
     tags: ["security-fundamentals", "vpn", "ipsec"]
     question: "A remote office connects to headquarters over an IPsec site-to-site VPN. Users report that traffic to HQ is encrypted but returning traffic from HQ arrives unencrypted. What is the most likely misconfiguration?"
+    choices:
       - "A. The crypto ACL on the HQ router does not mirror the remote office crypto ACL"
       - "B. The remote office router has no default route"
       - "C. OSPF is not running on the tunnel interface"
@@ -257,6 +274,7 @@ questions:
     difficulty: "hard"
     tags: ["ip-connectivity", "ospfv2", "summarization"]
     question: "A router advertises four OSPF routes: 10.1.0.0/24, 10.1.1.0/24, 10.1.2.0/24, and 10.1.3.0/24 from Area 1 into Area 0. An ABR is configured to summarize these into a single prefix. What is the correct summary address?"
+    choices:
       - "A. 10.1.0.0/22"
       - "B. 10.1.0.0/21"
       - "C. 10.1.0.0/23"
@@ -271,6 +289,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "ntp", "syslog"]
     question: "After a network outage, an engineer reviews syslog entries on a central server and finds that timestamps from different switches are minutes apart, making event correlation impossible. Which service must be consistently deployed across all devices to fix this?"
+    choices:
       - "A. NTP synchronization to a common time source"
       - "B. SNMP polling at shorter intervals"
       - "C. CDP advertisement timer adjustment"
@@ -285,6 +304,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "ethernet", "duplex"]
     question: "A user connected to a Gigabit Ethernet switch port experiences very slow file transfers and the interface counters show a high number of late collisions. What is the most probable cause?"
+    choices:
       - "A. The switch port is configured for full duplex but the endpoint is forcing half duplex"
       - "B. The cable exceeds the maximum length of 1000 meters"
       - "C. The switch is running out of MAC address table space"
@@ -299,6 +319,7 @@ questions:
     difficulty: "hard"
     tags: ["automation", "rest-api", "cisco-dna-center"]
     question: "An engineer writes a Python script to retrieve device inventory from Cisco DNA Center using its REST API. The script receives a 403 Forbidden response. The API endpoint URL is correct and the engineer can log in to the DNA Center GUI. What is the most likely issue?"
+    choices:
       - "A. The script is using HTTP instead of HTTPS"
       - "B. DNA Center does not support REST APIs"
       - "C. The engineer must use SNMP instead of REST for inventory queries"
@@ -313,6 +334,7 @@ questions:
     difficulty: "medium"
     tags: ["automation", "configuration-management", "ansible"]
     question: "A network team uses Ansible to push VLAN configurations to 200 switches. During a playbook run, 15 switches fail because they still use Telnet while the playbook specifies SSH. What is the best long-term remediation?"
+    choices:
       - "A. Migrate the 15 switches to SSH and enforce SSH-only in the standard device template"
       - "B. Rewrite all playbooks to use Telnet instead of SSH"
       - "C. Manually configure VLANs on the 15 switches and exclude them from automation"
@@ -327,6 +349,7 @@ questions:
     difficulty: "hard"
     tags: ["security-fundamentals", "acl", "ipv6-security"]
     question: "An IPv6 network uses an ingress ACL on the WAN edge to block spoofed traffic. The ACL denies packets with source addresses in the documentation range 2001:db8::/32 and link-local fe80::/10 arriving from the ISP. Legitimate internal traffic using global unicast addresses is permitted. After applying the ACL, users report that Neighbor Discovery Protocol stops working on the WAN interface. What must be added to the ACL?"
+    choices:
       - "A. Permit ICMPv6 neighbor-solicitation and neighbor-advertisement messages with appropriate scope"
       - "B. Permit all UDP traffic from the ISP"
       - "C. Deny all ICMPv6 to force static neighbor entries"
@@ -341,6 +364,7 @@ questions:
     difficulty: "easy"
     tags: ["transport-layer", "tcp-udp"]
     question: "A voice application is sensitive to delay and can tolerate minor packet loss better than retransmission delays. Which transport protocol should it prefer?"
+    choices:
       - "A. TCP"
       - "B. ICMP"
       - "C. UDP"
@@ -355,6 +379,7 @@ questions:
     difficulty: "medium"
     tags: ["ipv4", "subnetting"]
     question: "You are subnetting 192.168.10.0/24 and need a subnet for 50 hosts while conserving addresses. Which mask should you assign?"
+    choices:
       - "A. /27"
       - "B. /28"
       - "C. /26"
@@ -369,6 +394,7 @@ questions:
     difficulty: "medium"
     tags: ["ipv6", "wireless"]
     question: "A company deploys an IPv6-only guest WLAN and wants clients to self-configure addresses without stateful DHCPv6. What must the wireless gateway send?"
+    choices:
       - "A. Router Advertisements with prefix information"
       - "B. ARP replies for each client"
       - "C. Static NAT64 mappings"
@@ -383,6 +409,7 @@ questions:
     difficulty: "easy"
     tags: ["vlan", "switching"]
     question: "A user was moved to a desk where the access port is still in VLAN 1, but the user should be in VLAN 30 with nearby printers. What is the correct fix on that interface?"
+    choices:
       - "A. Set switchport access vlan 30"
       - "B. Set switchport mode trunk"
       - "C. Disable spanning-tree portfast"
@@ -397,6 +424,7 @@ questions:
     difficulty: "medium"
     tags: ["trunking", "8021q"]
     question: "Two switches are connected by an 802.1Q trunk, and CDP reports a native VLAN mismatch. Untagged management traffic is intermittent. What should you do first?"
+    choices:
       - "A. Disable DTP only"
       - "B. Convert both ends to access VLAN 1"
       - "C. Prune all VLANs except VLAN 1"
@@ -411,6 +439,7 @@ questions:
     difficulty: "medium"
     tags: ["dtp", "trunking"]
     question: "A security baseline forbids dynamic trunk negotiation. A switch-to-switch link must carry only VLANs 10 and 20. Which configuration approach is best?"
+    choices:
       - "A. Use dynamic desirable on both ends"
       - "B. Set both interfaces to access mode with voice VLAN 20"
       - "C. Use dynamic auto on both ends"
@@ -425,6 +454,7 @@ questions:
     difficulty: "hard"
     tags: ["etherchannel", "lacp"]
     question: "A port-channel between two switches is down. One side uses channel-group 5 mode active, while the other side uses mode on. What is the likely cause?"
+    choices:
       - "A. LACP negotiation mismatch between active and on"
       - "B. STP is blocking the bundle, so PortFast is required"
       - "C. Native VLAN mismatch always disables EtherChannel"
@@ -439,6 +469,7 @@ questions:
     difficulty: "medium"
     tags: ["stp", "bpdu-guard"]
     question: "Design policy says distribution switch D1 must be root bridge for VLAN 100, and edge ports must shut down if they receive BPDUs. Which combination meets the policy?"
+    choices:
       - "A. Lower D1 bridge priority and enable BPDU guard on PortFast access ports"
       - "B. Enable root guard only on D1 uplinks"
       - "C. Set D1 priority to 65535 and disable PortFast globally"
@@ -453,6 +484,7 @@ questions:
     difficulty: "medium"
     tags: ["layer3-switching", "svi"]
     question: "A multilayer switch must route between VLAN 10 and VLAN 20 at wire speed without an external router. What design should be used?"
+    choices:
       - "A. Router-on-a-stick with subinterfaces on an external router"
       - "B. Enable DTP desirable on all uplinks"
       - "C. Configure transparent bridging only"
@@ -467,6 +499,7 @@ questions:
     difficulty: "medium"
     tags: ["routing", "administrative-distance"]
     question: "A router learns 10.20.30.0/24 from both OSPF and EIGRP. OSPF metric is lower, but EIGRP has AD 90 and OSPF has AD 110. Which route is installed?"
+    choices:
       - "A. EIGRP because it has the lower administrative distance"
       - "B. OSPF because it has the lower metric"
       - "C. Both equally because both are dynamic protocols"
@@ -481,6 +514,7 @@ questions:
     difficulty: "easy"
     tags: ["static-routing", "default-route"]
     question: "A branch router has one ISP next-hop at 203.0.113.1 and must send all unknown destinations to the internet. Which route type is needed?"
+    choices:
       - "A. A default static route to 203.0.113.1"
       - "B. A host route for 203.0.113.1 only"
       - "C. A summary route to 10.0.0.0/8"
@@ -495,6 +529,7 @@ questions:
     difficulty: "hard"
     tags: ["static-routing", "floating-static"]
     question: "MPLS is the primary WAN path learned by OSPF, and LTE should be used only if OSPF routes disappear. Which backup design is correct?"
+    choices:
       - "A. Add a static route with AD 1 via LTE"
       - "B. Add a static route with AD 110 via LTE"
       - "C. Replace OSPF with only static routes"
@@ -509,6 +544,7 @@ questions:
     difficulty: "medium"
     tags: ["ospfv2", "router-id"]
     question: "OSPFv2 starts without a manually configured router ID. Loopback0 is 10.10.10.10, and the highest active physical interface is 172.16.5.2. Which router ID is chosen after process start?"
+    choices:
       - "A. 10.10.10.10"
       - "B. 172.16.5.2"
       - "C. 0.0.0.0"
@@ -523,6 +559,7 @@ questions:
     difficulty: "medium"
     tags: ["ospfv2", "adjacency"]
     question: "On a broadcast Ethernet segment with three OSPF routers, R2 and R3 show 2-WAY with each other but FULL with R1. What is the most likely explanation?"
+    choices:
       - "A. Duplicate router IDs on R2 and R3"
       - "B. Area mismatch intentionally keeps neighbors in 2-WAY"
       - "C. R1 is DR/BDR, so DROTHER routers remain 2-WAY with each other"
@@ -537,6 +574,7 @@ questions:
     difficulty: "hard"
     tags: ["ospfv2", "network-statement"]
     question: "You must advertise only interface subnet 10.1.12.0/30 into OSPF area 0 on a router. Which wildcard-based network statement is correct?"
+    choices:
       - "A. network 10.1.12.0 0.0.0.3 area 0"
       - "B. network 10.1.12.0 255.255.255.252 area 0"
       - "C. network 10.1.12.1 0.0.0.0 area 1"
@@ -551,6 +589,7 @@ questions:
     difficulty: "medium"
     tags: ["fhrp", "glbp"]
     question: "A campus wants a single default gateway IP per VLAN while using both distribution switches to actively forward client traffic. Which FHRP best meets this goal?"
+    choices:
       - "A. GLBP"
       - "B. HSRP"
       - "C. VRRP"
@@ -565,6 +604,7 @@ questions:
     difficulty: "easy"
     tags: ["nat", "pat"]
     question: "A branch has one public IPv4 address but dozens of inside hosts need internet access simultaneously. Which translation method should be configured?"
+    choices:
       - "A. Static NAT one-to-one"
       - "B. Dynamic NAT with equal-size public pool"
       - "C. No NAT, only default route"
@@ -579,6 +619,7 @@ questions:
     difficulty: "medium"
     tags: ["dhcp", "dns", "ntp"]
     question: "Clients receive IP addresses and can ping external IPs, but hostnames fail to resolve after a DHCP scope change. Which missing DHCP option is the most likely cause?"
+    choices:
       - "A. DNS server option"
       - "B. Default gateway option"
       - "C. Lease time option"
@@ -593,6 +634,7 @@ questions:
     difficulty: "medium"
     tags: ["snmp", "syslog", "qos"]
     question: "Operations needs centralized event logging, near-real-time interface fault alerts, and priority treatment for voice during congestion. Which combination best fits?"
+    choices:
       - "A. TFTP backups plus CDP discovery, and FIFO only"
       - "B. DHCP snooping plus NAT, and equal treatment for all classes"
       - "C. FTP transfer plus ARP inspection, and random drop scheduling"
@@ -607,6 +649,7 @@ questions:
     difficulty: "easy"
     tags: ["security-concepts", "segmentation"]
     question: "After a user opens a malicious attachment, security wants to reduce lateral movement risk inside the campus network. Which control is most effective first?"
+    choices:
       - "A. Disable spanning tree on all access switches"
       - "B. Increase DHCP lease duration"
       - "C. Use VLAN segmentation with least-privilege ACLs between segments"
@@ -621,6 +664,7 @@ questions:
     difficulty: "medium"
     tags: ["ssh", "access-control"]
     question: "A router must be managed remotely with encrypted access, and only subnet 10.50.0.0/24 should reach the VTY lines. Which approach is correct?"
+    choices:
       - "A. Enable Telnet with a shared line password"
       - "B. Enable HTTP server on all interfaces"
       - "C. Enable SSHv2 and apply a VTY access-class ACL"
@@ -635,6 +679,7 @@ questions:
     difficulty: "medium"
     tags: ["port-security", "switch-security"]
     question: "An access port should allow only the first learned endpoint MAC and shut down on violations. Which configuration behavior matches that requirement?"
+    choices:
       - "A. Disable port security and rely on storm control"
       - "B. Port security with sticky MAC, maximum 1, violation shutdown"
       - "C. Convert the interface to an 802.1Q trunk"
@@ -649,6 +694,7 @@ questions:
     difficulty: "hard"
     tags: ["dhcp-snooping", "dynamic-arp-inspection"]
     question: "After enabling DHCP snooping and DAI, valid hosts in VLAN 20 lose connectivity due to ARP drops toward the default gateway uplink. What is the most likely fix?"
+    choices:
       - "A. Trust all user access ports for DHCP snooping and DAI"
       - "B. Disable ARP inspection globally"
       - "C. Change the uplink to access mode"
@@ -663,6 +709,7 @@ questions:
     difficulty: "medium"
     tags: ["aaa", "tacacs-radius"]
     question: "An enterprise needs centralized device admin authentication with per-command authorization and accounting, plus local fallback if servers fail. Which AAA choice is best?"
+    choices:
       - "A. TACACS+ with local fallback in AAA method lists"
       - "B. RADIUS only with no local fallback"
       - "C. SNMPv2 community strings"
@@ -677,6 +724,7 @@ questions:
     difficulty: "easy"
     tags: ["automation", "network-operations"]
     question: "Engineers spend hours applying the same QoS policy manually to hundreds of switches. What is the primary benefit of moving to automation templates?"
+    choices:
       - "A. More manual typing per device"
       - "B. Elimination of change control"
       - "C. Consistent deployment with fewer human errors"
@@ -691,6 +739,7 @@ questions:
     difficulty: "medium"
     tags: ["controller-based-networking", "sdn"]
     question: "In a controller-based campus design, how does control logic placement differ from traditional distributed networking?"
+    choices:
       - "A. A controller centralizes policy decisions pushed to devices"
       - "B. Control logic exists only in each access switch"
       - "C. DHCP servers make all forwarding decisions"
@@ -705,6 +754,7 @@ questions:
     difficulty: "hard"
     tags: ["rest-api", "json", "yang", "ansible", "python"]
     question: "A Python script queries a RESTCONF endpoint and Ansible consumes the returned interface data. Which payload and model pairing is correct for this workflow?"
+    choices:
       - "A. Binary pcap payload structured by STP"
       - "B. CSV payload structured by VLAN.dat"
       - "C. JSON payload structured by a YANG data model"
@@ -719,6 +769,7 @@ questions:
     difficulty: "easy"
     tags: ["ipv6", "addressing", "link-local"]
     question: "Two IPv6 routers are connected on the same Ethernet segment. Which IPv6 address type is only valid on the local link and is not routed between subnets?"
+    choices:
       - "A. Global unicast"
       - "B. Link-local"
       - "C. Unique local"
@@ -733,6 +784,7 @@ questions:
     difficulty: "easy"
     tags: ["automation", "ansible", "yaml"]
     question: "A network team adopts Ansible for configuration automation. In which data format are Ansible playbooks most commonly written?"
+    choices:
       - "A. INI only"
       - "B. YAML"
       - "C. XML"
@@ -747,6 +799,7 @@ questions:
     difficulty: "easy"
     tags: ["qos", "dscp", "voice"]
     question: "A campus marks real-time voice packets with DSCP EF to prioritize them during congestion. What is the decimal DSCP value for EF?"
+    choices:
       - "A. 46"
       - "B. 0"
       - "C. 8"
@@ -761,6 +814,7 @@ questions:
     difficulty: "easy"
     tags: ["ospf", "neighbor", "timers"]
     question: "Two OSPF routers on the same VLAN remain stuck in INIT state and never form FULL adjacency. Both can ping each other. Which mismatch is a common cause?"
+    choices:
       - "A. Different NTP stratum levels"
       - "B. Hello and dead interval mismatch"
       - "C. Different DNS server settings"
@@ -775,6 +829,7 @@ questions:
     difficulty: "easy"
     tags: ["wireless", "wlc", "capwap"]
     question: "A controller-based WLAN uses lightweight APs that build a tunnel back to a WLC for management and control. Which protocol standardizes this AP-to-controller relationship?"
+    choices:
       - "A. LLDP"
       - "B. HSRP"
       - "C. CAPWAP"
@@ -789,6 +844,7 @@ questions:
     difficulty: "easy"
     tags: ["dna-center", "controller-based-networking", "intent"]
     question: "A campus team wants centralized policy, assurance, and automated provisioning for switches and wireless across many sites. Which Cisco platform is designed for this role?"
+    choices:
       - "A. Cisco IOS TFTP server"
       - "B. Cisco AnyConnect"
       - "C. Cisco DNA Center"
@@ -803,6 +859,7 @@ questions:
     difficulty: "easy"
     tags: ["sd-wan", "control-plane", "vsmart"]
     question: "In Cisco SD-WAN, which component primarily distributes control-plane policies and routes to edge devices to build the overlay?"
+    choices:
       - "A. vBond orchestrator"
       - "B. vSmart controller"
       - "C. vManage"
@@ -817,6 +874,7 @@ questions:
     difficulty: "medium"
     tags: ["ospf", "dr-bdr", "broadcast"]
     question: "A router should never become OSPF DR or BDR on a broadcast segment, but it must still form adjacencies. Which interface setting accomplishes this?"
+    choices:
       - "A. Set OSPF cost to 0"
       - "B. Set OSPF priority to 0"
       - "C. Disable OSPF on the interface"
@@ -831,6 +889,7 @@ questions:
     difficulty: "medium"
     tags: ["ospf", "passive-interface", "security"]
     question: "A network uses OSPF in the core, but user access VLANs must never form OSPF adjacencies with end hosts. You still want those subnets advertised. What is the best approach?"
+    choices:
       - "A. Remove the access VLAN from the OSPF network statements"
       - "B. Configure the access SVI as passive in OSPF"
       - "C. Disable IP routing on the L3 switch"
@@ -845,6 +904,7 @@ questions:
     difficulty: "medium"
     tags: ["eigrp", "dualmode", "convergence"]
     question: "An EIGRP router loses its successor route to a destination but immediately switches to an alternate path without querying neighbors. What EIGRP concept enables this behavior?"
+    choices:
       - "A. Default route redistribution into OSPF"
       - "B. BGP route reflector clients"
       - "C. Static ARP entries on all interfaces"
@@ -859,6 +919,7 @@ questions:
     difficulty: "medium"
     tags: ["eigrp", "stub", "scalability"]
     question: "A hub-and-spoke WAN uses EIGRP. Spoke routers should not be queried for routes they can never provide, to reduce query scope during failures. What feature best addresses this?"
+    choices:
       - "A. Enable OSPF virtual links on spokes"
       - "B. Configure BGP confederations on spokes"
       - "C. Disable split horizon on all interfaces"
@@ -873,6 +934,7 @@ questions:
     difficulty: "medium"
     tags: ["wireless", "ap-modes", "flexconnect"]
     question: "A branch uses a WLC at HQ over an unreliable WAN. The branch needs local switching for SSIDs so users still have LAN access if the WAN to the controller goes down. Which AP mode best fits?"
+    choices:
       - "A. Monitor"
       - "B. Sniffer"
       - "C. Rogue detector"
@@ -887,6 +949,7 @@ questions:
     difficulty: "medium"
     tags: ["bgp", "basics", "path-selection"]
     question: "A router receives two iBGP routes to the same prefix from different peers. One route has local preference 200 and the other has local preference 100, with all other attributes equal. Which route is selected?"
+    choices:
       - "A. The route with local preference 100"
       - "B. The route with the longer AS path"
       - "C. The route with local preference 200"
@@ -901,6 +964,7 @@ questions:
     difficulty: "medium"
     tags: ["automation", "restconf", "api"]
     question: "A network automation script needs a standards-based HTTP interface to read and update YANG-modeled configuration on a device. Which protocol best fits?"
+    choices:
       - "A. TFTP"
       - "B. CDP"
       - "C. STP"
@@ -915,6 +979,7 @@ questions:
     difficulty: "hard"
     tags: ["ipv6", "subnetting", "address-planning"]
     question: "An ISP allocates 2001:db8:1200::/56 to a site. The design requires one /64 per VLAN. How many /64 VLAN networks can be created from this /56?"
+    choices:
       - "A. 256"
       - "B. 16"
       - "C. 64"
@@ -929,6 +994,7 @@ questions:
     difficulty: "hard"
     tags: ["qos", "policing", "shaping"]
     question: "A WAN provider enforces a strict rate limit and drops excess packets when bursts exceed the contracted bandwidth. The enterprise wants to smooth traffic bursts to avoid drops. Which QoS tool best meets this requirement?"
+    choices:
       - "A. Traffic shaping"
       - "B. Traffic policing"
       - "C. Route summarization"
@@ -943,6 +1009,7 @@ questions:
     difficulty: "hard"
     tags: ["wireless", "qos", "trust-boundary"]
     question: "A VoIP phone and a PC share one access switch port. The phone marks voice with DSCP EF, but the PC could spoof markings. Where is the best trust boundary for QoS markings in this design?"
+    choices:
       - "A. Trust all DSCP markings from the access port"
       - "B. Trust markings only from the phone and remark traffic from the PC"
       - "C. Disable QoS globally to avoid spoofing"
@@ -957,6 +1024,7 @@ questions:
     difficulty: "hard"
     tags: ["sd-wan", "orchestration", "vbond"]
     question: "New SD-WAN edge routers cannot form control connections because they do not know which controllers to connect to. Which SD-WAN component is responsible for orchestration and initial controller discovery?"
+    choices:
       - "A. vSmart controller"
       - "B. vBond orchestrator"
       - "C. vManage"
@@ -971,6 +1039,7 @@ questions:
     difficulty: "hard"
     tags: ["automation", "rest-api", "json", "troubleshooting"]
     question: "A script calls an API and receives a payload that starts with '{' and contains key/value pairs. The developer tries to parse it as YAML and gets errors. What is the most accurate statement?"
+    choices:
       - "A. The payload must be XML because REST APIs never return JSON"
       - "B. The payload is binary and must be decoded from base64 first"
       - "C. The payload is JSON and should be parsed with a JSON parser"
@@ -985,6 +1054,7 @@ questions:
     difficulty: "hard"
     tags: ["ospfv3", "ipv6", "routing"]
     question: "A network migrates to IPv6 and enables OSPFv3 on two directly connected routers. They can ping each other's link-local addresses, but OSPFv3 neighbors never form. Which configuration issue is most likely?"
+    choices:
       - "A. OSPFv3 is not enabled on the correct interface(s)"
       - "B. The routers use different hostnames"
       - "C. The routers use different DNS search domains"
@@ -1001,6 +1071,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "osi-model"]
     question: "At which OSI layer does a switch primarily operate when forwarding frames based on MAC addresses?"
+    choices:
       - "A. Layer 1 — Physical"
       - "B. Layer 3 — Network"
       - "C. Layer 4 — Transport"
@@ -1015,6 +1086,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "tcp-ip"]
     question: "Which transport-layer protocol provides reliable, ordered delivery of data between two hosts?"
+    choices:
       - "A. UDP"
       - "B. ICMP"
       - "C. ARP"
@@ -1029,6 +1101,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "ipv4"]
     question: "A host is configured with IP 192.168.10.50/24. What is the broadcast address of this subnet?"
+    choices:
       - "A. 192.168.10.255"
       - "B. 192.168.10.0"
       - "C. 192.168.10.1"
@@ -1043,6 +1116,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "cabling"]
     question: "Which cable type is required to directly connect two PCs without an intermediate switch when neither NIC supports Auto-MDI/MDIX?"
+    choices:
       - "A. Straight-through cable"
       - "B. Crossover cable"
       - "C. Rollover (console) cable"
@@ -1057,6 +1131,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "dns"]
     question: "Which protocol and port number does DNS use for standard queries?"
+    choices:
       - "A. TCP port 80"
       - "B. UDP port 67"
       - "C. UDP port 53"
@@ -1071,6 +1146,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "ipv4", "subnetting"]
     question: "How many usable host addresses are available in a /28 IPv4 subnet?"
+    choices:
       - "A. 16"
       - "B. 14"
       - "C. 30"
@@ -1085,6 +1161,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "ethernet"]
     question: "What is the maximum frame size (including header and FCS) for standard Ethernet without jumbo frames?"
+    choices:
       - "A. 1500 bytes"
       - "B. 9216 bytes"
       - "C. 1518 bytes"
@@ -1099,6 +1176,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "wireless"]
     question: "Which IEEE standard defines Wi-Fi 6 and operates on both the 2.4 GHz and 5 GHz bands?"
+    choices:
       - "A. 802.11ac"
       - "B. 802.11n"
       - "C. 802.11g"
@@ -1113,6 +1191,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "duplex"]
     question: "A technician notices excessive late collisions on a GigabitEthernet interface. What is the most likely cause?"
+    choices:
       - "A. The cable exceeds the maximum length for Cat6"
       - "B. The port is configured as a trunk"
       - "C. A duplex mismatch between the switch and the connected device"
@@ -1127,6 +1206,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "ipv6"]
     question: "What is the correct compressed form of the IPv6 address 2001:0db8:0000:0000:0000:0000:0000:0001?"
+    choices:
       - "A. 2001:db8:0:0:0:0:0:1"
       - "B. 2001:db8:::1"
       - "C. 2001:0db8::0001"
@@ -1141,6 +1221,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "arp"]
     question: "When a host wants to communicate with another host on the same subnet but does not know its MAC address, which protocol does it use to discover the MAC?"
+    choices:
       - "A. DNS"
       - "B. DHCP"
       - "C. ICMP"
@@ -1155,6 +1236,7 @@ questions:
     difficulty: "easy"
     tags: ["network-fundamentals", "nat"]
     question: "Which type of NAT maps multiple private IP addresses to a single public IP address using port numbers?"
+    choices:
       - "A. Static NAT"
       - "B. Dynamic NAT"
       - "C. Twice NAT"
@@ -1169,6 +1251,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "vlans"]
     question: "A switch has ports Fa0/1-10 in VLAN 10 and Fa0/11-20 in VLAN 20. A user on Fa0/5 cannot reach a server on Fa0/15. No router or Layer 3 interface is configured. What is needed?"
+    choices:
       - "A. A crossover cable between the two switches"
       - "B. Changing the server port to access mode"
       - "C. Enabling STP on both VLANs"
@@ -1183,6 +1266,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "trunking"]
     question: "An administrator configures a trunk between two Cisco switches but only VLAN 1 traffic passes. What is the most likely cause?"
+    choices:
       - "A. The trunk encapsulation is set to ISL on one side and 802.1Q on the other"
       - "B. The native VLAN is mismatched"
       - "C. DTP is disabled on both ends"
@@ -1197,6 +1281,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "stp"]
     question: "In a network running PVST+, which switch becomes the root bridge for a particular VLAN?"
+    choices:
       - "A. The switch with the highest IP address"
       - "B. The switch with the most ports in forwarding state"
       - "C. The switch with the lowest bridge ID (priority + MAC) for that VLAN"
@@ -1211,6 +1296,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "etherchannel"]
     question: "Two switches are connected with four physical links configured as an EtherChannel using LACP. One side is set to active and the other to passive. Will the EtherChannel form?"
+    choices:
       - "A. No — both sides must be active"
       - "B. Yes — active mode initiates LACP negotiation and passive responds"
       - "C. No — LACP requires PAgP for negotiation"
@@ -1225,6 +1311,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "port-security"]
     question: "An administrator enables port security with a maximum of 2 MAC addresses and violation mode restrict on a switch port. A third device connects. What happens?"
+    choices:
       - "A. The port is shut down immediately"
       - "B. All traffic on the port is dropped"
       - "C. Frames from the third MAC are dropped and a syslog message is generated, but the port stays up"
@@ -1239,6 +1326,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "vlans", "voice"]
     question: "A Cisco IP phone is connected to a switch port, and a PC is daisy-chained through the phone. Which switch port configuration allows the phone to use VLAN 100 for voice and the PC to use VLAN 10 for data?"
+    choices:
       - "A. Configure the port as a trunk and allow VLANs 10 and 100"
       - "B. Configure the port as an access port in VLAN 10 with switchport voice vlan 100"
       - "C. Configure two separate access ports, one per VLAN"
@@ -1253,6 +1341,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "stp", "portfast"]
     question: "What happens if PortFast is enabled on a switch port that is connected to another switch?"
+    choices:
       - "A. The port remains in blocking state permanently"
       - "B. The port transitions to forwarding immediately, potentially creating a temporary loop"
       - "C. STP is disabled on the entire switch"
@@ -1267,6 +1356,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "dtp"]
     question: "A switch port is set to 'switchport mode dynamic desirable'. The connected switch port is set to 'switchport mode access'. What is the resulting operational mode of the first port?"
+    choices:
       - "A. Trunk"
       - "B. Access"
       - "C. Error-disabled"
@@ -1281,6 +1371,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "static-routing"]
     question: "An administrator adds the command 'ip route 10.0.0.0 255.255.255.0 192.168.1.1 5' to a router. What does the trailing '5' specify?"
+    choices:
       - "A. Metric"
       - "B. TTL"
       - "C. Administrative distance"
@@ -1295,6 +1386,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "ospf"]
     question: "Two OSPF routers are on the same broadcast segment but fail to form a neighbor adjacency. Both routers show 'Init' state. Which parameter mismatch is the most common cause?"
+    choices:
       - "A. Different router IDs"
       - "B. Different hostnames"
       - "C. Mismatched OSPF area IDs"
@@ -1309,6 +1401,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "ospf", "cost"]
     question: "A router has two paths to the same destination via OSPF. Path A goes through a 1 Gbps link and Path B through a 100 Mbps link. Assuming default reference bandwidth (100 Mbps), which path does OSPF prefer?"
+    choices:
       - "A. Path A because 1 Gbps has a lower cost"
       - "B. Path B because 100 Mbps is the reference bandwidth"
       - "C. Both paths are equal-cost because both calculate to cost 1"
@@ -1323,6 +1416,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "default-route"]
     question: "Which command configures a default static route on a Cisco router pointing to next-hop 10.0.0.1?"
+    choices:
       - "A. ip route 0.0.0.0 0.0.0.0 10.0.0.1"
       - "B. ip route 0.0.0.0 255.255.255.255 10.0.0.1"
       - "C. ip default-network 10.0.0.1"
@@ -1337,6 +1431,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "routing", "ad"]
     question: "A router learns a route to 10.1.0.0/16 from both OSPF (AD 110) and EIGRP (AD 90). Which route is installed in the routing table?"
+    choices:
       - "A. OSPF route because OSPF is a link-state protocol"
       - "B. Both routes are installed for load balancing"
       - "C. The route learned first is preferred"
@@ -1351,6 +1446,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "hsrp"]
     question: "Two routers are configured with HSRP on the same LAN segment. Router A has priority 110 and Router B has priority 100. Which router becomes the HSRP active router?"
+    choices:
       - "A. Router B because it has the lower priority"
       - "B. Router A because it has the higher HSRP priority"
       - "C. The router that booted first"
@@ -1365,6 +1461,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "ipv6", "slaac"]
     question: "A host uses SLAAC to configure its IPv6 address. Where does it obtain the network prefix?"
+    choices:
       - "A. From a DHCPv6 server"
       - "B. From the DNS server"
       - "C. From Router Advertisement (RA) messages"
@@ -1379,6 +1476,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "routing", "troubleshooting"]
     question: "A router can ping 10.1.1.1 from its directly connected interface but hosts behind the router cannot reach 10.1.1.1. The remote router has no route back to the hosts' subnet. What should be configured?"
+    choices:
       - "A. NAT on the local router"
       - "B. A longer subnet mask on the local router"
       - "C. A DNS entry for the hosts"
@@ -1393,6 +1491,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "ospf", "passive-interface"]
     question: "An OSPF router has a LAN interface connected to end-user workstations. The admin wants to advertise this subnet in OSPF but prevent OSPF hellos from being sent on that interface. Which feature should be used?"
+    choices:
       - "A. distribute-list in"
       - "B. route-map deny"
       - "C. access-list blocking OSPF"
@@ -1407,6 +1506,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "subnetting", "vlsm"]
     question: "A company needs to create 4 subnets from the 172.16.0.0/16 network, with the largest subnet requiring 1000 hosts. What is the most efficient subnet mask for the largest subnet?"
+    choices:
       - "A. /20 (255.255.240.0)"
       - "B. /24 (255.255.255.0)"
       - "C. /21 (255.255.248.0)"
@@ -1421,6 +1521,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "dhcp"]
     question: "Hosts in VLAN 10 on Switch A need DHCP addresses from a server in VLAN 20 on Switch B. The Layer 3 switch has SVIs for both VLANs. What must be configured on the VLAN 10 SVI?"
+    choices:
       - "A. ip dhcp pool for VLAN 10"
       - "B. ip dhcp relay enable"
       - "C. ip helper-address pointing to the DHCP server's IP"
@@ -1435,6 +1536,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "ntp"]
     question: "A network has three NTP strata: stratum 1, stratum 2, and stratum 3 servers. Which stratum provides the most accurate time?"
+    choices:
       - "A. Stratum 2"
       - "B. Stratum 1"
       - "C. Stratum 3"
@@ -1449,6 +1551,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "snmp"]
     question: "Which version of SNMP provides authentication and encryption for management traffic?"
+    choices:
       - "A. SNMPv2c with community strings"
       - "B. SNMPv3 with authPriv security level"
       - "C. SNMPv1 with read-only communities"
@@ -1463,6 +1566,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "syslog"]
     question: "A router is configured with 'logging trap warnings'. Which syslog severity levels will be sent to the syslog server?"
+    choices:
       - "A. Emergency, Alert, Critical, Error, and Warning (levels 0-4)"
       - "B. Only Warning (level 4)"
       - "C. Warning, Notice, Informational, Debug (levels 4-7)"
@@ -1477,6 +1581,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "qos"]
     question: "Which QoS mechanism is used to re-mark and drop packets that exceed a defined traffic rate?"
+    choices:
       - "A. Shaping"
       - "B. Queuing"
       - "C. Compression"
@@ -1491,6 +1596,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "dhcp", "snooping"]
     question: "What is the primary purpose of DHCP snooping on a switch?"
+    choices:
       - "A. To encrypt DHCP traffic between client and server"
       - "B. To increase the DHCP lease time"
       - "C. To convert DHCP broadcasts to multicasts"
@@ -1505,6 +1611,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "nat", "troubleshooting"]
     question: "A router performs PAT for internal hosts. External users report they cannot initiate connections to an internal web server. What additional NAT configuration is required?"
+    choices:
       - "A. A static NAT entry mapping the server's private IP to a public IP on port 80"
       - "B. A second PAT pool for inbound traffic"
       - "C. A default route pointing to the internal server"
@@ -1519,6 +1626,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "ftp", "tftp"]
     question: "An administrator needs to back up a router's running configuration to a server. Which command copies the running-config to a TFTP server?"
+    choices:
       - "A. copy tftp: running-config"
       - "B. copy running-config tftp:"
       - "C. write network tftp"
@@ -1533,6 +1641,7 @@ questions:
     difficulty: "hard"
     tags: ["security-fundamentals", "acl"]
     question: "A standard ACL numbered 10 is applied inbound on interface GigabitEthernet0/1. It contains: 'permit 192.168.1.0 0.0.0.255'. A packet arrives from source 192.168.2.5 destined for 10.0.0.1. What happens?"
+    choices:
       - "A. The packet is denied by the implicit deny at the end of the ACL"
       - "B. The packet is permitted because the ACL only checks destination"
       - "C. The packet is forwarded because standard ACLs don't filter"
@@ -1547,6 +1656,7 @@ questions:
     difficulty: "hard"
     tags: ["security-fundamentals", "acl", "extended"]
     question: "An extended ACL contains: 'permit tcp 10.0.0.0 0.0.0.255 any eq 443'. Which traffic does this entry allow?"
+    choices:
       - "A. HTTP traffic from any source to 10.0.0.0/24"
       - "B. All TCP traffic from 10.0.0.0/24"
       - "C. SSH traffic from 10.0.0.0/24 to any destination"
@@ -1561,6 +1671,7 @@ questions:
     difficulty: "hard"
     tags: ["security-fundamentals", "ssh"]
     question: "An administrator wants to allow only SSH access to a router's VTY lines and block Telnet. Which set of commands achieves this?"
+    choices:
       - "A. line vty 0 4 / transport output ssh"
       - "B. line vty 0 4 / transport input ssh / login local"
       - "C. line vty 0 4 / no transport input telnet"
@@ -1575,6 +1686,7 @@ questions:
     difficulty: "hard"
     tags: ["security-fundamentals", "aaa"]
     question: "A company implements AAA with a RADIUS server for user authentication. The RADIUS server becomes unreachable. What happens if the router is configured with 'aaa authentication login default group radius local'?"
+    choices:
       - "A. All login attempts are denied"
       - "B. The router falls back to the local user database for authentication"
       - "C. The router prompts for the enable password"
@@ -1589,6 +1701,7 @@ questions:
     difficulty: "hard"
     tags: ["security-fundamentals", "dai"]
     question: "Dynamic ARP Inspection (DAI) is enabled on a VLAN but the DHCP snooping binding table is empty. What effect does this have on hosts in that VLAN?"
+    choices:
       - "A. All ARP traffic is permitted by default"
       - "B. All ARP packets on untrusted ports are dropped because there are no valid bindings"
       - "C. Only gratuitous ARP is blocked"
@@ -1603,6 +1716,7 @@ questions:
     difficulty: "hard"
     tags: ["security-fundamentals", "wireless", "wpa3"]
     question: "Which key exchange protocol does WPA3-Personal use to replace WPA2's Pre-Shared Key (PSK) 4-way handshake?"
+    choices:
       - "A. Extensible Authentication Protocol (EAP)"
       - "B. Simultaneous Authentication of Equals (SAE)"
       - "C. Diffie-Hellman key exchange"
@@ -1617,6 +1731,7 @@ questions:
     difficulty: "hard"
     tags: ["security-fundamentals", "802.1x"]
     question: "In an 802.1X deployment, which device acts as the authenticator?"
+    choices:
       - "A. The RADIUS server"
       - "B. The supplicant (client PC)"
       - "C. The DHCP server"
@@ -1631,6 +1746,7 @@ questions:
     difficulty: "hard"
     tags: ["automation", "json", "api"]
     question: "A Python script needs to change the description of interface GigabitEthernet1 on a Cisco IOS-XE device via RESTCONF. Which HTTP method should be used?"
+    choices:
       - "A. GET"
       - "B. PATCH"
       - "C. POST"
@@ -1645,6 +1761,7 @@ questions:
     difficulty: "hard"
     tags: ["automation", "ansible"]
     question: "An engineer uses Ansible to manage Cisco switches. Which connection plugin is recommended for IOS devices?"
+    choices:
       - "A. ssh"
       - "B. network_cli"
       - "C. paramiko"
@@ -1659,6 +1776,7 @@ questions:
     difficulty: "hard"
     tags: ["automation", "puppet", "chef"]
     question: "Which configuration management paradigm does Puppet follow that describes the desired end state rather than step-by-step commands?"
+    choices:
       - "A. Imperative"
       - "B. Procedural"
       - "C. Object-oriented"
@@ -1673,6 +1791,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-connectivity", "ospf", "dr-bdr"]
     question: "On an OSPF multi-access network, what is the role of the Designated Router (DR)?"
+    choices:
       - "A. To forward all data packets on behalf of other routers"
       - "B. To authenticate all OSPF neighbors"
       - "C. To assign IP addresses to OSPF neighbors"
@@ -1687,6 +1806,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "dns", "troubleshooting"]
     question: "Users report they can access a web server by IP address but not by hostname. All other sites work fine by name. What is the most likely issue?"
+    choices:
       - "A. The default gateway is misconfigured"
       - "B. The DNS server is missing an A record for that hostname"
       - "C. ARP cache is stale on the client"
@@ -1701,6 +1821,7 @@ questions:
     difficulty: "hard"
     tags: ["network-access", "stp", "rstp"]
     question: "In RSTP (802.1w), what is the function of an alternate port?"
+    choices:
       - "A. It serves as a backup for designated ports on the same segment"
       - "B. It always remains in forwarding state"
       - "C. It provides a backup path to the root bridge and can rapidly transition to forwarding if the root port fails"
@@ -1715,6 +1836,7 @@ questions:
     difficulty: "hard"
     tags: ["ip-connectivity", "bgp"]
     question: "An ISP assigns AS 65001 to a customer. The customer's border router establishes eBGP with the ISP router in AS 64500. Pings between loopbacks work but BGP stays in Active state. What is the most likely cause?"
+    choices:
       - "A. The AS numbers are in the private range"
       - "B. BGP requires OSPF to be running first"
       - "C. The TCP window size is too small"
@@ -1729,6 +1851,7 @@ questions:
     difficulty: "hard"
     tags: ["network-access", "vlans", "troubleshooting"]
     question: "A trunk port between two switches shows 'up/up' but traffic for VLAN 50 doesn't cross. 'show vlan brief' shows VLAN 50 active on both switches. What should the admin check?"
+    choices:
       - "A. Whether STP is disabled globally"
       - "B. Whether the port speed matches"
       - "C. Whether VLAN 50 is in the trunk's allowed VLAN list on both sides"
@@ -1743,6 +1866,7 @@ questions:
     difficulty: "hard"
     tags: ["ip-connectivity", "ospf", "areas"]
     question: "A network has OSPF areas 0, 1, and 2. Area 2 is not directly connected to area 0. What must be configured to allow area 2 to participate in OSPF routing?"
+    choices:
       - "A. A static route from area 2 to area 0"
       - "B. A virtual link through area 1 to connect area 2 to area 0"
       - "C. BGP redistribution between areas"
@@ -1757,6 +1881,7 @@ questions:
     difficulty: "hard"
     tags: ["automation", "restconf", "yang"]
     question: "A network engineer retrieves interface configuration from a Cisco device using RESTCONF. The response Content-Type header shows 'application/yang-data+json'. What does this indicate?"
+    choices:
       - "A. The device only supports XML encoding"
       - "B. The YANG model file itself is being returned"
       - "C. The response body is JSON formatted according to a YANG data model"
@@ -1771,6 +1896,7 @@ questions:
     difficulty: "hard"
     tags: ["automation", "sdwan"]
     question: "In Cisco SD-WAN architecture, which component is responsible for centralized policy configuration and pushing control policies to the network?"
+    choices:
       - "A. vManage"
       - "B. vSmart controller"
       - "C. vEdge router"
@@ -1785,6 +1911,7 @@ questions:
     difficulty: "medium"
     tags: ["network-access", "wireless", "controller"]
     question: "In a Cisco wireless LAN controller (WLC) deployment, lightweight APs operate in which mode by default?"
+    choices:
       - "A. FlexConnect mode"
       - "B. Monitor mode"
       - "C. Local mode"
@@ -1799,6 +1926,7 @@ questions:
     difficulty: "medium"
     tags: ["ip-services", "acl", "nat"]
     question: "When configuring PAT, an ACL is referenced in the NAT statement. What does this ACL define?"
+    choices:
       - "A. Which destination addresses receive translated traffic"
       - "B. Which internal source addresses are eligible for translation"
       - "C. Which ports are open on the firewall"
@@ -1813,6 +1941,7 @@ questions:
     difficulty: "hard"
     tags: ["automation", "dna-center"]
     question: "In Cisco DNA Center's intent-based networking model, what does 'assurance' provide?"
+    choices:
       - "A. Continuous monitoring, analytics, and remediation of network issues using AI/ML"
       - "B. Automated device provisioning via templates"
       - "C. Software image management and compliance"
@@ -1827,6 +1956,7 @@ questions:
     difficulty: "hard"
     tags: ["automation", "cisco-sdwan", "troubleshooting"]
     question: "A network engineer notices that two SD-WAN edge devices can form control connections to vSmart but cannot establish data-plane tunnels between each other. IPsec SA negotiation fails. What is the most likely cause?"
+    choices:
       - "A. The vBond orchestrator is down"
       - "B. The OMP routes are not being redistributed"
       - "C. The system-ip addresses are identical on both devices"
