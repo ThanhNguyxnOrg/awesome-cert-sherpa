@@ -72,8 +72,8 @@ resources:
     tags: [exam-outline, official, domains]
     difficulty: advanced
     language: [en]
-    notes: "Official CISSP exam outline with domain weights (effective April 2024)."
-    last_verified: "2026-02-14"
+    notes: "Current CISSP outline effective 2024-04-15; continue using it for exams through 2027-04-14. ISC2 has announced a revised eight-domain outline effective 2027-04-15, so candidates sitting on or after that date must switch to the updated outline."
+    last_verified: "2026-12-21"
 
   - title: "Destination Certification – CISSP MindMap Videos"
     type: video
@@ -791,3 +791,14 @@ resources:
     language: [en]
     notes: "Community-written 50-question Security+ SY0-701 practice test with explanations and timed mode; question bank is mapped to published exam domains. Independent resource, not CompTIA content."
     last_verified: "2026-11-09"
+
+  - title: "ISC2 – 2027 CISSP Exam Outline Update"
+    type: official-doc
+    url: https://www.isc2.org/insights/2026/11/cissp-exam-outline-update
+    vendor: ISC2
+    certs: [CISSP]
+    tags: [official, exam-change, 2027-outline, transition]
+    difficulty: advanced
+    language: [en]
+    notes: "ISC2's 2026-11-24 announcement explains the revised CISSP outline effective 2027-04-15. It retains eight domains and updates terminology and topics including AI ethics, privacy, supply-chain risk, cloud-native protection, and post-quantum cryptography."
+    last_verified: "2026-12-21"
