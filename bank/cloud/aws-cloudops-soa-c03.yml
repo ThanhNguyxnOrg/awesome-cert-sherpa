@@ -6,7 +6,7 @@ meta:
   examCode: "SOA-C03"
   examStatus: "current"
   examVersion: "SOA-C03 / guide 1.2"
-  blueprintVersion: "SOA-C03 / guide 1.2"
+  blueprintVersion: "SOA-C03 exam guide 1.2 (2026-10-29)"
   lastVerified: "2026-12-21"
   domainWeights: {"Monitoring, Logging, Analysis, Remediation, and Performance Optimization":22,"Reliability and Business Continuity":22,"Deployment, Provisioning, and Automation":22,"Security and Compliance":16,"Networking and Content Delivery":18}
   alignmentNote: "Current CloudOps Engineer Associate exam. Questions are original and mapped to the five official SOA-C03 domains. The resource refresh includes guide revision 1.2 (2026-10-29)."
@@ -24,7 +24,7 @@ questions:
     answerIndex: 0
     explanation: "CloudWatch alarms evaluate metrics over configured periods and can notify or invoke supported actions. Route 53 health checks, S3 lifecycle rules, and IAM Access Analyzer do not evaluate EC2 CPU metrics."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -41,7 +41,7 @@ questions:
     answerIndex: 1
     explanation: "The CloudWatch agent collects guest OS metrics such as memory and disk utilization, plus logs when configured. Detailed EC2 monitoring does not replace the agent for these OS-level metrics."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -58,7 +58,7 @@ questions:
     answerIndex: 2
     explanation: "CloudWatch alarm events can drive automation through supported alarm actions or EventBridge integration. Systems Manager Automation can execute governed runbooks; manually polling or using storage lifecycle events is not an operational automation design."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -75,7 +75,7 @@ questions:
     answerIndex: 3
     explanation: "Warm standby maintains a functional, reduced-capacity environment that can be scaled up quickly. Backup-and-restore and pilot light generally take longer to restore service, while active/active is usually more expensive."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -92,7 +92,7 @@ questions:
     answerIndex: 1
     explanation: "RDS automated backups support point-in-time recovery within the configured retention period. Monitoring metrics and DNS routing do not provide database restore points."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -109,7 +109,7 @@ questions:
     answerIndex: 2
     explanation: "RDS Multi-AZ deployments provide synchronous standby or cluster-based availability and managed failover, depending on the deployment type. Read replicas and S3 versioning do not substitute for Multi-AZ failover."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -126,7 +126,7 @@ questions:
     answerIndex: 3
     explanation: "CloudFormation StackSets deploy stacks across multiple target accounts and Regions from a common template. A single stack or dashboard cannot provision the fleet-wide baseline."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -143,7 +143,7 @@ questions:
     answerIndex: 0
     explanation: "Systems Manager Patch Manager coordinates patch baselines, managed-node patching, maintenance windows, and compliance visibility. WAF, DNS checks, and S3 replication do not manage host patching."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -160,7 +160,7 @@ questions:
     answerIndex: 2
     explanation: "S3 event notifications and EventBridge integrations can trigger processing when an object is created. Manual polling and unrelated account controls are not event-driven designs."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -177,7 +177,7 @@ questions:
     answerIndex: 3
     explanation: "Service control policies define maximum available permissions for accounts in an organization and can restrict services or Regions. Alerts and network controls do not prevent resource creation through the AWS control plane."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -194,7 +194,7 @@ questions:
     answerIndex: 0
     explanation: "AWS Config evaluates resource configuration against rules and conformance packs and can support remediation. CloudTrail records API activity but does not by itself evaluate configuration state."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
 
@@ -211,6 +211,6 @@ questions:
     answerIndex: 1
     explanation: "Route 53 failover routing uses primary and secondary records and health checks to direct DNS answers based on endpoint health. Weighted routing without health checks does not implement health-based failover."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
 
     author: "CertSherpa maintainers"
