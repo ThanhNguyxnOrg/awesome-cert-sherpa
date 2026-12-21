@@ -1,0 +1,199 @@
+meta:
+  category: "data-ai"
+  cert: "AWS-Data-Engineer"
+  vendor: "AWS"
+  version: 1
+  examCode: "DEA-C01"
+  examStatus: "current"
+  examVersion: "DEA-C01 / guide 1.2"
+  blueprintVersion: "DEA-C01 / guide 1.2"
+  lastVerified: "2026-12-21"
+  domainWeights: {"Data Ingestion and Transformation":34,"Data Store Management":26,"Data Operations and Support":22,"Data Security and Governance":18}
+  alignmentNote: "Current DEA-C01 bank. Guide revision 1.2 was published 2026-11-26; question mapping is by public domain only, not a claim of full task coverage."
+questions:
+  - id: "dea-c01-d1-001"
+    difficulty: "medium"
+    tags: ["domain-1","kinesis","streaming"]
+    objectiveIds: ["DEA-C01-D1"]
+    question: "An application emits a continuous stream of click events. The data team needs a managed ingestion service that can buffer records and deliver them to an S3 data lake with optional transformation. Which service is the best fit?"
+    choices:
+      - "A. Amazon Data Firehose configured with the required stream source, buffering, transformation, and S3 destination."
+      - "B. Amazon Route 53 Resolver with an S3 alias record."
+      - "C. AWS Backup configured to snapshot the producer application."
+      - "D. AWS CloudTrail Lake configured as a general-purpose application event ingestion pipeline."
+    answerIndex: 0
+    explanation: "Amazon Data Firehose is a managed delivery service for streaming data into destinations such as S3 and supports buffering and transformation. DNS, backup, and CloudTrail Lake are not general-purpose clickstream delivery services."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "dea-c01-d1-002"
+    difficulty: "medium"
+    tags: ["domain-1","glue","etl"]
+    objectiveIds: ["DEA-C01-D1"]
+    question: "A daily ETL job must discover schema changes in data stored in S3 and update a centralized table catalog used by analytics services. Which service should the engineer use?"
+    choices:
+      - "A. Amazon CloudFront invalidation with a custom metadata header."
+      - "B. AWS Glue crawlers and the Glue Data Catalog, with controlled schema-change handling."
+      - "C. AWS IAM Access Analyzer as a data catalog."
+      - "D. Amazon Route 53 health checks to detect schema changes."
+    answerIndex: 1
+    explanation: "Glue crawlers can infer schemas from supported data sources and populate the Glue Data Catalog. CloudFront, IAM analysis, and DNS monitoring do not catalog datasets."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "dea-c01-d1-003"
+    difficulty: "hard"
+    tags: ["domain-1","data-transformation","schema-evolution"]
+    objectiveIds: ["DEA-C01-D1"]
+    question: "A pipeline receives JSON events from multiple producers. Optional fields may be added over time, but downstream consumers require a governed schema and compatibility checks. Which approach best controls the evolution?"
+    choices:
+      - "A. Allow every producer to change field names independently and infer the structure at query time."
+      - "B. Convert every event to an untyped string and discard the schema."
+      - "C. Use a schema registry or catalog with an explicit compatibility policy and validate records before downstream transformation."
+      - "D. Use an S3 lifecycle policy to reject unknown JSON fields."
+    answerIndex: 2
+    explanation: "A governed schema registry/catalog and compatibility policy make producer changes explicit and support validation. Untyped payloads and lifecycle policies do not enforce schema contracts."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "dea-c01-d2-001"
+    difficulty: "medium"
+    tags: ["domain-2","s3","data-lake","partitioning"]
+    objectiveIds: ["DEA-C01-D2"]
+    question: "A lake contains billions of time-stamped event records. Analysts commonly filter by event date and customer region. Which S3 layout is most helpful for query pruning?"
+    choices:
+      - "A. Put every record in one uncompressed JSON object with a random name."
+      - "B. Create a separate bucket for every individual event."
+      - "C. Store all rows in a single small DynamoDB partition and query it with scans."
+      - "D. Use columnar files such as Parquet and partition the dataset by stable, frequently filtered keys such as event date and region."
+    answerIndex: 3
+    explanation: "Columnar formats reduce scanned data, and appropriate partitioning lets query engines prune partitions for common filters. One giant object or per-event buckets add overhead."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "dea-c01-d2-002"
+    difficulty: "hard"
+    tags: ["domain-2","redshift","workload-management"]
+    objectiveIds: ["DEA-C01-D2"]
+    question: "A Redshift workload has interactive BI queries and long-running batch transformations competing for resources. The team needs workload prioritization and concurrency controls. What should it configure?"
+    choices:
+      - "A. S3 bucket versioning as the query scheduler."
+      - "B. Amazon Redshift workload management queues and priorities, using automatic WLM or an appropriate manual configuration."
+      - "C. Route 53 weighted records to distribute SQL statements among queues."
+      - "D. AWS KMS key rotation to increase query concurrency."
+    answerIndex: 1
+    explanation: "Redshift workload management controls query concurrency, priorities, and resource allocation. S3 versioning, DNS routing, and KMS rotation are not query scheduling features."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "dea-c01-d2-003"
+    difficulty: "medium"
+    tags: ["domain-2","dynamodb","data-modeling"]
+    objectiveIds: ["DEA-C01-D2"]
+    question: "A DynamoDB table must support frequent reads of all orders for a customer, sorted by order time, without scanning the table. Which key design is appropriate?"
+    choices:
+      - "A. Use a single constant partition key and scan every item for each request."
+      - "B. Use the order status as the only key because statuses never change."
+      - "C. Use a customer identifier as the partition key and an order timestamp or sortable order identifier as the sort key."
+      - "D. Store the customer identifier only in a non-key attribute and rely on table scans."
+    answerIndex: 2
+    explanation: "A partition key groups a customer's records and a sort key supports ordered, targeted queries. Scans and low-cardinality keys create avoidable cost and scaling problems."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "dea-c01-d3-001"
+    difficulty: "medium"
+    tags: ["domain-3","glue-data-quality","validation"]
+    objectiveIds: ["DEA-C01-D3"]
+    question: "A data pipeline must reject records with missing required identifiers and publish measurable quality results before loading the curated table. Which capability should the team consider?"
+    choices:
+      - "A. A CloudFront cache policy that removes incomplete records."
+      - "B. A Route 53 health check that validates each row."
+      - "C. An IAM password policy applied to the data bucket."
+      - "D. AWS Glue Data Quality rules integrated into the transformation workflow, with failed records routed for investigation."
+    answerIndex: 3
+    explanation: "Glue Data Quality evaluates data against defined rules and can provide quality metrics and results as part of the data pipeline. CDN, DNS, and password controls do not validate dataset contents."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "dea-c01-d3-002"
+    difficulty: "hard"
+    tags: ["domain-3","step-functions","orchestration"]
+    objectiveIds: ["DEA-C01-D3"]
+    question: "A pipeline has dependent ingestion, transformation, quality-check, and publish stages. Failures should retry selectively and branch to a quarantine path after repeated errors. Which orchestration service is best suited?"
+    choices:
+      - "A. AWS Step Functions using a state machine with retries, catches, and conditional transitions."
+      - "B. An S3 lifecycle rule with object expiration actions only."
+      - "C. A single CloudWatch dashboard with no state transitions."
+      - "D. A Route 53 failover record that points to each pipeline stage."
+    answerIndex: 0
+    explanation: "Step Functions models multi-step workflows and supports retry, catch, and conditional branching. Lifecycle rules, dashboards, and DNS records do not orchestrate dependent pipeline tasks."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "dea-c01-d3-003"
+    difficulty: "medium"
+    tags: ["domain-3","cloudwatch","observability"]
+    objectiveIds: ["DEA-C01-D3"]
+    question: "A pipeline occasionally completes successfully but processes far fewer records than expected. Which monitoring design is most useful for detecting this data-quality and operational regression?"
+    choices:
+      - "A. Monitor only the EC2 CPU metric for the account."
+      - "B. Disable logs to reduce noise and inspect costs at the end of the month."
+      - "C. Publish pipeline-level metrics such as input/output record counts, rejects, lag, duration, and failures to CloudWatch and alert on meaningful thresholds."
+      - "D. Create a Route 53 record for each successful batch."
+    answerIndex: 2
+    explanation: "Pipeline-specific metrics reveal throughput drops, lag, rejects, and duration changes that infrastructure CPU metrics alone may miss. CloudWatch can aggregate and alert on these signals."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "dea-c01-d4-001"
+    difficulty: "medium"
+    tags: ["domain-4","lake-formation","fine-grained-access"]
+    objectiveIds: ["DEA-C01-D4"]
+    question: "Different analytics teams must query only approved tables and columns in a shared S3 data lake. The access model should be centrally governed across supported analytics services. Which service is most appropriate?"
+    choices:
+      - "A. An S3 public-read bucket policy for all analysts."
+      - "B. A CloudWatch alarm on the number of SELECT statements."
+      - "C. A Route 53 private hosted zone for each analytics team."
+      - "D. AWS Lake Formation permissions, including fine-grained table, column, and row-level controls where supported."
+    answerIndex: 3
+    explanation: "Lake Formation centralizes data lake permissions and supports fine-grained access controls for integrated services. Public bucket policies expose data, and DNS or alarms are not authorization systems."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "dea-c01-d4-002"
+    difficulty: "hard"
+    tags: ["domain-4","kms","encryption","governance"]
+    objectiveIds: ["DEA-C01-D4"]
+    question: "A data platform must encrypt sensitive files at rest with keys managed by the organization and retain auditable key-usage events. Which design should the engineer implement?"
+    choices:
+      - "A. Use AWS KMS customer managed keys for supported encryption integrations and enable appropriate CloudTrail logging for key activity."
+      - "B. Store the encryption key in the same S3 object as the ciphertext."
+      - "C. Use a public S3 ACL and rely on HTTPS to protect stored objects."
+      - "D. Disable CloudTrail so key operations are not recorded."
+    answerIndex: 0
+    explanation: "Customer managed KMS keys provide control over key policies, rotation, and lifecycle; CloudTrail records relevant API activity. A key stored beside ciphertext defeats the security objective."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+
+    author: "CertSherpa maintainers"
