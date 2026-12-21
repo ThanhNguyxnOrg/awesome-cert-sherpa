@@ -82,7 +82,7 @@ for (const file of files) {
 
   if (Array.isArray(bank.questions)) {
     totalQuestions += bank.questions.length;
-    const answerCounts = new Map<number, number>();
+    const answerCountsByChoiceCount = new Map<number, Map<number, number>>();
     const choiceCounts = new Map<number, number>();
     let bankMapped = 0;
 
@@ -105,7 +105,9 @@ for (const file of files) {
         if (answerIndex < 0 || answerIndex >= choices.length) {
           errors.push(`${label}: answerIndex ${answerIndex} out of range [0..${choices.length - 1}]`);
         } else {
-          answerCounts.set(answerIndex, (answerCounts.get(answerIndex) ?? 0) + 1);
+          const countsForSize = answerCountsByChoiceCount.get(choices.length) ?? new Map<number, number>();
+          countsForSize.set(answerIndex, (countsForSize.get(answerIndex) ?? 0) + 1);
+          answerCountsByChoiceCount.set(choices.length, countsForSize);
           choiceCounts.set(choices.length, (choiceCounts.get(choices.length) ?? 0) + 1);
         }
       }
@@ -113,6 +115,12 @@ for (const file of files) {
       const normalizedChoices = choices
         .filter((choice): choice is string => typeof choice === "string")
         .map((choice) => normalizeChoice(choice));
+      choices.forEach((choice, choiceIndex) => {
+        const expectedLabel = `${String.fromCharCode(65 + choiceIndex)}. `;
+        if (typeof choice === "string" && !choice.startsWith(expectedLabel)) {
+          errors.push(`${label}: choice ${choiceIndex} must begin with ${JSON.stringify(expectedLabel)}`);
+        }
+      });
       if (new Set(normalizedChoices).size !== normalizedChoices.length) {
         errors.push(`${label}: duplicate answer choices after label/whitespace normalization`);
       }
@@ -137,7 +145,8 @@ for (const file of files) {
     // guess from a predictable answer letter. Small samples are exempt.
     const fourChoiceCount = choiceCounts.get(4) ?? 0;
     if (fourChoiceCount >= 10) {
-      const counts = [0, 1, 2, 3].map((index) => answerCounts.get(index) ?? 0);
+      const countsForFour = answerCountsByChoiceCount.get(4) ?? new Map<number, number>();
+      const counts = [0, 1, 2, 3].map((index) => countsForFour.get(index) ?? 0);
       const maxShare = Math.max(...counts) / fourChoiceCount;
       if (counts.some((count) => count === 0) || maxShare > 0.55) {
         errors.push(
@@ -149,7 +158,8 @@ for (const file of files) {
     // Two-choice questions are less common, so use a less strict threshold.
     const twoChoiceCount = choiceCounts.get(2) ?? 0;
     if (twoChoiceCount >= 10) {
-      const counts = [0, 1].map((index) => answerCounts.get(index) ?? 0);
+      const countsForTwo = answerCountsByChoiceCount.get(2) ?? new Map<number, number>();
+      const counts = [0, 1].map((index) => countsForTwo.get(index) ?? 0);
       if (Math.max(...counts) / twoChoiceCount > 0.65) {
         errors.push(
           `answer distribution: [${counts.join(", ")}] across ${twoChoiceCount} two-choice questions; no position may exceed 65%`,
