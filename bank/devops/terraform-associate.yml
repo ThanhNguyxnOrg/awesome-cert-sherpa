@@ -14,6 +14,7 @@ questions:
     difficulty: "easy"
     tags: ["iac", "declarative"]
     question: "A team managing AWS and Azure with custom shell scripts wants a consistent way to define infrastructure and preview changes before execution. Which Terraform concept best addresses this need?"
+    choices:
       - "A. Terraform uses declarative configuration and generates an execution plan before apply"
       - "B. Terraform requires imperative scripts for each provider API call"
       - "C. Terraform only supports HashiCorp-managed infrastructure services"
@@ -28,6 +29,7 @@ questions:
     difficulty: "medium"
     tags: ["iac", "drift-detection"]
     question: "An engineer manually changed a security group rule in the cloud console outside Terraform. Before applying any configuration change, what is the best way to detect this drift?"
+    choices:
       - "A. Run terraform plan in the initialized working directory"
       - "B. Run terraform destroy and then terraform apply"
       - "C. Delete terraform.tfstate and start over"
@@ -43,6 +45,7 @@ questions:
     difficulty: "medium"
     tags: ["iac", "idempotency"]
     question: "A platform team reruns `terraform apply` on unchanged configuration right after a successful apply. What behavior should they expect from Terraform in a stable environment?"
+    choices:
       - "A. Terraform duplicates all managed resources"
       - "B. Terraform fails unless every resource is tainted first"
       - "C. Terraform reports no changes needed"
@@ -57,12 +60,13 @@ questions:
     difficulty: "easy"
     tags: ["hcl", "syntax"]
     question: "During a code review, a junior engineer asks which line in a resource block is an argument rather than a block. Which example is an argument?"
-      - "A. resource \\\"aws_instance\\\" \\\"web\\\" {}"
-      - "B. variable \\\"instance_type\\\" {}"
-      - "C. instance_type = \\\"t3.micro\\\""
-      - "D. output \\\"instance_id\\\" {}"
+    choices:
+      - "A. resource \"aws_instance\" \"web\" {}"
+      - "B. variable \"instance_type\" {}"
+      - "C. instance_type = \"t3.micro\""
+      - "D. output \"instance_id\" {}"
     answerIndex: 2
-    explanation: "Arguments in HCL are name/value assignments, such as `instance_type = \"t3.micro\"`. B, C, and D are block declarations that define resource, variable, and output constructs rather than argument assignments."
+    explanation: "Arguments in HCL are name/value assignments, such as `instance_type = \"t3.micro\"`. A, B, and D are block declarations that define resource, variable, and output constructs rather than argument assignments."
     refs:
       - "https://developer.hashicorp.com/terraform/language/syntax/configuration"
     author: "ThanhNguyxn"
@@ -71,12 +75,13 @@ questions:
     difficulty: "medium"
     tags: ["hcl", "expressions"]
     question: "A module should use a larger instance type only when `var.environment` is `prod`. Which HCL expression is valid for this requirement?"
-      - "A. instance_type = if var.environment == \\\"prod\\\" then \\\"m6i.large\\\" else \\\"t3.micro\\\""
-      - "B. instance_type = if(var.environment == \\\"prod\\\") { \\\"m6i.large\\\" } else { \\\"t3.micro\\\" }"
-      - "C. instance_type = var.environment == \\\"prod\\\" ? \\\"m6i.large\\\" : \\\"t3.micro\\\""
-      - "D. instance_type = var.environment == \\\"prod\\\" : \\\"m6i.large\\\" ? \\\"t3.micro\\\""
+    choices:
+      - "A. instance_type = if var.environment == \"prod\" then \"m6i.large\" else \"t3.micro\""
+      - "B. instance_type = if(var.environment == \"prod\") { \"m6i.large\" } else { \"t3.micro\" }"
+      - "C. instance_type = var.environment == \"prod\" ? \"m6i.large\" : \"t3.micro\""
+      - "D. instance_type = var.environment == \"prod\" : \"m6i.large\" ? \"t3.micro\""
     answerIndex: 2
-    explanation: "Terraform uses the `condition ? true_val : false_val` conditional expression syntax shown in A. B, C, and D are invalid HCL expression forms and will fail parsing or evaluation."
+    explanation: "Terraform uses the `condition ? true_val : false_val` conditional expression syntax shown in C. A, B, and D are invalid HCL expression forms and will fail parsing or evaluation."
     refs:
       - "https://developer.hashicorp.com/terraform/language/expressions/conditionals"
     author: "ThanhNguyxn"
@@ -85,6 +90,7 @@ questions:
     difficulty: "hard"
     tags: ["hcl", "for-expression"]
     question: "You receive `var.subnets` as a list of objects, each containing `id` and `az`, and need only a list of subnet IDs for a module input. Which expression is correct?"
+    choices:
       - "A. [for s in var.subnets : s.id]"
       - "B. {for s in var.subnets : s.id}"
       - "C. for s in var.subnets => s.id"
@@ -99,6 +105,7 @@ questions:
     difficulty: "easy"
     tags: ["cli", "init"]
     question: "A developer just cloned a Terraform repository with modules and provider requirements. What command should be run first in that directory?"
+    choices:
       - "A. terraform plan"
       - "B. terraform init"
       - "C. terraform apply"
@@ -113,6 +120,7 @@ questions:
     difficulty: "medium"
     tags: ["cli", "plan", "apply"]
     question: "Your team requires that the exact reviewed plan is what gets applied in production. Which workflow satisfies that control requirement?"
+    choices:
       - "A. Run terraform plan -out=tfplan, review it, then run terraform apply tfplan"
       - "B. Run terraform apply -auto-approve after a verbal review meeting"
       - "C. Run terraform destroy first to guarantee clean deployment"
@@ -128,6 +136,7 @@ questions:
     difficulty: "easy"
     tags: ["cli", "fmt", "validate"]
     question: "A CI job should quickly fail a pull request when Terraform code is malformed or syntactically invalid, before contacting cloud APIs. Which command pair is most appropriate?"
+    choices:
       - "A. terraform fmt -check and terraform validate"
       - "B. terraform refresh and terraform apply"
       - "C. terraform import and terraform state list"
@@ -143,6 +152,7 @@ questions:
     difficulty: "medium"
     tags: ["cli", "refresh-only"]
     question: "An operations engineer wants to reconcile Terraform state with real infrastructure after out-of-band console edits, without changing remote resources to match configuration yet. Which command mode is correct?"
+    choices:
       - "A. terraform apply -refresh-only"
       - "B. terraform apply -replace=aws_instance.web"
       - "C. terraform destroy -target=aws_instance.web"
@@ -157,6 +167,7 @@ questions:
     difficulty: "medium"
     tags: ["cli", "dependency-management"]
     question: "After changing provider and module version constraints, a teammate wants Terraform to fetch newer allowed versions in the working directory. Which command should they run?"
+    choices:
       - "A. terraform plan -refresh-only"
       - "B. terraform output -json"
       - "C. terraform init -upgrade"
@@ -171,6 +182,7 @@ questions:
     difficulty: "medium"
     tags: ["providers", "version-constraints"]
     question: "A team was broken by an unexpected major provider release and now wants safer upgrades. What is the best Terraform-native control?"
+    choices:
       - "A. Set provider version to latest in each resource block"
       - "B. Edit terraform.tfstate manually to pin provider versions"
       - "C. Define provider version constraints in required_providers"
@@ -185,10 +197,11 @@ questions:
     difficulty: "easy"
     tags: ["data-sources", "resources"]
     question: "Your configuration must read attributes of an existing VPC created by another team, without managing that VPC lifecycle. Which Terraform construct should you use?"
-      - "A. A resource block such as resource \\\"aws_vpc\\\""
+    choices:
+      - "A. A resource block such as resource \"aws_vpc\""
       - "B. An output block in the same module"
       - "C. A local value with placeholder text"
-      - "D. A data source such as data \\\"aws_vpc\\\""
+      - "D. A data source such as data \"aws_vpc\""
     answerIndex: 3
     explanation: "Data sources are for reading existing infrastructure information managed outside the current configuration. B would imply lifecycle management, while C and D do not query provider APIs for real infrastructure metadata."
     refs:
@@ -200,12 +213,13 @@ questions:
     difficulty: "hard"
     tags: ["providers", "alias", "multi-region"]
     question: "A platform module must create resources in both us-east-1 and eu-west-1 within one root configuration. What is the recommended provider pattern?"
+    choices:
       - "A. Use a single provider block and set count = 2 on it"
       - "B. Switch regions by changing Terraform workspace names only"
       - "C. Configure multiple provider blocks with aliases and select them via the provider argument"
       - "D. Import second-region resources after every apply"
     answerIndex: 2
-    explanation: "Multiple configured provider instances with aliases are the standard approach for multi-region and multi-account targeting. B is invalid provider syntax, C does not configure provider endpoints, and D is manual overhead unrelated to normal provider selection."
+    explanation: "Multiple configured provider instances with aliases are the standard approach for multi-region and multi-account targeting. A is invalid provider syntax, C does not configure provider endpoints, and D is manual overhead unrelated to normal provider selection."
     refs:
       - "https://developer.hashicorp.com/terraform/language/providers/configuration"
     author: "ThanhNguyxn"
@@ -214,6 +228,7 @@ questions:
     difficulty: "medium"
     tags: ["resources", "depends_on"]
     question: "A resource should wait for an IAM policy attachment that is not referenced in any direct argument, but ordering is still required for correctness. What should you add?"
+    choices:
       - "A. terraform taint on each run to force recreation"
       - "B. output blocks to sequence operations"
       - "C. depends_on to declare the explicit dependency"
@@ -228,12 +243,13 @@ questions:
     difficulty: "medium"
     tags: ["variables", "sensitive"]
     question: "A CI pipeline injects a database password through a Terraform variable, and security asks to reduce accidental exposure in CLI output. Which variable setting is correct?"
+    choices:
       - "A. Mark the variable with nullable = false"
-      - "B. Mark the variable with default = \\\"***\\\""
+      - "B. Mark the variable with default = \"***\""
       - "C. Mark the variable with sensitive = true"
       - "D. Mark the variable with validation only"
     answerIndex: 2
-    explanation: "Setting `sensitive = true` tells Terraform to redact that value in many command outputs. B, C, and D do not provide output redaction behavior and therefore do not meet the stated logging risk requirement."
+    explanation: "Setting `sensitive = true` tells Terraform to redact that value in many command outputs. A, B, and D do not provide output redaction behavior and therefore do not meet the stated logging risk requirement."
     refs:
       - "https://developer.hashicorp.com/terraform/language/values/variables"
     author: "ThanhNguyxn"
@@ -242,6 +258,7 @@ questions:
     difficulty: "easy"
     tags: ["locals", "maintainability"]
     question: "Engineers keep repeating the same naming expression across many resource blocks, causing copy-paste mistakes. Which Terraform feature best centralizes that derived value?"
+    choices:
       - "A. Separate output block per resource"
       - "B. terraform state rm before each apply"
       - "C. locals block with reusable local values"
@@ -256,6 +273,7 @@ questions:
     difficulty: "medium"
     tags: ["outputs", "modules"]
     question: "A root module must expose a load balancer DNS name created inside a child module so another automation step can read it. What is the correct pattern?"
+    choices:
       - "A. Reference child resources directly from root without module outputs"
       - "B. Use variable blocks in root to automatically pull child values"
       - "C. Define an output in the child module and reference module.<name>.<output> from a root output"
@@ -271,12 +289,13 @@ questions:
     difficulty: "medium"
     tags: ["modules", "sources", "git"]
     question: "Your organization stores a reusable network module in Git and wants consumers to pin to a release tag. Which module source style is most appropriate?"
-      - "A. source = \\\"latest\\\""
-      - "B. source = \\\"provider::network\\\""
-      - "C. source = \\\"git::https://example.com/org/network.git?ref=v1.2.0\\\""
-      - "D. source = \\\"module.network\\\""
+    choices:
+      - "A. source = \"latest\""
+      - "B. source = \"provider::network\""
+      - "C. source = \"git::https://example.com/org/network.git?ref=v1.2.0\""
+      - "D. source = \"module.network\""
     answerIndex: 2
-    explanation: "Git sources with `?ref=` allow explicit version pinning to a commit, branch, or tag for predictable behavior. B, C, and D are not valid Terraform module source addressing patterns."
+    explanation: "Git sources with `?ref=` allow explicit version pinning to a commit, branch, or tag for predictable behavior. A, B, and D are not valid Terraform module source addressing patterns."
     refs:
       - "https://developer.hashicorp.com/terraform/language/modules/sources"
     author: "ThanhNguyxn"
@@ -285,7 +304,8 @@ questions:
     difficulty: "medium"
     tags: ["modules", "variables"]
     question: "A child module requires `project_id`, but callers occasionally forget to pass it and cause unclear runtime failures. How should the module interface enforce this input?"
-      - "A. Declare variable \\\"project_id\\\" without a default and pass it from each module call"
+    choices:
+      - "A. Declare variable \"project_id\" without a default and pass it from each module call"
       - "B. Put project_id in an output block so callers must read it"
       - "C. Replace the variable with a local value hardcoded in the module"
       - "D. Depend on terraform apply -target to skip missing inputs"
@@ -300,6 +320,7 @@ questions:
     difficulty: "easy"
     tags: ["modules", "registry"]
     question: "A team consumes a public registry module and wants controlled updates that avoid accidental major version jumps. Which argument should they use in the module block?"
+    choices:
       - "A. version with an explicit version constraint"
       - "B. provider_version inside the resource block"
       - "C. lock_version in terraform.tfvars"
@@ -314,6 +335,7 @@ questions:
     difficulty: "hard"
     tags: ["modules", "for_each", "scaling"]
     question: "You need one module instance per application team and stable addresses even if a new team is inserted alphabetically later. Which approach is best?"
+    choices:
       - "A. Use count with a list of team names and rely on index order"
       - "B. Use for_each on the module block with a map keyed by team name"
       - "C. Copy-paste separate module blocks manually for every team"
@@ -329,12 +351,13 @@ questions:
     difficulty: "medium"
     tags: ["state", "backend", "locking"]
     question: "Multiple engineers apply the same configuration, and occasional concurrent runs corrupt state updates. What architecture change best reduces this risk?"
+    choices:
       - "A. Commit terraform.tfstate to Git and resolve merge conflicts"
       - "B. Disable locking to improve speed"
       - "C. Keep local state and coordinate through chat messages"
       - "D. Use a remote backend with state locking enabled"
     answerIndex: 3
-    explanation: "Remote backends with locking coordinate concurrent operations and protect state consistency in team workflows. B, C, and D are either unsafe or operationally unreliable for collaborative infrastructure management."
+    explanation: "Remote backends with locking coordinate concurrent operations and protect state consistency in team workflows. A, B, and C are either unsafe or operationally unreliable for collaborative infrastructure management."
     refs:
       - "https://developer.hashicorp.com/terraform/language/state"
       - "https://developer.hashicorp.com/terraform/language/backend"
@@ -344,6 +367,7 @@ questions:
     difficulty: "hard"
     tags: ["state", "refactor", "moved"]
     question: "After renaming a resource block from `aws_instance.app` to `aws_instance.web`, you want Terraform to keep the same real instance instead of replacing it. What should you do in configuration?"
+    choices:
       - "A. Delete state and import everything again"
       - "B. Run terraform destroy for the old name first"
       - "C. Add a moved block mapping the old address to the new address"
@@ -358,6 +382,7 @@ questions:
     difficulty: "medium"
     tags: ["state", "workspaces"]
     question: "A team wants to test the same Terraform configuration for dev and stage while keeping separate state snapshots. Which statement about CLI workspaces is accurate?"
+    choices:
       - "A. Workspaces create separate Git branches automatically"
       - "B. Workspaces allow multiple distinct state instances for one configuration"
       - "C. Workspaces share one state file but different plans"
@@ -373,6 +398,7 @@ questions:
     difficulty: "hard"
     tags: ["resource-graph", "for_each", "count"]
     question: "A resource currently uses `count` over a list, and reordering that list causes unexpected destroy/create operations. What change most directly improves address stability?"
+    choices:
       - "A. Keep count and sort the list manually every run"
       - "B. Add depends_on for all resources"
       - "C. Run terraform taint before apply"
@@ -388,6 +414,7 @@ questions:
     difficulty: "medium"
     tags: ["lifecycle", "meta-arguments"]
     question: "An immutable resource must be replaced after a configuration change, but downtime must be minimized by creating the new object first when the provider allows it. Which lifecycle setting helps?"
+    choices:
       - "A. prevent_destroy = true"
       - "B. ignore_changes = all"
       - "C. replace_triggered_by = []"
@@ -402,6 +429,7 @@ questions:
     difficulty: "easy"
     tags: ["provisioners", "best-practices"]
     question: "A team wants to run post-create shell commands on every VM through Terraform. What guidance aligns with Terraform best practices?"
+    choices:
       - "A. Use local-exec for all software deployment and configuration management"
       - "B. Use provisioners as Terraform's primary steady-state mechanism"
       - "C. Add a provisioner to every resource to keep parity"
@@ -416,6 +444,7 @@ questions:
     difficulty: "medium"
     tags: ["terraform-cloud", "workspaces", "vcs"]
     question: "A company wants Terraform runs triggered from VCS commits, executed remotely, and stored with centralized state and history. Which setup best fits Terraform Cloud?"
+    choices:
       - "A. Create a Terraform Cloud workspace linked to the VCS repository with remote execution"
       - "B. Keep local CLI applies on engineer laptops and upload logs manually"
       - "C. Use local backend for state and copy files to shared storage nightly"
@@ -431,6 +460,7 @@ questions:
     difficulty: "hard"
     tags: ["terraform-cloud", "policy-enforcement", "governance"]
     question: "Security requires mandatory governance checks so noncompliant infrastructure changes are blocked before apply in Terraform Cloud. Which feature should be implemented?"
+    choices:
       - "A. Mark all variables as sensitive"
       - "B. Require terraform fmt in pull requests"
       - "C. Add extra outputs for auditors to review later"
@@ -445,6 +475,7 @@ questions:
     difficulty: "easy"
     tags: ["backend", "remote-state", "team-workflows"]
     question: "A team wants a single shared source of truth for Terraform state so multiple engineers can collaborate safely. Which Terraform feature enables this?"
+    choices:
       - "A. Configure a remote backend for state storage"
       - "B. Store state only in local terraform.tfstate and share it by email"
       - "C. Disable state entirely and rely on provider consoles"
@@ -459,6 +490,7 @@ questions:
     difficulty: "easy"
     tags: ["workspaces", "state", "cli"]
     question: "You want to keep separate state instances for dev and prod using the same configuration directory. Which Terraform CLI feature provides this capability?"
+    choices:
       - "A. terraform console"
       - "B. terraform fmt"
       - "C. provider aliases"
@@ -473,6 +505,7 @@ questions:
     difficulty: "easy"
     tags: ["state", "locking", "concurrency"]
     question: "Two engineers run Terraform at the same time and one run fails with an error indicating the state is locked. What does state locking prevent?"
+    choices:
       - "A. Providers from being downloaded"
       - "B. Concurrent state writes that can corrupt or overwrite updates"
       - "C. HCL configuration from being formatted"
@@ -487,6 +520,7 @@ questions:
     difficulty: "easy"
     tags: ["for_each", "count", "addressing"]
     question: "A resource uses count with a list, and inserting a new list element causes many destroy/create changes due to index shifts. Which change most directly improves instance address stability?"
+    choices:
       - "A. Switch from count to for_each with stable keys"
       - "B. Add depends_on to all resources"
       - "C. Run terraform taint on every resource"
@@ -502,6 +536,7 @@ questions:
     difficulty: "easy"
     tags: ["import", "state", "existing-infra"]
     question: "A resource already exists in AWS, but it is not tracked by Terraform state. Which command brings it under Terraform management without creating a new resource?"
+    choices:
       - "A. terraform import"
       - "B. terraform taint"
       - "C. terraform destroy"
@@ -516,6 +551,7 @@ questions:
     difficulty: "easy"
     tags: ["providers", "configuration", "required_providers"]
     question: "Your configuration must ensure Terraform uses the correct provider source address and version constraints. Where should this be declared?"
+    choices:
       - "A. Inside each resource block"
       - "B. In terraform.tfstate"
       - "C. In a locals block"
@@ -530,6 +566,7 @@ questions:
     difficulty: "easy"
     tags: ["dynamic-blocks", "hcl", "maintainability"]
     question: "A resource needs a variable number of repeated nested blocks (for example, multiple ingress rules) generated from an input collection. Which Terraform feature is designed for this?"
+    choices:
       - "A. dynamic blocks"
       - "B. terraform providers mirror"
       - "C. terraform console"
@@ -544,6 +581,7 @@ questions:
     difficulty: "medium"
     tags: ["backend", "s3", "locking", "dynamodb"]
     question: "A team uses the S3 backend and wants state locking to prevent concurrent applies. What additional AWS service is commonly used to provide the lock mechanism?"
+    choices:
       - "A. DynamoDB"
       - "B. CloudFront"
       - "C. Route 53"
@@ -559,6 +597,7 @@ questions:
     difficulty: "medium"
     tags: ["backend", "consul", "remote-state"]
     question: "An organization wants to store Terraform state in Consul for on-prem operations. Where is this configured?"
+    choices:
       - "A. In the terraform block with a Consul backend configuration"
       - "B. In a resource block named consul_state"
       - "C. In terraform.tfvars only"
@@ -573,6 +612,7 @@ questions:
     difficulty: "medium"
     tags: ["provisioners", "on_failure", "reliability"]
     question: "A local-exec provisioner runs after resource creation and occasionally fails due to transient network issues. You want Terraform to continue the apply while still surfacing the error. What option can you set?"
+    choices:
       - "A. create_before_destroy = true"
       - "B. on_failure = continue"
       - "C. prevent_destroy = true"
@@ -587,6 +627,7 @@ questions:
     difficulty: "medium"
     tags: ["refactor", "moved", "state"]
     question: "You refactor a configuration and move a resource from the root module into a child module, but you want Terraform to keep the same real object. What is the recommended mechanism?"
+    choices:
       - "A. Add moved blocks mapping the old address to the new module address"
       - "B. Delete the state file and recreate everything"
       - "C. Run terraform destroy and then terraform apply"
@@ -601,6 +642,7 @@ questions:
     difficulty: "medium"
     tags: ["terraform-cloud", "remote-execution", "workspaces"]
     question: "A company wants Terraform runs executed remotely with centralized state, run history, and policy checks. Which configuration best fits?"
+    choices:
       - "A. Keep local backend and ask engineers to copy state files to shared drives"
       - "B. Use terraform apply -auto-approve from laptops"
       - "C. Disable state locking to speed up team collaboration"
@@ -616,6 +658,7 @@ questions:
     difficulty: "medium"
     tags: ["providers", "alias", "multi-account"]
     question: "One configuration must deploy resources to two different AWS accounts. What is the recommended provider configuration pattern?"
+    choices:
       - "A. Use one provider and switch accounts by changing workspace name"
       - "B. Put both account credentials into terraform.tfstate"
       - "C. Configure multiple aws provider blocks with aliases and select them via the provider argument"
@@ -630,6 +673,7 @@ questions:
     difficulty: "medium"
     tags: ["for_each", "collections", "hcl"]
     question: "A resource uses for_each = var.subnets where var.subnets is a list of subnet IDs. Terraform errors because for_each requires unique keys. What is the simplest fix?"
+    choices:
       - "A. Convert the list to a set with toset(var.subnets)"
       - "B. Replace for_each with depends_on"
       - "C. Move the list into terraform.tfstate"
@@ -644,6 +688,7 @@ questions:
     difficulty: "hard"
     tags: ["import", "for_each", "addressing"]
     question: "A resource uses for_each with keys blue and green. You need to import the existing green instance. What is the correct way to target it?"
+    choices:
       - "A. Import is not supported for resources using for_each"
       - "B. Remove for_each, import, then re-add for_each"
       - "C. Use terraform import with the full instance address, including the for_each key in brackets"
@@ -658,6 +703,7 @@ questions:
     difficulty: "hard"
     tags: ["state", "locking", "force-unlock"]
     question: "A Terraform run crashed and left the remote state locked. Another engineer wants to immediately run force-unlock. What is the key risk to consider before doing this?"
+    choices:
       - "A. force-unlock permanently deletes all state"
       - "B. force-unlock changes provider versions automatically"
       - "C. A still-running operation could be writing state, and force-unlock could allow concurrent writes"
@@ -673,6 +719,7 @@ questions:
     difficulty: "hard"
     tags: ["dynamic-blocks", "for_each", "advanced-hcl"]
     question: "A security group resource must create one ingress block per item in var.ports, each with different from_port/to_port. Which approach is correct?"
+    choices:
       - "A. Use a dynamic ingress block with for_each = var.ports and set ports from each.value in content"
       - "B. Use count on the nested ingress block"
       - "C. Use a backend block per port"
@@ -687,6 +734,7 @@ questions:
     difficulty: "hard"
     tags: ["backend", "security", "secrets"]
     question: "A team passes AWS access keys in backend configuration for the S3 backend. They are concerned these values might end up stored in terraform.tfstate. What is the most accurate statement?"
+    choices:
       - "A. Backend credentials are always stored in plain text inside terraform.tfstate"
       - "B. Backend config is not stored in state, but credentials should still be supplied via environment/credential mechanisms rather than hardcoding"
       - "C. Backends do not support authentication, so keys must be embedded in all .tf files"
@@ -702,6 +750,7 @@ questions:
     difficulty: "hard"
     tags: ["workspaces", "architecture", "environments"]
     question: "A company uses workspaces for dev and prod, but prod requires different providers and different module composition than dev. What is the best practice recommendation?"
+    choices:
       - "A. Keep one config and encode all differences into workspace names"
       - "B. Store prod state locally and dev state remotely"
       - "C. Use separate configurations or separate roots for materially different environments rather than forcing workspaces"
@@ -716,6 +765,7 @@ questions:
     difficulty: "hard"
     tags: ["terraform-cloud", "variables", "workspaces"]
     question: "A team migrates to Terraform Cloud and wants environment-specific values like region and instance size managed per workspace without committing secrets to Git. Where should these be configured?"
+    choices:
       - "A. Hardcode values in main.tf for consistency"
       - "B. Add values directly into terraform.tfstate"
       - "C. Put secrets in outputs so they are easy to copy"
@@ -730,6 +780,7 @@ questions:
     difficulty: "easy"
     tags: ["iac-concepts", "benefits"]
     question: "Which of the following is a primary benefit of Infrastructure as Code (IaC)?"
+    choices:
       - "A. All infrastructure changes must be approved by a human before they can apply"
       - "B. Configuration can be versioned, reviewed, and reproduced consistently"
       - "C. IaC eliminates the need for any cloud provider accounts"
@@ -744,6 +795,7 @@ questions:
     difficulty: "easy"
     tags: ["iac-concepts", "declarative"]
     question: "Terraform uses a declarative approach to infrastructure. What does this mean?"
+    choices:
       - "A. You write step-by-step scripts that Terraform executes in order"
       - "B. Terraform only supports imperative command-line operations"
       - "C. You describe the desired end state and Terraform determines how to achieve it"
@@ -758,6 +810,7 @@ questions:
     difficulty: "easy"
     tags: ["iac-concepts", "idempotency"]
     question: "What does idempotency mean in the context of Terraform?"
+    choices:
       - "A. Terraform always creates new resources on every apply"
       - "B. Terraform deletes all resources before recreating them"
       - "C. Running the same configuration multiple times produces the same result without unintended side effects"
@@ -772,6 +825,7 @@ questions:
     difficulty: "easy"
     tags: ["purpose", "multi-cloud"]
     question: "How does Terraform support multi-cloud deployments?"
+    choices:
       - "A. By converting all resources to a universal cloud format"
       - "B. Through provider plugins that interface with different cloud APIs"
       - "C. By requiring separate Terraform binaries for each cloud"
@@ -786,6 +840,7 @@ questions:
     difficulty: "easy"
     tags: ["purpose", "terraform-vs-others"]
     question: "Which characteristic distinguishes Terraform from configuration management tools like Ansible?"
+    choices:
       - "A. Terraform can only manage AWS resources"
       - "B. Terraform requires agent installation on managed servers"
       - "C. Terraform uses YAML exclusively for configuration"
@@ -800,6 +855,7 @@ questions:
     difficulty: "easy"
     tags: ["basics", "hcl", "syntax"]
     question: "What is the file extension for Terraform configuration files written in HCL?"
+    choices:
       - "A. .hcl"
       - "B. .yaml"
       - "C. .tf"
@@ -814,6 +870,7 @@ questions:
     difficulty: "easy"
     tags: ["basics", "resource", "syntax"]
     question: "In a Terraform resource block 'resource \"aws_instance\" \"web\" {}', what does 'web' represent?"
+    choices:
       - "A. The hostname of the EC2 instance"
       - "B. The AWS resource tag"
       - "C. The provider alias"
@@ -828,6 +885,7 @@ questions:
     difficulty: "easy"
     tags: ["basics", "variable", "input"]
     question: "Which block type defines an input variable in Terraform?"
+    choices:
       - "A. input"
       - "B. variable"
       - "C. parameter"
@@ -842,6 +900,7 @@ questions:
     difficulty: "easy"
     tags: ["basics", "output", "syntax"]
     question: "What is the purpose of an output block in Terraform?"
+    choices:
       - "A. To write logs to a file during terraform apply"
       - "B. To define environment variables for the provider"
       - "C. To expose values from the configuration for use by other configurations or the user"
@@ -856,6 +915,7 @@ questions:
     difficulty: "easy"
     tags: ["basics", "data-source", "syntax"]
     question: "What is the purpose of a data source in Terraform?"
+    choices:
       - "A. To read information from existing infrastructure that is not managed by the current configuration"
       - "B. To create new resources in the cloud provider"
       - "C. To delete resources that are no longer needed"
@@ -870,6 +930,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "variable", "precedence"]
     question: "A variable 'region' is set in terraform.tfvars, a .auto.tfvars file, and via the -var flag on the command line. Which value takes precedence?"
+    choices:
       - "A. The -var flag on the command line"
       - "B. The .auto.tfvars file"
       - "C. The terraform.tfvars file"
@@ -884,6 +945,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "locals", "expressions"]
     question: "When should you use a local value instead of an input variable in Terraform?"
+    choices:
       - "A. When you want users to provide different values per environment"
       - "B. When the value must be stored in the state file"
       - "C. When the value should be visible in terraform output"
@@ -898,6 +960,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "depends-on", "dependencies"]
     question: "When is the explicit depends_on meta-argument necessary in a Terraform resource block?"
+    choices:
       - "A. Always — every resource should have depends_on for safety"
       - "B. Only when using the count meta-argument"
       - "C. When there is an implicit dependency that Terraform cannot detect from resource references"
@@ -912,6 +975,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "count", "meta-argument"]
     question: "A resource uses count = 3. How do you reference the second instance of this resource?"
+    choices:
       - "A. resource_type.resource_name[2]"
       - "B. resource_type.resource_name.1"
       - "C. resource_type.resource_name.count[1]"
@@ -926,6 +990,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "for-each", "meta-argument"]
     question: "What is the main advantage of for_each over count for creating multiple similar resources?"
+    choices:
       - "A. Resources are identified by key rather than index, so removing an item does not shift all subsequent resources"
       - "B. for_each is faster than count during apply"
       - "C. for_each supports more resource types than count"
@@ -940,6 +1005,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "lifecycle", "prevent-destroy"]
     question: "A production database resource has lifecycle { prevent_destroy = true }. What happens if you run terraform destroy?"
+    choices:
       - "A. Terraform destroys all resources except the database"
       - "B. Terraform exits with an error and does not destroy the resource"
       - "C. Terraform ignores prevent_destroy during full destroy operations"
@@ -954,6 +1020,7 @@ questions:
     difficulty: "hard"
     tags: ["basics", "dynamic-blocks", "expressions"]
     question: "When should you use a dynamic block in Terraform?"
+    choices:
       - "A. To generate repeatable nested blocks within a resource based on a variable collection"
       - "B. To create multiple top-level resources from a list"
       - "C. To conditionally include an entire resource"
@@ -968,6 +1035,7 @@ questions:
     difficulty: "easy"
     tags: ["cli", "init", "workflow"]
     question: "What does 'terraform init' do?"
+    choices:
       - "A. Creates all resources defined in the configuration"
       - "B. Validates the syntax of all .tf files"
       - "C. Destroys the current infrastructure and starts fresh"
@@ -982,6 +1050,7 @@ questions:
     difficulty: "easy"
     tags: ["cli", "plan", "workflow"]
     question: "What is the purpose of 'terraform plan'?"
+    choices:
       - "A. To preview what changes Terraform will make without actually applying them"
       - "B. To apply changes to the infrastructure immediately"
       - "C. To initialize the working directory"
@@ -996,6 +1065,7 @@ questions:
     difficulty: "easy"
     tags: ["cli", "apply", "workflow"]
     question: "How can you apply a Terraform plan without being prompted for confirmation?"
+    choices:
       - "A. terraform apply --force"
       - "B. terraform apply --yes"
       - "C. terraform apply -auto-approve"
@@ -1010,6 +1080,7 @@ questions:
     difficulty: "medium"
     tags: ["cli", "fmt", "style"]
     question: "What does 'terraform fmt' do and does it change the behavior of the configuration?"
+    choices:
       - "A. It optimizes the configuration for faster execution"
       - "B. It reformats .tf files to the canonical style without changing behavior"
       - "C. It removes unused variables and outputs"
@@ -1024,6 +1095,7 @@ questions:
     difficulty: "medium"
     tags: ["cli", "validate", "syntax"]
     question: "What does 'terraform validate' check?"
+    choices:
       - "A. Whether the remote infrastructure matches the state"
       - "B. Whether provider credentials are valid"
       - "C. Whether the state file is corrupted"
@@ -1038,6 +1110,7 @@ questions:
     difficulty: "medium"
     tags: ["cli", "import", "existing-resources"]
     question: "What does 'terraform import' do?"
+    choices:
       - "A. Associates an existing real-world resource with a Terraform resource in state"
       - "B. Generates HCL configuration from existing infrastructure automatically"
       - "C. Copies a module from the Terraform Registry to the local filesystem"
@@ -1052,6 +1125,7 @@ questions:
     difficulty: "medium"
     tags: ["cli", "taint", "recreate"]
     question: "In Terraform versions before 0.15.2, what was the effect of running 'terraform taint' on a resource?"
+    choices:
       - "A. The resource is immediately destroyed"
       - "B. The resource is marked for destruction and recreation on the next apply"
       - "C. The resource is removed from state without destroying it"
@@ -1066,6 +1140,7 @@ questions:
     difficulty: "hard"
     tags: ["cli", "state-mv", "refactoring"]
     question: "You rename a resource from 'aws_instance.old' to 'aws_instance.new' in your configuration. Without any state manipulation, what does terraform plan show?"
+    choices:
       - "A. No changes — Terraform tracks resources by type and attributes"
       - "B. An error because the resource already exists"
       - "C. Destroy aws_instance.old and create aws_instance.new"
@@ -1080,6 +1155,7 @@ questions:
     difficulty: "easy"
     tags: ["modules", "basics", "organization"]
     question: "What is a Terraform module?"
+    choices:
       - "A. A single resource block in a .tf file"
       - "B. A plugin that connects Terraform to a cloud provider"
       - "C. A container for multiple resources that are used together as a reusable unit"
@@ -1094,6 +1170,7 @@ questions:
     difficulty: "easy"
     tags: ["modules", "source", "registry"]
     question: "Which module source allows you to use a module published on the Terraform Registry?"
+    choices:
       - "A. An HTTP URL to a ZIP file"
       - "B. A Git SSH URL"
       - "C. A local file path starting with ./"
@@ -1108,6 +1185,7 @@ questions:
     difficulty: "medium"
     tags: ["modules", "versioning", "constraints"]
     question: "A module block specifies version = '~> 3.1'. Which versions does this constraint allow?"
+    choices:
       - "A. Any version >= 3.1 and < 4.0"
       - "B. Exactly version 3.1.0"
       - "C. Any version >= 3.1 and < 3.2"
@@ -1122,6 +1200,7 @@ questions:
     difficulty: "medium"
     tags: ["modules", "inputs-outputs", "encapsulation"]
     question: "How does a root module pass a value to a child module?"
+    choices:
       - "A. Through arguments in the module block that map to the child module's input variables"
       - "B. Through environment variables prefixed with TF_MODULE_"
       - "C. By writing to a shared state file"
@@ -1136,6 +1215,7 @@ questions:
     difficulty: "hard"
     tags: ["modules", "refactoring", "moved"]
     question: "You want to move a resource into a child module without destroying and recreating it. Which approach is correct in Terraform 1.1+?"
+    choices:
       - "A. Delete the resource from the root and re-import it into the module"
       - "B. Copy the state file into the module's directory"
       - "C. Use terraform taint to force recreation in the new location"
@@ -1150,6 +1230,7 @@ questions:
     difficulty: "medium"
     tags: ["workflow", "plan", "saved-plan"]
     question: "What is the benefit of saving a Terraform plan to a file with 'terraform plan -out=plan.tfplan'?"
+    choices:
       - "A. It allows the plan to be applied on a different machine without the configuration"
       - "B. It compresses the plan for faster execution"
       - "C. It encrypts the plan with the provider's credentials"
@@ -1164,6 +1245,7 @@ questions:
     difficulty: "medium"
     tags: ["workflow", "collaboration", "remote-backend"]
     question: "Why is a remote backend recommended for team collaboration in Terraform?"
+    choices:
       - "A. It allows multiple team members to edit the same .tf files simultaneously"
       - "B. It provides shared state storage and state locking to prevent concurrent modifications"
       - "C. It eliminates the need for version control"
@@ -1178,6 +1260,7 @@ questions:
     difficulty: "medium"
     tags: ["workflow", "workspaces", "environments"]
     question: "What is the default workspace name in Terraform?"
+    choices:
       - "A. main"
       - "B. production"
       - "C. default"
@@ -1192,6 +1275,7 @@ questions:
     difficulty: "hard"
     tags: ["workflow", "ci-cd", "automation"]
     question: "In a CI/CD pipeline, which Terraform workflow pattern ensures that the exact reviewed plan is applied?"
+    choices:
       - "A. Run terraform apply -auto-approve directly in the merge pipeline"
       - "B. Run terraform plan -out=plan.tfplan in the PR pipeline and terraform apply plan.tfplan in the merge pipeline"
       - "C. Run terraform plan and terraform apply in the same pipeline step without saving the plan"
@@ -1206,6 +1290,7 @@ questions:
     difficulty: "medium"
     tags: ["state", "purpose", "fundamentals"]
     question: "Why does Terraform need a state file?"
+    choices:
       - "A. To store the Terraform binary version"
       - "B. To cache provider plugin downloads"
       - "C. To store the HCL configuration for backup purposes"
@@ -1220,6 +1305,7 @@ questions:
     difficulty: "easy"
     tags: ["state", "backend", "storage"]
     question: "Where is Terraform state stored by default?"
+    choices:
       - "A. In the Terraform Registry"
       - "B. In the cloud provider's metadata service"
       - "C. In an encrypted database"
@@ -1234,6 +1320,7 @@ questions:
     difficulty: "medium"
     tags: ["state", "locking", "concurrency"]
     question: "What happens when two team members run 'terraform apply' simultaneously against the same remote state?"
+    choices:
       - "A. The second operation fails with a state lock error if the backend supports locking"
       - "B. Both operations succeed and the state merges automatically"
       - "C. The second operation queues and waits for the first to complete"
@@ -1248,6 +1335,7 @@ questions:
     difficulty: "hard"
     tags: ["state", "sensitive-data", "security"]
     question: "A Terraform configuration includes database passwords as variables. Where does this sensitive data end up?"
+    choices:
       - "A. Nowhere — sensitive variables are never persisted"
       - "B. Only in the provider's API logs"
       - "C. In a separate encrypted vault that Terraform manages"
@@ -1262,6 +1350,7 @@ questions:
     difficulty: "hard"
     tags: ["state", "state-rm", "management"]
     question: "You want to stop managing a resource with Terraform without destroying it. Which command achieves this?"
+    choices:
       - "A. terraform destroy -target=<resource_address>"
       - "B. terraform taint <resource_address>"
       - "C. terraform untaint <resource_address>"
@@ -1276,6 +1365,7 @@ questions:
     difficulty: "easy"
     tags: ["purpose", "provider", "configuration"]
     question: "What does a provider block configure in Terraform?"
+    choices:
       - "A. The version of Terraform to use"
       - "B. The output format for terraform plan"
       - "C. The logging level for debugging"
@@ -1290,6 +1380,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "provider", "alias"]
     question: "When would you use a provider alias in Terraform?"
+    choices:
       - "A. When you want to rename a provider for readability"
       - "B. When the provider has a naming conflict with a resource"
       - "C. When you need to manage resources in multiple regions or accounts with the same provider"
@@ -1304,6 +1395,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "terraform-block", "version-constraint"]
     question: "Where do you specify the required Terraform version and required providers in a configuration?"
+    choices:
       - "A. In the provider block with version attributes"
       - "B. In the terraform block with required_version and required_providers"
       - "C. In a separate versions.json file"
@@ -1318,6 +1410,7 @@ questions:
     difficulty: "easy"
     tags: ["cli", "destroy", "workflow"]
     question: "Which command destroys all resources managed by a Terraform configuration?"
+    choices:
       - "A. terraform delete --all"
       - "B. terraform destroy"
       - "C. terraform clean"
@@ -1332,6 +1425,7 @@ questions:
     difficulty: "medium"
     tags: ["cli", "target", "selective-apply"]
     question: "What does the -target flag do in 'terraform apply -target=aws_instance.web'?"
+    choices:
       - "A. Applies changes to all resources except the specified one"
       - "B. Tags the specified resource for future destruction"
       - "C. Moves the resource to a different state file"
@@ -1346,6 +1440,7 @@ questions:
     difficulty: "hard"
     tags: ["cli", "replace", "recreate"]
     question: "In Terraform 0.15.2+, which flag replaces the deprecated 'terraform taint' command?"
+    choices:
       - "A. terraform plan -recreate=<resource_address>"
       - "B. terraform refresh -replace=<resource_address>"
       - "C. terraform apply -replace=<resource_address>"
@@ -1360,6 +1455,7 @@ questions:
     difficulty: "medium"
     tags: ["modules", "providers", "inheritance"]
     question: "How does a child module receive provider configuration from its parent?"
+    choices:
       - "A. Each module must declare its own provider blocks independently"
       - "B. By default, providers are inherited from the calling module unless explicitly passed"
       - "C. Providers are configured globally and shared by all modules automatically"
@@ -1374,6 +1470,7 @@ questions:
     difficulty: "easy"
     tags: ["state", "show", "inspection"]
     question: "Which command displays the current state of a specific resource in Terraform?"
+    choices:
       - "A. terraform state show <resource_address>"
       - "B. terraform show <resource_address>"
       - "C. terraform get <resource_address>"
@@ -1388,6 +1485,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "provisioner", "anti-pattern"]
     question: "Why does HashiCorp recommend using provisioners as a last resort in Terraform?"
+    choices:
       - "A. Provisioners are slower than regular resources"
       - "B. Provisioners break the declarative model and make plans less predictable"
       - "C. Provisioners cannot run on Linux systems"
@@ -1402,6 +1500,7 @@ questions:
     difficulty: "hard"
     tags: ["state", "remote-state-data", "cross-config"]
     question: "How can one Terraform configuration read outputs from another configuration's state?"
+    choices:
       - "A. By importing the other configuration as a module"
       - "B. By copying the state file to the local directory"
       - "C. Using terraform output --json and piping it to the other configuration"
@@ -1416,6 +1515,7 @@ questions:
     difficulty: "medium"
     tags: ["workflow", "drift", "refresh"]
     question: "What does 'terraform plan -refresh-only' do?"
+    choices:
       - "A. Refreshes the provider plugins to the latest version"
       - "B. Resets the state file to the initial configuration"
       - "C. Removes stale resources from the state"
@@ -1430,10 +1530,11 @@ questions:
     difficulty: "easy"
     tags: ["basics", "string-interpolation", "expressions"]
     question: "What is the correct syntax for string interpolation in Terraform HCL?"
-      - "A. \\\"Hello, #{var.name}!\\\""
-      - "B. \\\"Hello, ${var.name}!\\\""
-      - "C. \\\"Hello, {{var.name}}!\\\""
-      - "D. \\\"Hello, %{var.name}!\\\""
+    choices:
+      - "A. \"Hello, #{var.name}!\""
+      - "B. \"Hello, ${var.name}!\""
+      - "C. \"Hello, {{var.name}}!\""
+      - "D. \"Hello, %{var.name}!\""
     answerIndex: 1
     explanation: "Terraform uses ${...} syntax for string interpolation within double-quoted strings. This allows embedding expressions, variable references, and function calls within string values."
     refs:
@@ -1444,6 +1545,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "conditional", "expressions"]
     question: "What does the expression 'var.env == \"prod\" ? 3 : 1' evaluate to when var.env is \"staging\"?"
+    choices:
       - "A. 3"
       - "B. An error because staging is not a valid option"
       - "C. null"
@@ -1458,6 +1560,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "functions", "built-in"]
     question: "Which built-in function merges two or more maps in Terraform?"
+    choices:
       - "A. merge()"
       - "B. concat()"
       - "C. join()"
@@ -1472,6 +1575,7 @@ questions:
     difficulty: "hard"
     tags: ["basics", "type-constraints", "variables"]
     question: "A variable is declared with type = object({ name = string, port = number, enabled = optional(bool, true) }). What happens if the caller omits the 'enabled' attribute?"
+    choices:
       - "A. The plan fails with a missing attribute error"
       - "B. The attribute defaults to true as specified in the optional() type modifier"
       - "C. The attribute is set to null"
@@ -1486,6 +1590,7 @@ questions:
     difficulty: "hard"
     tags: ["modules", "testing", "validation"]
     question: "In Terraform 1.6+, which built-in feature allows writing automated tests for modules?"
+    choices:
       - "A. terraform validate with --test flag"
       - "B. terraform check with .check files"
       - "C. terraform test with .tftest.hcl files"
@@ -1500,6 +1605,7 @@ questions:
     difficulty: "medium"
     tags: ["workflow", "sentinel", "policy"]
     question: "What is Sentinel in the context of Terraform Cloud/Enterprise?"
+    choices:
       - "A. A monitoring dashboard for infrastructure health"
       - "B. A secrets management system"
       - "C. A policy-as-code framework that enforces governance rules on Terraform plans"
@@ -1514,6 +1620,7 @@ questions:
     difficulty: "easy"
     tags: ["purpose", "registry", "sharing"]
     question: "What is the Terraform Registry?"
+    choices:
       - "A. A DNS registry for infrastructure domain names"
       - "B. A public repository of providers and modules that can be used in configurations"
       - "C. A local cache directory for provider binaries"
@@ -1528,6 +1635,7 @@ questions:
     difficulty: "hard"
     tags: ["state", "backend-migration", "init"]
     question: "You need to migrate Terraform state from a local backend to an S3 backend. What is the correct procedure?"
+    choices:
       - "A. Manually copy terraform.tfstate to the S3 bucket and update the configuration"
       - "B. Add the S3 backend configuration to the terraform block and run terraform init, which prompts to migrate"
       - "C. Run terraform state push to upload the local state to S3"
@@ -1542,6 +1650,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "sensitive", "outputs"]
     question: "What does marking a variable as sensitive = true in Terraform do?"
+    choices:
       - "A. Prevents the value from being displayed in CLI output and plan summaries"
       - "B. Encrypts the value in the state file"
       - "C. Requires multi-factor authentication to access the value"
@@ -1556,6 +1665,7 @@ questions:
     difficulty: "hard"
     tags: ["workflow", "checks", "assertions"]
     question: "In Terraform 1.5+, what do check blocks provide?"
+    choices:
       - "A. Pre-apply validation of variable values"
       - "B. Post-apply assertions that verify infrastructure health without affecting the plan"
       - "C. Syntax checking of HCL files"
@@ -1570,6 +1680,7 @@ questions:
     difficulty: "easy"
     tags: ["iac-concepts", "version-control"]
     question: "Why should Terraform configuration files be stored in version control?"
+    choices:
       - "A. To automatically apply changes when files are committed"
       - "B. To track changes over time, enable collaboration, and provide an audit trail"
       - "C. To replace the need for a remote backend"
@@ -1584,6 +1695,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "for-expression", "transformations"]
     question: "What does the expression [for s in var.names : upper(s)] produce?"
+    choices:
       - "A. A map with original values as keys and uppercase as values"
       - "B. A list of strings where each element is the uppercase version of the input"
       - "C. A single concatenated uppercase string"
@@ -1598,6 +1710,7 @@ questions:
     difficulty: "hard"
     tags: ["cli", "console", "debugging"]
     question: "What does the 'terraform console' command provide?"
+    choices:
       - "A. A web-based UI for managing Terraform workspaces"
       - "B. A monitoring dashboard for running infrastructure"
       - "C. An interactive shell to evaluate Terraform expressions against the current state and configuration"
@@ -1612,6 +1725,7 @@ questions:
     difficulty: "medium"
     tags: ["state", "force-unlock", "locking"]
     question: "A colleague's terraform apply crashed and the state remains locked. What is the correct remediation?"
+    choices:
       - "A. Delete and recreate the state file"
       - "B. Run terraform force-unlock <LOCK_ID> after confirming no other operations are running"
       - "C. Wait 24 hours for the lock to expire automatically"
@@ -1626,6 +1740,7 @@ questions:
     difficulty: "easy"
     tags: ["basics", "terraform-block", "lock-file"]
     question: "What is the purpose of the .terraform.lock.hcl file?"
+    choices:
       - "A. It records the exact provider versions and hashes to ensure consistent installations"
       - "B. It locks the state file to prevent concurrent access"
       - "C. It stores encrypted provider credentials"
@@ -1640,6 +1755,7 @@ questions:
     difficulty: "hard"
     tags: ["modules", "composition", "design"]
     question: "What is the recommended approach when a child module needs to create resources that depend on the caller's provider alias?"
+    choices:
       - "A. Define the provider inside the child module"
       - "B. Pass the aliased provider explicitly in the module block's providers map"
       - "C. Use a data source in the child module to discover the provider"
@@ -1654,6 +1770,7 @@ questions:
     difficulty: "medium"
     tags: ["basics", "null-resource", "triggers"]
     question: "What is the purpose of the null_resource in Terraform?"
+    choices:
       - "A. A resource that creates nothing and has no purpose"
       - "B. A resource that deletes all null values from state"
       - "C. A resource type for creating empty cloud objects"
@@ -1668,6 +1785,7 @@ questions:
     difficulty: "hard"
     tags: ["state", "sensitive", "output"]
     question: "An output block has sensitive = true. What happens when another configuration reads this output via terraform_remote_state?"
+    choices:
       - "A. The value is encrypted and cannot be read by other configurations"
       - "B. The value is redacted and returns null"
       - "C. The terraform_remote_state data source fails with an access denied error"
@@ -1682,6 +1800,7 @@ questions:
     difficulty: "medium"
     tags: ["workflow", "variable-validation", "custom"]
     question: "Which feature allows you to add custom validation logic to a Terraform input variable?"
+    choices:
       - "A. A lifecycle block with preconditions"
       - "B. A check block that references the variable"
       - "C. A sentinel policy attached to the variable"
@@ -1696,6 +1815,7 @@ questions:
     difficulty: "hard"
     tags: ["basics", "precondition", "postcondition"]
     question: "What is the difference between preconditions and postconditions in a Terraform resource lifecycle block?"
+    choices:
       - "A. Preconditions run during plan; postconditions run during destroy"
       - "B. Preconditions check assumptions before the action; postconditions verify guarantees after the action"
       - "C. Preconditions apply to inputs; postconditions apply to outputs only"
@@ -1714,6 +1834,7 @@ questions:
     difficulty: "easy"
     tags: ["dependencies", "depends-on", "provisioners"]
     question: "A null_resource runs a local script that configures an application after an aws_instance is created, but the script references no attributes of the instance. How do you guarantee the instance exists before the script runs?"
+    choices:
       - "A. Add an explicit depends_on argument pointing at the aws_instance in the null_resource"
       - "B. Place both resources in the same module so Terraform orders them alphabetically"
       - "C. Add a provisioner block inside the aws_instance that calls the script"
@@ -1728,6 +1849,7 @@ questions:
     difficulty: "medium"
     tags: ["lifecycle", "create-before-destroy", "zero-downtime"]
     question: "An aws_launch_template feeds an Auto Scaling group serving production traffic. Replacing the template destroys the old one first, briefly leaving the group without a valid template. Which lifecycle rule avoids this outage?"
+    choices:
       - "A. prevent_destroy = true so the old template can never be deleted"
       - "B. ignore_changes on the template so replacements never happen"
       - "C. replace_triggered_by on the Auto Scaling group pointing at the template"
@@ -1742,6 +1864,7 @@ questions:
     difficulty: "medium"
     tags: ["lifecycle", "create-before-destroy", "naming"]
     question: "A team enables create_before_destroy on an aws_s3_bucket, but every replacement fails because the bucket name is already taken. What is the correct fix?"
+    choices:
       - "A. Remove create_before_destroy since S3 buckets cannot be replaced"
       - "B. Use ignore_changes on the bucket name instead"
       - "C. Generate a unique name per replacement, for example with name_prefix or a random_pet suffix"
@@ -1756,6 +1879,7 @@ questions:
     difficulty: "easy"
     tags: ["check-blocks", "validation", "post-apply"]
     question: "After each apply, the team wants Terraform to continuously verify that a deployed application endpoint still returns HTTP 200, without blocking future applies when the check fails. Which block fits?"
+    choices:
       - "A. A variable validation block on the endpoint URL"
       - "B. A check block with an http data source asserting the status code"
       - "C. A precondition in the application resource lifecycle"
@@ -1770,6 +1894,7 @@ questions:
     difficulty: "medium"
     tags: ["check-blocks", "apply-behavior", "warnings"]
     question: "A check block asserting database connectivity starts failing in production. What happens to the next terraform apply, and where does the failure appear?"
+    choices:
       - "A. The apply is blocked until the check passes, and the error appears before the plan"
       - "B. Terraform automatically rolls back the infrastructure to the last healthy state"
       - "C. The apply proceeds, and the failed check is reported as a warning status after the operation"
@@ -1784,8 +1909,9 @@ questions:
     difficulty: "medium"
     tags: ["custom-conditions", "postcondition", "self-reference"]
     question: "A module must guarantee that every aws_instance it creates uses an approved instance family, failing the apply otherwise. Which custom condition expresses this inside the resource?"
+    choices:
       - "A. A precondition on the provider configuration checking the instance family"
-      - "B. A postcondition with condition = contains([\\\"t3\\\", \\\"m6i\\\"], split(\\\".\\\", self.instance_type)[0]) that fails when the family is unapproved"
+      - "B. A postcondition with condition = contains([\"t3\", \"m6i\"], split(\".\", self.instance_type)[0]) that fails when the family is unapproved"
       - "C. A check block inside the module outputs asserting the family"
       - "D. A variable validation block on instance_type in the root module"
     answerIndex: 1
@@ -1798,6 +1924,7 @@ questions:
     difficulty: "easy"
     tags: ["ephemeral", "sensitive-data", "state"]
     question: "A configuration handles short-lived API tokens that must never appear in state files or saved plan files. Which Terraform construct is designed for values that are never persisted?"
+    choices:
       - "A. A sensitive output block, which encrypts values in state"
       - "B. A local value marked with sensitive = true"
       - "C. An ephemeral resource or ephemeral input variable, available since Terraform 1.10"
@@ -1812,6 +1939,7 @@ questions:
     difficulty: "medium"
     tags: ["write-only", "secrets", "rds"]
     question: "The team rotates an RDS master password with Terraform 1.12 but the password must not be stored in state. The AWS provider supports write-only arguments. Which pattern rotates the password safely?"
+    choices:
       - "A. Set password to the new password and mark the variable sensitive"
       - "B. Set password_wo to the new password and bump password_wo_version so the provider applies the change"
       - "C. Store the password in an ephemeral output and reference it from the DB instance"
@@ -1826,6 +1954,7 @@ questions:
     difficulty: "medium"
     tags: ["ephemeral", "reference-rules", "providers"]
     question: "An ephemeral value holding a Vault token needs to authenticate the AWS provider for the rest of the run. Is this allowed, and where else may ephemeral values be referenced?"
+    choices:
       - "A. Allowed in provider blocks, and more broadly in write-only arguments, other ephemeral values, locals, and connection blocks — but never in regular resource arguments"
       - "B. Not allowed anywhere — ephemeral values can only be passed between ephemeral resources"
       - "C. Allowed only inside provisioner blocks, nowhere else"
@@ -1840,6 +1969,7 @@ questions:
     difficulty: "hard"
     tags: ["sensitive-data", "state-security", "misconception"]
     question: "A security review flags that database passwords marked sensitive = true in variables and outputs still appear in the state file. Which statement correctly explains the finding and the remediation?"
+    choices:
       - "A. sensitive encrypts values in state, so the finding is a false positive from the scanner"
       - "B. sensitive only redacts console output; state still contains the values, so the team should use remote state with encryption plus ephemeral or write-only patterns for the secrets"
       - "C. sensitive is broken in Terraform 1.12 and HashiCorp recommends downgrading to 1.9"
@@ -1854,6 +1984,7 @@ questions:
     difficulty: "easy"
     tags: ["hcp-terraform", "projects", "workspaces"]
     question: "An organization runs forty HCP Terraform workspaces across networking, platform, and application teams, and shared credentials are duplicated in every workspace. Which HCP structure fixes the organization?"
+    choices:
       - "A. Convert every workspace to the CLI workflow so variables live in tfvars files"
       - "B. Merge all forty workspaces into one workspace with forty state files"
       - "C. Group workspaces into projects per team and attach shared variable sets at the project level"
@@ -1868,6 +1999,7 @@ questions:
     difficulty: "medium"
     tags: ["hcp-terraform", "run-triggers", "dependencies"]
     question: "The platform team keeps a network workspace and an application workspace separate, but every VPC change must automatically re-plan the application workspace. Which HCP feature implements this ordering?"
+    choices:
       - "A. A variable set shared between both workspaces"
       - "B. A run trigger from the application workspace sourcing the network workspace"
       - "C. A Sentinel policy that blocks application runs during network applies"
@@ -1882,6 +2014,7 @@ questions:
     difficulty: "medium"
     tags: ["hcp-terraform", "variable-sets", "credentials"]
     question: "Cloud credentials must be identical across twelve HCP Terraform workspaces and rotated in one place. Where should the team store them?"
+    choices:
       - "A. In terraform.tfvars committed next to each workspace configuration"
       - "B. In a single variable set attached to all twelve workspaces, marked sensitive"
       - "C. In twelve separate workspace variables with the same values copied manually"
@@ -1896,7 +2029,8 @@ questions:
     difficulty: "easy"
     tags: ["hcp-terraform", "cloud-block", "remote-execution"]
     question: "A team using local Terraform runs wants HCP Terraform remote execution with minimal configuration change. What are the two required steps?"
-      - "A. Add a backend \\\"s3\\\" block and run terraform init -reconfigure"
+    choices:
+      - "A. Add a backend \"s3\" block and run terraform init -reconfigure"
       - "B. Install the HCP CLI plugin and run hcp auth login"
       - "C. Convert all modules to the registry and set TF_CLOUD_TOKEN in every shell"
       - "D. Add a cloud block naming the organization and workspace, then run terraform login followed by terraform init"
@@ -1910,6 +2044,7 @@ questions:
     difficulty: "medium"
     tags: ["hcp-terraform", "state-migration", "cloud-block"]
     question: "After adding a cloud block to a project with years of local state history, the first terraform init asks how to handle the existing state. Which action preserves history in HCP Terraform?"
+    choices:
       - "A. Confirm the migration so init copies the existing state into the HCP workspace"
       - "B. Answer no and keep state local while running operations remotely"
       - "C. Delete the local state first so HCP starts from a clean slate"
