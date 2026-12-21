@@ -555,8 +555,7 @@ questions:
       - "C. $500,000"
       - "D. $12,500"
     answerIndex: 3
-    explanation: >-
-      SLE = Asset Value × EF = $500,000 × 0.25 = $125,000. ALE = SLE × ARO = $125,000 × 0.1 = $12,500. Option B incorrectly multiplies AV by ARO without applying EF. Option C is the SLE, not the ALE.
+    explanation: "SLE = Asset Value × EF = $500,000 × 0.25 = $125,000. ALE = SLE × ARO = $125,000 × 0.1 = $12,500. Option A incorrectly multiplies AV by ARO without applying EF. Option B is the SLE, not the ALE."
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-30/rev-1/final"
