@@ -15,8 +15,8 @@ resources:
     tags: [exam-topics, syllabus, official]
     difficulty: beginner
     language: [en]
-    notes: "Official Cisco exam blueprint covering all topics tested on CCNA 200-301 v1.1"
-    last_verified: "2026-02-14"
+    notes: "Official CCNA v1.1 blueprint. Cisco's published transition schedule sets 2027-02-02 as the last day to test v1.1 and 2027-02-03 as the first day for v2.0; audit the bank before moving to v2.0."
+    last_verified: "2026-12-21"
 
   - title: "Cisco Networking Academy"
     type: learning-platform
@@ -631,3 +631,14 @@ resources:
     language: [en]
     notes: "Community-written 50-question Network+ N10-009 practice test with explanations and timed mode; question bank is mapped to published exam domains. Independent resource, not CompTIA content."
     last_verified: "2026-11-09"
+
+  - title: "Cisco CCNA 200-301 Exam Topics and Version Transition"
+    type: exam-guide
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics?ccid=ccna&dtid=blog&oid=blog-ccna-in-the-age-of-ai
+    vendor: Cisco
+    certs: [CCNA-200-301]
+    tags: [official, exam-topics, version-transition, v1.1, v2.0]
+    difficulty: intermediate
+    language: [en]
+    notes: "Cisco's official exam-topics page and transition reference. CCNA 200-301 v1.1 ends 2027-02-02; v2.0 begins 2027-02-03."
+    last_verified: "2026-12-21"
