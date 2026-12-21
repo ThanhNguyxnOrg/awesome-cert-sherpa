@@ -3,6 +3,8 @@ meta:
   cert: "CISSP"
   vendor: "ISC2"
   version: 1
+  domainWeights: {"Security and Risk Management":16,"Asset Security":10,"Security Architecture and Engineering":13,"Communication and Network Security":13,"Identity and Access Management":13,"Security Assessment and Testing":12,"Security Operations":13,"Software Development Security":10}
+  nextDomainWeights: {"Security Governance and Risk Management":13.6,"Asset Security":12,"Security Architecture and Engineering":12.8,"Communication and Network Security":12.8,"Identity and Access Management":13.6,"Security Assessment and Testing":11.2,"Security Operations":12.8,"Software Development Security":11.2}
   examCode: "CISSP"
   examStatus: "transition"
   examVersion: "2024"
