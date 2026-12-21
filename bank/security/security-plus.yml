@@ -19,7 +19,11 @@ questions:
     difficulty: "easy"
     tags: ["cia-triad", "integrity", "security-concepts"]
     question: "A security analyst discovers that a file server stayed online during an incident, but several records were silently altered. Which CIA triad principle was violated?"
-    choices: ["A. Integrity", "B. Availability", "C. Confidentiality", "D. Non-repudiation" ]
+    choices:
+      - "A. Integrity"
+      - "B. Availability"
+      - "C. Confidentiality"
+      - "D. Non-repudiation"
     answerIndex: 0
     explanation: "Integrity ensures data is accurate and unmodified, so unauthorized record changes are an integrity failure even if service stayed up. Availability is not the primary issue because users could still access the server."
     refs: ["https://www.comptia.org/certifications/security", "https://www.nist.gov/cyberframework"]
@@ -28,7 +32,11 @@ questions:
     difficulty: "easy"
     tags: ["non-repudiation", "digital-signatures", "pki"]
     question: "A procurement officer denies approving a high-value wire transfer that appears in the system. Which control provides the strongest non-repudiation evidence of approval?"
-    choices: ["A. Encrypting the transfer record with AES", "B. Storing only a SHA-256 hash of the PDF", "C. Applying the officer's digital signature to the transaction", "D. Restricting access with an ACL" ]
+    choices:
+      - "A. Encrypting the transfer record with AES"
+      - "B. Storing only a SHA-256 hash of the PDF"
+      - "C. Applying the officer's digital signature to the transaction"
+      - "D. Restricting access with an ACL"
     answerIndex: 2
     explanation: "Digital signatures use the sender's private key and provide cryptographic proof of origin and intent, supporting non-repudiation. A hash alone can verify integrity but cannot prove which user authorized the action."
     refs: ["https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines", "https://www.comptia.org/certifications/security"]
@@ -37,7 +45,11 @@ questions:
     difficulty: "medium"
     tags: ["aaa", "identity-access-management", "logging"]
     question: "An organization requires VPN users to authenticate with a smart card and PIN, then logs every privileged command they run. In AAA, what function does the command logging represent?"
-    choices: ["A. Accounting", "B. Authentication", "C. Authorization", "D. Federation" ]
+    choices:
+      - "A. Accounting"
+      - "B. Authentication"
+      - "C. Authorization"
+      - "D. Federation"
     answerIndex: 0
     explanation: "Accounting records what users did, when they did it, and from where, which is exactly what command logs provide. Authorization determines what actions are permitted, but it does not by itself create an audit trail."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final", "https://www.comptia.org/certifications/security"]
@@ -46,7 +58,11 @@ questions:
     difficulty: "hard"
     tags: ["zero-trust", "compensating-controls", "access-control"]
     question: "A legacy internal application cannot support native MFA for six months due to vendor limitations. Which approach is the best compensating control that still aligns with Zero Trust principles?"
-    choices: ["A. Move the app to a separate VLAN and keep existing login process", "B. Whitelist office IP ranges and disable remote access", "C. Require password changes every 14 days for all users", "D. Place the app behind a ZTNA gateway that enforces MFA, device posture checks, and least-privilege session access" ]
+    choices:
+      - "A. Move the app to a separate VLAN and keep existing login process"
+      - "B. Whitelist office IP ranges and disable remote access"
+      - "C. Require password changes every 14 days for all users"
+      - "D. Place the app behind a ZTNA gateway that enforces MFA, device posture checks, and least-privilege session access"
     answerIndex: 3
     explanation: "A ZTNA gateway can enforce strong identity and device verification at access time, providing a practical compensating control until the app is replaced. VLAN segmentation helps reduce exposure, but it does not provide per-session identity verification required by Zero Trust."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-207/final", "https://www.nist.gov/cyberframework"]
@@ -55,7 +71,11 @@ questions:
     difficulty: "easy"
     tags: ["social-engineering", "smishing", "user-awareness"]
     question: "Employees receive text messages claiming to be from IT, asking them to click a link to re-enroll MFA. What type of social engineering attack is this?"
-    choices: ["A. Vishing", "B. Shoulder surfing", "C. Smishing", "D. Tailgating" ]
+    choices:
+      - "A. Vishing"
+      - "B. Shoulder surfing"
+      - "C. Smishing"
+      - "D. Tailgating"
     answerIndex: 2
     explanation: "Smishing is phishing delivered through SMS or text messaging platforms. Vishing uses voice calls, so it does not match a text-based lure."
     refs: ["https://www.cisa.gov/topics/cybersecurity-best-practices", "https://www.comptia.org/certifications/security"]
@@ -64,7 +84,11 @@ questions:
     difficulty: "easy"
     tags: ["malware", "worm", "network-attacks"]
     question: "A malicious program spreads automatically across vulnerable hosts without user interaction. Which malware type best fits this behavior?"
-    choices: ["A. Worm", "B. Trojan", "C. Rootkit", "D. Logic bomb" ]
+    choices:
+      - "A. Worm"
+      - "B. Trojan"
+      - "C. Rootkit"
+      - "D. Logic bomb"
     answerIndex: 0
     explanation: "A worm is designed to self-replicate and spread over networks by exploiting weaknesses. A trojan usually depends on user execution and does not inherently self-propagate."
     refs: ["https://www.cisa.gov/topics/cybersecurity-best-practices", "https://www.comptia.org/certifications/security"]
@@ -73,7 +97,11 @@ questions:
     difficulty: "medium"
     tags: ["threat-actors", "organized-crime", "ransomware"]
     question: "A group steals payment-card data, deploys ransomware, and sells stolen records for profit. Which threat actor category is most likely responsible?"
-    choices: ["A. Organized crime", "B. Hacktivist", "C. Insider", "D. Nation-state" ]
+    choices:
+      - "A. Organized crime"
+      - "B. Hacktivist"
+      - "C. Insider"
+      - "D. Nation-state"
     answerIndex: 0
     explanation: "Organized crime groups are typically financially motivated and often combine extortion with data monetization. Hacktivists are usually driven by ideological goals and are less focused on sustained profit operations."
     refs: ["https://www.cisa.gov/topics/cybersecurity-best-practices", "https://www.comptia.org/certifications/security"]
@@ -82,7 +110,11 @@ questions:
     difficulty: "medium"
     tags: ["dns-poisoning", "network-security", "mitigation"]
     question: "Users at a branch office are intermittently redirected to fake banking sites because DNS responses are being spoofed. Which control most directly mitigates this issue by validating DNS authenticity?"
-    choices: ["A. Segmenting user VLANs from printer VLANs", "B. Increasing endpoint anti-malware scan frequency", "C. Implementing DNSSEC validation on resolvers", "D. Enforcing stricter password complexity" ]
+    choices:
+      - "A. Segmenting user VLANs from printer VLANs"
+      - "B. Increasing endpoint anti-malware scan frequency"
+      - "C. Implementing DNSSEC validation on resolvers"
+      - "D. Enforcing stricter password complexity"
     answerIndex: 2
     explanation: "DNSSEC provides signed DNS data so resolvers can verify records and reject tampered responses. Network segmentation can limit spread, but it does not cryptographically validate DNS answers."
     refs: ["https://www.cisa.gov/topics/cybersecurity-best-practices", "https://www.nist.gov/cyberframework"]
@@ -91,7 +123,11 @@ questions:
     difficulty: "medium"
     tags: ["iot-security", "segmentation", "compensating-controls"]
     question: "A critical vulnerability is found in internet-connected cameras, but the vendor patch will not be available for 60 days. What is the best immediate mitigation?"
-    choices: ["A. Isolate cameras on a restricted VLAN with ACLs allowing only required management traffic", "B. Increase minimum password length for office email accounts", "C. Disable centralized logging to reduce system load", "D. Rotate backup tapes more frequently" ]
+    choices:
+      - "A. Isolate cameras on a restricted VLAN with ACLs allowing only required management traffic"
+      - "B. Increase minimum password length for office email accounts"
+      - "C. Disable centralized logging to reduce system load"
+      - "D. Rotate backup tapes more frequently"
     answerIndex: 0
     explanation: "Isolation with strict ACLs reduces attack surface and limits lateral movement while waiting for a vendor fix. Email password policy changes do not directly mitigate a firmware exploitation path in cameras."
     refs: ["https://www.cisa.gov/topics/cybersecurity-best-practices", "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"]
@@ -100,7 +136,11 @@ questions:
     difficulty: "hard"
     tags: ["password-attacks", "hashing", "authentication"]
     question: "An attacker obtains password hashes and uses large precomputed lookup tables to recover weak passwords quickly. Which attack technique is being used?"
-    choices: ["A. Brute-force attack", "B. Pass-the-hash", "C. Rainbow table attack", "D. Credential stuffing" ]
+    choices:
+      - "A. Brute-force attack"
+      - "B. Pass-the-hash"
+      - "C. Rainbow table attack"
+      - "D. Credential stuffing"
     answerIndex: 2
     explanation: "Rainbow table attacks use precomputed hash-to-password mappings to speed up cracking of unsalted or weakly protected hashes. Pass-the-hash reuses stolen hashes for authentication and does not require recovering plaintext passwords."
     refs: ["https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines", "https://www.comptia.org/certifications/security"]
@@ -109,7 +149,11 @@ questions:
     difficulty: "hard"
     tags: ["cloud-security", "misconfiguration", "cspm"]
     question: "A team repeatedly exposes object storage buckets due to template mistakes across multiple cloud accounts. Which mitigation most effectively prevents recurrence at scale?"
-    choices: ["A. Monthly manual review of all bucket permissions", "B. Organization-level policy guardrails plus CSPM checks to block public bucket configurations", "C. Quarterly security awareness reminders for developers", "D. Increasing encryption key length for bucket data" ]
+    choices:
+      - "A. Monthly manual review of all bucket permissions"
+      - "B. Organization-level policy guardrails plus CSPM checks to block public bucket configurations"
+      - "C. Quarterly security awareness reminders for developers"
+      - "D. Increasing encryption key length for bucket data"
     answerIndex: 1
     explanation: "Preventive guardrails and automated posture checks stop or quickly detect insecure configurations across accounts, which addresses systemic recurrence. Manual monthly reviews are too slow for rapid cloud deployment cycles and are primarily detective."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final", "https://www.cisa.gov/topics/cybersecurity-best-practices"]
@@ -118,7 +162,11 @@ questions:
     difficulty: "easy"
     tags: ["cloud-models", "iaas", "shared-responsibility"]
     question: "Which cloud service model requires the customer to secure the guest operating system and applications while the provider manages physical hardware and hypervisor infrastructure?"
-    choices: ["A. SaaS", "B. FaaS", "C. IaaS", "D. PaaS" ]
+    choices:
+      - "A. SaaS"
+      - "B. FaaS"
+      - "C. IaaS"
+      - "D. PaaS"
     answerIndex: 2
     explanation: "In IaaS, customers are responsible for workloads above the virtualization layer, including OS hardening and patching. In PaaS, the provider manages more of the platform stack, so customer OS management is not the same responsibility."
     refs: ["https://www.comptia.org/certifications/security", "https://www.nist.gov/cyberframework"]
@@ -127,7 +175,11 @@ questions:
     difficulty: "medium"
     tags: ["data-security", "data-in-transit", "encryption"]
     question: "A company sends customer records over a TLS-protected API from its CRM to a payment partner. Which data state best describes those records during transfer?"
-    choices: ["A. Data at rest", "B. Data in use", "C. Data in transit", "D. Data remanence" ]
+    choices:
+      - "A. Data at rest"
+      - "B. Data in use"
+      - "C. Data in transit"
+      - "D. Data remanence"
     answerIndex: 2
     explanation: "Data moving between systems over a network is data in transit, even when protected by TLS. Data at rest refers to information stored on media such as disks, databases, or backups."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-171/rev-2/final", "https://www.comptia.org/certifications/security"]
@@ -136,7 +188,11 @@ questions:
     difficulty: "medium"
     tags: ["disaster-recovery", "site-types", "high-availability"]
     question: "An enterprise needs a disaster recovery site capable of near-immediate failover with fully provisioned systems, and it accepts the highest cost. Which site type should it choose?"
-    choices: ["A. Cold site", "B. Warm site", "C. Hot site", "D. Mobile site" ]
+    choices:
+      - "A. Cold site"
+      - "B. Warm site"
+      - "C. Hot site"
+      - "D. Mobile site"
     answerIndex: 2
     explanation: "A hot site is preconfigured and ready for rapid cutover, providing the shortest recovery time objective. A cold site has minimal infrastructure and requires significant setup time during an event."
     refs: ["https://www.nist.gov/cyberframework", "https://www.cisa.gov/topics/cybersecurity-best-practices"]
@@ -145,7 +201,11 @@ questions:
     difficulty: "hard"
     tags: ["data-sovereignty", "compliance", "cloud-architecture"]
     question: "A multinational must ensure EU customer data never leaves approved EU jurisdictions and that cryptographic key control stays with an EU legal entity. Which architecture best satisfies this requirement?"
-    choices: ["A. Replicate all customer data to a global multi-region bucket", "B. Store and process data only in EU regions with geofencing and EU-controlled key management", "C. Transfer raw data to a non-EU analytics region and tokenize later", "D. Keep backups encrypted but allow unrestricted cross-region processing" ]
+    choices:
+      - "A. Replicate all customer data to a global multi-region bucket"
+      - "B. Store and process data only in EU regions with geofencing and EU-controlled key management"
+      - "C. Transfer raw data to a non-EU analytics region and tokenize later"
+      - "D. Keep backups encrypted but allow unrestricted cross-region processing"
     answerIndex: 1
     explanation: "Regional processing with geofencing and locally governed key control directly supports sovereignty and residency constraints. Tokenizing after cross-border transfer still allows sensitive data movement outside the required jurisdiction."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-171/rev-2/final", "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"]
@@ -154,7 +214,11 @@ questions:
     difficulty: "hard"
     tags: ["iac-security", "devsecops", "policy-as-code"]
     question: "A DevOps team uses Terraform and wants to stop insecure security group rules before deployment. Which control is most effective?"
-    choices: ["A. Perform quarterly penetration tests after production releases", "B. Enforce policy-as-code checks in CI/CD that fail builds on noncompliant IaC", "C. Depend on manual peer review only", "D. Scan only running instances for vulnerabilities" ]
+    choices:
+      - "A. Perform quarterly penetration tests after production releases"
+      - "B. Enforce policy-as-code checks in CI/CD that fail builds on noncompliant IaC"
+      - "C. Depend on manual peer review only"
+      - "D. Scan only running instances for vulnerabilities"
     answerIndex: 1
     explanation: "Policy-as-code in CI/CD is preventive and blocks risky infrastructure definitions before they reach production. Post-deployment scanning is important but detective, so it cannot prevent initial exposure."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final", "https://www.cisa.gov/topics/cybersecurity-best-practices"]
@@ -163,7 +227,11 @@ questions:
     difficulty: "easy"
     tags: ["incident-response", "soc", "detection-analysis"]
     question: "A SOC analyst validates an alert and confirms malicious lateral movement is occurring. In the incident response lifecycle, which phase is this?"
-    choices: ["A. Detection and analysis", "B. Eradication", "C. Recovery", "D. Lessons learned" ]
+    choices:
+      - "A. Detection and analysis"
+      - "B. Eradication"
+      - "C. Recovery"
+      - "D. Lessons learned"
     answerIndex: 0
     explanation: "Confirming whether an event is truly an incident is part of detection and analysis. Eradication occurs later and focuses on removing attacker artifacts and root causes."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final", "https://www.comptia.org/certifications/security"]
@@ -172,7 +240,11 @@ questions:
     difficulty: "easy"
     tags: ["iam", "sso", "authentication"]
     question: "A company wants users to authenticate once to access multiple approved internal applications without repeated logins. Which IAM capability should be implemented?"
-    choices: ["A. Single sign-on", "B. Privileged access management", "C. Kerberos ticket lifetime reduction", "D. Just-in-time admin elevation" ]
+    choices:
+      - "A. Single sign-on"
+      - "B. Privileged access management"
+      - "C. Kerberos ticket lifetime reduction"
+      - "D. Just-in-time admin elevation"
     answerIndex: 0
     explanation: "Single sign-on enables one identity assertion to be reused across multiple trusted applications. Privileged access management controls high-privilege accounts and does not by itself deliver broad user SSO behavior."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final", "https://www.comptia.org/certifications/security"]
@@ -181,7 +253,11 @@ questions:
     difficulty: "medium"
     tags: ["digital-forensics", "chain-of-custody", "evidence-handling"]
     question: "During a legal investigation, an analyst acquires a disk image from a compromised laptop. Which action best preserves chain of custody?"
-    choices: ["A. Record each evidence transfer with signed timestamps and handler identity", "B. Reboot the laptop to confirm persistence after restart", "C. Share evidence copies via personal cloud storage", "D. Analyze the original drive directly to save time" ]
+    choices:
+      - "A. Record each evidence transfer with signed timestamps and handler identity"
+      - "B. Reboot the laptop to confirm persistence after restart"
+      - "C. Share evidence copies via personal cloud storage"
+      - "D. Analyze the original drive directly to save time"
     answerIndex: 0
     explanation: "Chain of custody requires documented, auditable tracking of who handled evidence, when, and how it was transferred. Rebooting a system can change volatile and system state data, weakening forensic defensibility."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final", "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"]
@@ -190,7 +266,11 @@ questions:
     difficulty: "medium"
     tags: ["siem", "soar", "automation", "orchestration"]
     question: "A SOC is overwhelmed by repetitive phishing alerts and wants automatic enrichment, ticket creation, and containment playbooks with analyst approval gates. Which implementation best meets this goal?"
-    choices: ["A. SIEM integrated with SOAR-driven response workflows", "B. Network IDS with expanded signature packs", "C. Endpoint AV with daily full scans", "D. Central syslog server with longer retention" ]
+    choices:
+      - "A. SIEM integrated with SOAR-driven response workflows"
+      - "B. Network IDS with expanded signature packs"
+      - "C. Endpoint AV with daily full scans"
+      - "D. Central syslog server with longer retention"
     answerIndex: 0
     explanation: "A SIEM aggregates and correlates security telemetry, while SOAR automates multi-step response actions through playbooks. A syslog server alone stores logs but does not orchestrate enrichment and response decisions."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final", "https://www.cisa.gov/topics/cybersecurity-best-practices"]
@@ -199,7 +279,11 @@ questions:
     difficulty: "medium"
     tags: ["secure-baselines", "hardening", "configuration-management"]
     question: "A security engineer needs new Linux servers to remain aligned with a hardened baseline over time. Which approach is most effective?"
-    choices: ["A. Enforce baseline configurations with automation and run continuous compliance checks", "B. Allow each admin to tune settings manually per workload", "C. Delay patching until annual maintenance windows", "D. Replace baseline checks with annual penetration testing only" ]
+    choices:
+      - "A. Enforce baseline configurations with automation and run continuous compliance checks"
+      - "B. Allow each admin to tune settings manually per workload"
+      - "C. Delay patching until annual maintenance windows"
+      - "D. Replace baseline checks with annual penetration testing only"
     answerIndex: 0
     explanation: "Automated baseline enforcement and recurring compliance validation maintain consistency and reduce configuration drift. Annual penetration tests are valuable but too infrequent to enforce daily hardening standards."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final", "https://www.cisa.gov/topics/cybersecurity-best-practices"]
@@ -208,7 +292,11 @@ questions:
     difficulty: "hard"
     tags: ["ids-ips", "false-positives", "network-security"]
     question: "After enabling an inline IPS, legitimate business traffic is being blocked by false positives. What is the best immediate action to reduce risk while restoring reliability?"
-    choices: ["A. Temporarily run in detection mode and tune signatures, thresholds, and allowlists before re-enabling blocking", "B. Disable IPS permanently and rely on perimeter firewall rules", "C. Increase phishing simulation frequency", "D. Move logs to lower-cost cold storage" ]
+    choices:
+      - "A. Temporarily run in detection mode and tune signatures, thresholds, and allowlists before re-enabling blocking"
+      - "B. Disable IPS permanently and rely on perimeter firewall rules"
+      - "C. Increase phishing simulation frequency"
+      - "D. Move logs to lower-cost cold storage"
     answerIndex: 0
     explanation: "Temporary detect mode with structured tuning preserves visibility while reducing operational disruption and improving future blocking quality. Permanently disabling the IPS removes a key preventive control and increases exposure."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final", "https://www.cisa.gov/topics/cybersecurity-best-practices"]
@@ -217,7 +305,11 @@ questions:
     difficulty: "hard"
     tags: ["xdr", "threat-detection", "telemetry-correlation"]
     question: "Attackers move from a compromised endpoint into cloud workloads using stolen tokens. Which capability best helps detect the full attack chain across environments?"
-    choices: ["A. Host firewall rules on user laptops", "B. Weekly vulnerability scans only", "C. XDR that correlates endpoint, identity, network, and cloud telemetry", "D. Offline tape backup rotation" ]
+    choices:
+      - "A. Host firewall rules on user laptops"
+      - "B. Weekly vulnerability scans only"
+      - "C. XDR that correlates endpoint, identity, network, and cloud telemetry"
+      - "D. Offline tape backup rotation"
     answerIndex: 2
     explanation: "XDR is designed to correlate multi-domain telemetry and surface linked attacker behaviors across endpoint and cloud boundaries. Host firewall controls are important but provide narrow visibility and no broad behavioral correlation."
     refs: ["https://www.nist.gov/cyberframework", "https://www.cisa.gov/topics/cybersecurity-best-practices"]
@@ -226,7 +318,11 @@ questions:
     difficulty: "hard"
     tags: ["incident-response", "digital-forensics", "ransomware"]
     question: "A ransomware outbreak has been contained on several servers. Before widespread reimaging, which step is most important for forensic integrity and root-cause analysis?"
-    choices: ["A. Pay the ransom immediately to reduce downtime", "B. Delete suspicious files and return systems to users", "C. Rebuild all affected hosts without evidence collection", "D. Capture memory and disk forensic images and verify them with cryptographic hashes" ]
+    choices:
+      - "A. Pay the ransom immediately to reduce downtime"
+      - "B. Delete suspicious files and return systems to users"
+      - "C. Rebuild all affected hosts without evidence collection"
+      - "D. Capture memory and disk forensic images and verify them with cryptographic hashes"
     answerIndex: 3
     explanation: "Forensic image capture with hash verification preserves evidence integrity for investigation and legal defensibility. Reimaging before evidence collection can destroy critical artifacts needed to identify attacker techniques and prevent recurrence."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final", "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"]
@@ -235,7 +331,11 @@ questions:
     difficulty: "easy"
     tags: ["governance", "policies-standards", "documentation"]
     question: "An organization mandates that all production databases must use AES-256 encryption and MFA for administrative access. Which governance document type is this requirement most likely part of?"
-    choices: ["A. Procedure", "B. Standard", "C. Guideline", "D. Runbook" ]
+    choices:
+      - "A. Procedure"
+      - "B. Standard"
+      - "C. Guideline"
+      - "D. Runbook"
     answerIndex: 1
     explanation: "A standard defines mandatory and measurable requirements that systems must meet across the organization. A procedure explains how to perform a task, not what enterprise-wide requirement must be met."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final", "https://www.comptia.org/certifications/security"]
@@ -244,7 +344,11 @@ questions:
     difficulty: "easy"
     tags: ["risk-management", "risk-tolerance", "governance"]
     question: "The steering committee states that payment platform downtime must not exceed 30 minutes per quarter. Which risk concept does this statement best represent?"
-    choices: ["A. Risk appetite", "B. Inherent risk", "C. Risk tolerance", "D. Risk transference" ]
+    choices:
+      - "A. Risk appetite"
+      - "B. Inherent risk"
+      - "C. Risk tolerance"
+      - "D. Risk transference"
     answerIndex: 2
     explanation: "Risk tolerance is a specific, quantified threshold for acceptable deviation or loss. Risk appetite is broader and expresses the overall level of risk an organization is willing to pursue or retain."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-37/rev-2/final", "https://www.comptia.org/certifications/security"]
@@ -253,7 +357,11 @@ questions:
     difficulty: "medium"
     tags: ["risk-assessment", "quantitative-risk", "ale"]
     question: "A risk analyst calculates a single loss expectancy (SLE) of 80000 USD for a data breach scenario and an annual rate of occurrence (ARO) of 0.25. What is the annualized loss expectancy (ALE)?"
-    choices: ["A. 20000 USD", "B. 320000 USD", "C. 80000 USD", "D. 0.05 USD" ]
+    choices:
+      - "A. 20000 USD"
+      - "B. 320000 USD"
+      - "C. 80000 USD"
+      - "D. 0.05 USD"
     answerIndex: 0
     explanation: "ALE is computed as SLE multiplied by ARO, so 80000 x 0.25 equals 20000 USD. The 80000 USD option is only the single event loss and does not account for expected frequency."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-37/rev-2/final", "https://www.comptia.org/certifications/security"]
@@ -262,7 +370,11 @@ questions:
     difficulty: "medium"
     tags: ["third-party-risk", "vendor-assessment", "compliance"]
     question: "Before onboarding a payroll SaaS provider, which artifact provides the strongest independent evidence that security controls operated effectively over a period of time?"
-    choices: ["A. SOC 2 Type II report", "B. Vendor marketing one-pager", "C. Uptime SLA statement", "D. Self-attested security questionnaire" ]
+    choices:
+      - "A. SOC 2 Type II report"
+      - "B. Vendor marketing one-pager"
+      - "C. Uptime SLA statement"
+      - "D. Self-attested security questionnaire"
     answerIndex: 0
     explanation: "A SOC 2 Type II report includes independent auditor testing of control effectiveness over time, which is stronger than self-assertions. A self-attested questionnaire can support due diligence, but it lacks the same independent assurance."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final", "https://www.cisa.gov/topics/cybersecurity-best-practices"]
@@ -271,7 +383,11 @@ questions:
     difficulty: "hard"
     tags: ["pci-dss", "compliance", "data-protection", "scope-reduction"]
     question: "A retailer wants to reduce PCI-DSS exposure while still processing card payments. Which strategy is most effective?"
-    choices: ["A. Copy full card data into a central analytics data lake", "B. Store PAN values in plaintext for faster troubleshooting", "C. Rely only on annual security awareness training", "D. Use tokenization with strong segmentation of the cardholder data environment" ]
+    choices:
+      - "A. Copy full card data into a central analytics data lake"
+      - "B. Store PAN values in plaintext for faster troubleshooting"
+      - "C. Rely only on annual security awareness training"
+      - "D. Use tokenization with strong segmentation of the cardholder data environment"
     answerIndex: 3
     explanation: "Tokenization and strict segmentation reduce where cardholder data exists and can significantly limit PCI-DSS scope. Centralizing full card data in a broad analytics platform increases exposure and expands compliance burden."
     refs: ["https://www.comptia.org/certifications/security", "https://www.nist.gov/cyberframework"]
@@ -280,7 +396,11 @@ questions:
     difficulty: "hard"
     tags: ["risk-register", "prioritization", "gdpr", "governance"]
     question: "An organization has a low tolerance for regulatory penalties. Which risk register entry should be prioritized for immediate treatment?"
-    choices: ["A. Rare outage of an internal wiki causing minor productivity loss", "B. Moderate likelihood of GDPR noncompliance due missing retention controls for EU customer data", "C. Frequent office printer malfunctions", "D. Delayed rollout of a noncritical employee portal theme" ]
+    choices:
+      - "A. Rare outage of an internal wiki causing minor productivity loss"
+      - "B. Moderate likelihood of GDPR noncompliance due missing retention controls for EU customer data"
+      - "C. Frequent office printer malfunctions"
+      - "D. Delayed rollout of a noncritical employee portal theme"
     answerIndex: 1
     explanation: "Given low tolerance for regulatory exposure, a likely GDPR control gap with potentially severe fines should be addressed first. Printer and wiki issues may affect operations, but they do not present comparable regulatory consequences."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-37/rev-2/final", "https://www.nist.gov/cyberframework"]
@@ -290,7 +410,11 @@ questions:
     difficulty: "easy"
     tags: ["tls", "certificates", "pki", "web-security"]
     question: "A user reports that a company web portal suddenly shows a browser warning: 'certificate not trusted'. The URL and hostname are correct. What is the best first verification step?"
-    choices: ["A. Disable TLS and fall back to HTTP temporarily", "B. Force users to clear browser cookies to refresh trust settings", "C. Check the server certificate chain and expiration, including intermediate CA certificates", "D. Replace the website password policy with longer passwords" ]
+    choices:
+      - "A. Disable TLS and fall back to HTTP temporarily"
+      - "B. Force users to clear browser cookies to refresh trust settings"
+      - "C. Check the server certificate chain and expiration, including intermediate CA certificates"
+      - "D. Replace the website password policy with longer passwords"
     answerIndex: 2
     explanation: "A trust warning commonly occurs when the certificate is expired, issued to the wrong subject, or missing intermediate certificates needed to build a chain to a trusted root. Disabling TLS would expose credentials and data in transit, and cookie clearing does not fix certificate validation."
     refs: ["https://www.rfc-editor.org/rfc/rfc5280"]
@@ -299,7 +423,11 @@ questions:
     difficulty: "easy"
     tags: ["hashing", "passwords", "cryptography"]
     question: "A developer suggests storing user passwords encrypted with AES so they can be decrypted for support calls. What is the best security correction?"
-    choices: ["A. Encrypt passwords with RSA using the application's public key", "B. Store passwords using a slow salted hash function instead of reversible encryption", "C. Base64-encode passwords to protect them at rest", "D. Compress passwords before storing to reduce database size" ]
+    choices:
+      - "A. Encrypt passwords with RSA using the application's public key"
+      - "B. Store passwords using a slow salted hash function instead of reversible encryption"
+      - "C. Base64-encode passwords to protect them at rest"
+      - "D. Compress passwords before storing to reduce database size"
     answerIndex: 1
     explanation: "Passwords should be stored as salted hashes using a password hashing scheme so the original value cannot be recovered, reducing impact of database compromise. Reversible encryption enables decryption if keys are exposed, and Base64 is not encryption at all."
     refs: ["https://pages.nist.gov/800-63-3/sp800-63b.html"]
@@ -308,7 +436,11 @@ questions:
     difficulty: "easy"
     tags: ["pki", "certificate-revocation", "ocsp", "tls"]
     question: "A client must ensure it does not accept a server certificate that was revoked after key compromise. Which PKI mechanism provides near-real-time revocation checking?"
-    choices: ["A. OCSP", "B. ECDH", "C. AES-GCM", "D. Diffie-Hellman group selection" ]
+    choices:
+      - "A. OCSP"
+      - "B. ECDH"
+      - "C. AES-GCM"
+      - "D. Diffie-Hellman group selection"
     answerIndex: 0
     explanation: "OCSP allows a client to query a responder about the revocation status of a specific certificate, enabling timely checking. ECDH and AES-GCM are cryptographic algorithms used in key exchange and encryption, not revocation status validation."
     refs: ["https://www.rfc-editor.org/rfc/rfc6960"]
@@ -317,7 +449,11 @@ questions:
     difficulty: "easy"
     tags: ["incident-response", "containment", "operations"]
     question: "During an incident, analysts confirm an attacker is actively using a compromised VPN account. The priority is to stop further access immediately while preserving evidence. Which action best fits the containment goal?"
-    choices: ["A. Rebuild all affected servers before collecting logs", "B. Disable the compromised account and revoke active sessions", "C. Publish a press release to notify customers", "D. Perform a full lessons-learned meeting immediately" ]
+    choices:
+      - "A. Rebuild all affected servers before collecting logs"
+      - "B. Disable the compromised account and revoke active sessions"
+      - "C. Publish a press release to notify customers"
+      - "D. Perform a full lessons-learned meeting immediately"
     answerIndex: 1
     explanation: "Containment focuses on limiting damage and stopping the attacker from continuing, so disabling the account and revoking sessions is an appropriate immediate step. Rebuilding systems too early can destroy evidence, and lessons learned occurs after eradication and recovery."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final"]
@@ -326,7 +462,11 @@ questions:
     difficulty: "easy"
     tags: ["iot-security", "segmentation", "network-security"]
     question: "A manufacturing plant adds smart sensors that cannot run endpoint protection and have weak patch support. Which control most directly reduces risk from compromise?"
-    choices: ["A. Increase user password complexity on the HR portal", "B. Place the IoT devices in a dedicated network segment with strict allowlist rules", "C. Disable backups to prevent data exfiltration", "D. Allow sensors to access the internet freely for vendor updates" ]
+    choices:
+      - "A. Increase user password complexity on the HR portal"
+      - "B. Place the IoT devices in a dedicated network segment with strict allowlist rules"
+      - "C. Disable backups to prevent data exfiltration"
+      - "D. Allow sensors to access the internet freely for vendor updates"
     answerIndex: 1
     explanation: "Network segmentation with allowlisted communications limits IoT device reachability and reduces lateral movement if a sensor is compromised. HR password policy changes do not address the sensors' network exposure, and disabling backups increases recovery risk."
     refs: ["https://csrc.nist.gov/publications/detail/nistir/8259a/final"]
@@ -335,7 +475,11 @@ questions:
     difficulty: "easy"
     tags: ["social-engineering", "pretexting", "awareness"]
     question: "A caller claims to be a new vendor technician and pressures the receptionist to provide a floor plan and badge procedures for an urgent repair. What social engineering technique is being used?"
-    choices: ["A. Tailgating", "B. Shoulder surfing", "C. Pretexting", "D. Dumpster diving" ]
+    choices:
+      - "A. Tailgating"
+      - "B. Shoulder surfing"
+      - "C. Pretexting"
+      - "D. Dumpster diving"
     answerIndex: 2
     explanation: "Pretexting uses a fabricated story to build credibility and extract information, which matches an 'urgent technician' narrative. Tailgating involves physically following someone into a restricted area, not eliciting details by phone."
     refs: ["https://www.cisa.gov/resources-tools/resources/avoiding-social-engineering-and-phishing-attacks"]
@@ -344,7 +488,11 @@ questions:
     difficulty: "easy"
     tags: ["cloud-security", "shared-responsibility", "iaas"]
     question: "A team runs workloads on an IaaS VM platform. Who is typically responsible for patching the guest operating system inside the VM?"
-    choices: ["A. The cloud provider", "B. The ISP", "C. The customer", "D. The hypervisor vendor only" ]
+    choices:
+      - "A. The cloud provider"
+      - "B. The ISP"
+      - "C. The customer"
+      - "D. The hypervisor vendor only"
     answerIndex: 2
     explanation: "In IaaS, customers usually manage the guest OS and applications, including patching and hardening. The provider manages underlying physical infrastructure and the hypervisor, but it does not patch the customer's OS by default."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-144/final"]
@@ -353,7 +501,11 @@ questions:
     difficulty: "medium"
     tags: ["tls", "pki", "mutual-tls", "authentication"]
     question: "A financial API must authenticate both the client and the server using certificates during the TLS handshake. Which configuration best meets this requirement?"
-    choices: ["A. TLS with server-only certificates and HTTP Basic Auth for clients", "B. IP allowlisting only with no TLS", "C. Mutual TLS (mTLS) with client certificate authentication", "D. SSH port forwarding without TLS" ]
+    choices:
+      - "A. TLS with server-only certificates and HTTP Basic Auth for clients"
+      - "B. IP allowlisting only with no TLS"
+      - "C. Mutual TLS (mTLS) with client certificate authentication"
+      - "D. SSH port forwarding without TLS"
     answerIndex: 2
     explanation: "mTLS requires clients to present certificates and prove possession of the private key, providing strong mutual authentication. Basic Auth can be phished or reused and does not provide certificate-based client identity at the transport layer."
     refs: ["https://datatracker.ietf.org/doc/html/rfc8446"]
@@ -362,7 +514,11 @@ questions:
     difficulty: "medium"
     tags: ["hashing", "passwords", "salting", "credential-security"]
     question: "After a breach, analysts discover the password database used SHA-256 without salts, enabling fast cracking. Which improvement most directly slows offline cracking and prevents identical-hash lookups?"
-    choices: ["A. Switch from SHA-256 to MD5 for compatibility", "B. Encrypt the hashes with a single shared AES key", "C. Add a unique per-user salt and use a password hashing function with cost", "D. Store the hashes in a different table name" ]
+    choices:
+      - "A. Switch from SHA-256 to MD5 for compatibility"
+      - "B. Encrypt the hashes with a single shared AES key"
+      - "C. Add a unique per-user salt and use a password hashing function with cost"
+      - "D. Store the hashes in a different table name"
     answerIndex: 2
     explanation: "A unique salt defeats precomputed tables and identical-hash comparisons, and a purpose-built password hashing scheme increases computation cost for attackers. MD5 is weaker, and encrypting hashes with one key creates a single point of compromise without addressing hashing speed."
     refs: ["https://pages.nist.gov/800-63-3/sp800-63b.html"]
@@ -371,7 +527,11 @@ questions:
     difficulty: "medium"
     tags: ["incident-response", "communications", "legal", "breach-response"]
     question: "A breach involves potential exposure of regulated customer data. The incident commander wants to avoid accidental admissions and preserve privilege while coordinating communications. Which action is most appropriate early in the response?"
-    choices: ["A. Instruct engineers to post technical details on social media for transparency", "B. Immediately wipe affected systems to prevent further data access", "C. Engage legal counsel and establish an approved communications plan before broad external statements", "D. Disable all logging to avoid collecting sensitive information" ]
+    choices:
+      - "A. Instruct engineers to post technical details on social media for transparency"
+      - "B. Immediately wipe affected systems to prevent further data access"
+      - "C. Engage legal counsel and establish an approved communications plan before broad external statements"
+      - "D. Disable all logging to avoid collecting sensitive information"
     answerIndex: 2
     explanation: "Early legal involvement helps guide notification obligations and supports controlled communications that reduce risk of inconsistent statements. Wiping systems and disabling logging can destroy evidence and reduce visibility needed for containment and scope determination."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final"]
@@ -380,7 +540,11 @@ questions:
     difficulty: "medium"
     tags: ["digital-forensics", "incident-response", "evidence", "volatile-memory"]
     question: "A suspected memory-resident malware infection is active on a server. You need the best chance to capture in-memory indicators without altering the system more than necessary. What should you do first?"
-    choices: ["A. Reboot the server to clear malware and then collect logs", "B. Run disk defragmentation to consolidate files for imaging", "C. Delete suspicious executables to prevent reinfection", "D. Acquire volatile memory (RAM) before powering down or reimaging" ]
+    choices:
+      - "A. Reboot the server to clear malware and then collect logs"
+      - "B. Run disk defragmentation to consolidate files for imaging"
+      - "C. Delete suspicious executables to prevent reinfection"
+      - "D. Acquire volatile memory (RAM) before powering down or reimaging"
     answerIndex: 3
     explanation: "Volatile memory contains processes, network connections, and injected code that will be lost on reboot or shutdown, so RAM capture should be prioritized when memory-resident malware is suspected. Rebooting can destroy exactly the evidence needed to understand attacker behavior and persistence."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-86/final"]
@@ -389,7 +553,11 @@ questions:
     difficulty: "medium"
     tags: ["cloud-security", "cspm", "casb", "security-tools"]
     question: "Security wants continuous detection of risky cloud configuration changes like public storage buckets and overly permissive IAM policies across multiple accounts. Which tool category best matches this need?"
-    choices: ["A. Data Loss Prevention (DLP) for endpoints only", "B. Intrusion Prevention System (IPS) for the office LAN", "C. Cloud Security Posture Management (CSPM)", "D. Full disk encryption on laptops" ]
+    choices:
+      - "A. Data Loss Prevention (DLP) for endpoints only"
+      - "B. Intrusion Prevention System (IPS) for the office LAN"
+      - "C. Cloud Security Posture Management (CSPM)"
+      - "D. Full disk encryption on laptops"
     answerIndex: 2
     explanation: "CSPM focuses on identifying and alerting on cloud misconfigurations and posture drift across accounts, which directly fits bucket exposure and IAM policy issues. Endpoint DLP and disk encryption do not analyze cloud control-plane configurations."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"]
@@ -398,7 +566,11 @@ questions:
     difficulty: "medium"
     tags: ["zero-trust", "microsegmentation", "least-privilege"]
     question: "A company is moving from a flat internal network to Zero Trust. They want to reduce implicit trust between application tiers and enforce per-workload access. Which design change best supports this?"
-    choices: ["A. Microsegment workloads and enforce identity- and context-based policies for east-west traffic", "B. Increase the number of shared admin accounts to simplify access", "C. Allow any internal IP to reach database ports because it is 'inside'", "D. Disable device posture checks to reduce friction" ]
+    choices:
+      - "A. Microsegment workloads and enforce identity- and context-based policies for east-west traffic"
+      - "B. Increase the number of shared admin accounts to simplify access"
+      - "C. Allow any internal IP to reach database ports because it is 'inside'"
+      - "D. Disable device posture checks to reduce friction"
     answerIndex: 0
     explanation: "Zero Trust emphasizes least privilege and explicit verification, and microsegmentation reduces lateral movement by limiting who can talk to what. Shared admin accounts and broad internal allow rules increase blast radius and undermine identity-based access."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-207/final"]
@@ -407,7 +579,11 @@ questions:
     difficulty: "medium"
     tags: ["iot-security", "firmware", "supply-chain", "integrity"]
     question: "A fleet of IoT gateways receives firmware updates over the internet. Security wants to ensure devices install only vendor-approved firmware and can detect tampering. What control best achieves this?"
-    choices: ["A. Digitally sign firmware updates and verify signatures on-device before installation", "B. Encrypt firmware files with a hardcoded symmetric key shared by all devices", "C. Disable firmware updates entirely to eliminate change", "D. Rely on DNS caching to prevent malicious update domains" ]
+    choices:
+      - "A. Digitally sign firmware updates and verify signatures on-device before installation"
+      - "B. Encrypt firmware files with a hardcoded symmetric key shared by all devices"
+      - "C. Disable firmware updates entirely to eliminate change"
+      - "D. Rely on DNS caching to prevent malicious update domains"
     answerIndex: 0
     explanation: "Digital signatures provide integrity and authenticity for firmware, allowing the device to reject modified or untrusted images. A hardcoded shared key is a single point of failure, and disabling updates increases long-term vulnerability exposure."
     refs: ["https://csrc.nist.gov/publications/detail/nistir/8259a/final"]
@@ -416,7 +592,11 @@ questions:
     difficulty: "hard"
     tags: ["pki", "certificates", "mutual-tls", "troubleshooting"]
     question: "A service-to-service API uses mTLS. After issuing new client certificates, handshakes fail with 'bad certificate' on the server. The CA is trusted and the cert is not expired. What is the most likely certificate-related cause?"
-    choices: ["A. The client certificate is missing the Client Authentication extended key usage (EKU)", "B. The client used AES-256 instead of AES-128", "C. The server supports only HTTP/1.1 and the client used HTTP/2", "D. The certificate subject contains too many organizational units" ]
+    choices:
+      - "A. The client certificate is missing the Client Authentication extended key usage (EKU)"
+      - "B. The client used AES-256 instead of AES-128"
+      - "C. The server supports only HTTP/1.1 and the client used HTTP/2"
+      - "D. The certificate subject contains too many organizational units"
     answerIndex: 0
     explanation: "Many TLS stacks validate that a presented client certificate is permitted for client authentication via EKU, and missing or incorrect EKU can cause handshake rejection. Cipher strength and HTTP versions occur at different layers and do not usually produce a certificate usage validation error."
     refs: ["https://www.rfc-editor.org/rfc/rfc5280"]
@@ -425,7 +605,11 @@ questions:
     difficulty: "hard"
     tags: ["tls", "downgrade", "web-security", "hardening"]
     question: "A penetration test shows clients can be downgraded to legacy TLS versions when connecting to an internal web app, increasing exposure to known weaknesses. Which remediation is most effective?"
-    choices: ["A. Increase the RSA key length on the existing legacy TLS configuration only", "B. Disable legacy protocols/cipher suites on the server and enforce modern TLS versions", "C. Add a new DNS CNAME record for the application", "D. Turn off certificate validation on clients to prevent connection failures" ]
+    choices:
+      - "A. Increase the RSA key length on the existing legacy TLS configuration only"
+      - "B. Disable legacy protocols/cipher suites on the server and enforce modern TLS versions"
+      - "C. Add a new DNS CNAME record for the application"
+      - "D. Turn off certificate validation on clients to prevent connection failures"
     answerIndex: 1
     explanation: "Preventing downgrade requires disabling obsolete protocol versions and weak cipher suites so negotiation cannot fall back to insecure options. Increasing key length alone does not fix protocol-level weaknesses, and disabling validation makes active man-in-the-middle attacks easier."
     refs: ["https://datatracker.ietf.org/doc/html/rfc8446"]
@@ -434,7 +618,11 @@ questions:
     difficulty: "hard"
     tags: ["digital-forensics", "evidence", "integrity", "disk-imaging"]
     question: "An investigator must create a forensic disk image from a suspect workstation in a way that is defensible in court. Which approach is best?"
-    choices: ["A. Use a hardware write blocker, create a bit-for-bit image, and verify integrity with cryptographic hashes", "B. Copy only the user's Documents folder to a USB drive to save time", "C. Boot into the installed OS and run cleanup utilities before imaging", "D. Capture screenshots of file listings as the primary evidence" ]
+    choices:
+      - "A. Use a hardware write blocker, create a bit-for-bit image, and verify integrity with cryptographic hashes"
+      - "B. Copy only the user's Documents folder to a USB drive to save time"
+      - "C. Boot into the installed OS and run cleanup utilities before imaging"
+      - "D. Capture screenshots of file listings as the primary evidence"
     answerIndex: 0
     explanation: "Write blockers prevent modification of source media, and hash-verified bit-for-bit imaging preserves integrity and completeness for forensic analysis. Copying selected files or altering the OS before imaging can omit artifacts and weaken evidence credibility."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-86/final"]
@@ -443,7 +631,11 @@ questions:
     difficulty: "hard"
     tags: ["cloud-security", "zero-trust", "identity", "conditional-access"]
     question: "A SaaS app uses SSO and must allow access only from managed devices that meet a security posture baseline. Users should be blocked even with valid passwords if the device is noncompliant. Which control best enforces this?"
-    choices: ["A. Static IP allowlisting for all employee home networks", "B. Disabling MFA to reduce login failures on mobile devices", "C. Encrypting the SaaS database with a longer key", "D. Identity provider conditional access policies using device compliance signals" ]
+    choices:
+      - "A. Static IP allowlisting for all employee home networks"
+      - "B. Disabling MFA to reduce login failures on mobile devices"
+      - "C. Encrypting the SaaS database with a longer key"
+      - "D. Identity provider conditional access policies using device compliance signals"
     answerIndex: 3
     explanation: "Conditional access at the IdP can evaluate device compliance and context at authentication time and deny access for noncompliant devices, aligning with Zero Trust principles. IP allowlisting is brittle for roaming users and does not validate device posture."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-207/final"]
@@ -452,7 +644,11 @@ questions:
     difficulty: "hard"
     tags: ["incident-response", "ransomware", "forensics", "logging"]
     question: "After containing ransomware, leadership demands rapid restoration. The IR lead also wants to prevent reinfection and understand initial access. Which action best balances speed with long-term risk reduction?"
-    choices: ["A. Immediately restore all systems from the newest backups without validating them", "B. Pay the ransom to ensure decryptors work before investigating", "C. Preserve key evidence (images/logs) and determine initial access vector before broad restoration, then restore from known-good backups", "D. Disable EDR to avoid performance impact during restoration" ]
+    choices:
+      - "A. Immediately restore all systems from the newest backups without validating them"
+      - "B. Pay the ransom to ensure decryptors work before investigating"
+      - "C. Preserve key evidence (images/logs) and determine initial access vector before broad restoration, then restore from known-good backups"
+      - "D. Disable EDR to avoid performance impact during restoration"
     answerIndex: 2
     explanation: "Collecting evidence and identifying initial access reduces the chance of restoring into an environment where attackers still have access, while restoring from validated known-good backups supports recovery. Restoring unvalidated backups or disabling EDR can reintroduce malware and remove detection during a high-risk period."
     refs: ["https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final"]
@@ -461,7 +657,11 @@ questions:
     difficulty: "hard"
     tags: ["social-engineering", "email-security", "bec", "dmarc"]
     question: "A finance team is targeted by business email compromise (BEC) using spoofed executive email addresses. Which control most directly helps receiving mail systems reject unauthenticated spoofed messages?"
-    choices: ["A. Disable all external email to the finance distribution list", "B. Implement DMARC with alignment, backed by SPF and DKIM", "C. Use HTTP instead of HTTPS for the email portal", "D. Replace MFA with security questions for convenience" ]
+    choices:
+      - "A. Disable all external email to the finance distribution list"
+      - "B. Implement DMARC with alignment, backed by SPF and DKIM"
+      - "C. Use HTTP instead of HTTPS for the email portal"
+      - "D. Replace MFA with security questions for convenience"
     answerIndex: 1
     explanation: "DMARC builds on SPF and DKIM to let domain owners publish policies that help receivers detect and reject spoofed messages. Disabling external email is operationally disruptive and does not address authentication, while weakening MFA reduces account security and can worsen BEC risk."
     refs: ["https://datatracker.ietf.org/doc/html/rfc7489"]
@@ -474,6 +674,7 @@ questions:
     difficulty: "easy"
     tags: ["threats", "malware", "ransomware"]
     question: "A user opens an email attachment and all files on their workstation become encrypted with a demand for cryptocurrency payment. What type of malware is this?"
+    choices:
       - "A. Ransomware"
       - "B. Spyware"
       - "C. Adware"
@@ -490,6 +691,7 @@ questions:
     difficulty: "medium"
     tags: ["threats", "social-engineering", "phishing"]
     question: "An attacker researches a specific executive on LinkedIn and crafts a personalized email pretending to be from their golf club. What type of attack is this?"
+    choices:
       - "A. Vishing"
       - "B. Spear phishing"
       - "C. Watering hole attack"
@@ -506,6 +708,7 @@ questions:
     difficulty: "hard"
     tags: ["threats", "attacks", "supply-chain"]
     question: "An attacker compromises a software vendor's build pipeline and injects malicious code into a legitimate update. Thousands of customers install the tainted update. What type of attack is this?"
+    choices:
       - "A. On-path (man-in-the-middle) attack"
       - "B. Brute force attack"
       - "C. Supply chain attack"
@@ -522,6 +725,7 @@ questions:
     difficulty: "easy"
     tags: ["threats", "vulnerabilities", "cve"]
     question: "What does a CVE identifier represent?"
+    choices:
       - "A. A rating of how critical a vulnerability is"
       - "B. A unique identifier for a publicly known cybersecurity vulnerability"
       - "C. A vendor-specific patch number"
@@ -538,6 +742,7 @@ questions:
     difficulty: "medium"
     tags: ["threats", "attacks", "password"]
     question: "An attacker uses a pre-computed table of hash-to-plaintext mappings to crack stolen password hashes. What is this attack called?"
+    choices:
       - "A. Dictionary attack"
       - "B. Credential stuffing"
       - "C. Rainbow table attack"
@@ -554,6 +759,7 @@ questions:
     difficulty: "hard"
     tags: ["threats", "attacks", "xss"]
     question: "A web application stores user-submitted comments without sanitization. When other users view the comments, malicious JavaScript executes in their browsers. What type of XSS is this?"
+    choices:
       - "A. Reflected XSS"
       - "B. DOM-based XSS"
       - "C. Server-side request forgery"
@@ -570,6 +776,7 @@ questions:
     difficulty: "easy"
     tags: ["threats", "threat-actors", "apt"]
     question: "Which threat actor type is MOST likely to have nation-state funding, advanced capabilities, and long-term strategic objectives?"
+    choices:
       - "A. Advanced Persistent Threat (APT)"
       - "B. Script kiddie"
       - "C. Hacktivist"
@@ -586,6 +793,7 @@ questions:
     difficulty: "medium"
     tags: ["threats", "attacks", "dns"]
     question: "An attacker modifies the local hosts file on a victim's computer to redirect a banking website to a fake site. What type of attack is this?"
+    choices:
       - "A. Phishing"
       - "B. Pharming"
       - "C. Vishing"
@@ -602,6 +810,7 @@ questions:
     difficulty: "hard"
     tags: ["threats", "attacks", "injection"]
     question: "A penetration tester discovers that a web application passes unsanitized input to an operating system command. What vulnerability is this?"
+    choices:
       - "A. SQL injection"
       - "B. Command injection (OS injection)"
       - "C. LDAP injection"
@@ -618,6 +827,7 @@ questions:
     difficulty: "medium"
     tags: ["threats", "indicators", "ioc"]
     question: "A security analyst observes unusual outbound traffic to a foreign IP address at 3 AM from a server that normally has no internet access. What is this an example of?"
+    choices:
       - "A. An indicator of compromise (IoC)"
       - "B. A routine backup operation"
       - "C. A software update check"
@@ -634,6 +844,7 @@ questions:
     difficulty: "easy"
     tags: ["threats", "malware", "trojan"]
     question: "A user downloads what appears to be a free game, but it secretly installs a keylogger. What type of malware is this?"
+    choices:
       - "A. Trojan horse"
       - "B. Worm"
       - "C. Logic bomb"
@@ -650,6 +861,7 @@ questions:
     difficulty: "hard"
     tags: ["threats", "attacks", "privilege-escalation"]
     question: "An attacker gains initial access as a low-privilege user and exploits a kernel vulnerability to obtain root access. What type of attack is this?"
+    choices:
       - "A. Horizontal privilege escalation"
       - "B. Vertical privilege escalation"
       - "C. Directory traversal"
@@ -666,6 +878,7 @@ questions:
     difficulty: "medium"
     tags: ["threats", "attacks", "wireless"]
     question: "An attacker sets up a rogue access point with the same SSID as the corporate Wi-Fi near the office building. What is this attack called?"
+    choices:
       - "A. Bluesnarfing"
       - "B. Evil twin attack"
       - "C. Deauthentication attack"
@@ -682,6 +895,7 @@ questions:
     difficulty: "easy"
     tags: ["threats", "vulnerabilities", "zero-day"]
     question: "What makes a zero-day vulnerability particularly dangerous?"
+    choices:
       - "A. It only affects systems that are zero days old"
       - "B. It requires zero user interaction to exploit"
       - "C. It can only be exploited on the day it is discovered"
@@ -698,6 +912,7 @@ questions:
     difficulty: "hard"
     tags: ["threats", "attacks", "cryptographic"]
     question: "An attacker intercepts encrypted traffic and stores it, planning to decrypt it later when quantum computers become available. What is this attack strategy called?"
+    choices:
       - "A. Replay attack"
       - "B. Downgrade attack"
       - "C. Harvest now, decrypt later"
@@ -715,6 +930,7 @@ questions:
     difficulty: "easy"
     tags: ["architecture", "network", "dmz"]
     question: "What is the PRIMARY purpose of a DMZ (demilitarized zone) in network architecture?"
+    choices:
       - "A. To provide a high-speed connection between two internal networks"
       - "B. To host public-facing services while isolating them from the internal network"
       - "C. To store backup data offsite"
@@ -731,6 +947,7 @@ questions:
     difficulty: "medium"
     tags: ["architecture", "cloud", "models"]
     question: "In a Platform as a Service (PaaS) model, which layer is the customer PRIMARILY responsible for securing?"
+    choices:
       - "A. Applications and data deployed on the platform"
       - "B. The underlying hypervisor and physical servers"
       - "C. Network infrastructure and routing"
@@ -747,6 +964,7 @@ questions:
     difficulty: "hard"
     tags: ["architecture", "zero-trust", "microsegmentation"]
     question: "A company implements microsegmentation as part of their Zero Trust strategy. Which benefit does this PRIMARILY provide?"
+    choices:
       - "A. Eliminates the need for network firewalls"
       - "B. Limits lateral movement by enforcing per-workload access policies"
       - "C. Increases network bandwidth by reducing broadcast domains"
@@ -763,6 +981,7 @@ questions:
     difficulty: "easy"
     tags: ["architecture", "redundancy", "raid"]
     question: "Which RAID level provides disk mirroring for redundancy?"
+    choices:
       - "A. RAID 1"
       - "B. RAID 0"
       - "C. RAID 5"
@@ -779,6 +998,7 @@ questions:
     difficulty: "medium"
     tags: ["architecture", "embedded", "iot"]
     question: "A manufacturer deploys IoT sensors with hard-coded default credentials and no firmware update mechanism. What is the MOST significant security concern?"
+    choices:
       - "A. IoT devices consume too much bandwidth"
       - "B. The sensors are too small to be physically secured"
       - "C. IoT protocols are inherently secure"
@@ -795,6 +1015,7 @@ questions:
     difficulty: "hard"
     tags: ["architecture", "secure-design", "encryption"]
     question: "An application needs to store sensitive data at rest. The architect proposes full-disk encryption (FDE) as the sole protection. What is the PRIMARY limitation of this approach?"
+    choices:
       - "A. FDE makes data recovery impossible in case of hardware failure"
       - "B. FDE significantly slows down all disk operations"
       - "C. FDE prevents authorized users from reading their own files"
@@ -811,6 +1032,7 @@ questions:
     difficulty: "medium"
     tags: ["architecture", "infrastructure", "virtualization"]
     question: "In a Type 1 hypervisor environment, what is the PRIMARY security concern regarding virtual machine (VM) isolation?"
+    choices:
       - "A. VMs running too slowly due to resource sharing"
       - "B. Virtual networks being inherently more secure than physical networks"
       - "C. The inability to take snapshots of virtual machines"
@@ -827,6 +1049,7 @@ questions:
     difficulty: "easy"
     tags: ["architecture", "concepts", "defense-in-depth"]
     question: "The principle of defense in depth means implementing which approach?"
+    choices:
       - "A. A single, extremely strong firewall at the network perimeter"
       - "B. Relying on one security vendor for all products"
       - "C. Multiple overlapping security layers so that failure of one control does not compromise the entire system"
@@ -843,6 +1066,7 @@ questions:
     difficulty: "hard"
     tags: ["architecture", "infrastructure", "containers"]
     question: "Compared to virtual machines, what is a PRIMARY security consideration when deploying containerized applications?"
+    choices:
       - "A. Containers are completely isolated and need no additional security"
       - "B. Containers cannot run on cloud infrastructure"
       - "C. Containers share the host kernel, so a kernel vulnerability could affect all containers on the host"
@@ -859,6 +1083,7 @@ questions:
     difficulty: "medium"
     tags: ["architecture", "concepts", "least-privilege"]
     question: "A developer is granted full administrator access to production databases for convenience. Which security principle does this violate?"
+    choices:
       - "A. Least privilege"
       - "B. Availability"
       - "C. Non-repudiation"
@@ -875,6 +1100,7 @@ questions:
     difficulty: "easy"
     tags: ["architecture", "network", "nat"]
     question: "What is a security benefit of Network Address Translation (NAT)?"
+    choices:
       - "A. It encrypts all network traffic"
       - "B. It provides authentication for network users"
       - "C. It replaces the need for firewalls"
@@ -891,6 +1117,7 @@ questions:
     difficulty: "hard"
     tags: ["architecture", "resilience", "load-balancing"]
     question: "A company deploys web servers behind a load balancer with active health checks. One server becomes compromised and starts serving malicious content. What additional control would BEST detect this?"
+    choices:
       - "A. Adding more servers behind the load balancer"
       - "B. Increasing the health check frequency"
       - "C. Web application firewall (WAF) inspecting responses for malicious content patterns"
@@ -907,6 +1134,7 @@ questions:
     difficulty: "medium"
     tags: ["architecture", "automation", "iac"]
     question: "An organization manages all server configurations through Infrastructure as Code (IaC) templates. What is the PRIMARY security benefit?"
+    choices:
       - "A. Servers never need patching when managed through IaC"
       - "B. IaC eliminates the need for access controls"
       - "C. Templates automatically detect and remove malware"
@@ -923,6 +1151,7 @@ questions:
     difficulty: "easy"
     tags: ["architecture", "physical", "access-control"]
     question: "Which physical security control uses two interlocking doors to prevent tailgating?"
+    choices:
       - "A. Bollard"
       - "B. Mantrap (airlock/access control vestibule)"
       - "C. Security camera"
@@ -939,6 +1168,7 @@ questions:
     difficulty: "hard"
     tags: ["architecture", "cryptography", "post-quantum"]
     question: "An organization is concerned about quantum computing threats to current encryption. What proactive measure should they take NOW?"
+    choices:
       - "A. Immediately switch all systems to quantum-resistant algorithms today"
       - "B. Disable all encryption until quantum-safe solutions are finalized"
       - "C. Quantum computing is not a real threat and can be ignored"
@@ -956,6 +1186,7 @@ questions:
     difficulty: "easy"
     tags: ["implementation", "protocols", "https"]
     question: "What does HTTPS provide that HTTP does not?"
+    choices:
       - "A. Faster page loading times"
       - "B. Server-side malware scanning"
       - "C. Encryption of data in transit between the browser and server"
@@ -972,6 +1203,7 @@ questions:
     difficulty: "medium"
     tags: ["implementation", "wireless", "wpa3"]
     question: "What improvement does WPA3-Personal provide over WPA2-Personal?"
+    choices:
       - "A. Faster wireless speeds through hardware acceleration"
       - "B. Simultaneous Authentication of Equals (SAE) replacing the 4-way handshake, providing protection against offline dictionary attacks"
       - "C. Support for more connected devices"
@@ -988,6 +1220,7 @@ questions:
     difficulty: "hard"
     tags: ["implementation", "pki", "certificates"]
     question: "A web server certificate expires and is not renewed. What impact does this have on users?"
+    choices:
       - "A. The website automatically switches to HTTP"
       - "B. Browsers display security warnings and may block access to the site"
       - "C. Users are redirected to the certificate authority's website"
@@ -1004,6 +1237,7 @@ questions:
     difficulty: "easy"
     tags: ["implementation", "authentication", "mfa"]
     question: "Using a password and a hardware security key together is an example of what?"
+    choices:
       - "A. Single sign-on (SSO)"
       - "B. Multi-factor authentication (MFA)"
       - "C. Role-based access control"
@@ -1020,6 +1254,7 @@ questions:
     difficulty: "medium"
     tags: ["implementation", "endpoint", "edr"]
     question: "How does EDR (Endpoint Detection and Response) differ from traditional antivirus?"
+    choices:
       - "A. EDR continuously monitors endpoint activity and provides investigation capabilities, while traditional AV primarily uses signature-based detection"
       - "B. EDR only runs during business hours"
       - "C. Traditional AV provides better detection of zero-day threats"
@@ -1036,6 +1271,7 @@ questions:
     difficulty: "hard"
     tags: ["implementation", "network", "firewall-rules"]
     question: "A firewall ruleset has an explicit deny-all rule at the bottom and specific allow rules above it. A new service is deployed but its port is not in any allow rule. What happens to traffic for this service?"
+    choices:
       - "A. Traffic is allowed because new services are automatically trusted"
       - "B. Traffic is blocked by the deny-all rule"
       - "C. The firewall prompts the administrator to create a rule"
@@ -1052,6 +1288,7 @@ questions:
     difficulty: "medium"
     tags: ["implementation", "vpn", "protocols"]
     question: "Which VPN protocol operates at the network layer and can secure all IP traffic between two endpoints?"
+    choices:
       - "A. SSL/TLS VPN"
       - "B. PPTP"
       - "C. IPSec"
@@ -1068,6 +1305,7 @@ questions:
     difficulty: "easy"
     tags: ["implementation", "hardening", "baseline"]
     question: "What is the FIRST step when hardening a newly installed operating system?"
+    choices:
       - "A. Install a web browser"
       - "B. Connect to the internet to check for updates"
       - "C. Create user accounts for all employees"
@@ -1084,6 +1322,7 @@ questions:
     difficulty: "hard"
     tags: ["implementation", "identity", "oauth"]
     question: "In an OAuth 2.0 authorization code flow, what does the authorization server return to the client application FIRST?"
+    choices:
       - "A. An access token directly"
       - "B. The user's password"
       - "C. A refresh token only"
@@ -1100,6 +1339,7 @@ questions:
     difficulty: "medium"
     tags: ["implementation", "email", "encryption"]
     question: "An organization wants to ensure that email content can only be read by the intended recipient, even if intercepted in transit. Which technology provides this?"
+    choices:
       - "A. SPF records on the DNS server"
       - "B. DKIM signing"
       - "C. TLS on the mail server"
@@ -1116,6 +1356,7 @@ questions:
     difficulty: "easy"
     tags: ["implementation", "access-control", "acl"]
     question: "A network administrator creates a list specifying which IP addresses are allowed to access a particular server. What is this called?"
+    choices:
       - "A. Intrusion detection system"
       - "B. Content delivery network"
       - "C. Access control list (ACL)"
@@ -1132,6 +1373,7 @@ questions:
     difficulty: "hard"
     tags: ["implementation", "cryptography", "key-stretching"]
     question: "A developer needs to store user passwords securely. Which algorithm is specifically designed for password hashing with built-in salting and configurable work factor?"
+    choices:
       - "A. MD5"
       - "B. SHA-256"
       - "C. AES-256"
@@ -1148,6 +1390,7 @@ questions:
     difficulty: "medium"
     tags: ["implementation", "network", "nac"]
     question: "A company requires all devices to pass a health check (updated antivirus, patched OS) before accessing the corporate network. What technology enforces this?"
+    choices:
       - "A. Network Address Translation (NAT)"
       - "B. Content filtering proxy"
       - "C. Network Access Control (NAC)"
@@ -1164,6 +1407,7 @@ questions:
     difficulty: "easy"
     tags: ["implementation", "data", "backup"]
     question: "Which backup type copies ONLY files that have changed since the last full backup?"
+    choices:
       - "A. Differential backup"
       - "B. Full backup"
       - "C. Incremental backup"
@@ -1180,6 +1424,7 @@ questions:
     difficulty: "hard"
     tags: ["implementation", "automation", "soar"]
     question: "A SOC team implements a SOAR platform. What is the PRIMARY benefit?"
+    choices:
       - "A. Replacing all human analysts with artificial intelligence"
       - "B. Automating repetitive incident response workflows and orchestrating tools to reduce response times"
       - "C. Providing antivirus scanning for all endpoints"
@@ -1197,6 +1442,7 @@ questions:
     difficulty: "easy"
     tags: ["operations", "incident-response", "phases"]
     question: "After containing a security incident, what is the NEXT step in the incident response process?"
+    choices:
       - "A. Preparation — update the incident response plan"
       - "B. Detection — scan for additional indicators"
       - "C. Notification — inform the media"
@@ -1213,6 +1459,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "forensics", "chain-of-custody"]
     question: "During a forensic investigation, why is chain of custody documentation critical?"
+    choices:
       - "A. It speeds up the investigation process"
       - "B. It replaces the need for forensic imaging"
       - "C. It proves that evidence has been handled properly and has not been tampered with, ensuring admissibility"
@@ -1229,6 +1476,7 @@ questions:
     difficulty: "hard"
     tags: ["operations", "threat-hunting", "proactive"]
     question: "A security team proactively searches their environment for signs of compromise using MITRE ATT&CK techniques, without being triggered by an alert. What is this activity called?"
+    choices:
       - "A. Vulnerability scanning"
       - "B. Penetration testing"
       - "C. Risk assessment"
@@ -1245,6 +1493,7 @@ questions:
     difficulty: "easy"
     tags: ["operations", "disaster-recovery", "rpo"]
     question: "If an organization's RPO (Recovery Point Objective) is 4 hours, what does this mean?"
+    choices:
       - "A. Systems must be restored within 4 hours"
       - "B. The organization can tolerate losing up to 4 hours of data"
       - "C. Backups must be kept for 4 hours only"
@@ -1261,6 +1510,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "logging", "siem"]
     question: "A SIEM generates an alert when a single user account authenticates from two different countries within 30 minutes. What type of detection rule is this?"
+    choices:
       - "A. Signature-based detection"
       - "B. Static threshold alert"
       - "C. Impossible travel detection (behavioral anomaly)"
@@ -1277,6 +1527,7 @@ questions:
     difficulty: "hard"
     tags: ["operations", "forensics", "imaging"]
     question: "Before examining a suspect's hard drive, a forensic analyst creates a bit-for-bit copy and generates SHA-256 hashes of both the original and the copy. Why?"
+    choices:
       - "A. To compress the data for efficient storage"
       - "B. To encrypt the evidence so others cannot access it"
       - "C. To convert the file system to a different format"
@@ -1293,6 +1544,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "business-continuity", "testing"]
     question: "A company conducts a tabletop exercise for their disaster recovery plan. What does this involve?"
+    choices:
       - "A. Actually shutting down production systems to test failover"
       - "B. Running automated scripts to test backup restoration"
       - "C. Hiring an external team to attack the network"
@@ -1309,6 +1561,7 @@ questions:
     difficulty: "easy"
     tags: ["operations", "scanning", "vulnerability"]
     question: "What is the PRIMARY difference between a vulnerability scan and a penetration test?"
+    choices:
       - "A. Vulnerability scans identify known weaknesses automatically, while penetration tests actively exploit vulnerabilities to assess real-world impact"
       - "B. Penetration tests are always automated, vulnerability scans are manual"
       - "C. Vulnerability scans are more expensive than penetration tests"
@@ -1325,6 +1578,7 @@ questions:
     difficulty: "hard"
     tags: ["operations", "incident-response", "playbook"]
     question: "A SOC analyst receives an alert about potential data exfiltration. The incident response playbook directs them to first verify the alert, then isolate the affected system. Why is verification before isolation the recommended order?"
+    choices:
       - "A. Isolation must always be the very last step"
       - "B. Verification is only needed for low-severity alerts"
       - "C. The analyst should wait 24 hours before taking any action"
@@ -1341,6 +1595,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "monitoring", "log-types"]
     question: "Which log source is MOST useful for detecting unauthorized access attempts to a web application?"
+    choices:
       - "A. Web server access and error logs"
       - "B. DHCP server logs"
       - "C. Print server logs"
@@ -1357,6 +1612,7 @@ questions:
     difficulty: "easy"
     tags: ["operations", "change-management", "process"]
     question: "Before deploying a major software update to production, what should happen FIRST according to change management best practices?"
+    choices:
       - "A. Deploy directly to production during peak hours for maximum user testing"
       - "B. The change should be tested in a staging environment and approved through the change advisory board"
       - "C. Skip testing if the vendor certifies the update"
@@ -1373,6 +1629,7 @@ questions:
     difficulty: "hard"
     tags: ["operations", "automation", "scripting"]
     question: "A security team writes a Python script that automatically blocks IP addresses generating more than 100 failed login attempts per minute. What is the PRIMARY risk of this automation?"
+    choices:
       - "A. Python scripts cannot interact with firewalls"
       - "B. Automated blocking is always slower than manual blocking"
       - "C. An attacker could trigger the script to block legitimate users' IP addresses as a denial-of-service technique"
@@ -1389,6 +1646,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "data-destruction", "sanitization"]
     question: "A company is decommissioning SSDs that contained classified data. Why is simple overwriting insufficient for SSDs?"
+    choices:
       - "A. SSDs cannot be overwritten at all"
       - "B. Overwriting SSDs takes longer than HDDs"
       - "C. SSDs automatically encrypt all data, making overwriting unnecessary"
@@ -1405,6 +1663,7 @@ questions:
     difficulty: "easy"
     tags: ["operations", "awareness", "training"]
     question: "What is the MOST effective way to train employees to recognize phishing emails?"
+    choices:
       - "A. A single annual lecture on email security"
       - "B. Regular simulated phishing campaigns with immediate feedback"
       - "C. Sending a memo about phishing once when hired"
@@ -1421,6 +1680,7 @@ questions:
     difficulty: "hard"
     tags: ["operations", "incident-response", "containment"]
     question: "During an active ransomware incident, the affected server is still connected to the network and encryption is spreading. What is the MOST critical immediate action?"
+    choices:
       - "A. Begin negotiating with the attacker for the decryption key"
       - "B. Run a full antivirus scan on the infected machine"
       - "C. Restart the server to clear the malware from memory"
@@ -1438,6 +1698,7 @@ questions:
     difficulty: "easy"
     tags: ["governance", "frameworks", "nist"]
     question: "Which framework provides a voluntary set of standards and best practices for managing cybersecurity risk?"
+    choices:
       - "A. PCI DSS"
       - "B. HIPAA"
       - "C. SOX"
@@ -1454,6 +1715,7 @@ questions:
     difficulty: "medium"
     tags: ["governance", "risk", "assessment"]
     question: "During a risk assessment, the team identifies a threat with high likelihood and high impact but determines that no cost-effective mitigation exists. What is the MOST appropriate risk response?"
+    choices:
       - "A. Ignore the risk and hope it does not materialize"
       - "B. Accept the risk without documentation"
       - "C. Implement the most expensive control available"
@@ -1470,6 +1732,7 @@ questions:
     difficulty: "hard"
     tags: ["governance", "compliance", "privacy"]
     question: "Under GDPR, a data subject requests that an organization delete all their personal data. The organization has a legal obligation to retain some of that data for tax purposes. What should the organization do?"
+    choices:
       - "A. Delete data not subject to legal retention requirements and retain only what is legally required, informing the data subject of the partial fulfillment"
       - "B. Delete all data immediately regardless of legal obligations"
       - "C. Refuse the request entirely because some data must be retained"
@@ -1486,6 +1749,7 @@ questions:
     difficulty: "easy"
     tags: ["governance", "policies", "aup"]
     question: "What does an Acceptable Use Policy (AUP) define?"
+    choices:
       - "A. The technical specifications for network equipment"
       - "B. The rules governing how employees may use organizational IT resources"
       - "C. The salary structure for IT staff"
@@ -1502,6 +1766,7 @@ questions:
     difficulty: "medium"
     tags: ["governance", "risk", "risk-register"]
     question: "What information does a risk register typically contain?"
+    choices:
       - "A. Only a list of past security incidents"
       - "B. Identified risks, their likelihood, impact, current controls, risk owners, and treatment plans"
       - "C. Employee names and their access levels"
@@ -1518,6 +1783,7 @@ questions:
     difficulty: "hard"
     tags: ["governance", "compliance", "audit"]
     question: "An external auditor finds that the organization's access review process exists in policy but has not been executed in 18 months. What type of finding is this?"
+    choices:
       - "A. A material weakness that requires immediate public disclosure"
       - "B. An observation with no remediation required"
       - "C. A best practice suggestion that can be ignored"
@@ -1534,6 +1800,7 @@ questions:
     difficulty: "easy"
     tags: ["governance", "concepts", "cia-triad"]
     question: "Which element of the CIA triad is MOST affected when a DDoS attack makes a website unavailable?"
+    choices:
       - "A. Confidentiality"
       - "B. Integrity"
       - "C. Authentication"
@@ -1550,6 +1817,7 @@ questions:
     difficulty: "medium"
     tags: ["governance", "third-party", "vendor-risk"]
     question: "Before engaging a new cloud service provider, what document should the security team review to understand the provider's security controls and compliance posture?"
+    choices:
       - "A. The provider's marketing brochure"
       - "B. The provider's SOC 2 Type II report"
       - "C. The provider's employee handbook"
@@ -1566,6 +1834,7 @@ questions:
     difficulty: "hard"
     tags: ["governance", "regulations", "data-sovereignty"]
     question: "A European company stores customer data in US-based cloud servers. Following the invalidation of Privacy Shield, what PRIMARY concern must the company address?"
+    choices:
       - "A. Moving all data to US servers since Privacy Shield was replaced by a better agreement"
       - "B. Encrypting data only when it crosses the Atlantic Ocean"
       - "C. Obtaining US citizenship for all European customers"
@@ -1582,6 +1851,7 @@ questions:
     difficulty: "medium"
     tags: ["governance", "security-program", "metrics"]
     question: "Which metric BEST measures the effectiveness of a security awareness training program?"
+    choices:
       - "A. Number of employees who attended the training"
       - "B. Total cost of the training program"
       - "C. Number of security policies published"
