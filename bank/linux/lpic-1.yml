@@ -3,6 +3,10 @@ meta:
   cert: "LPIC-1"
   vendor: "LPI"
   version: 1
+  examCode: "101-500 / 102-500"
+  examStatus: "current"
+  examVersion: "5.0"
+  lastVerified: "2026-12-21"
   description: "Original practice questions for Linux Professional Institute LPIC-1 (Exams 101-500 & 102-500)"
 questions:
   - id: "lpic1-boot-001"
