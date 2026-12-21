@@ -373,7 +373,7 @@ questions:
       - "C. Add a moved block mapping the old address to the new address"
       - "D. Add ignore_changes = all to lifecycle"
     answerIndex: 2
-    explanation: "A `moved` block tells Terraform state address history so it can track refactors without destructive replacement. B and C are heavy and risky, while D does not remap resource addresses in state."
+    explanation: "A `moved` block tells Terraform state address history so it can track refactors without destructive replacement. A and B are heavy and risky, while D does not remap resource addresses in state."
     refs:
       - "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring"
     author: "ThanhNguyxn"
