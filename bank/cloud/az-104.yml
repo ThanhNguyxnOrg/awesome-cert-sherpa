@@ -14,7 +14,6 @@ questions:
     difficulty: "medium"
     tags: ["entra-id", "groups", "dynamic-membership"]
     question: "A company wants all Finance employees to automatically receive access to a reporting app as soon as HR updates their department attribute in Microsoft Entra ID. What should you implement?"
-    choices:
       - "A. Create a Microsoft 365 group and allow self-service join requests"
       - "B. Create a dynamic security group with a membership rule based on department"
       - "C. Create a mail-enabled security group and update membership monthly"
@@ -29,7 +28,6 @@ questions:
     difficulty: "hard"
     tags: ["rbac", "least-privilege", "vm"]
     question: "Your operations team must start, stop, and connect to existing virtual machines in a resource group, but they must not be able to create or delete VMs. Which RBAC role should you assign?"
-    choices:
       - "A. Reader"
       - "B. Virtual Machine Contributor"
       - "C. DevTest Labs User"
@@ -44,7 +42,6 @@ questions:
     difficulty: "medium"
     tags: ["azure-policy", "governance", "tags"]
     question: "A platform team requires every new resource in a subscription to include a 'costCenter' tag, and deployments missing the tag must fail. What is the best approach?"
-    choices:
       - "A. Apply a CanNotDelete lock at the subscription scope"
       - "B. Assign an Azure Policy with a Deny effect that requires the costCenter tag"
       - "C. Add tag instructions to the onboarding wiki only"
@@ -60,12 +57,11 @@ questions:
     difficulty: "easy"
     tags: ["resource-locks", "governance", "sql"]
     question: "Production databases were accidentally deleted last month. You must prevent deletion of a critical Azure SQL resource while still allowing configuration updates. Which control should you use?"
-    choices:
-      - "A. Apply a CanNotDelete lock to the resource"
-      - "B. Apply a ReadOnly lock to the resource"
+      - "A. Apply a ReadOnly lock to the resource"
+      - "B. Apply a CanNotDelete lock to the resource"
       - "C. Remove all RBAC assignments except Owner"
       - "D. Move the resource to a separate subscription"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "A CanNotDelete lock prevents delete operations but still permits authorized updates, matching the stated requirement. A ReadOnly lock would block most write operations and likely disrupt administration. Subscription moves and RBAC reduction do not directly provide targeted delete protection."
     refs:
       - "https://learn.microsoft.com/en-us/azure/governance/resource-locks"
@@ -75,12 +71,11 @@ questions:
     difficulty: "medium"
     tags: ["management-groups", "governance", "rbac"]
     question: "An enterprise has 20 Azure subscriptions and wants one place to apply governance policies and RBAC assignments that should inherit to all subscriptions. What should be used?"
-    choices:
-      - "A. Resource groups"
-      - "B. Management groups"
+      - "A. Management groups"
+      - "B. Resource groups"
       - "C. Availability sets"
       - "D. Microsoft Entra administrative units"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Management groups provide hierarchical governance above subscriptions and support inherited policy and role assignments. This is the standard model for multi-subscription administration. Resource groups are scoped inside a single subscription, and the other options are unrelated to subscription governance."
     refs:
       - "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview"
@@ -90,12 +85,11 @@ questions:
     difficulty: "medium"
     tags: ["entra-id", "external-identities", "rbac"]
     question: "External auditors need temporary read-only access to Azure resources, and the company wants them to sign in with their own corporate identities. What is the recommended solution?"
-    choices:
       - "A. Create local administrator accounts on each VM"
-      - "B. Invite auditors as guest users in Entra ID and assign Reader at the required scope"
-      - "C. Share a common Owner account for the audit period"
-      - "D. Create one service principal per auditor and assign Owner"
-    answerIndex: 1
+      - "B. Share a common Owner account for the audit period"
+      - "C. Create one service principal per auditor and assign Owner"
+      - "D. Invite auditors as guest users in Entra ID and assign Reader at the required scope"
+    answerIndex: 3
     explanation: "Entra B2B guest users allow external identities to authenticate with their home credentials while you control access through Azure RBAC. Assigning Reader at the minimum scope enforces least privilege. Shared accounts and Owner assignments create major security and auditability risks."
     refs:
       - "https://learn.microsoft.com/en-us/azure/active-directory/external-identities/what-is-b2b"
@@ -106,12 +100,11 @@ questions:
     difficulty: "medium"
     tags: ["storage-account", "redundancy", "blob-storage"]
     question: "A media application stores images in Azure Blob Storage. During a primary-region outage, users must still be able to read existing images from a secondary region. Which redundancy option meets this requirement?"
-    choices:
       - "A. Locally redundant storage (LRS)"
-      - "B. Zone-redundant storage (ZRS)"
-      - "C. Geo-redundant storage (GRS)"
-      - "D. Read-access geo-redundant storage (RA-GRS)"
-    answerIndex: 3
+      - "B. Read-access geo-redundant storage (RA-GRS)"
+      - "C. Zone-redundant storage (ZRS)"
+      - "D. Geo-redundant storage (GRS)"
+    answerIndex: 1
     explanation: "RA-GRS replicates data to a secondary region and exposes read access to the secondary endpoint. That directly satisfies the requirement for read continuity during a regional outage. GRS replicates data but does not provide read access unless a failover occurs."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
@@ -121,12 +114,11 @@ questions:
     difficulty: "easy"
     tags: ["blob-storage", "lifecycle", "cost-optimization"]
     question: "A team stores application logs in Blob Storage and wants blobs moved to Cool after 30 days and to Archive after 180 days automatically. Which feature should they configure?"
-    choices:
       - "A. Azure Backup policy"
-      - "B. Blob lifecycle management rules"
-      - "C. Manual blob snapshots"
-      - "D. Storage account failover settings"
-    answerIndex: 1
+      - "B. Manual blob snapshots"
+      - "C. Storage account failover settings"
+      - "D. Blob lifecycle management rules"
+    answerIndex: 3
     explanation: "Blob lifecycle management applies policy-based tier transitions and deletion rules on schedule. It is built specifically for data aging and storage cost control. Backup policies and failover settings do not perform automated access tier movement."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
@@ -136,12 +128,11 @@ questions:
     difficulty: "hard"
     tags: ["blob-storage", "sas", "security"]
     question: "A serverless API must generate a time-limited URL for clients to upload files to Blob Storage without exposing storage account keys. What is the most secure option?"
-    choices:
       - "A. Generate an account SAS using the account key"
       - "B. Generate a service SAS using the account key"
-      - "C. Generate a user delegation SAS using Microsoft Entra credentials"
-      - "D. Enable anonymous public write access to the container"
-    answerIndex: 2
+      - "C. Enable anonymous public write access to the container"
+      - "D. Generate a user delegation SAS using Microsoft Entra credentials"
+    answerIndex: 3
     explanation: "A user delegation SAS is signed with Entra-backed credentials instead of the storage account key, reducing key exposure risk. It supports least privilege and aligns with modern identity-based access. Account and service SAS rely on shared keys, and anonymous write is insecure."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
@@ -151,12 +142,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-files", "azure-file-sync", "hybrid"]
     question: "Branch offices use Windows file servers and need local performance while keeping a centralized Azure copy with cloud tiering to reduce on-prem disk usage. What should you deploy?"
-    choices:
       - "A. Azure NetApp Files only"
-      - "B. Azure File Sync with a Storage Sync Service"
-      - "C. Azure Data Box Gateway"
+      - "B. Azure Data Box Gateway"
+      - "C. Azure File Sync with a Storage Sync Service"
       - "D. Blob containers mounted with Blobfuse"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Azure File Sync extends Azure Files to on-prem Windows Servers and supports cloud tiering for frequently and infrequently used files. This design keeps local access fast while centralizing data in Azure. The alternatives do not provide this specific hybrid synchronization pattern."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"
@@ -166,12 +156,11 @@ questions:
     difficulty: "hard"
     tags: ["storage-account", "private-endpoint", "network-security"]
     question: "A storage account must be reachable only through private IP addresses from a specific VNet and from on-premises via ExpressRoute. Public endpoint access must be blocked. Which configuration is best?"
-    choices:
       - "A. Enable service endpoints and leave public network access enabled"
-      - "B. Create a private endpoint and disable public network access"
-      - "C. Place the storage account behind Azure Front Door"
+      - "B. Place the storage account behind Azure Front Door"
+      - "C. Create a private endpoint and disable public network access"
       - "D. Enable anonymous blob access and rely on SAS tokens"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Private endpoints map the storage service to a private IP in your VNet, and disabling public network access enforces private-only connectivity. This works cleanly with ExpressRoute private routing from on-premises. Service endpoints still use the public endpoint and are less restrictive for this requirement."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/common/storage-private-endpoints"
@@ -182,12 +171,11 @@ questions:
     difficulty: "medium"
     tags: ["bicep", "arm", "infrastructure-as-code"]
     question: "You need repeatable deployments of the same solution to dev, test, and prod resource groups with only parameter differences. What should you implement?"
-    choices:
       - "A. Export portal templates after each manual deployment"
-      - "B. Use ad-hoc PowerShell scripts per environment"
-      - "C. Use Bicep templates with parameters and deploy through ARM"
+      - "B. Use Bicep templates with parameters and deploy through ARM"
+      - "C. Use ad-hoc PowerShell scripts per environment"
       - "D. Clone resources manually in each environment"
-    answerIndex: 2
+    answerIndex: 1
     explanation: "Bicep provides declarative, reusable infrastructure definitions with parameterization and source control support. This enables consistent, idempotent deployments across environments. Manual cloning and ad-hoc scripts are harder to maintain and drift over time."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview"
@@ -197,7 +185,6 @@ questions:
     difficulty: "medium"
     tags: ["virtual-machines", "availability-zones", "high-availability"]
     question: "A line-of-business app runs on two Azure VMs and must remain available if an entire datacenter fails in the region. Which deployment pattern should be used?"
-    choices:
       - "A. Place both VMs in one availability zone"
       - "B. Place VMs in an availability set only"
       - "C. Place VMs in different availability zones and load balance them"
@@ -213,12 +200,11 @@ questions:
     difficulty: "hard"
     tags: ["virtual-machines", "managed-disks", "performance"]
     question: "A mission-critical transactional database on an Azure VM requires the highest disk IOPS and very low latency. Which managed disk type is most appropriate?"
-    choices:
       - "A. Standard HDD"
-      - "B. Standard SSD"
-      - "C. Premium SSD"
-      - "D. Ultra Disk"
-    answerIndex: 3
+      - "B. Ultra Disk"
+      - "C. Standard SSD"
+      - "D. Premium SSD"
+    answerIndex: 1
     explanation: "Ultra Disk is designed for top-tier IOPS and throughput with low latency for demanding workloads. It is generally the best fit for high-performance database scenarios. Standard and Premium options are lower cost but may not satisfy extreme performance targets."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"
@@ -228,12 +214,11 @@ questions:
     difficulty: "easy"
     tags: ["aci", "containers", "serverless"]
     question: "A batch process runs in a container for about 20 minutes every night and does not need Kubernetes orchestration. The team wants minimal management overhead. Which compute service should be used?"
-    choices:
       - "A. Azure Kubernetes Service (AKS)"
-      - "B. Azure Container Instances (ACI)"
-      - "C. Virtual Machine Scale Sets"
-      - "D. Service Fabric cluster"
-    answerIndex: 1
+      - "B. Virtual Machine Scale Sets"
+      - "C. Service Fabric cluster"
+      - "D. Azure Container Instances (ACI)"
+    answerIndex: 3
     explanation: "ACI is optimized for simple, on-demand container execution without managing cluster infrastructure. It is well suited for short-lived jobs and straightforward scheduling patterns. AKS and cluster-based services add operational complexity that is not needed here."
     refs:
       - "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview"
@@ -243,7 +228,6 @@ questions:
     difficulty: "medium"
     tags: ["aks", "containers", "orchestration"]
     question: "A development team is migrating microservices and needs Kubernetes APIs, rolling upgrades, and cluster autoscaling with managed control plane operations. Which Azure service fits best?"
-    choices:
       - "A. Azure Container Instances"
       - "B. Azure App Service for Containers"
       - "C. Azure Kubernetes Service"
@@ -258,12 +242,11 @@ questions:
     difficulty: "easy"
     tags: ["app-service", "deployment-slots", "zero-downtime"]
     question: "An App Service web application needs zero-downtime releases and a fast rollback path if post-deployment checks fail. What should the administrator configure?"
-    choices:
       - "A. Deploy directly to production and restart the app"
-      - "B. Use deployment slots, validate in staging, then swap"
-      - "C. Create a new App Service plan for each release"
-      - "D. Stop traffic with an NSG during deployment"
-    answerIndex: 1
+      - "B. Create a new App Service plan for each release"
+      - "C. Stop traffic with an NSG during deployment"
+      - "D. Use deployment slots, validate in staging, then swap"
+    answerIndex: 3
     explanation: "Deployment slots let you stage and validate a release before swapping into production, minimizing downtime. If issues are found, you can swap back quickly. Direct production deployment increases outage and rollback risk."
     refs:
       - "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots"
@@ -273,12 +256,11 @@ questions:
     difficulty: "easy"
     tags: ["virtual-network", "subnets", "network-design"]
     question: "You are designing a three-tier application in Azure and need different security controls for web, application, and database tiers. What is the recommended network layout?"
-    choices:
       - "A. Put all VMs in one subnet and control access only with route tables"
-      - "B. Create one VNet per VM"
-      - "C. Use one VNet with separate subnets for each tier"
+      - "B. Use one VNet with separate subnets for each tier"
+      - "C. Create one VNet per VM"
       - "D. Use only Azure Firewall with no subnet segmentation"
-    answerIndex: 2
+    answerIndex: 1
     explanation: "Separate subnets per tier enable clear segmentation and targeted NSG policies by workload role. This is a standard Azure networking pattern for layered applications. Single-subnet designs reduce control granularity and increase blast radius."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
@@ -288,12 +270,11 @@ questions:
     difficulty: "medium"
     tags: ["nsg", "asg", "virtual-machines"]
     question: "Your web tier and app tier run on VM scale sets that change IP addresses frequently. You must allow web-to-app traffic on port 8443 without updating NSG rules whenever instances scale. What should you do?"
-    choices:
       - "A. Create NSG rules that list each VM private IP address"
-      - "B. Use Application Security Groups in NSG rules for source and destination"
-      - "C. Add a user-defined route to force all traffic to Internet"
-      - "D. Configure Azure DNS alias records for each VM"
-    answerIndex: 1
+      - "B. Add a user-defined route to force all traffic to Internet"
+      - "C. Configure Azure DNS alias records for each VM"
+      - "D. Use Application Security Groups in NSG rules for source and destination"
+    answerIndex: 3
     explanation: "Application Security Groups let you group NICs logically and reference those groups in NSG rules. This keeps rules stable as VM instances scale in or out. IP-based NSG rules create heavy operational overhead in dynamic environments."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups"
@@ -304,12 +285,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-dns", "private-dns", "name-resolution"]
     question: "Several spoke VNets host private endpoints for PaaS services. VM workloads must resolve internal DNS names privately across those VNets. Which DNS solution should you implement?"
-    choices:
-      - "A. Azure DNS public zone"
-      - "B. Manual hosts file entries on each VM"
-      - "C. Azure Private DNS zone linked to required VNets"
+      - "A. Azure Private DNS zone linked to required VNets"
+      - "B. Azure DNS public zone"
+      - "C. Manual hosts file entries on each VM"
       - "D. Traffic Manager profile"
-    answerIndex: 2
+    answerIndex: 0
     explanation: "Azure Private DNS provides private name resolution inside virtual networks and supports VNet links for shared resolution. It is designed for internal-only records, including private endpoint scenarios. Public DNS and hosts files do not scale or meet private name resolution requirements."
     refs:
       - "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview"
@@ -319,7 +299,6 @@ questions:
     difficulty: "easy"
     tags: ["vnet-peering", "connectivity", "latency"]
     question: "Two application VNets in the same region need private connectivity with high bandwidth and low latency, without deploying gateways. Which option should be selected?"
-    choices:
       - "A. Site-to-Site VPN"
       - "B. VNet peering"
       - "C. ExpressRoute"
@@ -334,7 +313,6 @@ questions:
     difficulty: "medium"
     tags: ["vpn-gateway", "hybrid", "site-to-site"]
     question: "An on-premises datacenter must connect securely to an Azure VNet over the public internet using an existing VPN appliance. What Azure networking component is required?"
-    choices:
       - "A. Point-to-Site VPN for each server"
       - "B. Site-to-Site VPN through Azure VPN Gateway"
       - "C. Global VNet peering"
@@ -349,12 +327,11 @@ questions:
     difficulty: "medium"
     tags: ["application-gateway", "waf", "load-balancing"]
     question: "A web platform needs Layer 7 routing so '/api' and '/images' go to different backend pools, and security requires OWASP-based web application firewall protection. Which service should be used?"
-    choices:
-      - "A. Standard Load Balancer"
-      - "B. Application Gateway with WAF"
+      - "A. Application Gateway with WAF"
+      - "B. Standard Load Balancer"
       - "C. Traffic Manager"
       - "D. Azure Bastion"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Application Gateway operates at Layer 7 and supports path-based routing with integrated WAF capabilities. This directly matches both routing and web security requirements. Standard Load Balancer is Layer 4 and cannot provide path-based HTTP routing or WAF features."
     refs:
       - "https://learn.microsoft.com/en-us/azure/application-gateway/overview"
@@ -364,12 +341,11 @@ questions:
     difficulty: "hard"
     tags: ["load-balancer", "internal", "tcp"]
     question: "A private line-of-business service uses TCP port 1433 on two backend VMs and must be reachable only from internal networks. Which Azure load balancing option is most appropriate?"
-    choices:
       - "A. Public Basic Load Balancer"
-      - "B. Azure Front Door"
-      - "C. Internal Standard Load Balancer"
+      - "B. Internal Standard Load Balancer"
+      - "C. Azure Front Door"
       - "D. Application Gateway v2"
-    answerIndex: 2
+    answerIndex: 1
     explanation: "An internal Standard Load Balancer provides private frontend IPs for internal-only Layer 4 traffic distribution, including TCP workloads. This is the correct choice for non-HTTP internal services. Front Door and Application Gateway target different traffic patterns and exposure models."
     refs:
       - "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview"
@@ -379,12 +355,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-monitor", "log-analytics", "ama"]
     question: "Operations needs centralized queries for Windows event logs and Linux syslog across 200 VMs, using KQL with long-term retention. What should be configured?"
-    choices:
       - "A. Azure Service Health only"
-      - "B. Log Analytics workspace with Azure Monitor Agent data collection"
-      - "C. Activity Log export only"
+      - "B. Activity Log export only"
+      - "C. Log Analytics workspace with Azure Monitor Agent data collection"
       - "D. NSG flow logs only"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "A Log Analytics workspace is the core store and query engine for Azure Monitor logs, and Azure Monitor Agent sends guest OS telemetry. This supports cross-resource KQL analysis at scale with configurable retention. The other options provide partial visibility and do not meet the full requirement."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-workspace-overview"
@@ -395,12 +370,11 @@ questions:
     difficulty: "easy"
     tags: ["alerts", "action-groups", "azure-monitor"]
     question: "You must alert the on-call team when VM CPU stays above 80 percent for 10 minutes, sending both email and a webhook notification. What should you configure?"
-    choices:
       - "A. Activity Log alert without an action group"
-      - "B. Metric alert on Percentage CPU with an action group"
-      - "C. Autoscale rule notifications only"
+      - "B. Autoscale rule notifications only"
+      - "C. Metric alert on Percentage CPU with an action group"
       - "D. Azure Advisor recommendation alerts"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Metric alerts evaluate platform metrics such as CPU and can trigger action groups for email, webhook, and other channels. This directly maps to the requirement for threshold-based operational notifications. Activity Log alerts target control-plane events, not sustained VM metric thresholds."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
@@ -410,12 +384,11 @@ questions:
     difficulty: "medium"
     tags: ["diagnostic-settings", "log-analytics", "monitoring"]
     question: "Security requires Key Vault audit logs to be sent to a Log Analytics workspace for analysis and to a storage account for long-term retention. Which configuration should be used?"
-    choices:
-      - "A. Install Azure Monitor Agent on the Key Vault"
-      - "B. Configure Key Vault diagnostic settings with both destinations"
+      - "A. Configure Key Vault diagnostic settings with both destinations"
+      - "B. Install Azure Monitor Agent on the Key Vault"
       - "C. Enable boot diagnostics on all VMs"
       - "D. Apply a ReadOnly lock to Key Vault"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Diagnostic settings are the Azure-native method to route resource logs and metrics to destinations like Log Analytics and Storage. This satisfies both analytics and archival requirements in one configuration path. Agents and locks do not export PaaS audit logs."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings"
@@ -425,12 +398,11 @@ questions:
     difficulty: "easy"
     tags: ["azure-backup", "recovery-services-vault", "vm"]
     question: "A production VM needs daily backups with 30-day retention and the ability to restore the full VM after accidental deletion. What should be implemented?"
-    choices:
       - "A. Manual disk snapshots taken by administrators"
-      - "B. Recovery Services vault with an Azure VM backup policy"
-      - "C. Azure Site Recovery replication only"
+      - "B. Azure Site Recovery replication only"
+      - "C. Recovery Services vault with an Azure VM backup policy"
       - "D. Availability set deployment"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Azure Backup in a Recovery Services vault provides policy-based VM backups, retention management, and restore workflows. This directly meets the daily schedule and restore requirements. Manual snapshots are error-prone, and Site Recovery addresses disaster recovery replication, not backup policy management."
     refs:
       - "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
@@ -440,12 +412,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-files", "azure-backup", "restore"]
     question: "A finance department uses Azure Files and needs to recover an individual file that was deleted yesterday while keeping regular protected backups. Which solution should be used?"
-    choices:
-      - "A. Increase storage account redundancy to GRS"
-      - "B. Configure Azure Backup for Azure File Shares in a Recovery Services vault"
+      - "A. Configure Azure Backup for Azure File Shares in a Recovery Services vault"
+      - "B. Increase storage account redundancy to GRS"
       - "C. Enable only soft delete without backup policy"
       - "D. Replicate files to a second region using AzCopy"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Azure Backup for Azure Files provides scheduled backups and item-level restore capabilities for file shares. It is the right control for operational recovery requirements like restoring a single deleted file. Redundancy and copy workflows do not replace backup policy and recovery points."
     refs:
       - "https://learn.microsoft.com/en-us/azure/backup/azure-file-share-backup-overview"
@@ -455,7 +426,6 @@ questions:
     difficulty: "hard"
     tags: ["service-health", "alerts", "operations"]
     question: "The operations lead wants proactive notifications for Azure incidents and planned maintenance events that affect specific subscriptions and regions. What should you configure?"
-    choices:
       - "A. Metric alerts on VM heartbeat"
       - "B. Activity Log alerts for Administrative events only"
       - "C. Service Health alerts tied to an action group"
@@ -471,12 +441,11 @@ questions:
     difficulty: "medium"
     tags: ["entra-id", "conditional-access", "mfa"]
     question: "A security team mandates that all users accessing the Azure portal from outside the corporate network must complete multi-factor authentication, while internal network users can sign in with password only. What should you configure?"
-    choices:
-      - "A. Enable per-user MFA for every account in the tenant"
-      - "B. Create a Conditional Access policy that requires MFA when the user is not on a trusted named location"
+      - "A. Create a Conditional Access policy that requires MFA when the user is not on a trusted named location"
+      - "B. Enable per-user MFA for every account in the tenant"
       - "C. Disable all external access using Entra ID tenant restrictions"
       - "D. Assign the Global Administrator role to all users so they receive automatic MFA prompts"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Conditional Access policies can evaluate location conditions using named locations and selectively enforce MFA. This provides granular control based on network origin without blanket enforcement. Per-user MFA lacks location-aware logic, and the other options do not address the requirement correctly."
     refs:
       - "https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/overview"
@@ -487,12 +456,11 @@ questions:
     difficulty: "hard"
     tags: ["rbac", "custom-role", "least-privilege"]
     question: "A database operations team needs permission to restart Azure SQL databases and view their metrics, but must not be allowed to delete databases or modify firewall rules. No built-in role meets these exact requirements. What should you do?"
-    choices:
       - "A. Assign the SQL DB Contributor role and rely on Azure Policy to block deletions"
-      - "B. Create a custom RBAC role with only the required action permissions and assign it at the resource group scope"
-      - "C. Assign the Owner role with a management lock on each database"
-      - "D. Create a service principal with Contributor and share its credentials with the team"
-    answerIndex: 1
+      - "B. Assign the Owner role with a management lock on each database"
+      - "C. Create a service principal with Contributor and share its credentials with the team"
+      - "D. Create a custom RBAC role with only the required action permissions and assign it at the resource group scope"
+    answerIndex: 3
     explanation: "Custom RBAC roles allow you to define a precise set of allowed actions and data actions that match specific operational requirements. This follows the principle of least privilege without relying on compensating controls. Broader built-in roles with locks or policies add unnecessary complexity and risk."
     refs:
       - "https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles"
@@ -502,12 +470,11 @@ questions:
     difficulty: "easy"
     tags: ["entra-id", "sspr", "identity"]
     question: "Help desk call volume is high because employees cannot reset their own passwords. Management wants users to reset passwords themselves after verifying their identity through phone or email. What should you enable?"
-    choices:
-      - "A. Microsoft Entra ID Self-Service Password Reset (SSPR)"
-      - "B. Azure Key Vault secret rotation"
+      - "A. Azure Key Vault secret rotation"
+      - "B. Microsoft Entra ID Self-Service Password Reset (SSPR)"
       - "C. Privileged Identity Management (PIM) for all users"
       - "D. Azure AD Domain Services password writeback only"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Self-Service Password Reset allows users to reset their own passwords after satisfying configured authentication methods such as phone or email verification. This directly reduces help desk burden. PIM addresses privileged role activation, and Key Vault is unrelated to user password management."
     refs:
       - "https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-sspr-howitworks"
@@ -517,7 +484,6 @@ questions:
     difficulty: "medium"
     tags: ["storage-account", "network-rules", "service-endpoints"]
     question: "An application running on VMs in a specific subnet must access a storage account, but all other network access to the storage account must be denied including public internet. The team wants to keep using the public endpoint address. What should you configure?"
-    choices:
       - "A. Enable a service endpoint for Microsoft.Storage on the subnet and restrict the storage firewall to that subnet"
       - "B. Create a NAT Gateway for the subnet and whitelist the NAT IP"
       - "C. Deploy Azure Front Door in front of the storage account"
@@ -533,12 +499,11 @@ questions:
     difficulty: "hard"
     tags: ["storage-account", "azcopy", "managed-identity"]
     question: "A scheduled job on an Azure VM must copy 500 GB of blobs between two storage accounts nightly. The security policy prohibits storing any access keys or connection strings on the VM. Which approach should you use?"
-    choices:
       - "A. Store account keys in a local configuration file and use AzCopy with key-based auth"
-      - "B. Assign a system-assigned managed identity to the VM with Storage Blob Data Contributor on both accounts, and authenticate AzCopy with the managed identity"
-      - "C. Generate SAS tokens with 10-year expiry and embed them in the copy script"
-      - "D. Use Azure Data Factory with a self-hosted integration runtime using account keys"
-    answerIndex: 1
+      - "B. Generate SAS tokens with 10-year expiry and embed them in the copy script"
+      - "C. Use Azure Data Factory with a self-hosted integration runtime using account keys"
+      - "D. Assign a system-assigned managed identity to the VM with Storage Blob Data Contributor on both accounts, and authenticate AzCopy with the managed identity"
+    answerIndex: 3
     explanation: "A system-assigned managed identity eliminates the need to store credentials on the VM. AzCopy supports managed identity authentication, and the Storage Blob Data Contributor role grants the necessary read and write permissions. Long-lived SAS tokens and stored keys violate the no-credential-on-VM policy."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10"
@@ -549,7 +514,6 @@ questions:
     difficulty: "easy"
     tags: ["blob-storage", "access-tiers", "cost-optimization"]
     question: "A research team uploads large datasets that are analyzed intensively for the first week and then rarely accessed for years. They want to minimize long-term storage costs. Which access tier strategy should they follow?"
-    choices:
       - "A. Upload to Hot tier and never change the tier"
       - "B. Upload to Hot tier, then move to Archive tier after the first week"
       - "C. Upload directly to Archive tier"
@@ -564,7 +528,6 @@ questions:
     difficulty: "medium"
     tags: ["vmss", "autoscale", "compute"]
     question: "A web application running on a Virtual Machine Scale Set experiences heavy traffic during business hours and minimal traffic overnight. The team wants the instance count to increase automatically when average CPU exceeds 70 percent and decrease when it drops below 30 percent. What should you configure?"
-    choices:
       - "A. Manually adjust the instance count each morning and evening"
       - "B. Configure autoscale rules on the VMSS based on average CPU metric with scale-out and scale-in thresholds"
       - "C. Deploy a second VMSS in another region and use Traffic Manager"
@@ -579,7 +542,6 @@ questions:
     difficulty: "hard"
     tags: ["virtual-machines", "custom-script-extension", "automation"]
     question: "After deploying 50 Windows VMs from an ARM template, you must install a monitoring agent and apply a registry configuration on every VM without logging into each one. The process must be idempotent and run automatically at deployment time. What should you use?"
-    choices:
       - "A. Remote Desktop to each VM and run the installer manually"
       - "B. Include the Custom Script Extension resource in the ARM template to download and execute a PowerShell script"
       - "C. Create a snapshot of one configured VM and redeploy all VMs from it"
@@ -594,12 +556,11 @@ questions:
     difficulty: "medium"
     tags: ["app-service", "scaling", "compute"]
     question: "An App Service web app hosted on a Standard plan must scale from 2 to 10 instances based on HTTP queue length, and the team also needs to schedule higher minimum instance counts during a known monthly sales event. What scaling approach should you use?"
-    choices:
       - "A. Use only manual scaling and change instance count before each event"
-      - "B. Configure autoscale with metric-based rules for HTTP queue length and add a scheduled profile for the sales event"
-      - "C. Upgrade to an Isolated plan and use always-on availability"
-      - "D. Deploy a second App Service and use round-robin DNS"
-    answerIndex: 1
+      - "B. Upgrade to an Isolated plan and use always-on availability"
+      - "C. Deploy a second App Service and use round-robin DNS"
+      - "D. Configure autoscale with metric-based rules for HTTP queue length and add a scheduled profile for the sales event"
+    answerIndex: 3
     explanation: "Azure autoscale supports both metric-based rules and schedule-based profiles on App Service plans. Combining both provides reactive scaling for daily traffic and proactive capacity for predictable events. Manual scaling alone risks delayed response, and over-provisioning with Isolated plans increases cost unnecessarily."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview"
@@ -610,12 +571,11 @@ questions:
     difficulty: "easy"
     tags: ["acr", "aci", "containers"]
     question: "A development team builds container images locally and needs a private Azure registry to store them so they can deploy directly to Azure Container Instances. Which service should they create?"
-    choices:
-      - "A. Azure Container Registry (ACR)"
-      - "B. Azure Blob Storage container"
-      - "C. Docker Hub public repository"
-      - "D. GitHub Packages only"
-    answerIndex: 0
+      - "A. Azure Blob Storage container"
+      - "B. Docker Hub public repository"
+      - "C. GitHub Packages only"
+      - "D. Azure Container Registry (ACR)"
+    answerIndex: 3
     explanation: "Azure Container Registry is a managed Docker registry integrated with Azure compute services like ACI and AKS. It supports private image storage, geo-replication, and direct pull from Azure services. Blob Storage cannot serve as a container image registry, and public repositories do not meet the private storage requirement."
     refs:
       - "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-intro"
@@ -625,12 +585,11 @@ questions:
     difficulty: "hard"
     tags: ["network-watcher", "nsg-flow-logs", "troubleshooting"]
     question: "The security team suspects data exfiltration from a subnet and needs to capture all allowed and denied traffic flows through NSGs for forensic analysis in Log Analytics. Which feature should you enable?"
-    choices:
-      - "A. VNet flow logs sent to a Log Analytics workspace"
-      - "B. Azure DDoS Protection telemetry"
+      - "A. Azure DDoS Protection telemetry"
+      - "B. VNet flow logs sent to a Log Analytics workspace"
       - "C. Connection Monitor from Network Watcher"
       - "D. Packet capture on individual VMs only"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "VNet flow logs record metadata about allowed and denied IP flows through NSGs and can be sent to Log Analytics for querying and analysis. This provides the comprehensive traffic visibility needed for forensic investigations. Packet capture is limited to specific VMs and sessions, and DDoS telemetry focuses on volumetric attacks rather than individual flow analysis."
     refs:
       - "https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview"
@@ -641,12 +600,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-firewall", "network-security", "hub-spoke"]
     question: "A hub-and-spoke network design requires centralized outbound internet filtering with FQDN-based application rules and network rules for all spoke VNets. Which service should be deployed in the hub VNet?"
-    choices:
       - "A. Network Security Group on each spoke subnet"
-      - "B. Azure Firewall in the hub VNet with user-defined routes from spokes"
-      - "C. Azure Front Door with WAF"
-      - "D. NAT Gateway on each spoke subnet"
-    answerIndex: 1
+      - "B. Azure Front Door with WAF"
+      - "C. NAT Gateway on each spoke subnet"
+      - "D. Azure Firewall in the hub VNet with user-defined routes from spokes"
+    answerIndex: 3
     explanation: "Azure Firewall supports FQDN-based application rules and network rules for centralized traffic control. Deploying it in the hub with UDRs from spoke subnets forces all outbound traffic through the firewall for inspection. NSGs cannot filter by FQDN, and NAT Gateways provide outbound connectivity without inspection capabilities."
     refs:
       - "https://learn.microsoft.com/en-us/azure/firewall/overview"
@@ -657,12 +615,11 @@ questions:
     difficulty: "hard"
     tags: ["expressroute", "forced-tunneling", "hybrid-networking"]
     question: "A compliance requirement states that all internet-bound traffic from Azure VMs must pass through an on-premises inspection appliance connected via ExpressRoute. VMs currently route to the internet directly. What must you configure in Azure?"
-    choices:
-      - "A. Enable forced tunneling by adding a 0.0.0.0/0 UDR pointing to the ExpressRoute virtual network gateway"
-      - "B. Disable the public IP on each VM only"
+      - "A. Disable the public IP on each VM only"
+      - "B. Enable forced tunneling by adding a 0.0.0.0/0 UDR pointing to the ExpressRoute virtual network gateway"
       - "C. Add an NSG rule to deny outbound internet traffic"
       - "D. Create a VNet peering to the on-premises network"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Forced tunneling uses a 0.0.0.0/0 user-defined route to redirect all internet-bound traffic through the ExpressRoute gateway to the on-premises inspection appliance. Simply removing public IPs or denying traffic in NSGs does not redirect the traffic for inspection. VNet peering cannot connect to on-premises networks."
     refs:
       - "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-forced-tunneling-rm"
@@ -673,7 +630,6 @@ questions:
     difficulty: "medium"
     tags: ["azure-bastion", "remote-access", "security"]
     question: "Administrators need to RDP and SSH into VMs in a private subnet that has no public IP addresses. The security team prohibits exposing any management ports to the internet and does not want a jump-box VM to maintain. What should you deploy?"
-    choices:
       - "A. Assign public IPs to each VM and restrict NSG rules to admin IPs"
       - "B. Deploy Azure Bastion in its dedicated subnet and connect through the Azure portal"
       - "C. Open port 3389 on the Azure Firewall to all sources"
@@ -688,12 +644,11 @@ questions:
     difficulty: "medium"
     tags: ["network-watcher", "connection-monitor", "monitoring"]
     question: "An operations team needs continuous monitoring of network latency and reachability between Azure VMs in different regions and an on-premises endpoint. They want alerts when latency exceeds a threshold. Which tool should they use?"
-    choices:
       - "A. Azure Traffic Manager health probes"
-      - "B. Connection Monitor in Network Watcher"
-      - "C. Azure Advisor network recommendations"
+      - "B. Azure Advisor network recommendations"
+      - "C. Connection Monitor in Network Watcher"
       - "D. Storage Analytics logging"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Connection Monitor provides continuous end-to-end network connectivity testing between source and destination endpoints across Azure and on-premises. It tracks latency, packet loss, and reachability and integrates with Azure Monitor alerts. Traffic Manager probes only check endpoint health for DNS routing and do not provide latency metrics between arbitrary endpoints."
     refs:
       - "https://learn.microsoft.com/en-us/azure/network-watcher/connection-monitor-overview"
@@ -703,12 +658,11 @@ questions:
     difficulty: "hard"
     tags: ["azure-site-recovery", "disaster-recovery", "bcdr"]
     question: "A company requires that critical Azure VMs in East US can fail over to West US with an RPO of 15 minutes in case of a regional disaster. Application data must be continuously replicated, and failover should be orchestrated through recovery plans. What should you implement?"
-    choices:
       - "A. Azure Backup with cross-region restore enabled"
-      - "B. Azure Site Recovery with replication from East US to West US and a defined recovery plan"
-      - "C. Availability Zones in East US only"
+      - "B. Availability Zones in East US only"
+      - "C. Azure Site Recovery with replication from East US to West US and a defined recovery plan"
       - "D. VM snapshots copied to West US with AzCopy daily"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Azure Site Recovery provides continuous replication of VM disks to a secondary region with configurable RPO targets and orchestrated failover through recovery plans. This is the purpose-built service for Azure-to-Azure disaster recovery. Backups have higher RPO and are not designed for rapid regional failover. Daily snapshots cannot achieve a 15-minute RPO."
     refs:
       - "https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-tutorial-enable-replication"
@@ -719,12 +673,11 @@ questions:
     difficulty: "easy"
     tags: ["azure-advisor", "cost-optimization", "monitoring"]
     question: "A manager asks you to find Azure recommendations for reducing monthly spending, improving VM reliability, and identifying security gaps, all from a single service. Which tool should you use?"
-    choices:
-      - "A. Azure Cost Management budgets only"
-      - "B. Azure Advisor"
+      - "A. Azure Advisor"
+      - "B. Azure Cost Management budgets only"
       - "C. Azure Monitor Workbooks"
       - "D. Microsoft Defender for Cloud secure score only"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Azure Advisor provides personalized best-practice recommendations across cost, security, reliability, operational excellence, and performance categories in a single dashboard. Cost Management and Defender for Cloud each cover only one aspect. Monitor Workbooks are visualization tools, not recommendation engines."
     refs:
       - "https://learn.microsoft.com/en-us/azure/advisor/advisor-overview"
@@ -734,12 +687,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-update-manager", "patch-management", "maintenance"]
     question: "You manage 150 Azure VMs across multiple subscriptions and need a centralized way to assess missing OS patches, schedule maintenance windows, and report compliance. Which Azure service should you use?"
-    choices:
       - "A. Desired State Configuration (DSC) only"
-      - "B. Azure Update Manager"
-      - "C. Azure DevTest Labs auto-shutdown"
-      - "D. Azure Automation runbooks for each VM individually"
-    answerIndex: 1
+      - "B. Azure DevTest Labs auto-shutdown"
+      - "C. Azure Automation runbooks for each VM individually"
+      - "D. Azure Update Manager"
+    answerIndex: 3
     explanation: "Azure Update Manager provides centralized patch assessment, scheduled deployment, and compliance reporting across subscriptions for both Windows and Linux VMs. It replaces the legacy Update Management solution with a native Azure experience. DSC enforces configuration state but is not a patch management solution, and individual runbooks do not scale efficiently."
     refs:
       - "https://learn.microsoft.com/en-us/azure/update-manager/overview"
@@ -749,7 +701,6 @@ questions:
     difficulty: "hard"
     tags: ["azure-policy", "initiative", "governance", "compliance"]
     question: "A regulated enterprise must enforce multiple compliance controls simultaneously: all storage accounts must use HTTPS, VMs must use managed disks, and public IP creation must be blocked. Policies must be assigned and tracked as a single unit. What should you create?"
-    choices:
       - "A. Three separate Azure Policy assignments with no grouping"
       - "B. An Azure Policy initiative (policy set) containing all three policy definitions, assigned at the management group scope"
       - "C. A single custom RBAC role that blocks non-compliant deployments"
@@ -765,7 +716,6 @@ questions:
     difficulty: "easy"
     tags: ["virtual-machines", "disk-encryption", "security"]
     question: "A compliance audit requires that all Azure VM OS and data disks are encrypted at rest using platform-managed keys with no additional infrastructure to manage. Which feature satisfies this with the least effort?"
-    choices:
       - "A. Azure Disk Encryption with BitLocker and a customer-managed key vault"
       - "B. Server-Side Encryption (SSE) with platform-managed keys, which is enabled by default"
       - "C. Encrypt each disk manually using third-party software"
@@ -780,12 +730,11 @@ questions:
     difficulty: "easy"
     tags: ["azure-functions", "serverless", "event-driven"]
     question: "A storage account receives new images throughout the day. Each time a blob is uploaded, you must generate a thumbnail and store it in another container with minimal server management. Which Azure service should you use?"
-    choices:
-      - "A. Azure Functions with a Blob trigger"
-      - "B. Azure Virtual Machines with Task Scheduler"
-      - "C. Azure Kubernetes Service with a DaemonSet"
+      - "A. Azure Virtual Machines with Task Scheduler"
+      - "B. Azure Kubernetes Service with a DaemonSet"
+      - "C. Azure Functions with a Blob trigger"
       - "D. Azure Batch with a pool running 24/7"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Azure Functions can run code automatically in response to blob uploads using a Blob trigger, which matches an event-driven, low-ops requirement. Option B is incorrect because it requires always-on infrastructure and patching for a workload that should run only when events occur."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview"
@@ -795,12 +744,11 @@ questions:
     difficulty: "easy"
     tags: ["logic-apps", "workflow", "integration"]
     question: "A business team wants to automate a workflow: when an email arrives with an attachment, save the attachment to Blob Storage and post a message to Microsoft Teams. They prefer a low-code solution. What should you implement?"
-    choices:
-      - "A. Azure Logic Apps with built-in connectors"
-      - "B. A custom C# service running on an always-on VM"
-      - "C. Azure Firewall rules"
+      - "A. A custom C# service running on an always-on VM"
+      - "B. Azure Firewall rules"
+      - "C. Azure Logic Apps with built-in connectors"
       - "D. Azure Application Gateway rewrite rules"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Logic Apps is designed for workflow automation with SaaS and Azure connectors, enabling low-code orchestration across email, storage, and Teams. Option B is incorrect because it adds unnecessary operational overhead when a managed workflow service meets the requirement."
     refs:
       - "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview"
@@ -810,12 +758,11 @@ questions:
     difficulty: "easy"
     tags: ["application-gateway", "waf", "path-based-routing"]
     question: "A web application must route requests for '/api' to one backend pool and '/static' to another. Security also requires OWASP web application firewall protection. Which Azure service should you deploy?"
-    choices:
-      - "A. Azure Application Gateway (WAF)"
-      - "B. Azure Load Balancer"
-      - "C. Azure VPN Gateway"
-      - "D. Azure DNS"
-    answerIndex: 0
+      - "A. Azure Load Balancer"
+      - "B. Azure VPN Gateway"
+      - "C. Azure DNS"
+      - "D. Azure Application Gateway (WAF)"
+    answerIndex: 3
     explanation: "Application Gateway provides Layer 7 features such as path-based routing and can run in WAF mode for OWASP protections. Option B is incorrect because Load Balancer is Layer 4 and cannot inspect HTTP paths or provide WAF features."
     refs:
       - "https://learn.microsoft.com/en-us/azure/application-gateway/overview"
@@ -825,7 +772,6 @@ questions:
     difficulty: "easy"
     tags: ["azure-firewall", "egress", "network-security"]
     question: "A company wants to centrally control outbound internet access from multiple VNets, including application rules for FQDNs and logging of all egress traffic. Which service should be used?"
-    choices:
       - "A. Azure Firewall"
       - "B. Network Security Groups (NSGs) only"
       - "C. Azure Bastion"
@@ -840,12 +786,11 @@ questions:
     difficulty: "easy"
     tags: ["key-vault", "secrets", "certificates"]
     question: "An application team needs a managed service to store TLS certificates and application secrets securely, with centralized access control and auditing. Which Azure service should they use?"
-    choices:
-      - "A. Azure Key Vault"
-      - "B. Azure Storage queues"
-      - "C. Azure Files"
-      - "D. Azure Traffic Manager"
-    answerIndex: 0
+      - "A. Azure Storage queues"
+      - "B. Azure Files"
+      - "C. Azure Traffic Manager"
+      - "D. Azure Key Vault"
+    answerIndex: 3
     explanation: "Azure Key Vault is designed to securely store and control access to secrets, keys, and certificates with auditing. Option C is incorrect because file shares do not provide the same secret management, access governance, and cryptographic key protections."
     refs:
       - "https://learn.microsoft.com/en-us/azure/key-vault/general/overview"
@@ -855,12 +800,11 @@ questions:
     difficulty: "easy"
     tags: ["managed-identities", "entra-id", "least-privilege"]
     question: "A VM-hosted application must access a storage account without storing credentials in configuration files. The team wants Azure to manage the identity lifecycle and token issuance automatically. What should you use?"
-    choices:
-      - "A. System-assigned managed identity for the VM and Azure RBAC on the storage account"
-      - "B. A shared access signature (SAS) token stored in the VM registry"
-      - "C. A user account with a password hardcoded into the application"
-      - "D. A storage account key stored in a local text file"
-    answerIndex: 0
+      - "A. A shared access signature (SAS) token stored in the VM registry"
+      - "B. A user account with a password hardcoded into the application"
+      - "C. A storage account key stored in a local text file"
+      - "D. System-assigned managed identity for the VM and Azure RBAC on the storage account"
+    answerIndex: 3
     explanation: "Managed identities provide an automatically managed identity in Microsoft Entra ID and can obtain tokens without storing secrets. Option D is incorrect because storage account keys are high-privilege secrets that are difficult to rotate safely when embedded in servers."
     refs:
       - "https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview"
@@ -871,12 +815,11 @@ questions:
     difficulty: "easy"
     tags: ["azure-backup", "recovery-services-vault", "retention"]
     question: "A production VM must be backed up daily with 30-day retention. Administrators must be able to restore the VM if it is deleted or corrupted. Which Azure service should you configure?"
-    choices:
-      - "A. Azure Backup in a Recovery Services vault"
-      - "B. Azure Site Recovery only"
-      - "C. Azure Policy only"
-      - "D. A resource group delete lock only"
-    answerIndex: 0
+      - "A. Azure Site Recovery only"
+      - "B. Azure Policy only"
+      - "C. A resource group delete lock only"
+      - "D. Azure Backup in a Recovery Services vault"
+    answerIndex: 3
     explanation: "Azure Backup provides policy-based VM backups, retention, and restore operations through a Recovery Services vault. Option B is incorrect because Site Recovery focuses on replication and failover for disaster recovery, not point-in-time backup retention and restore for accidental deletion."
     refs:
       - "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
@@ -886,12 +829,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-monitor", "log-analytics", "alerts", "kql"]
     question: "A security team wants an alert when more than 20 failed sign-ins occur within 10 minutes for any user. Sign-in logs are already collected in a Log Analytics workspace. What should you configure?"
-    choices:
-      - "A. A log alert rule based on a KQL query in Azure Monitor"
-      - "B. A metric alert on CPU percentage"
-      - "C. An NSG rule to block failed sign-ins"
+      - "A. A metric alert on CPU percentage"
+      - "B. An NSG rule to block failed sign-ins"
+      - "C. A log alert rule based on a KQL query in Azure Monitor"
       - "D. An Azure Backup policy"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Log alert rules can run KQL queries against a Log Analytics workspace and trigger action groups based on query results over time windows. Option B is incorrect because CPU metrics are unrelated to identity sign-in events and cannot detect authentication attack patterns."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-types#log-alerts"
@@ -902,12 +844,11 @@ questions:
     difficulty: "medium"
     tags: ["application-gateway", "diagnostic-settings", "azure-monitor"]
     question: "You need to capture Azure Application Gateway access logs and send them to a Log Analytics workspace for centralized querying. What should you configure on the Application Gateway?"
-    choices:
-      - "A. Diagnostic settings to send logs to the Log Analytics workspace"
-      - "B. A Recovery Services vault backup policy"
-      - "C. An NSG flow log on the subnet"
+      - "A. A Recovery Services vault backup policy"
+      - "B. An NSG flow log on the subnet"
+      - "C. Diagnostic settings to send logs to the Log Analytics workspace"
       - "D. A resource lock"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Diagnostic settings are the standard mechanism to export Azure resource logs and metrics to destinations such as Log Analytics. Option C is incorrect because NSG flow logs capture network flows at the NSG level and are not equivalent to Application Gateway access logs and WAF logs."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings"
@@ -918,7 +859,6 @@ questions:
     difficulty: "medium"
     tags: ["azure-firewall", "firewall-policy", "governance"]
     question: "A company uses Azure Firewall in multiple regions and wants consistent rule management, inheritance, and central governance. Which feature should they use to manage rules at scale?"
-    choices:
       - "A. Azure Firewall Policy"
       - "B. Azure Resource Graph"
       - "C. Availability sets"
@@ -933,12 +873,11 @@ questions:
     difficulty: "medium"
     tags: ["key-vault", "private-endpoint", "network-security"]
     question: "A Key Vault must be accessible only from a specific VNet and from on-premises through ExpressRoute. Public access over the internet must be blocked. Which configuration best meets the requirement?"
-    choices:
       - "A. Enable Key Vault public access and restrict by IP allow list only"
-      - "B. Create a private endpoint for Key Vault and disable public network access"
-      - "C. Enable only soft delete and purge protection"
+      - "B. Enable only soft delete and purge protection"
+      - "C. Create a private endpoint for Key Vault and disable public network access"
       - "D. Put the Key Vault behind Application Gateway"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Private endpoints provide private IP access within a VNet and can be reached from on-premises via ExpressRoute routing, while disabling public network access blocks internet exposure. Option A is incorrect because IP allow lists still use the public endpoint and do not meet a strict private-only connectivity requirement."
     refs:
       - "https://learn.microsoft.com/en-us/azure/key-vault/general/private-link-service"
@@ -949,12 +888,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-functions", "premium-plan", "vnet-integration", "performance"]
     question: "A Function App must access resources in a VNet through private endpoints and must avoid cold-start latency spikes. Which hosting option best meets these requirements?"
-    choices:
       - "A. Azure Functions Consumption plan"
-      - "B. Azure Functions Premium plan"
-      - "C. Azure Container Instances"
+      - "B. Azure Container Instances"
+      - "C. Azure Functions Premium plan"
       - "D. Azure Batch"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "The Premium plan supports VNet integration scenarios and can keep pre-warmed instances to reduce cold-start effects for latency-sensitive workloads. Option A is incorrect because the Consumption plan is more likely to experience cold starts and has different networking capabilities depending on configuration."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan"
@@ -965,12 +903,11 @@ questions:
     difficulty: "medium"
     tags: ["site-recovery", "dr", "replication", "test-failover"]
     question: "A business requires regional disaster recovery for several Azure VMs. They want continuous replication to another region and the ability to run test failovers without impacting production. Which service should be configured?"
-    choices:
-      - "A. Azure Site Recovery"
-      - "B. Azure Backup only"
+      - "A. Azure Backup only"
+      - "B. Azure Site Recovery"
       - "C. Azure Resource Locks"
       - "D. Azure DDoS Protection"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Azure Site Recovery provides replication, failover, and test failover capabilities for supported workloads, enabling DR to a secondary region. Option B is incorrect because backups provide restore points but do not offer orchestrated VM failover and continuous replication behavior."
     refs:
       - "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview"
@@ -980,7 +917,6 @@ questions:
     difficulty: "medium"
     tags: ["logic-apps", "managed-connectors", "monitoring"]
     question: "A Logic App is used for critical business processing. Operations needs to monitor run history, failures, and trigger action group notifications when runs fail. Which Azure service should be used for alerting?"
-    choices:
       - "A. Azure Monitor alerts"
       - "B. Azure Advisor"
       - "C. Azure Policy"
@@ -996,7 +932,6 @@ questions:
     difficulty: "hard"
     tags: ["managed-identities", "key-vault", "rbac", "least-privilege"]
     question: "An App Service must read a secret from Key Vault at runtime. Security requires no stored credentials and least-privilege access only to that one secret, with full auditability. What should you configure?"
-    choices:
       - "A. Store the Key Vault secret value in the app settings file"
       - "B. Assign a managed identity to the App Service and grant it Key Vault permissions to read only the required secret"
       - "C. Use a personal user account to fetch secrets and hardcode them into the application"
@@ -1012,12 +947,11 @@ questions:
     difficulty: "hard"
     tags: ["application-gateway", "tls", "end-to-end-ssl", "certificates"]
     question: "A company requires end-to-end TLS encryption from clients to an Azure Application Gateway and from the gateway to backend VMs. They also want to offload certificate management from backend servers where possible. What should you configure?"
-    choices:
       - "A. Use HTTP listeners only and rely on NSGs for encryption"
-      - "B. Configure an HTTPS listener on Application Gateway and enable end-to-end SSL to the backend pool"
-      - "C. Use Azure Load Balancer because it can terminate TLS at Layer 4"
+      - "B. Use Azure Load Balancer because it can terminate TLS at Layer 4"
+      - "C. Configure an HTTPS listener on Application Gateway and enable end-to-end SSL to the backend pool"
       - "D. Disable certificate validation to avoid handshake errors"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Application Gateway supports HTTPS listeners and can be configured for end-to-end SSL so traffic remains encrypted to backend targets. Option D is incorrect because disabling validation reduces security and does not meet a strong encryption and trust requirement."
     refs:
       - "https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview"
@@ -1028,7 +962,6 @@ questions:
     difficulty: "hard"
     tags: ["azure-monitor", "ama", "dcr", "centralized-monitoring"]
     question: "An enterprise has VMs across multiple subscriptions and needs consistent collection of Windows event logs and Linux syslog into a central Log Analytics workspace. They also want to standardize what data is collected using a reusable configuration. What should you implement?"
-    choices:
       - "A. Azure Monitor Agent with Data Collection Rules applied to the VM resources"
       - "B. Activity Log alerts only"
       - "C. A separate Log Analytics workspace per VM"
@@ -1044,7 +977,6 @@ questions:
     difficulty: "hard"
     tags: ["azure-firewall", "udr", "forced-tunneling", "routing"]
     question: "A hub VNet hosts Azure Firewall. Spoke VNets must send all internet-bound traffic through the hub for inspection. What configuration is required to force traffic through the firewall?"
-    choices:
       - "A. Enable VNet peering and rely on system routes only"
       - "B. Configure user-defined routes (UDRs) in the spoke subnets with a default route (0.0.0.0/0) pointing to the Azure Firewall private IP"
       - "C. Enable Azure Bastion in the hub"
@@ -1060,7 +992,6 @@ questions:
     difficulty: "hard"
     tags: ["azure-backup", "immutability", "ransomware", "vault"]
     question: "A security team wants to improve ransomware resilience for Azure VM backups. They require that backup data cannot be deleted immediately, even by an attacker with elevated permissions, and they want an additional safety net for recovery. What should you enable?"
-    choices:
       - "A. Turn off backup and rely on RAID"
       - "B. Enable soft delete and use Multi-User Authorization (MUA) for critical operations where available"
       - "C. Store backups only on a local USB drive"
@@ -1075,12 +1006,11 @@ questions:
     difficulty: "hard"
     tags: ["site-recovery", "runbooks", "recovery-plans", "automation"]
     question: "A company uses Azure Site Recovery to replicate several multi-tier applications. During failover, they need a defined order of VM startup (database first, then app, then web) and the ability to run scripts during recovery. What should they configure?"
-    choices:
-      - "A. Azure Site Recovery recovery plans"
-      - "B. Azure Backup policies"
+      - "A. Azure Backup policies"
+      - "B. Azure Site Recovery recovery plans"
       - "C. Azure Policy initiatives"
       - "D. Resource locks"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Recovery plans in Azure Site Recovery orchestrate failover with groups, sequencing, and optional scripts, which is suited for multi-tier application recovery. Option B is incorrect because backups restore data but do not orchestrate ordered failover and application startup."
     refs:
       - "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-create-recovery-plans"
@@ -1091,12 +1021,11 @@ questions:
     difficulty: "easy"
     tags: ["entra-id", "user-management", "identity"]
     question: "An administrator needs to create a new user account in Microsoft Entra ID that will exist only in the cloud directory. Which user type should they select?"
-    choices:
-      - "A. Member user with cloud identity"
-      - "B. Guest user with federated identity"
-      - "C. External member with B2B collaboration"
-      - "D. Service principal with managed identity"
-    answerIndex: 0
+      - "A. Guest user with federated identity"
+      - "B. External member with B2B collaboration"
+      - "C. Service principal with managed identity"
+      - "D. Member user with cloud identity"
+    answerIndex: 3
     explanation: "A member user with a cloud identity is created directly in Microsoft Entra ID and exists only in that directory. Guest users are external identities invited for collaboration, not native cloud accounts."
     refs:
       - "https://learn.microsoft.com/en-us/entra/fundamentals/how-to-create-delete-users"
@@ -1106,12 +1035,11 @@ questions:
     difficulty: "easy"
     tags: ["entra-id", "groups", "dynamic-membership"]
     question: "A company wants Azure group membership to update automatically when a user's department attribute changes. Which group type should be used?"
-    choices:
-      - "A. Dynamic membership group"
-      - "B. Assigned membership group"
-      - "C. Mail-enabled security group"
-      - "D. Microsoft 365 group with assigned members"
-    answerIndex: 0
+      - "A. Assigned membership group"
+      - "B. Mail-enabled security group"
+      - "C. Microsoft 365 group with assigned members"
+      - "D. Dynamic membership group"
+    answerIndex: 3
     explanation: "Dynamic membership groups use rules based on user attributes to add or remove members automatically. Assigned groups require manual membership management and would not react to attribute changes."
     refs:
       - "https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership"
@@ -1121,12 +1049,11 @@ questions:
     difficulty: "easy"
     tags: ["rbac", "role-assignment", "governance"]
     question: "An IT lead needs to allow a developer to start and stop virtual machines in a specific resource group but not create or delete them. Which built-in role is most appropriate?"
-    choices:
-      - "A. Virtual Machine Contributor"
-      - "B. Owner"
-      - "C. Reader"
-      - "D. Contributor"
-    answerIndex: 0
+      - "A. Owner"
+      - "B. Reader"
+      - "C. Contributor"
+      - "D. Virtual Machine Contributor"
+    answerIndex: 3
     explanation: "Virtual Machine Contributor allows managing VMs including start/stop operations but does not grant broader access to all resources. The Reader role provides only read access with no ability to perform actions on VMs."
     refs:
       - "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles"
@@ -1136,12 +1063,11 @@ questions:
     difficulty: "easy"
     tags: ["subscriptions", "management-groups", "governance"]
     question: "An organization has 20 Azure subscriptions and wants to apply a single Azure Policy across all of them simultaneously. What should they use?"
-    choices:
-      - "A. Management groups"
-      - "B. Resource groups"
-      - "C. Azure Blueprints only"
-      - "D. Individual policy assignments per subscription"
-    answerIndex: 0
+      - "A. Resource groups"
+      - "B. Azure Blueprints only"
+      - "C. Individual policy assignments per subscription"
+      - "D. Management groups"
+    answerIndex: 3
     explanation: "Management groups provide a scope above subscriptions, allowing policies to be applied across multiple subscriptions in one assignment. Assigning policies individually to each subscription is possible but inefficient at scale."
     refs:
       - "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview"
@@ -1151,12 +1077,11 @@ questions:
     difficulty: "easy"
     tags: ["azure-policy", "compliance", "governance"]
     question: "A security team wants to ensure that no one can deploy resources in the East US 2 region. Which Azure service should they configure?"
-    choices:
-      - "A. Azure Policy with an allowed-locations rule"
-      - "B. Network security group rules"
-      - "C. Azure Firewall"
-      - "D. Resource locks"
-    answerIndex: 0
+      - "A. Network security group rules"
+      - "B. Azure Firewall"
+      - "C. Resource locks"
+      - "D. Azure Policy with an allowed-locations rule"
+    answerIndex: 3
     explanation: "Azure Policy with an allowed-locations built-in definition restricts which Azure regions resources can be deployed to. Network security groups and firewalls control network traffic, not resource deployment locations."
     refs:
       - "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
@@ -1166,7 +1091,6 @@ questions:
     difficulty: "easy"
     tags: ["storage-account", "replication", "redundancy"]
     question: "A company requires that its Azure Storage data be replicated to a secondary region for disaster recovery but does not need read access to the secondary until failover. Which redundancy option should they choose?"
-    choices:
       - "A. Geo-redundant storage (GRS)"
       - "B. Locally redundant storage (LRS)"
       - "C. Zone-redundant storage (ZRS)"
@@ -1181,12 +1105,11 @@ questions:
     difficulty: "easy"
     tags: ["blob-storage", "access-tiers", "cost"]
     question: "An organization stores log files that are rarely accessed after 30 days but must be retained for 1 year. Which blob access tier is most cost-effective for data older than 30 days?"
-    choices:
-      - "A. Cool tier"
-      - "B. Hot tier"
-      - "C. Premium tier"
-      - "D. Archive tier"
-    answerIndex: 0
+      - "A. Hot tier"
+      - "B. Premium tier"
+      - "C. Archive tier"
+      - "D. Cool tier"
+    answerIndex: 3
     explanation: "The Cool tier offers lower storage costs than Hot for data accessed infrequently, with slightly higher access costs. Archive tier would be even cheaper for storage but has retrieval latency of hours, making it unsuitable if occasional access is needed without delays."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
@@ -1196,12 +1119,11 @@ questions:
     difficulty: "easy"
     tags: ["storage-account", "shared-access-signature", "security"]
     question: "A developer needs to grant a third-party application temporary read-only access to a single blob container without sharing the storage account key. What should they generate?"
-    choices:
-      - "A. A shared access signature (SAS) token with read permissions"
-      - "B. A new storage account access key"
-      - "C. A Microsoft Entra ID guest invitation"
+      - "A. A new storage account access key"
+      - "B. A Microsoft Entra ID guest invitation"
+      - "C. A shared access signature (SAS) token with read permissions"
       - "D. A connection string with the account key"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "A SAS token provides delegated, time-limited access to storage resources with specific permissions. Sharing the storage account access key would grant full access to the entire account, violating the principle of least privilege."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
@@ -1211,12 +1133,11 @@ questions:
     difficulty: "easy"
     tags: ["azure-files", "file-share", "storage"]
     question: "A team needs a fully managed cloud file share accessible via the SMB protocol from both Windows and Linux VMs. Which Azure service should they use?"
-    choices:
-      - "A. Azure Files"
-      - "B. Azure Blob Storage"
-      - "C. Azure Queue Storage"
+      - "A. Azure Blob Storage"
+      - "B. Azure Queue Storage"
+      - "C. Azure Files"
       - "D. Azure Table Storage"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Azure Files provides fully managed file shares accessible via SMB and NFS protocols. Blob Storage is object storage optimized for unstructured data and does not natively support SMB-based file sharing."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"
@@ -1226,12 +1147,11 @@ questions:
     difficulty: "easy"
     tags: ["storage-account", "lifecycle-management", "automation"]
     question: "An administrator wants to automatically move blobs from Hot to Cool tier after 60 days and delete them after 365 days. Which feature should they configure?"
-    choices:
-      - "A. Blob lifecycle management policy"
-      - "B. Azure Automation runbook"
-      - "C. Azure Logic Apps workflow"
-      - "D. Storage account soft delete"
-    answerIndex: 0
+      - "A. Azure Automation runbook"
+      - "B. Azure Logic Apps workflow"
+      - "C. Storage account soft delete"
+      - "D. Blob lifecycle management policy"
+    answerIndex: 3
     explanation: "Blob lifecycle management policies provide rule-based automation to transition blobs between tiers and delete them based on age. While Automation runbooks could achieve this, lifecycle management is the built-in, purpose-designed feature for this scenario."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
@@ -1241,12 +1161,11 @@ questions:
     difficulty: "easy"
     tags: ["storage-account", "import-export", "migration"]
     question: "A company needs to transfer 50 TB of on-premises data to Azure Blob Storage. Their internet bandwidth is limited. Which Azure service provides offline bulk data transfer using shipped physical devices?"
-    choices:
-      - "A. Azure Data Box"
-      - "B. AzCopy"
-      - "C. Azure Storage Explorer"
+      - "A. AzCopy"
+      - "B. Azure Storage Explorer"
+      - "C. Azure Data Box"
       - "D. Azure File Sync"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Azure Data Box allows shipping physical storage devices to transfer large amounts of data when network bandwidth is insufficient. AzCopy is a command-line tool for online data transfer that would be extremely slow with 50 TB over limited bandwidth."
     refs:
       - "https://learn.microsoft.com/en-us/azure/databox/data-box-overview"
@@ -1256,7 +1175,6 @@ questions:
     difficulty: "medium"
     tags: ["entra-id", "conditional-access", "mfa", "identity"]
     question: "A company wants to require multi-factor authentication only when users sign in from outside the corporate network. Which Microsoft Entra feature allows this location-based conditional enforcement?"
-    choices:
       - "A. Conditional Access policies with named locations"
       - "B. Per-user MFA settings"
       - "C. Security defaults"
@@ -1271,12 +1189,11 @@ questions:
     difficulty: "medium"
     tags: ["entra-id", "administrative-units", "delegation"]
     question: "A global company needs regional IT teams to manage only the users in their specific geographic region within a single Microsoft Entra tenant. Which feature enables this scoped administration?"
-    choices:
-      - "A. Administrative units"
-      - "B. Management groups"
+      - "A. Management groups"
+      - "B. Administrative units"
       - "C. Custom RBAC roles at subscription level"
       - "D. Microsoft Entra ID custom domains"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Administrative units allow scoped delegation of user and group management within a single Entra tenant. Management groups organize subscriptions and resources, not user accounts within the directory."
     refs:
       - "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/administrative-units"
@@ -1286,7 +1203,6 @@ questions:
     difficulty: "medium"
     tags: ["entra-id", "self-service-password-reset", "identity"]
     question: "An organization deploys self-service password reset (SSPR) for all users but wants to require both email and phone verification before allowing a reset. Where is this configured?"
-    choices:
       - "A. SSPR authentication methods with number of methods required set to 2"
       - "B. Conditional Access policies"
       - "C. Microsoft Entra ID Protection sign-in risk policies"
@@ -1301,12 +1217,11 @@ questions:
     difficulty: "medium"
     tags: ["resource-locks", "governance", "protection"]
     question: "An administrator places a Delete lock on a resource group containing a virtual network. A team member attempts to add a new subnet to the virtual network. What happens?"
-    choices:
-      - "A. The subnet is added successfully because Delete locks only prevent deletion"
-      - "B. The operation fails because the Delete lock blocks all modifications"
+      - "A. The operation fails because the Delete lock blocks all modifications"
+      - "B. The subnet is added successfully because Delete locks only prevent deletion"
       - "C. The operation succeeds but requires Contributor role"
       - "D. The subnet is added in a pending state until the lock is removed"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "A Delete lock prevents deletion of resources but allows read and modify operations. A ReadOnly lock would prevent modifications. Adding a subnet is a modify operation and is permitted under a Delete lock."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
@@ -1316,12 +1231,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-policy", "remediation", "governance"]
     question: "After assigning a DeployIfNotExists Azure Policy, an administrator notices that existing non-compliant resources remain unchanged. What must they do to bring existing resources into compliance?"
-    choices:
-      - "A. Create a remediation task for the policy assignment"
-      - "B. Delete and recreate the non-compliant resources"
-      - "C. Reassign the policy with a new scope"
+      - "A. Delete and recreate the non-compliant resources"
+      - "B. Reassign the policy with a new scope"
+      - "C. Create a remediation task for the policy assignment"
       - "D. Wait for the next compliance evaluation cycle"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "DeployIfNotExists policies apply automatically only to new or updated resources. For existing non-compliant resources, a remediation task must be explicitly triggered to deploy the required configuration. Waiting for the next evaluation cycle only updates compliance status without remediating."
     refs:
       - "https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources"
@@ -1331,12 +1245,11 @@ questions:
     difficulty: "medium"
     tags: ["storage-account", "azcopy", "migration"]
     question: "An administrator needs to copy blobs between two storage accounts in different subscriptions while preserving blob metadata. Which tool and authentication method is recommended?"
-    choices:
-      - "A. AzCopy with Microsoft Entra ID authentication"
-      - "B. Azure Storage Explorer with storage account keys"
-      - "C. Azure CLI az storage blob copy command with SAS tokens"
+      - "A. Azure Storage Explorer with storage account keys"
+      - "B. Azure CLI az storage blob copy command with SAS tokens"
+      - "C. AzCopy with Microsoft Entra ID authentication"
       - "D. PowerShell Start-AzStorageBlobCopy with connection strings"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "AzCopy with Entra ID authentication provides the most secure and efficient method for cross-subscription blob copies, using RBAC instead of sharing keys. While SAS tokens work, Entra ID authentication is the recommended approach for administrative operations."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10"
@@ -1346,7 +1259,6 @@ questions:
     difficulty: "medium"
     tags: ["storage-account", "networking", "private-endpoint"]
     question: "A company requires that their storage account be accessible only from resources within their virtual network, with no public internet access. Which two configurations should be combined?"
-    choices:
       - "A. Private endpoint and disable public network access"
       - "B. Service endpoint and allow trusted Microsoft services"
       - "C. Storage firewall with IP rules and CORS settings"
@@ -1361,12 +1273,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-files", "file-sync", "hybrid"]
     question: "A company has an on-premises Windows file server with 2 TB of data and wants to tier infrequently accessed files to Azure while keeping frequently used files cached locally. Which service should they deploy?"
-    choices:
-      - "A. Azure File Sync with cloud tiering enabled"
-      - "B. Azure Blob Storage with lifecycle management"
+      - "A. Azure Blob Storage with lifecycle management"
+      - "B. Azure File Sync with cloud tiering enabled"
       - "C. Azure Data Box for one-time migration"
       - "D. Azure Files with premium tier"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Azure File Sync synchronizes on-premises file servers with Azure Files and supports cloud tiering, which automatically replaces infrequently accessed files with space-efficient pointers while keeping them seamlessly accessible. Blob lifecycle management manages tier transitions for blobs, not SMB file shares."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction"
@@ -1376,12 +1287,11 @@ questions:
     difficulty: "medium"
     tags: ["managed-disk", "encryption", "security"]
     question: "A compliance requirement states that Azure managed disk encryption keys must be stored in a customer-controlled Azure Key Vault. Which encryption option satisfies this requirement?"
-    choices:
-      - "A. Customer-managed keys (CMK) with Azure Key Vault"
-      - "B. Platform-managed keys (PMK)"
-      - "C. Azure Disk Encryption with BitLocker"
+      - "A. Platform-managed keys (PMK)"
+      - "B. Azure Disk Encryption with BitLocker"
+      - "C. Customer-managed keys (CMK) with Azure Key Vault"
       - "D. Host-based encryption with platform keys"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Customer-managed keys allow organizations to control and rotate encryption keys stored in their own Azure Key Vault. Platform-managed keys are managed by Microsoft and do not provide customer control over the key vault."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview"
@@ -1391,12 +1301,11 @@ questions:
     difficulty: "medium"
     tags: ["virtual-machine", "availability-set", "high-availability"]
     question: "A three-tier application runs on Azure VMs. Each tier needs to survive host maintenance and rack failures within a single datacenter. Which deployment option should be used?"
-    choices:
-      - "A. Availability sets with fault domains and update domains"
-      - "B. A single availability zone"
+      - "A. A single availability zone"
+      - "B. Availability sets with fault domains and update domains"
       - "C. Azure Virtual Machine Scale Sets"
       - "D. Azure Traffic Manager"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Availability sets distribute VMs across fault domains (separate racks) and update domains (separate maintenance groups) within a datacenter. A single availability zone places VMs in one datacenter but does not manage rack-level or maintenance-level distribution within it."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview"
@@ -1406,12 +1315,11 @@ questions:
     difficulty: "medium"
     tags: ["virtual-machine", "scale-sets", "autoscale"]
     question: "An e-commerce company needs its web tier to automatically add VM instances when average CPU exceeds 75% and remove instances when it drops below 30%. Which Azure resource provides this capability?"
-    choices:
-      - "A. Virtual Machine Scale Set with autoscale rules"
-      - "B. Azure App Service with auto-scale settings"
-      - "C. Azure Load Balancer with health probes"
+      - "A. Azure App Service with auto-scale settings"
+      - "B. Azure Load Balancer with health probes"
+      - "C. Virtual Machine Scale Set with autoscale rules"
       - "D. Availability sets with update domains"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "VM Scale Sets support metric-based autoscale rules that add or remove instances based on CPU, memory, or custom metrics. Azure Load Balancer distributes traffic but does not manage instance count or scaling decisions."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-overview"
@@ -1421,12 +1329,11 @@ questions:
     difficulty: "medium"
     tags: ["virtual-machine", "custom-script-extension", "automation"]
     question: "An administrator needs to install and configure monitoring software on 50 existing Azure VMs without manually logging into each one. Which feature should they use?"
-    choices:
-      - "A. Custom Script Extension"
-      - "B. Azure Bastion"
-      - "C. Serial console"
-      - "D. Run Command with limited output"
-    answerIndex: 0
+      - "A. Azure Bastion"
+      - "B. Serial console"
+      - "C. Run Command with limited output"
+      - "D. Custom Script Extension"
+    answerIndex: 3
     explanation: "The Custom Script Extension downloads and executes scripts on Azure VMs and can be deployed at scale using templates or CLI. Azure Bastion provides secure RDP/SSH access but still requires manual interaction with each VM."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/custom-script-windows"
@@ -1436,7 +1343,6 @@ questions:
     difficulty: "medium"
     tags: ["virtual-machine", "dedicated-host", "compliance"]
     question: "A financial institution requires that their Azure VMs run on physical servers not shared with any other customer to meet regulatory compliance. Which option meets this requirement?"
-    choices:
       - "A. Azure Dedicated Host"
       - "B. Isolated VM sizes"
       - "C. Proximity placement group"
@@ -1451,12 +1357,11 @@ questions:
     difficulty: "medium"
     tags: ["virtual-machine", "disk-management", "performance"]
     question: "A database VM experiences high disk latency. The VM currently uses a Standard SSD managed disk. What is the most effective change to reduce disk latency?"
-    choices:
-      - "A. Change to a Premium SSD or Ultra Disk managed disk"
-      - "B. Enable boot diagnostics"
-      - "C. Increase the VM size while keeping the same disk"
+      - "A. Enable boot diagnostics"
+      - "B. Increase the VM size while keeping the same disk"
+      - "C. Change to a Premium SSD or Ultra Disk managed disk"
       - "D. Enable accelerated networking on the NIC"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Premium SSD and Ultra Disk offer significantly lower latency and higher IOPS than Standard SSD. Accelerated networking improves network performance, not disk I/O latency."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"
@@ -1466,7 +1371,6 @@ questions:
     difficulty: "medium"
     tags: ["app-service", "deployment-slots", "compute"]
     question: "A development team wants to deploy a new version of their web app and validate it with production traffic before fully releasing. The rollback should be instant. Which App Service feature should they use?"
-    choices:
       - "A. Deployment slots with slot swap"
       - "B. App Service backup and restore"
       - "C. Container-based deployment with Docker Compose"
@@ -1481,12 +1385,11 @@ questions:
     difficulty: "medium"
     tags: ["app-service", "scaling", "compute"]
     question: "An App Service Plan running at the Standard tier is experiencing high CPU utilization during business hours. The team wants to add more instances during peak hours and reduce them at night. Which scaling approach should they configure?"
-    choices:
-      - "A. Schedule-based autoscale with time-based rules"
-      - "B. Scale up to a Premium tier plan"
+      - "A. Scale up to a Premium tier plan"
+      - "B. Schedule-based autoscale with time-based rules"
       - "C. Manual scale with a fixed instance count"
       - "D. Metric-based autoscale with CPU percentage only"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Schedule-based autoscale rules allow defining different instance counts for known peak and off-peak periods. While metric-based autoscale reacts to real-time CPU, the scenario specifically mentions business hours versus night, making schedule-based rules the best fit for predictable patterns."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/autoscale/autoscale-overview"
@@ -1496,12 +1399,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-container-instances", "compute", "containers"]
     question: "A team needs to run a short-lived data processing container that executes for 10 minutes and then terminates, without managing any infrastructure. Which service is the best fit?"
-    choices:
-      - "A. Azure Container Instances with restart policy set to Never"
-      - "B. Azure Kubernetes Service"
-      - "C. Azure App Service for Containers"
+      - "A. Azure Kubernetes Service"
+      - "B. Azure App Service for Containers"
+      - "C. Azure Container Instances with restart policy set to Never"
       - "D. Azure Functions with container image"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Azure Container Instances provides serverless container execution ideal for short-lived tasks. Setting the restart policy to Never ensures the container runs once and stops. AKS requires cluster management overhead that is unnecessary for a simple one-time task."
     refs:
       - "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview"
@@ -1511,12 +1413,11 @@ questions:
     difficulty: "medium"
     tags: ["virtual-network", "peering", "networking"]
     question: "Two virtual networks in different Azure regions need to communicate. The traffic should remain on the Microsoft backbone network and not traverse the public internet. Which connectivity option should be configured?"
-    choices:
-      - "A. Global virtual network peering"
-      - "B. Site-to-site VPN gateway"
-      - "C. Azure ExpressRoute with peering"
+      - "A. Site-to-site VPN gateway"
+      - "B. Azure ExpressRoute with peering"
+      - "C. Global virtual network peering"
       - "D. Application Gateway with URL-based routing"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Global VNet peering connects virtual networks across Azure regions using the Microsoft backbone with low latency and high bandwidth. Site-to-site VPN creates encrypted tunnels but uses the internet for connectivity between regions, which may add latency."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
@@ -1526,7 +1427,6 @@ questions:
     difficulty: "medium"
     tags: ["network-security-group", "rules", "networking"]
     question: "An NSG attached to a subnet has an inbound rule allowing TCP 443 with priority 100, and another inbound rule denying all traffic with priority 200. A request arrives on TCP 443 from the internet. What happens?"
-    choices:
       - "A. The request is allowed because the allow rule has a higher priority (lower number)"
       - "B. The request is denied because deny rules always take precedence"
       - "C. The request is allowed only if there is no DenyAllInbound default rule"
@@ -1541,7 +1441,6 @@ questions:
     difficulty: "medium"
     tags: ["load-balancer", "networking", "high-availability"]
     question: "A company deploys a public-facing Standard Load Balancer for their web tier VMs. Users report that some requests fail. The health probes show one backend VM as unhealthy. What is the expected Load Balancer behavior?"
-    choices:
       - "A. Traffic stops being sent to the unhealthy VM and is distributed to healthy VMs"
       - "B. All traffic is dropped until the unhealthy VM recovers"
       - "C. The Load Balancer continues sending traffic to all VMs including the unhealthy one"
@@ -1556,12 +1455,11 @@ questions:
     difficulty: "medium"
     tags: ["application-gateway", "waf", "networking"]
     question: "A web application needs a Layer-7 load balancer that can route requests based on URL path and also provide Web Application Firewall (WAF) protection. Which Azure service should be used?"
-    choices:
-      - "A. Azure Application Gateway with WAF SKU"
-      - "B. Azure Load Balancer Standard SKU"
-      - "C. Azure Traffic Manager"
-      - "D. Azure Front Door with custom rules only"
-    answerIndex: 0
+      - "A. Azure Load Balancer Standard SKU"
+      - "B. Azure Traffic Manager"
+      - "C. Azure Front Door with custom rules only"
+      - "D. Azure Application Gateway with WAF SKU"
+    answerIndex: 3
     explanation: "Application Gateway operates at Layer 7 (HTTP/HTTPS), supports URL path-based routing, and offers a WAF SKU for OWASP protection. Azure Load Balancer operates at Layer 4 and cannot inspect HTTP content or provide WAF capabilities."
     refs:
       - "https://learn.microsoft.com/en-us/azure/application-gateway/overview"
@@ -1571,12 +1469,11 @@ questions:
     difficulty: "medium"
     tags: ["dns", "private-dns-zone", "networking"]
     question: "An organization wants Azure VMs in a virtual network to resolve custom domain names like db.internal.contoso.com without using a custom DNS server. Which Azure feature should they configure?"
-    choices:
-      - "A. Azure Private DNS zone linked to the virtual network"
-      - "B. Azure DNS public zone"
-      - "C. DNS forwarder VM"
+      - "A. Azure DNS public zone"
+      - "B. DNS forwarder VM"
+      - "C. Azure Private DNS zone linked to the virtual network"
       - "D. Host file entries on each VM"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Azure Private DNS zones provide name resolution within virtual networks for custom domain names without deploying custom DNS infrastructure. Public DNS zones resolve names from the internet and are not designed for internal VNet resolution."
     refs:
       - "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview"
@@ -1586,12 +1483,11 @@ questions:
     difficulty: "medium"
     tags: ["vpn-gateway", "point-to-site", "networking"]
     question: "Remote employees need to securely connect their laptops to an Azure virtual network. The company does not have an on-premises VPN appliance. Which Azure VPN type is appropriate?"
-    choices:
-      - "A. Point-to-site (P2S) VPN"
-      - "B. Site-to-site (S2S) VPN"
-      - "C. ExpressRoute"
-      - "D. Virtual network peering"
-    answerIndex: 0
+      - "A. Site-to-site (S2S) VPN"
+      - "B. ExpressRoute"
+      - "C. Virtual network peering"
+      - "D. Point-to-site (P2S) VPN"
+    answerIndex: 3
     explanation: "Point-to-site VPN allows individual client devices to connect securely to an Azure VNet without requiring on-premises VPN hardware. Site-to-site VPN requires a compatible VPN device at the on-premises location, which the company does not have."
     refs:
       - "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about"
@@ -1601,12 +1497,11 @@ questions:
     difficulty: "medium"
     tags: ["virtual-network", "service-endpoint", "networking"]
     question: "An administrator wants to ensure that traffic from a subnet to Azure SQL Database travels over the Azure backbone rather than the public internet, without using private IP addresses. Which feature should they enable?"
-    choices:
-      - "A. Virtual network service endpoint for Microsoft.Sql"
-      - "B. Private endpoint for Azure SQL"
-      - "C. Azure ExpressRoute"
-      - "D. NAT gateway"
-    answerIndex: 0
+      - "A. Private endpoint for Azure SQL"
+      - "B. Azure ExpressRoute"
+      - "C. NAT gateway"
+      - "D. Virtual network service endpoint for Microsoft.Sql"
+    answerIndex: 3
     explanation: "Service endpoints route traffic from a VNet subnet to Azure PaaS services over the Azure backbone using the service's public IP. Private endpoints assign a private IP within the VNet, which goes beyond the stated requirement of using backbone routing without private IPs."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview"
@@ -1616,7 +1511,6 @@ questions:
     difficulty: "medium"
     tags: ["network-watcher", "troubleshooting", "networking"]
     question: "A VM in Azure cannot communicate with another VM in a peered VNet. The administrator needs to determine whether a network security group rule is blocking the traffic. Which Network Watcher tool should they use?"
-    choices:
       - "A. IP flow verify"
       - "B. Connection monitor"
       - "C. Topology"
@@ -1631,12 +1525,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-monitor", "log-analytics", "monitoring"]
     question: "A team needs to collect and query Windows event logs, Syslog data, and custom application logs from Azure VMs in a centralized location. Which Azure Monitor component stores this data?"
-    choices:
-      - "A. Log Analytics workspace"
-      - "B. Azure Monitor metrics"
-      - "C. Application Insights"
-      - "D. Azure Event Hubs"
-    answerIndex: 0
+      - "A. Azure Monitor metrics"
+      - "B. Application Insights"
+      - "C. Azure Event Hubs"
+      - "D. Log Analytics workspace"
+    answerIndex: 3
     explanation: "Log Analytics workspaces store log data collected by Azure Monitor agents and support Kusto Query Language (KQL) for analysis. Azure Monitor metrics stores numeric time-series data, not detailed log entries like event logs or Syslog."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-workspace-overview"
@@ -1646,7 +1539,6 @@ questions:
     difficulty: "medium"
     tags: ["azure-monitor", "alerts", "monitoring"]
     question: "An administrator needs to receive an email notification when any VM in a resource group has CPU utilization above 90% for more than 5 minutes. Which components must be configured?"
-    choices:
       - "A. Metric alert rule with an action group that sends email"
       - "B. Log search alert with a Logic App connector"
       - "C. Activity log alert with a webhook"
@@ -1661,12 +1553,11 @@ questions:
     difficulty: "medium"
     tags: ["azure-monitor", "diagnostic-settings", "monitoring"]
     question: "An auditor requires that Azure Activity Log data be retained for 2 years. By default, the Activity Log retains data for 90 days. How should the administrator ensure the 2-year retention?"
-    choices:
-      - "A. Configure diagnostic settings to send Activity Log to a storage account with a retention policy"
-      - "B. Increase the default retention period in Azure Monitor settings"
-      - "C. Export the Activity Log manually every 90 days"
-      - "D. Use Azure Policy to enforce retention on the Activity Log"
-    answerIndex: 0
+      - "A. Increase the default retention period in Azure Monitor settings"
+      - "B. Export the Activity Log manually every 90 days"
+      - "C. Use Azure Policy to enforce retention on the Activity Log"
+      - "D. Configure diagnostic settings to send Activity Log to a storage account with a retention policy"
+    answerIndex: 3
     explanation: "Diagnostic settings can route Activity Log data to a storage account for long-term archival beyond the default 90-day retention. The default Activity Log retention period cannot be extended beyond 90 days in Azure Monitor directly."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log"
@@ -1676,7 +1567,6 @@ questions:
     difficulty: "medium"
     tags: ["azure-monitor", "data-collection-rules", "monitoring"]
     question: "An administrator is deploying the Azure Monitor Agent (AMA) to collect performance counters from VMs. How are the data collection sources and destinations defined?"
-    choices:
       - "A. Data collection rules (DCR)"
       - "B. Log Analytics workspace settings"
       - "C. Azure Monitor Agent configuration files on each VM"
@@ -1691,12 +1581,11 @@ questions:
     difficulty: "hard"
     tags: ["entra-id", "privileged-identity-management", "governance"]
     question: "A security team wants to grant the Global Administrator role to specific users only when they explicitly activate it, with a maximum activation duration of 2 hours and approval required. Which Microsoft Entra feature supports this?"
-    choices:
-      - "A. Privileged Identity Management (PIM) with eligible role assignments"
-      - "B. Conditional Access with admin role conditions"
-      - "C. Administrative units with scoped role assignments"
+      - "A. Conditional Access with admin role conditions"
+      - "B. Administrative units with scoped role assignments"
+      - "C. Privileged Identity Management (PIM) with eligible role assignments"
       - "D. Access reviews with automatic removal"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "PIM provides just-in-time privileged access with eligible role assignments that require explicit activation, support approval workflows, and enforce maximum activation durations. Conditional Access controls sign-in policies but cannot manage role activation timing or approval."
     refs:
       - "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
@@ -1706,7 +1595,6 @@ questions:
     difficulty: "hard"
     tags: ["rbac", "custom-role", "governance"]
     question: "A company needs a custom RBAC role that allows users to restart VMs and read VM properties but not delete or create VMs. The role should be assignable only at a specific resource group. How should the custom role be defined?"
-    choices:
       - "A. Include Microsoft.Compute/virtualMachines/read and restart/action in Actions, set AssignableScopes to the resource group ID"
       - "B. Clone the VM Contributor role and remove unwanted actions"
       - "C. Use the Reader role with an Azure Policy to allow restart"
@@ -1721,12 +1609,11 @@ questions:
     difficulty: "hard"
     tags: ["storage-account", "immutable-storage", "compliance"]
     question: "A healthcare company must store patient records in Azure Blob Storage and guarantee that data cannot be modified or deleted for 7 years to satisfy regulatory requirements. Which feature should they configure?"
-    choices:
-      - "A. Immutable blob storage with a time-based retention policy"
-      - "B. Soft delete with 7-year retention"
+      - "A. Soft delete with 7-year retention"
+      - "B. Immutable blob storage with a time-based retention policy"
       - "C. Legal hold without a retention interval"
       - "D. Read-access geo-redundant storage"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Time-based retention policies in immutable blob storage enforce WORM (Write Once, Read Many) compliance by preventing modification and deletion until the retention period expires. Soft delete allows recovery of deleted blobs but does not prevent deletion itself, failing to meet true immutability requirements."
     refs:
       - "https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview"
@@ -1736,12 +1623,11 @@ questions:
     difficulty: "hard"
     tags: ["virtual-machine", "azure-bastion", "networking", "security"]
     question: "A security audit finds that several VMs have public IP addresses assigned for RDP access. The team must remove all public IPs while maintaining administrative access. Which solution eliminates the need for public IPs on VMs?"
-    choices:
-      - "A. Deploy Azure Bastion and remove public IPs from VMs"
-      - "B. Configure just-in-time VM access with public IPs"
-      - "C. Use Azure Firewall DNAT rules to the VM private IPs"
+      - "A. Configure just-in-time VM access with public IPs"
+      - "B. Use Azure Firewall DNAT rules to the VM private IPs"
+      - "C. Deploy Azure Bastion and remove public IPs from VMs"
       - "D. Create a point-to-site VPN and use private IPs directly"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Azure Bastion provides secure RDP and SSH connectivity to VMs through the Azure portal over TLS without requiring public IPs on the VMs. Just-in-time access still uses the VM's public IP and only restricts the time window, not eliminating the public exposure."
     refs:
       - "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview"
@@ -1751,7 +1637,6 @@ questions:
     difficulty: "hard"
     tags: ["virtual-machine", "image-gallery", "compute"]
     question: "A company standardizes VM deployments using custom images. They need to distribute these images across multiple Azure regions, manage image versions, and control which subscriptions can use them. Which service should they use?"
-    choices:
       - "A. Azure Compute Gallery (formerly Shared Image Gallery)"
       - "B. Managed disk snapshots copied to each region"
       - "C. Azure Image Builder with local images"
@@ -1766,7 +1651,6 @@ questions:
     difficulty: "hard"
     tags: ["app-service", "vnet-integration", "networking"]
     question: "An App Service web app needs to access an Azure SQL database over a private endpoint. The private endpoint is in a VNet. The web app is on a Standard App Service Plan. What must be configured to enable this connectivity?"
-    choices:
       - "A. Regional VNet integration on the App Service to the VNet containing the private endpoint"
       - "B. Hybrid Connections to the SQL server"
       - "C. App Service Environment (ASE) deployment"
@@ -1781,7 +1665,6 @@ questions:
     difficulty: "hard"
     tags: ["virtual-network", "udr", "networking"]
     question: "A company requires all outbound internet traffic from a subnet to pass through an Azure Firewall for inspection. The Azure Firewall is deployed in a hub VNet peered with the spoke VNet. What must be configured on the spoke subnet?"
-    choices:
       - "A. A user-defined route (UDR) with default route 0.0.0.0/0 pointing to the Azure Firewall private IP"
       - "B. An NSG rule allowing outbound traffic to the firewall only"
       - "C. A NAT gateway associated with the spoke subnet"
@@ -1796,12 +1679,11 @@ questions:
     difficulty: "hard"
     tags: ["expressroute", "networking", "hybrid"]
     question: "A multinational corporation needs a private, dedicated connection between their on-premises datacenter and Azure that provides consistent latency, higher bandwidth than VPN, and does not traverse the public internet. Which Azure service should they use?"
-    choices:
-      - "A. Azure ExpressRoute"
-      - "B. Site-to-site VPN over IPsec"
-      - "C. Azure Virtual WAN with VPN hub"
-      - "D. Azure Peering Service"
-    answerIndex: 0
+      - "A. Site-to-site VPN over IPsec"
+      - "B. Azure Virtual WAN with VPN hub"
+      - "C. Azure Peering Service"
+      - "D. Azure ExpressRoute"
+    answerIndex: 3
     explanation: "ExpressRoute provides a private, dedicated connection from on-premises to Azure through a connectivity provider, bypassing the public internet for higher reliability and lower latency. Site-to-site VPN traverses the public internet with IPsec encryption, which does not meet the requirement of no public internet transit."
     refs:
       - "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction"
@@ -1811,7 +1693,6 @@ questions:
     difficulty: "hard"
     tags: ["azure-firewall", "networking", "security"]
     question: "An organization deploys Azure Firewall in a hub VNet and needs to allow outbound HTTPS access only to *.microsoft.com and block all other outbound web traffic from spoke VNets. Which Azure Firewall rule type should they configure?"
-    choices:
       - "A. Application rules with FQDN tags or target FQDNs"
       - "B. Network rules with destination IP addresses"
       - "C. NAT rules with DNAT configuration"
@@ -1826,7 +1707,6 @@ questions:
     difficulty: "hard"
     tags: ["azure-monitor", "workbooks", "kql", "monitoring"]
     question: "An operations team needs an interactive dashboard combining VM performance metrics, log query results, and Azure Resource Graph data into a single shareable report. Which Azure Monitor feature provides this capability?"
-    choices:
       - "A. Azure Monitor Workbooks"
       - "B. Azure Dashboard with pinned tiles"
       - "C. Log Analytics saved queries"
@@ -1841,12 +1721,11 @@ questions:
     difficulty: "hard"
     tags: ["azure-monitor", "action-groups", "automation", "monitoring"]
     question: "An alert fires when a production database experiences high DTU consumption. The response requires running an Azure Automation runbook to scale up the database tier automatically. Which alert response mechanism should be configured?"
-    choices:
-      - "A. Action group with an Automation runbook action"
-      - "B. Logic App triggered by Azure Monitor webhook"
-      - "C. Azure Function with Event Grid subscription"
-      - "D. Manual intervention through email notification"
-    answerIndex: 0
+      - "A. Logic App triggered by Azure Monitor webhook"
+      - "B. Azure Function with Event Grid subscription"
+      - "C. Manual intervention through email notification"
+      - "D. Action group with an Automation runbook action"
+    answerIndex: 3
     explanation: "Action groups support direct integration with Azure Automation runbooks, allowing automatic remediation when alerts trigger. While Logic Apps and Azure Functions can also automate responses, the built-in Automation runbook action in action groups is the most straightforward option for this scenario."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups"
@@ -1856,7 +1735,6 @@ questions:
     difficulty: "hard"
     tags: ["cost-management", "budgets", "governance"]
     question: "A finance team needs an automated alert when a subscription's monthly spending reaches 80% of the allocated budget, and automatic shutdown of non-critical VMs when spending reaches 100%. Which combination of features should be used?"
-    choices:
       - "A. Azure Cost Management budget with alert conditions at 80% and an action group triggering an Automation runbook at 100%"
       - "B. Azure Advisor cost recommendations with scheduled reports"
       - "C. Azure Policy with spending-limit deny rules"
@@ -1871,7 +1749,6 @@ questions:
     difficulty: "hard"
     tags: ["virtual-machine", "availability-zones", "high-availability"]
     question: "A mission-critical application requires VMs to survive a full datacenter outage within an Azure region. The application needs at least three VMs with each in a separate physical datacenter. Which deployment strategy meets this requirement?"
-    choices:
       - "A. Deploy one VM in each of three availability zones within the region"
       - "B. Deploy all VMs in a single availability set with 3 fault domains"
       - "C. Deploy VMs in two paired regions"
@@ -1886,7 +1763,6 @@ questions:
     difficulty: "hard"
     tags: ["kubernetes-service", "compute", "containers"]
     question: "A team is deploying microservices on Azure Kubernetes Service (AKS). They need the cluster to automatically add more nodes when pod scheduling fails due to insufficient resources and remove idle nodes during low traffic. Which AKS feature should they enable?"
-    choices:
       - "A. Cluster autoscaler"
       - "B. Horizontal pod autoscaler"
       - "C. Virtual nodes with ACI"
@@ -1901,12 +1777,11 @@ questions:
     difficulty: "hard"
     tags: ["key-vault", "security", "secrets-management"]
     question: "An application running on an Azure VM needs to retrieve secrets from Azure Key Vault without storing any credentials in the application code or VM configuration. Which authentication approach should be used?"
-    choices:
-      - "A. System-assigned managed identity on the VM with Key Vault access policy"
-      - "B. Service principal with client secret stored in environment variables"
-      - "C. User-assigned managed identity shared across subscriptions"
-      - "D. Certificate-based authentication with a PFX file on the VM"
-    answerIndex: 0
+      - "A. Service principal with client secret stored in environment variables"
+      - "B. User-assigned managed identity shared across subscriptions"
+      - "C. Certificate-based authentication with a PFX file on the VM"
+      - "D. System-assigned managed identity on the VM with Key Vault access policy"
+    answerIndex: 3
     explanation: "A system-assigned managed identity is automatically created and tied to the VM lifecycle, providing credential-free authentication to Azure services like Key Vault. Storing a client secret in environment variables contradicts the requirement of no credentials in configuration."
     refs:
       - "https://learn.microsoft.com/en-us/azure/key-vault/general/authentication"
@@ -1916,12 +1791,11 @@ questions:
     difficulty: "easy"
     tags: ["resource-tags", "governance", "organization"]
     question: "An administrator wants to categorize Azure resources by department for cost tracking. Which Azure feature should they use?"
-    choices:
-      - "A. Resource tags"
-      - "B. Resource groups"
-      - "C. Management groups"
+      - "A. Resource groups"
+      - "B. Management groups"
+      - "C. Resource tags"
       - "D. Subscriptions"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Resource tags are name-value pairs applied to resources for categorization, including cost allocation by department. Resource groups organize resources but do not inherently provide metadata for cost categorization across groups."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources"
@@ -1931,12 +1805,11 @@ questions:
     difficulty: "easy"
     tags: ["virtual-machine", "sizing", "compute"]
     question: "An administrator needs to resize a running Azure VM to a larger size within the same VM family. What happens during the resize operation?"
-    choices:
-      - "A. The VM is stopped, resized, and restarted automatically"
-      - "B. The VM is resized without any downtime"
+      - "A. The VM is resized without any downtime"
+      - "B. The VM is stopped, resized, and restarted automatically"
       - "C. A new VM is created and the old one is deleted"
       - "D. The resize fails unless the VM is manually deallocated first"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Resizing a running VM within the same family or to a size available on the current hardware cluster causes the VM to be stopped, resized, and restarted. This results in a brief downtime. The VM is not recreated; it retains its identity and disks."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-machines/resize-vm"
@@ -1946,12 +1819,11 @@ questions:
     difficulty: "easy"
     tags: ["virtual-network", "subnet", "networking"]
     question: "An administrator creates a virtual network with address space 10.0.0.0/16. They need to create a subnet for web servers that supports up to 250 hosts. Which subnet prefix should they use?"
-    choices:
-      - "A. 10.0.1.0/24"
-      - "B. 10.0.1.0/28"
+      - "A. 10.0.1.0/28"
+      - "B. 10.0.1.0/24"
       - "C. 10.0.1.0/30"
       - "D. 10.0.0.0/16"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "A /24 subnet provides 251 usable addresses (256 minus 5 Azure-reserved addresses), which supports up to 250 hosts. A /28 subnet only provides 11 usable addresses, which is insufficient for the requirement."
     refs:
       - "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
@@ -1961,12 +1833,11 @@ questions:
     difficulty: "medium"
     tags: ["entra-id", "access-reviews", "governance"]
     question: "A compliance officer wants to periodically verify that guest users in Microsoft Entra ID still need access and automatically remove those who do not respond to the review. Which feature should be configured?"
-    choices:
-      - "A. Access reviews with auto-apply results and guest user scope"
-      - "B. Conditional Access policies targeting guest users"
+      - "A. Conditional Access policies targeting guest users"
+      - "B. Access reviews with auto-apply results and guest user scope"
       - "C. Dynamic group membership rules"
       - "D. Microsoft Entra ID Protection user risk policies"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Access reviews allow periodic verification of user access with automated actions, including removing access for users who do not respond. Conditional Access controls how users sign in but does not verify whether their access is still needed."
     refs:
       - "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"
@@ -1976,7 +1847,6 @@ questions:
     difficulty: "hard"
     tags: ["virtual-network", "nat-gateway", "networking"]
     question: "Multiple VMs in a subnet need outbound internet access through a static public IP address for whitelisting by an external partner. No inbound connectivity from the internet is required. Which Azure resource should be associated with the subnet?"
-    choices:
       - "A. NAT gateway with a static public IP"
       - "B. Public Load Balancer with outbound rules"
       - "C. Azure Firewall with SNAT configuration"
