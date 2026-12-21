@@ -938,6 +938,90 @@ resources:
     notes: "Free repeatable assessments with answers, rationales, and further-reading links. Availability varies by exam; the catalog currently lists AB-100, AB-730, AB-731, AB-900, AI-103, and AI-300. These are samples, not live exam questions."
     last_verified: "2026-11-09"
 
+# ──────────────────────────────────────────────
+  # Hosted LLM inference APIs — free access verified 2026-12-21
+  # Free is not the same as unlimited: inspect each provider's account quota,
+  # data policy, region restrictions, and model-level access before production use.
+  # ──────────────────────────────────────────────
+
+  - title: "NVIDIA NIM – Hosted Free Endpoint Model Catalog"
+    type: reference
+    url: https://build.nvidia.com/models
+    vendor: NVIDIA
+    certs: [NVIDIA-NCA-GENL, NVIDIA-NCA-GENM, AWS-AIF, Oracle-Agentic-AI-Foundations]
+    tags: [official, free, free-api, llm-inference, reasoning, coding, multimodal, tool-calling]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official NIM catalog exposes hosted Free Endpoint models (28 endpoints were listed on 2026-12-21; availability and quotas are account/model dependent). Strong general-purpose candidates observed: Z.ai GLM-5.3 Flash (reasoning and tool calling), NVIDIA Nemotron 3.5 Super VL 120B-A12B (agentic coding, tool use, and multimodal input), Nemotron 3.5 Bolt E4B (compact reasoning/tool calling), MiniMax M3.1 Flash (multimodal coding and agentic workflows), and Step 5 Preview (multimodal reasoning and tool calling). Do not confuse a hosted Free Endpoint with a Downloadable Free Endpoint, which may require self-hosting. Preview and trial terms can change."
+    last_verified: "2026-12-21"
+
+  - title: "OpenRouter – Free Model Catalog and Automatic Free Router"
+    type: reference
+    url: https://openrouter.ai/collections/free-models
+    vendor: OpenRouter
+    certs: [AWS-AIF, Oracle-Agentic-AI-Foundations, NVIDIA-NCA-GENL, NVIDIA-NCA-GENM]
+    tags: [official, free, free-api, llm-router, openai-compatible, reasoning, coding, multimodal, agentic-ai]
+    difficulty: intermediate
+    language: [en]
+    notes: "OpenAI-compatible chat API with $0 model variants and a dynamic openrouter/free router. The current free-model shortlist includes NVIDIA Nemotron 3.5 Super VL, Nemotron 3 Ultra, Nemotron 3.5 Lightning, Nemotron 3 Nano Omni, Z.ai GLM-5.3, Prime Intellect INTELLECT-4, and Recursive Flint 1.1. Use Super VL for long-context multimodal agent work, GLM-5.3 for coding/reasoning, INTELLECT-4 or Flint 1.1 for agentic coding, and Lightning for high-throughput workloads. OpenRouter's rankings count usage over the previous seven days and measure adoption, not model quality. Free variants ending in :free are limited to 20 requests/minute and 50 requests/day without a credit purchase; other $0 models may have different provider limits or account requirements."
+    last_verified: "2026-12-21"
+
+  - title: "Google AI Studio – Gemini Developer API Free Tier"
+    type: reference
+    url: https://aistudio.google.com/docs/pricing
+    vendor: Google
+    certs: [AWS-AIF, Oracle-Agentic-AI-Foundations, NVIDIA-NCA-GENL, NVIDIA-NCA-GENM]
+    tags: [official, free, free-tier, api, gemini, multimodal, reasoning, coding, function-calling]
+    difficulty: intermediate
+    language: [en]
+    notes: "Gemini Developer API pricing lists a free tier for Gemini 3.8 Flash (gemini-3.8-flash), a multimodal model with a 1M-token context window for coding, autonomous agents, and general tasks. Free-tier requests do not include Google Search grounding for Gemini 3+; check the active per-project limits in AI Studio because model eligibility and quotas vary. Google states that free-tier submitted content may be used to improve its products, unlike paid-tier content; do not send secrets, credentials, private code, or sensitive data on the free tier."
+    last_verified: "2026-12-21"
+
+  - title: "GroqCloud – Free Plan Models and Live Rate Limits"
+    type: reference
+    url: https://console.groq.com/docs/rate-limits
+    vendor: Groq
+    certs: [AWS-AIF, Oracle-Agentic-AI-Foundations, NVIDIA-NCA-GENL]
+    tags: [official, free, free-api, inference, openai-compatible, qwen, gpt-oss, reasoning]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official free-plan rate-limit table currently lists openai/gpt-oss-120b, openai/gpt-oss-20b, and qwen/qwen3.8-27b at 10 requests/minute, 100 requests/day, 8,000 tokens/minute, and 200,000 tokens/day per model. The exact limits are organization-specific and the console Limits page is authoritative. Good option for bounded prototyping and evaluation; do not assume these limits are sufficient for unattended production agents."
+    last_verified: "2026-12-21"
+
+  - title: "Cloudflare Workers AI – Free Daily Inference Allocation and Model Catalog"
+    type: reference
+    url: https://developers.cloudflare.com/workers-ai/platform/pricing/
+    vendor: Cloudflare
+    certs: [AWS-AIF, Oracle-Agentic-AI-Foundations, NVIDIA-NCA-GENL, NVIDIA-NCA-GENM]
+    tags: [official, free, free-tier, inference, openai-compatible, glm, gemma, nemotron, multimodal, tool-calling]
+    difficulty: intermediate
+    language: [en]
+    notes: "Workers AI includes 10,000 Neurons/day at no charge, resetting at 00:00 UTC. Models documented as available on the Free plan include @cf/zai-org/glm-4.7-flash (multilingual reasoning and tool calling), @cf/google/gemma-4-26b-a4b-it (vision, reasoning, function calling, 256K context), and @cf/nvidia/nemotron-3-120b-a12b (agentic reasoning and tool calling). Usage consumes the shared daily Neuron allowance; not every catalog model is free. GLM-5.3, GLM-5.3 Flash, Kimi K2.6/K2.7-Code, and listed DeepSeek V4 models require paid billing or prepaid credits."
+    last_verified: "2026-12-21"
+
+  - title: "SambaNova Cloud – Free Tier Inference Models"
+    type: reference
+    url: https://docs.sambanova.ai/docs/en/models/rate-limits
+    vendor: SambaNova
+    certs: [AWS-AIF, Oracle-Agentic-AI-Foundations, NVIDIA-NCA-GENL]
+    tags: [official, free, free-tier, inference, gpt-oss, gemma, experimentation]
+    difficulty: intermediate
+    language: [en]
+    notes: "A payment method is not required for the SambaCloud Free Tier. The documented free models are openai/gpt-oss-120b and gemma-4-31B-it, each limited to 20 requests/minute, 20 requests/day, and 200,000 tokens/day. Important: SambaCloud models are Preview models intended for evaluation and developer experimentation, not production; capacity is limited and models may be removed at short notice."
+    last_verified: "2026-12-21"
+
+  - title: "Alibaba Cloud Model Studio – Singapore New-User Free Quotas"
+    type: reference
+    url: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
+    vendor: Alibaba Cloud
+    certs: [AWS-AIF, Oracle-Agentic-AI-Foundations, NVIDIA-NCA-GENL]
+    tags: [official, free, free-trial, new-user-quota, singapore-only, qwen, inference]
+    difficulty: intermediate
+    language: [en]
+    notes: "New users activating Model Studio in the Singapore region can receive per-model free inference quotas (typically 1 million tokens for eligible Qwen models such as qwen3.8-27b, qwen3.8-2.4t-a95b, and qwen3.8-flash). This is not recurring unlimited free usage: quotas expire 90 days after activation/model release/approval, whichever is later, and only cover real-time inference. After exhaustion billing switches automatically to pay-as-you-go unless Free Quota Only is enabled; other regions do not receive this quota."
+    last_verified: "2026-12-21"
+
+
   - title: "NVIDIA NCA Generative AI LLM Associate – Exam Guide"
     type: exam-guide
     url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
