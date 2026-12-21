@@ -29,5 +29,5 @@ jobs:
       package_manager: pnpm
       package_manager_version: "10.28.0"
       cache: pnpm
-      validation_command: pnpm validate
+      validation_command: pnpm validate && pnpm typecheck
       build_command: pnpm build
