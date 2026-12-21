@@ -14,12 +14,11 @@ questions:
     difficulty: "easy"
     tags: ["OSI", "DNS", "troubleshooting"]
     question: "A user reports they can ping 8.8.8.8 but cannot open https://example.com by name. Other users are unaffected. Which component is MOST likely failing on the user's workstation?"
-    choices:
       - "A. Default gateway configuration"
-      - "B. DNS client configuration"
-      - "C. Ethernet duplex setting"
+      - "B. Ethernet duplex setting"
+      - "C. DNS client configuration"
       - "D. Layer 2 switch port security"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "This points to a name resolution issue, so the DNS client settings (DNS server, suffix, or local resolver) are the most likely cause. If the default gateway were wrong, the ping to a public IP would typically fail. Duplex mismatches can cause performance problems but do not selectively break hostname resolution."
     refs:
       - "https://www.cloudflare.com/learning/dns/what-is-dns/"
@@ -29,12 +28,11 @@ questions:
     difficulty: "easy"
     tags: ["TCP", "UDP", "applications"]
     question: "A company is deploying a new VoIP system and wants to minimize latency and jitter on the call media stream. Which transport protocol is MOST appropriate for the voice media traffic?"
-    choices:
       - "A. TCP"
-      - "B. UDP"
-      - "C. ICMP"
+      - "B. ICMP"
+      - "C. UDP"
       - "D. ARP"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "VoIP media is typically carried over UDP because it avoids the retransmission delays and head-of-line blocking common with TCP. TCP's reliability features can increase latency when packets are lost. ICMP and ARP are not used to carry application media streams."
     refs:
       - "https://en.wikipedia.org/wiki/User_Datagram_Protocol"
@@ -44,7 +42,6 @@ questions:
     difficulty: "easy"
     tags: ["ports", "TLS", "web"]
     question: "A firewall rule must allow users to browse secure websites. Which destination port should be permitted for standard HTTPS traffic?"
-    choices:
       - "A. 22"
       - "B. 80"
       - "C. 443"
@@ -59,12 +56,11 @@ questions:
     difficulty: "easy"
     tags: ["subnetting", "IPv4", "addressing"]
     question: "A small office uses the network 192.168.50.0/24 for user devices. How many usable host IP addresses are available in this subnet?"
-    choices:
       - "A. 252"
-      - "B. 254"
-      - "C. 256"
+      - "B. 256"
+      - "C. 254"
       - "D. 510"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "A /24 has 256 total addresses; subtract the network and broadcast addresses to get 254 usable hosts. 256 incorrectly counts non-usable addresses as hosts. 510 would apply to a larger subnet (like /23), not a /24."
     refs:
       - "https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing"
@@ -74,12 +70,11 @@ questions:
     difficulty: "easy"
     tags: ["IPv6", "addressing", "link-local"]
     question: "An engineer sees an interface with the address fe80::1a2b:3c4d:5e6f:7a8b/64. What type of IPv6 address is this?"
-    choices:
-      - "A. Link-local"
-      - "B. Unique local"
-      - "C. Global unicast"
+      - "A. Unique local"
+      - "B. Global unicast"
+      - "C. Link-local"
       - "D. Multicast"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Addresses in the fe80::/10 range are link-local and are used for local segment communication like neighbor discovery. Global unicast addresses typically begin with 2000::/3 and are routable on the Internet. Multicast uses ff00::/8, so option D is incorrect."
     refs:
       - "https://www.rfc-editor.org/rfc/rfc8200"
@@ -89,12 +84,11 @@ questions:
     difficulty: "easy"
     tags: ["switching", "MAC", "Ethernet"]
     question: "A Layer 2 switch receives a unicast frame destined for a MAC address that is not in its MAC address table. What will the switch do by default?"
-    choices:
       - "A. Drop the frame silently"
-      - "B. Flood the frame out all ports except the incoming port"
-      - "C. Forward the frame only to the default gateway"
+      - "B. Forward the frame only to the default gateway"
+      - "C. Flood the frame out all ports except the incoming port"
       - "D. Send an ICMP redirect to the sender"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "For an unknown unicast, a switch floods the frame out all other ports in the VLAN to try to reach the destination. It learns the source MAC on the incoming port while doing so. ICMP redirects are a Layer 3 function and are not sent by a basic Layer 2 switch, making D wrong."
     refs:
       - "https://en.wikipedia.org/wiki/Ethernet_frame"
@@ -104,12 +98,11 @@ questions:
     difficulty: "easy"
     tags: ["wireless", "802.11ax", "Wi-Fi 6"]
     question: "A conference center is upgrading Wi-Fi to handle many clients in a dense area. Which IEEE standard is associated with Wi-Fi 6 and improvements like OFDMA?"
-    choices:
-      - "A. 802.11n"
-      - "B. 802.11ac"
-      - "C. 802.11ax"
+      - "A. 802.11ax"
+      - "B. 802.11n"
+      - "C. 802.11ac"
       - "D. 802.11ad"
-    answerIndex: 2
+    answerIndex: 0
     explanation: "Wi-Fi 6 maps to 802.11ax, which includes features like OFDMA to improve efficiency in high-density deployments. 802.11ac is Wi-Fi 5 and does not provide the same OFDMA approach. 802.11ad targets 60 GHz short-range scenarios, so it is not the typical choice for broad dense coverage."
     refs:
       - "https://en.wikipedia.org/wiki/IEEE_802.11ax"
@@ -119,7 +112,6 @@ questions:
     difficulty: "easy"
     tags: ["monitoring", "SNMP", "operations"]
     question: "A monitoring system is configured to query interface counters every 5 minutes and also receive unsolicited alerts when a link goes down. Which SNMP mechanisms are being used?"
-    choices:
       - "A. Polling and traps"
       - "B. Trunking and tagging"
       - "C. NAT and PAT"
@@ -134,12 +126,11 @@ questions:
     difficulty: "easy"
     tags: ["logging", "syslog", "operations"]
     question: "A network team wants routers and switches to send timestamped event messages to a central collector for retention and correlation. Which protocol is MOST commonly used for this purpose?"
-    choices:
-      - "A. Syslog"
-      - "B. SMB"
-      - "C. LDAP"
-      - "D. NTP"
-    answerIndex: 0
+      - "A. SMB"
+      - "B. LDAP"
+      - "C. NTP"
+      - "D. Syslog"
+    answerIndex: 3
     explanation: "Syslog is commonly used to export device event and diagnostic logs to a centralized server. NTP provides time synchronization, which helps log accuracy, but it does not transport log messages. LDAP and SMB serve directory and file-sharing functions, so they are not the right answer."
     refs:
       - "https://www.rfc-editor.org/rfc/rfc5424"
@@ -149,7 +140,6 @@ questions:
     difficulty: "easy"
     tags: ["troubleshooting", "methodology", "process"]
     question: "A help desk technician receives a ticket: 'Internet is down.' According to a standard troubleshooting methodology, what should the technician do FIRST?"
-    choices:
       - "A. Replace the user's network cable"
       - "B. Identify the problem and gather information"
       - "C. Escalate to the ISP immediately"
@@ -164,7 +154,6 @@ questions:
     difficulty: "medium"
     tags: ["VLAN", "trunking", "implementation"]
     question: "A new switch is added between an access switch and the distribution layer. Users on VLAN 20 lose connectivity to resources beyond their switch, but VLAN 10 users remain fine. The uplink is configured as a trunk on the distribution switch. What is the MOST likely issue on the new switch?"
-    choices:
       - "A. The uplink is configured as an access port in VLAN 10"
       - "B. The switch has an incorrect system time"
       - "C. The switch is using a different spanning-tree mode"
@@ -179,7 +168,6 @@ questions:
     difficulty: "medium"
     tags: ["STP", "switching", "loops"]
     question: "After a wiring change, intermittent outages occur and switch CPU spikes. Two access switches were accidentally connected with two parallel cables, creating a loop. Which feature is designed to prevent Layer 2 loops by blocking redundant paths?"
-    choices:
       - "A. STP"
       - "B. NAT"
       - "C. DHCP snooping"
@@ -194,12 +182,11 @@ questions:
     difficulty: "medium"
     tags: ["DHCP", "operations", "availability"]
     question: "A remote site has 120 wireless tablets but only a /25 DHCP scope. During busy hours, users report they 'can't join Wi-Fi' and devices show APIPA addresses. Which change is the BEST immediate mitigation without readdressing the entire site?"
-    choices:
-      - "A. Shorten the DHCP lease duration"
-      - "B. Disable the SSID"
-      - "C. Replace the wireless access points"
+      - "A. Disable the SSID"
+      - "B. Replace the wireless access points"
+      - "C. Shorten the DHCP lease duration"
       - "D. Turn off NAT on the router"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Shortening the lease duration can free addresses faster, reducing the chance of scope exhaustion during peak times. It does not increase the total address pool, but it is a practical immediate mitigation. Replacing APs or changing NAT will not create more DHCP leases, so C and D are wrong."
     refs:
       - "https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol"
@@ -209,12 +196,11 @@ questions:
     difficulty: "medium"
     tags: ["NAT", "PAT", "edge"]
     question: "A branch office has 200 internal hosts using RFC1918 addresses and a single public IPv4 address from the ISP. Users can browse the web successfully. Which technology is MOST likely allowing many internal connections to share one public IP?"
-    choices:
-      - "A. Port Address Translation (PAT)"
-      - "B. Static routing"
+      - "A. Static routing"
+      - "B. Port Address Translation (PAT)"
       - "C. Link aggregation"
       - "D. Spanning tree root guard"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "PAT (often called NAT overload) multiplexes multiple internal sessions onto a single public IP by tracking unique source port translations. Static routing affects path selection but does not rewrite addresses, so B is wrong. Link aggregation and root guard are Layer 2 features unrelated to sharing a public IP."
     refs:
       - "https://en.wikipedia.org/wiki/Network_address_translation"
@@ -224,12 +210,11 @@ questions:
     difficulty: "medium"
     tags: ["AAA", "802.1X", "RADIUS"]
     question: "A company enables 802.1X on wired switch ports so employees must authenticate before gaining network access. Which back-end AAA protocol is MOST commonly used with 802.1X for network access control?"
-    choices:
-      - "A. RADIUS"
-      - "B. FTP"
-      - "C. TFTP"
+      - "A. FTP"
+      - "B. TFTP"
+      - "C. RADIUS"
       - "D. SIP"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "802.1X commonly uses RADIUS between the authenticator (switch) and the authentication server for centralized AAA decisions. FTP and TFTP transfer files and do not provide authentication policies for port access, so B and C are wrong. SIP is used for VoIP signaling, not network access control."
     refs:
       - "https://www.rfc-editor.org/rfc/rfc2865"
@@ -240,12 +225,11 @@ questions:
     difficulty: "medium"
     tags: ["VPN", "IPsec", "implementation"]
     question: "Two offices need an always-on encrypted tunnel between their edge firewalls to allow internal subnets to communicate securely over the Internet. What type of VPN best fits this requirement?"
-    choices:
       - "A. Client-to-site VPN"
-      - "B. Site-to-site VPN"
-      - "C. Split-tunnel VPN"
+      - "B. Split-tunnel VPN"
+      - "C. Site-to-site VPN"
       - "D. SSL inspection"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "A site-to-site VPN is designed for always-on connectivity between two networks via their gateways, commonly using IPsec. Client-to-site VPN is for individual user devices connecting into a network, making A wrong. Split tunneling is a client VPN configuration choice, not the VPN type required here."
     refs:
       - "https://www.cloudflare.com/learning/network-layer/what-is-ipsec/"
@@ -255,12 +239,11 @@ questions:
     difficulty: "medium"
     tags: ["security", "IDS", "IPS"]
     question: "A security team wants a device that can automatically block suspicious traffic patterns in-line, rather than only generating alerts. Which solution best meets this requirement?"
-    choices:
       - "A. IDS"
-      - "B. IPS"
-      - "C. NetFlow collector"
+      - "B. NetFlow collector"
+      - "C. IPS"
       - "D. Packet sniffer in promiscuous mode"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "An IPS is placed in-line and can actively drop or block malicious traffic based on rules or signatures. An IDS typically monitors and alerts but does not enforce blocks by default, so A is wrong. NetFlow and sniffers provide visibility, not automated in-line prevention."
     refs:
       - "https://en.wikipedia.org/wiki/Intrusion_detection_system"
@@ -270,7 +253,6 @@ questions:
     difficulty: "medium"
     tags: ["wireless", "security", "WPA3"]
     question: "A retailer wants to reduce the risk of offline password guessing attacks against a guest Wi-Fi network while still using a shared passphrase. Which wireless security option is the BEST choice?"
-    choices:
       - "A. WEP"
       - "B. WPA2-Personal (PSK)"
       - "C. WPA3-Personal (SAE)"
@@ -285,12 +267,11 @@ questions:
     difficulty: "medium"
     tags: ["routing", "implementation", "static"]
     question: "A small branch office has one WAN link to headquarters and no redundant paths. The network engineer wants simple, predictable routing with minimal overhead. Which routing approach is MOST appropriate?"
-    choices:
-      - "A. Static routes"
-      - "B. BGP"
-      - "C. OSPF with multiple areas"
+      - "A. BGP"
+      - "B. OSPF with multiple areas"
+      - "C. Static routes"
       - "D. EIGRP with route summarization"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "With a single exit path, static routes are simple, stable, and add virtually no protocol overhead. BGP and multi-area OSPF add complexity that is unnecessary for a single-path branch, so B and C are wrong. Dynamic protocols can be valuable, but the scenario specifically prioritizes minimal overhead and predictability."
     refs:
       - "https://en.wikipedia.org/wiki/Static_routing"
@@ -300,12 +281,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "documentation", "change-management"]
     question: "During an outage, the on-call engineer cannot quickly identify which switch port connects to a failed access point in a warehouse. Which documentation artifact would MOST directly reduce time to resolution in the future?"
-    choices:
-      - "A. A port-to-device mapping (rack/port documentation)"
-      - "B. A list of default vendor passwords"
+      - "A. A list of default vendor passwords"
+      - "B. A port-to-device mapping (rack/port documentation)"
       - "C. A marketing network overview slide"
       - "D. A DNS cache on the engineer's laptop"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "A port-to-device map (including patch panel and switch port details) lets responders locate the physical connection rapidly during incidents. Default passwords are a security risk and do not aid cabling identification, so B is wrong. High-level slides lack the needed port-level detail for hands-on troubleshooting."
     refs:
       - "https://www.cisco.com/c/en/us/support/docs/field-notices/639/fn63942.html"
@@ -315,7 +295,6 @@ questions:
     difficulty: "hard"
     tags: ["subnetting", "IPv4", "planning"]
     question: "You are given 192.168.10.0/24 and must create subnets that support at least 50 hosts each. Which subnet and prefix provides the FIRST usable host range while meeting the requirement?"
-    choices:
       - "A. 192.168.10.0/26 with usable range 192.168.10.1-192.168.10.62"
       - "B. 192.168.10.0/27 with usable range 192.168.10.1-192.168.10.30"
       - "C. 192.168.10.0/28 with usable range 192.168.10.1-192.168.10.14"
@@ -330,12 +309,11 @@ questions:
     difficulty: "hard"
     tags: ["IPv6", "ICMPv6", "SLAAC"]
     question: "After a firewall change, IPv6 clients on a LAN can still ping each other by link-local address but no longer receive a default gateway or global IPv6 address. The router interface is up. What traffic is MOST likely being blocked?"
-    choices:
-      - "A. Router Advertisement (ICMPv6 type 134)"
-      - "B. DNS over HTTPS (TCP 443)"
+      - "A. DNS over HTTPS (TCP 443)"
+      - "B. Router Advertisement (ICMPv6 type 134)"
       - "C. ARP broadcasts"
       - "D. DHCPv4 offers"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "SLAAC relies on ICMPv6 Router Advertisements to provide prefix information and the default gateway; blocking RAs prevents hosts from configuring global addresses and routes. ARP is an IPv4 mechanism and is not used in IPv6, so C is wrong. DHCPv4 offers are unrelated to IPv6 addressing and would not explain the loss of IPv6 default gateway information."
     refs:
       - "https://www.rfc-editor.org/rfc/rfc4861"
@@ -346,7 +324,6 @@ questions:
     difficulty: "hard"
     tags: ["TCP", "MTU", "troubleshooting"]
     question: "Users can access most websites, but file uploads to a specific SaaS application consistently fail at around 1,400 bytes when on a VPN. A packet capture shows repeated retransmissions and no progress after TCP SYN/SYN-ACK completes. Which change is MOST likely to resolve this issue?"
-    choices:
       - "A. Allow ICMP 'Packet Too Big' messages for Path MTU Discovery"
       - "B. Disable DNS recursion on the internal DNS server"
       - "C. Set the switch ports to half-duplex"
@@ -362,12 +339,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "VLAN", "switch-hardening"]
     question: "A penetration test report warns of potential VLAN hopping via switchport auto-trunking and double-tagging. Which switch configuration is the BEST mitigation on user-facing ports?"
-    choices:
-      - "A. Force access mode and disable trunk negotiation on edge ports"
-      - "B. Enable dynamic routing on all access switches"
-      - "C. Increase the DHCP lease time"
-      - "D. Disable STP on all VLANs"
-    answerIndex: 0
+      - "A. Enable dynamic routing on all access switches"
+      - "B. Increase the DHCP lease time"
+      - "C. Disable STP on all VLANs"
+      - "D. Force access mode and disable trunk negotiation on edge ports"
+    answerIndex: 3
     explanation: "Setting user ports to access mode and disabling trunk negotiation (e.g., disabling DTP) prevents an attacker from forming an unintended trunk and reduces VLAN hopping risk. Dynamic routing does not affect Layer 2 trunk negotiation, so B is wrong. Disabling STP increases the risk of Layer 2 loops and outages, making D both unsafe and unrelated to the core mitigation."
     refs:
       - "https://en.wikipedia.org/wiki/VLAN_hopping"
@@ -378,7 +354,6 @@ questions:
     difficulty: "hard"
     tags: ["802.1X", "certificates", "NTP"]
     question: "After enabling EAP-TLS for wired 802.1X, several laptops fail to authenticate. The RADIUS logs show 'certificate not yet valid' for the client certificate. What is the MOST likely root cause?"
-    choices:
       - "A. The laptop system clocks are incorrect"
       - "B. The switch uplinks are set to the wrong native VLAN"
       - "C. The DHCP server is not authoritative"
@@ -394,12 +369,11 @@ questions:
     difficulty: "hard"
     tags: ["QoS", "DSCP", "voice"]
     question: "A hospital experiences choppy VoIP calls only during large file transfers. The WAN link is congested. Which change BEST prioritizes voice traffic end-to-end on an IP network?"
-    choices:
-      - "A. Mark and queue voice with DSCP EF and enforce QoS policies at the WAN edge"
-      - "B. Lower the STP priority on the access switches"
-      - "C. Disable WPA3 on the wireless network"
-      - "D. Convert all static routes to dynamic routes"
-    answerIndex: 0
+      - "A. Lower the STP priority on the access switches"
+      - "B. Disable WPA3 on the wireless network"
+      - "C. Convert all static routes to dynamic routes"
+      - "D. Mark and queue voice with DSCP EF and enforce QoS policies at the WAN edge"
+    answerIndex: 3
     explanation: "Voice quality during congestion improves when voice packets are marked (commonly DSCP EF) and placed into priority queues on congested interfaces like the WAN edge. STP priority affects Layer 2 path selection and does not solve WAN queuing problems, so B is wrong. Changing routing protocols does not directly provide traffic prioritization under congestion, making D incorrect."
     refs:
       - "https://en.wikipedia.org/wiki/Differentiated_services"
@@ -409,12 +383,11 @@ questions:
     difficulty: "hard"
     tags: ["DNS", "operations", "split-horizon"]
     question: "An internal web app should resolve to 10.20.30.40 for employees, but internal users are instead being sent to the public IP of the app and hitting a WAF login page. External users are fine. What is the MOST likely fix?"
-    choices:
-      - "A. Create or correct an internal DNS zone/record so internal clients resolve the private IP"
-      - "B. Disable NAT on the perimeter firewall"
-      - "C. Change the app to use UDP instead of TCP"
+      - "A. Disable NAT on the perimeter firewall"
+      - "B. Change the app to use UDP instead of TCP"
+      - "C. Create or correct an internal DNS zone/record so internal clients resolve the private IP"
       - "D. Enable STP BPDU guard on trunk links"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "This is a classic split-horizon DNS issue: internal clients should resolve a private address while external clients resolve the public address. Fixing the internal DNS zone/record ensures internal name resolution returns 10.20.30.40. Disabling NAT would break Internet connectivity and is unrelated to internal name resolution, so B is wrong."
     refs:
       - "https://www.cloudflare.com/learning/dns/dns-records/"
@@ -424,12 +397,11 @@ questions:
     difficulty: "hard"
     tags: ["tcpdump", "firewall", "troubleshooting"]
     question: "A developer reports that an API call to a partner endpoint resets immediately. A packet capture on the client shows SYN, SYN-ACK, ACK, then an immediate RST from an internal firewall IP. What is the MOST likely explanation?"
-    choices:
-      - "A. The firewall is actively terminating the session due to policy or inspection"
-      - "B. The DNS server returned an NXDOMAIN response"
+      - "A. The DNS server returned an NXDOMAIN response"
+      - "B. The firewall is actively terminating the session due to policy or inspection"
       - "C. The switch is flooding unknown unicasts"
       - "D. The client has an incorrect subnet mask"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "A TCP RST generated by a firewall address strongly suggests the firewall is enforcing a rule or inspection action that resets the connection after it is established. DNS NXDOMAIN would prevent reaching the partner IP in the first place and would not produce a TCP RST from the firewall, so B is wrong. An incorrect subnet mask would typically cause broader connectivity failures rather than a consistent, policy-like reset after the handshake."
     refs:
       - "https://www.rfc-editor.org/rfc/rfc793"
@@ -440,7 +412,6 @@ questions:
     difficulty: "hard"
     tags: ["cabling", "testing", "NEXT"]
     question: "A new Cat6 run passes a basic continuity test but users report frequent CRC errors and low throughput. A cable certifier reports high NEXT (near-end crosstalk). What is the MOST likely cause?"
-    choices:
       - "A. Excessive untwisting of pairs at the termination point"
       - "B. The router is missing a default route"
       - "C. The DHCP scope is too small"
@@ -455,7 +426,6 @@ questions:
     difficulty: "hard"
     tags: ["disaster-recovery", "RPO", "RTO"]
     question: "A business impact analysis states the company can tolerate at most 15 minutes of data loss for its order database. Which metric does this requirement describe?"
-    choices:
       - "A. RTO"
       - "B. RPO"
       - "C. MTBF"
@@ -470,12 +440,11 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "osi-model"]
     question: "Which OSI layer is responsible for logical addressing and routing packets between networks?"
-    choices:
-      - "A. Layer 3 — Network"
-      - "B. Layer 2 — Data Link"
-      - "C. Layer 4 — Transport"
+      - "A. Layer 2 — Data Link"
+      - "B. Layer 4 — Transport"
+      - "C. Layer 3 — Network"
       - "D. Layer 1 — Physical"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Layer 3 (Network) handles logical addressing (IP addresses) and routing decisions. Layer 2 handles MAC addresses and frame switching. Layer 4 handles transport protocols. Layer 1 handles physical signaling."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -485,12 +454,11 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "ipv4"]
     question: "Which IPv4 address class provides a default subnet mask of 255.255.0.0?"
-    choices:
-      - "A. Class B"
-      - "B. Class A"
+      - "A. Class A"
+      - "B. Class B"
       - "C. Class C"
       - "D. Class D"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Class B addresses (128.0.0.0 – 191.255.255.255) have a default mask of 255.255.0.0 (/16). Class A uses 255.0.0.0 (/8). Class C uses 255.255.255.0 (/24). Class D is multicast and has no subnet mask."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc791"
@@ -500,7 +468,6 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "ports"]
     question: "Which well-known port is used by HTTPS?"
-    choices:
       - "A. 443"
       - "B. 80"
       - "C. 22"
@@ -515,12 +482,11 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "dhcp"]
     question: "What is the correct order of the DHCP lease process (DORA)?"
-    choices:
-      - "A. Discover, Offer, Request, Acknowledge"
-      - "B. Discover, Open, Request, Accept"
-      - "C. Demand, Offer, Reply, Acknowledge"
+      - "A. Discover, Open, Request, Accept"
+      - "B. Demand, Offer, Reply, Acknowledge"
+      - "C. Discover, Offer, Request, Acknowledge"
       - "D. Detect, Open, Request, Assign"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "The DHCP DORA process consists of Discover (client broadcasts), Offer (server responds), Request (client selects), and Acknowledge (server confirms). This four-step handshake assigns IP configuration to clients dynamically."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc2131"
@@ -530,12 +496,11 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "topology"]
     question: "Which network topology connects all devices to a single central cable or backbone?"
-    choices:
-      - "A. Bus"
-      - "B. Star"
-      - "C. Ring"
+      - "A. Star"
+      - "B. Ring"
+      - "C. Bus"
       - "D. Mesh"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "A bus topology uses a single shared backbone cable where all devices tap into the same medium. Star connects all devices to a central switch/hub. Ring passes data in a circular path. Mesh has point-to-point links between every pair."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -545,12 +510,11 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "wireless"]
     question: "Which wireless frequency band provides greater range but is more susceptible to interference from household devices like microwaves?"
-    choices:
-      - "A. 2.4 GHz"
-      - "B. 5 GHz"
-      - "C. 6 GHz"
-      - "D. 60 GHz"
-    answerIndex: 0
+      - "A. 5 GHz"
+      - "B. 6 GHz"
+      - "C. 60 GHz"
+      - "D. 2.4 GHz"
+    answerIndex: 3
     explanation: "The 2.4 GHz band offers greater range due to lower frequency but has only 3 non-overlapping channels and shares the ISM band with microwaves, Bluetooth, and cordless phones. The 5 GHz band has more channels and less interference but shorter range."
     refs:
       - "https://www.ieee802.org/11/"
@@ -560,12 +524,11 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "protocols"]
     question: "Which protocol is used to send email from a client to a mail server?"
-    choices:
-      - "A. SMTP"
-      - "B. POP3"
-      - "C. IMAP"
+      - "A. POP3"
+      - "B. IMAP"
+      - "C. SMTP"
       - "D. FTP"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "SMTP (Simple Mail Transfer Protocol, port 25/587) sends email from client to server or between servers. POP3 (port 110) and IMAP (port 143) are used to retrieve email from a server. FTP is for file transfers."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc5321"
@@ -575,12 +538,11 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "vlans"]
     question: "What is the primary purpose of creating VLANs on a switch?"
-    choices:
-      - "A. To segment broadcast domains without requiring separate physical switches"
-      - "B. To increase the speed of all ports"
-      - "C. To encrypt traffic between devices"
+      - "A. To increase the speed of all ports"
+      - "B. To encrypt traffic between devices"
+      - "C. To segment broadcast domains without requiring separate physical switches"
       - "D. To provide wireless access"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "VLANs logically segment a switch into separate broadcast domains, improving security and reducing broadcast traffic. They don't increase port speed, encrypt traffic, or provide wireless access."
     refs:
       - "https://www.ieee802.org/1/pages/802.1Q.html"
@@ -590,7 +552,6 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "nat"]
     question: "What does NAT (Network Address Translation) allow a network to do?"
-    choices:
       - "A. Map private IP addresses to public IP addresses for internet access"
       - "B. Encrypt all outbound traffic"
       - "C. Assign IP addresses automatically to hosts"
@@ -605,12 +566,11 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "dns"]
     question: "Which DNS record type maps a hostname to an IPv4 address?"
-    choices:
-      - "A. A record"
-      - "B. AAAA record"
-      - "C. MX record"
+      - "A. AAAA record"
+      - "B. MX record"
+      - "C. A record"
       - "D. CNAME record"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "An A record maps a hostname to an IPv4 address. AAAA maps to IPv6. MX specifies mail exchange servers. CNAME creates an alias from one hostname to another."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc1035"
@@ -620,7 +580,6 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "subnetting"]
     question: "A network uses the address 10.0.0.0 with a subnet mask of 255.255.255.192 (/26). How many usable host addresses are in each subnet?"
-    choices:
       - "A. 62"
       - "B. 64"
       - "C. 30"
@@ -635,7 +594,6 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "ipv6"]
     question: "How long is an IPv6 address in bits?"
-    choices:
       - "A. 128 bits"
       - "B. 64 bits"
       - "C. 32 bits"
@@ -650,12 +608,11 @@ questions:
     difficulty: "easy"
     tags: ["infrastructure", "switches"]
     question: "What type of device operates at Layer 2 and uses MAC address tables to forward frames?"
-    choices:
-      - "A. Switch"
-      - "B. Router"
-      - "C. Firewall"
-      - "D. Access point"
-    answerIndex: 0
+      - "A. Router"
+      - "B. Firewall"
+      - "C. Access point"
+      - "D. Switch"
+    answerIndex: 3
     explanation: "A switch operates at Layer 2 and builds a MAC address table to forward frames to the correct port. Routers operate at Layer 3. Firewalls operate at Layers 3-7. Access points bridge wireless to wired at Layer 2 but don't maintain MAC tables the same way."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -665,12 +622,11 @@ questions:
     difficulty: "easy"
     tags: ["infrastructure", "cabling"]
     question: "What is the maximum cable length for a single Cat5e/Cat6 copper Ethernet run?"
-    choices:
-      - "A. 100 meters (328 feet)"
-      - "B. 50 meters (164 feet)"
+      - "A. 50 meters (164 feet)"
+      - "B. 100 meters (328 feet)"
       - "C. 200 meters (656 feet)"
       - "D. 55 meters (180 feet)"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "The TIA/EIA-568 standard specifies a maximum of 100 meters for a horizontal copper Ethernet run (90m permanent link + 10m patch cables). Beyond this distance, signal attenuation causes errors."
     refs:
       - "https://www.tiaonline.org/"
@@ -680,12 +636,11 @@ questions:
     difficulty: "easy"
     tags: ["infrastructure", "fiber"]
     question: "Which type of fiber optic cable uses a larger core (typically 50 or 62.5 micrometers) and supports multiple light paths?"
-    choices:
-      - "A. Multimode fiber (MMF)"
-      - "B. Single-mode fiber (SMF)"
-      - "C. Coaxial cable"
-      - "D. Shielded twisted pair"
-    answerIndex: 0
+      - "A. Single-mode fiber (SMF)"
+      - "B. Coaxial cable"
+      - "C. Shielded twisted pair"
+      - "D. Multimode fiber (MMF)"
+    answerIndex: 3
     explanation: "Multimode fiber has a larger core (50 or 62.5 µm) that allows multiple light paths (modes). It's used for short distances (up to ~550m for 10GbE). Single-mode fiber has a 9 µm core and supports much longer distances using a single light path."
     refs:
       - "https://www.thefoa.org/tech/ref/basic/fiber.html"
@@ -695,12 +650,11 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "routing"]
     question: "A company has two WAN links — a primary 100 Mbps fiber and a backup 10 Mbps DSL. The admin wants the DSL link to be used only when the fiber link fails. Which routing concept achieves this?"
-    choices:
-      - "A. Floating static route with a higher administrative distance on the DSL path"
-      - "B. Equal-cost multipath routing"
+      - "A. Equal-cost multipath routing"
+      - "B. Floating static route with a higher administrative distance on the DSL path"
       - "C. Policy-based routing to prefer DSL"
       - "D. VLAN trunking between the two links"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "A floating static route has a higher administrative distance than the primary route. It stays in the routing table but is only used when the primary route disappears. ECMP would use both links simultaneously. VLAN trunking is unrelated to WAN failover."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -710,7 +664,6 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "wireless", "security"]
     question: "An enterprise deploys WPA2-Enterprise for wireless security. Which authentication framework does this use?"
-    choices:
       - "A. 802.1X with EAP and a RADIUS server"
       - "B. Pre-shared key (PSK) entered on each client"
       - "C. MAC address filtering on the access point"
@@ -725,12 +678,11 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "poe"]
     question: "Which IEEE standard defines PoE+ that can deliver up to 30W per port?"
-    choices:
-      - "A. 802.3at"
-      - "B. 802.3af"
-      - "C. 802.3bt"
-      - "D. 802.3az"
-    answerIndex: 0
+      - "A. 802.3af"
+      - "B. 802.3bt"
+      - "C. 802.3az"
+      - "D. 802.3at"
+    answerIndex: 3
     explanation: "802.3at (PoE+) delivers up to 30W per port, sufficient for devices like PTZ cameras and dual-radio APs. 802.3af (original PoE) delivers 15.4W. 802.3bt (PoE++) delivers up to 90W. 802.3az is Energy Efficient Ethernet."
     refs:
       - "https://www.ieee802.org/3/"
@@ -740,7 +692,6 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "load-balancer"]
     question: "A web application receives traffic through a load balancer configured with round-robin scheduling. What does this mean?"
-    choices:
       - "A. Each new request is sent to the next server in sequential order"
       - "B. All requests go to the server with the fewest active connections"
       - "C. Requests are directed based on the client's geographic location"
@@ -755,7 +706,6 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "vpn"]
     question: "Which VPN type creates a secure tunnel between two sites (e.g., branch offices) and encrypts all traffic between the site gateways?"
-    choices:
       - "A. Site-to-site VPN"
       - "B. Remote access VPN"
       - "C. SSL VPN portal"
@@ -770,12 +720,11 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "dns", "hierarchy"]
     question: "In the DNS hierarchy, which server type is queried first by a recursive DNS resolver when it doesn't have a cached answer?"
-    choices:
-      - "A. Root name server"
-      - "B. TLD (Top-Level Domain) name server"
-      - "C. Authoritative name server"
-      - "D. The client's local hosts file"
-    answerIndex: 0
+      - "A. TLD (Top-Level Domain) name server"
+      - "B. Authoritative name server"
+      - "C. The client's local hosts file"
+      - "D. Root name server"
+    answerIndex: 3
     explanation: "A recursive resolver first queries a root name server, which directs it to the appropriate TLD server, which then directs it to the authoritative server for the specific domain. The hosts file is checked by the client OS before DNS is queried."
     refs:
       - "https://www.iana.org/domains/root/servers"
@@ -785,12 +734,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "monitoring", "snmp"]
     question: "An admin sets up SNMP monitoring and wants the network device to proactively send alerts when thresholds are exceeded. Which SNMP message type enables this?"
-    choices:
-      - "A. Trap"
-      - "B. Get"
-      - "C. Set"
-      - "D. Walk"
-    answerIndex: 0
+      - "A. Get"
+      - "B. Set"
+      - "C. Walk"
+      - "D. Trap"
+    answerIndex: 3
     explanation: "SNMP traps are unsolicited notifications sent from agents to the NMS when events or thresholds are triggered. Get retrieves a specific OID value. Set modifies a value. Walk iterates through a MIB tree."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc3411"
@@ -800,7 +748,6 @@ questions:
     difficulty: "medium"
     tags: ["operations", "documentation"]
     question: "A technician is troubleshooting a connectivity issue and needs to verify the physical cable path from patch panel to switch. Which documentation should they consult?"
-    choices:
       - "A. Network wiring diagram and cable management records"
       - "B. The firewall rule set"
       - "C. The DNS zone file"
@@ -815,12 +762,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "change-management"]
     question: "Before implementing a major switch firmware upgrade across the enterprise, what should be completed according to change management best practices?"
-    choices:
-      - "A. Submit a change request with a rollback plan and schedule a maintenance window"
-      - "B. Immediately deploy to all switches during business hours"
-      - "C. Test only on the core switches first"
-      - "D. Update the firmware and inform users afterward"
-    answerIndex: 0
+      - "A. Immediately deploy to all switches during business hours"
+      - "B. Test only on the core switches first"
+      - "C. Update the firmware and inform users afterward"
+      - "D. Submit a change request with a rollback plan and schedule a maintenance window"
+    answerIndex: 3
     explanation: "Change management requires a formal change request, impact analysis, rollback plan, and a scheduled maintenance window to minimize disruption. Testing should occur in a lab or on non-critical devices first, not directly on core infrastructure."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -830,12 +776,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "backup"]
     question: "An organization performs a full backup every Sunday and incremental backups Monday through Saturday. On Wednesday, the server crashes. Which backups are needed to restore?"
-    choices:
-      - "A. Sunday's full backup plus Monday's, Tuesday's, and Wednesday's incremental backups"
-      - "B. Only Wednesday's incremental backup"
+      - "A. Only Wednesday's incremental backup"
+      - "B. Sunday's full backup plus Monday's, Tuesday's, and Wednesday's incremental backups"
       - "C. Sunday's full backup only"
       - "D. All seven daily backups from the previous week"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Incremental backups capture only changes since the last backup (full or incremental). To restore, you need the last full backup (Sunday) plus all subsequent incrementals (Monday, Tuesday, Wednesday) applied in order."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -845,12 +790,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "syslog"]
     question: "A syslog server receives a message with severity level 3. What does this severity represent?"
-    choices:
-      - "A. Error — error conditions requiring attention"
-      - "B. Warning — warning conditions"
-      - "C. Critical — critical conditions"
-      - "D. Emergency — system is unusable"
-    answerIndex: 0
+      - "A. Warning — warning conditions"
+      - "B. Critical — critical conditions"
+      - "C. Emergency — system is unusable"
+      - "D. Error — error conditions requiring attention"
+    answerIndex: 3
     explanation: "Syslog severity 3 is Error. The scale runs from 0 (Emergency) to 7 (Debug): 0=Emergency, 1=Alert, 2=Critical, 3=Error, 4=Warning, 5=Notice, 6=Informational, 7=Debug."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc5424"
@@ -860,12 +804,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "scanning"]
     question: "A security admin runs a port scan on a server and discovers TCP port 3306 is open. Which service is most likely running?"
-    choices:
-      - "A. MySQL database"
-      - "B. Microsoft SQL Server"
-      - "C. PostgreSQL"
-      - "D. Apache web server"
-    answerIndex: 0
+      - "A. Microsoft SQL Server"
+      - "B. PostgreSQL"
+      - "C. Apache web server"
+      - "D. MySQL database"
+    answerIndex: 3
     explanation: "MySQL defaults to TCP port 3306. Microsoft SQL Server uses 1433. PostgreSQL uses 5432. Apache uses 80/443. Identifying open ports helps assess the attack surface of a system."
     refs:
       - "https://www.iana.org/assignments/service-names-port-numbers"
@@ -875,7 +818,6 @@ questions:
     difficulty: "medium"
     tags: ["operations", "performance"]
     question: "Users complain about slow file transfers to a NAS. The admin checks the switch port and sees high utilization at 95%. What is the most effective short-term solution?"
-    choices:
       - "A. Configure link aggregation (LACP) to increase available bandwidth"
       - "B. Reboot the NAS"
       - "C. Change the DNS server"
@@ -890,12 +832,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "ipam"]
     question: "A network team notices IP address conflicts appearing on the network. Which tool or practice would best prevent this?"
-    choices:
-      - "A. IP Address Management (IPAM) system with centralized DHCP"
-      - "B. Assigning all addresses statically"
-      - "C. Disabling ARP on all hosts"
+      - "A. Assigning all addresses statically"
+      - "B. Disabling ARP on all hosts"
+      - "C. IP Address Management (IPAM) system with centralized DHCP"
       - "D. Using a single /8 subnet for the entire network"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "An IPAM system tracks all address assignments and coordinates with DHCP to prevent duplicates. All-static is error-prone at scale. Disabling ARP breaks communication. A huge subnet doesn't prevent conflicts — it makes them harder to detect."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc6632"
@@ -905,12 +846,11 @@ questions:
     difficulty: "medium"
     tags: ["security", "firewall"]
     question: "Which type of firewall inspects traffic at the application layer and can make decisions based on the content of HTTP headers, URIs, and payloads?"
-    choices:
-      - "A. Next-generation firewall (NGFW) / Layer 7 firewall"
-      - "B. Stateless packet filter"
-      - "C. Circuit-level gateway"
+      - "A. Stateless packet filter"
+      - "B. Circuit-level gateway"
+      - "C. Next-generation firewall (NGFW) / Layer 7 firewall"
       - "D. NAT firewall"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "NGFWs / Layer 7 firewalls perform deep packet inspection including application-layer content. Stateless packet filters only check headers (L3/L4). Circuit-level gateways monitor TCP handshakes. NAT firewalls translate addresses but don't inspect application content."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -920,12 +860,11 @@ questions:
     difficulty: "medium"
     tags: ["security", "ids-ips"]
     question: "What is the key difference between an IDS and an IPS?"
-    choices:
-      - "A. An IDS detects and alerts on threats; an IPS actively blocks them"
-      - "B. An IDS blocks traffic; an IPS only logs events"
-      - "C. An IDS operates at Layer 2; an IPS operates at Layer 7"
+      - "A. An IDS blocks traffic; an IPS only logs events"
+      - "B. An IDS operates at Layer 2; an IPS operates at Layer 7"
+      - "C. An IDS detects and alerts on threats; an IPS actively blocks them"
       - "D. An IDS requires a TAP; an IPS requires a hub"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "An Intrusion Detection System (IDS) passively monitors traffic and generates alerts. An Intrusion Prevention System (IPS) sits inline and can actively block or drop malicious traffic. Both can use signatures or anomaly detection."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -935,12 +874,11 @@ questions:
     difficulty: "medium"
     tags: ["security", "802.1x"]
     question: "In an 802.1X network access control deployment, which three roles are involved?"
-    choices:
-      - "A. Supplicant, authenticator, authentication server"
-      - "B. Client, switch, DHCP server"
+      - "A. Client, switch, DHCP server"
+      - "B. Supplicant, authenticator, authentication server"
       - "C. Host, gateway, DNS server"
       - "D. User, firewall, proxy server"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "802.1X defines three roles: the supplicant (client requesting access), the authenticator (switch/AP controlling the port), and the authentication server (typically RADIUS). DHCP and DNS play no role in 802.1X authentication."
     refs:
       - "https://www.ieee802.org/1/pages/802.1x-2020.html"
@@ -950,7 +888,6 @@ questions:
     difficulty: "medium"
     tags: ["security", "vpn", "ipsec"]
     question: "Which two protocols make up the IPsec suite for VPN encryption and authentication?"
-    choices:
       - "A. ESP (Encapsulating Security Payload) and AH (Authentication Header)"
       - "B. SSL and TLS"
       - "C. SSH and SCP"
@@ -965,12 +902,11 @@ questions:
     difficulty: "medium"
     tags: ["security", "acl"]
     question: "An admin creates an ACL on a router to deny all traffic from 192.168.5.0/24 to the server at 10.0.0.50. Where should this ACL be applied for optimal performance?"
-    choices:
-      - "A. As close to the source as possible (inbound on the interface facing 192.168.5.0/24)"
-      - "B. As close to the destination as possible"
+      - "A. As close to the destination as possible"
+      - "B. As close to the source as possible (inbound on the interface facing 192.168.5.0/24)"
       - "C. On the loopback interface"
       - "D. On all interfaces simultaneously"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Extended ACLs should be applied as close to the source as possible to prevent unwanted traffic from consuming bandwidth across the network. Standard ACLs are placed near the destination. Placing on all interfaces wastes processing."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -980,12 +916,11 @@ questions:
     difficulty: "medium"
     tags: ["security", "social-engineering"]
     question: "An employee receives a phone call from someone claiming to be from IT support, asking for their password to 'fix an urgent issue.' What type of attack is this?"
-    choices:
-      - "A. Vishing (voice phishing)"
-      - "B. Smishing (SMS phishing)"
-      - "C. Tailgating"
-      - "D. Evil twin"
-    answerIndex: 0
+      - "A. Smishing (SMS phishing)"
+      - "B. Tailgating"
+      - "C. Evil twin"
+      - "D. Vishing (voice phishing)"
+    answerIndex: 3
     explanation: "Vishing is voice-based phishing where attackers impersonate trusted entities over the phone to extract sensitive information. Smishing uses SMS. Tailgating is physical access by following authorized personnel. An evil twin is a rogue wireless AP."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -995,12 +930,11 @@ questions:
     difficulty: "medium"
     tags: ["security", "segmentation"]
     question: "A company wants to isolate IoT devices from the corporate network for security. Which approach is most appropriate?"
-    choices:
-      - "A. Place IoT devices in a separate VLAN with restricted ACLs"
-      - "B. Connect IoT devices using crossover cables"
+      - "A. Connect IoT devices using crossover cables"
+      - "B. Place IoT devices in a separate VLAN with restricted ACLs"
       - "C. Assign IoT devices static IP addresses"
       - "D. Disable DHCP for IoT devices"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Network segmentation via VLANs with ACLs isolates IoT devices into their own broadcast domain and controls what traffic can flow between segments. Static IPs and DHCP settings don't provide isolation. Crossover cables don't segment networks."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1010,7 +944,6 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "methodology"]
     question: "A user reports they cannot access a specific website. Other users can access it fine. Following the CompTIA troubleshooting methodology, what is the correct first step?"
-    choices:
       - "A. Identify the problem by gathering information and questioning the user"
       - "B. Establish a theory of probable cause"
       - "C. Test the theory by replacing the network cable"
@@ -1025,12 +958,11 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "tools"]
     question: "A technician suspects a cable is causing intermittent connectivity. The cable passes a basic continuity test. Which tool provides the most detailed analysis of cable performance including crosstalk and attenuation?"
-    choices:
-      - "A. Cable certifier"
-      - "B. Tone generator and probe"
+      - "A. Tone generator and probe"
+      - "B. Cable certifier"
       - "C. Loopback plug"
       - "D. Protocol analyzer"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "A cable certifier tests against TIA/EIA standards including crosstalk (NEXT/FEXT), attenuation, return loss, and delay skew. A tone generator traces cable paths. A loopback plug tests interface functionality. A protocol analyzer captures packets, not cable performance."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1040,12 +972,11 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "wireless"]
     question: "Users in a large office report intermittent Wi-Fi disconnections. A site survey reveals excessive co-channel interference. What is the best remediation?"
-    choices:
-      - "A. Adjust AP channel assignments to minimize overlap and reduce AP transmit power"
-      - "B. Increase all AP transmit power to maximum"
-      - "C. Switch all APs to the same channel for consistency"
+      - "A. Increase all AP transmit power to maximum"
+      - "B. Switch all APs to the same channel for consistency"
+      - "C. Adjust AP channel assignments to minimize overlap and reduce AP transmit power"
       - "D. Replace all APs with newer models"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Co-channel interference occurs when nearby APs use the same channel. The fix is to assign non-overlapping channels (1, 6, 11 for 2.4 GHz) and reduce power so AP coverage areas don't overlap excessively. Maximum power worsens interference. Same channel guarantees interference."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1055,7 +986,6 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "routing"]
     question: "A remote branch office suddenly loses connectivity to headquarters. Traceroute from the branch stops at the third hop. The admin confirms the branch router is up. What is the most likely issue?"
-    choices:
       - "A. A routing loop or missing route at the third hop router"
       - "B. The branch office DNS server is down"
       - "C. The DHCP lease expired at the branch"
@@ -1070,12 +1000,11 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "dns"]
     question: "An admin runs 'nslookup server1.example.com' and gets a valid IP, but 'ping server1.example.com' fails while 'ping <IP>' succeeds from the same host. What should be checked?"
-    choices:
-      - "A. The client's hosts file for a conflicting entry that overrides DNS"
-      - "B. The DNS TTL value"
-      - "C. The DHCP relay agent"
-      - "D. The switch port VLAN assignment"
-    answerIndex: 0
+      - "A. The DNS TTL value"
+      - "B. The DHCP relay agent"
+      - "C. The switch port VLAN assignment"
+      - "D. The client's hosts file for a conflicting entry that overrides DNS"
+    answerIndex: 3
     explanation: "When nslookup returns the correct IP but ping by name fails, the local hosts file may contain a stale or incorrect entry for that hostname. The OS checks the hosts file before DNS, so a conflicting entry overrides the DNS response."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1085,12 +1014,11 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "performance"]
     question: "A network experiences high latency and packet loss during business hours. A bandwidth monitor shows regular 95% utilization on the WAN link from 9 AM to 5 PM. What is the most effective long-term solution?"
-    choices:
-      - "A. Implement QoS policies to prioritize critical traffic and consider upgrading WAN bandwidth"
-      - "B. Disable all non-essential VLANs"
-      - "C. Reboot the WAN router every morning"
+      - "A. Disable all non-essential VLANs"
+      - "B. Reboot the WAN router every morning"
+      - "C. Implement QoS policies to prioritize critical traffic and consider upgrading WAN bandwidth"
       - "D. Switch from TCP to UDP for all applications"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "High utilization causing latency/loss requires both traffic management (QoS to prioritize critical apps) and possibly a bandwidth upgrade. Disabling VLANs reduces segmentation. Rebooting is a band-aid. Switching to UDP would cause data loss in applications expecting reliability."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1100,12 +1028,11 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "switching"]
     question: "After adding a new switch to the network, a broadcast storm occurs. STP was disabled on the new switch for 'faster convergence.' What should the admin do first?"
-    choices:
-      - "A. Re-enable STP on the new switch to break the Layer 2 loop"
-      - "B. Unplug all uplinks and start troubleshooting DNS"
+      - "A. Unplug all uplinks and start troubleshooting DNS"
+      - "B. Re-enable STP on the new switch to break the Layer 2 loop"
       - "C. Increase the MTU on all switches"
       - "D. Configure all ports as trunk ports"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Broadcast storms are caused by Layer 2 loops, and STP's primary purpose is to prevent loops by blocking redundant paths. Re-enabling STP on the new switch immediately breaks the loop. Trunk configurations and MTU are unrelated to loop prevention."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1115,12 +1042,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "mitm"]
     question: "A penetration tester successfully performs an ARP spoofing attack on the LAN, intercepting traffic between two hosts. Which security measure would have prevented this?"
-    choices:
-      - "A. Dynamic ARP Inspection (DAI) on the switch"
-      - "B. Enabling HTTPS on the web server"
-      - "C. Configuring a longer DHCP lease time"
-      - "D. Using a stronger Wi-Fi password"
-    answerIndex: 0
+      - "A. Enabling HTTPS on the web server"
+      - "B. Configuring a longer DHCP lease time"
+      - "C. Using a stronger Wi-Fi password"
+      - "D. Dynamic ARP Inspection (DAI) on the switch"
+    answerIndex: 3
     explanation: "DAI validates ARP packets against the DHCP snooping binding table and drops spoofed ARP replies. HTTPS encrypts data but doesn't prevent ARP spoofing. DHCP lease time and Wi-Fi passwords are unrelated to wired ARP attacks."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1130,12 +1056,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "zero-trust"]
     question: "Which security model assumes no implicit trust for any user or device, regardless of whether they are inside or outside the network perimeter?"
-    choices:
-      - "A. Zero Trust"
-      - "B. Defense in Depth"
+      - "A. Defense in Depth"
+      - "B. Zero Trust"
       - "C. Castle and Moat"
       - "D. Least Privilege (by itself)"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Zero Trust assumes all traffic is untrusted until verified, requiring continuous authentication and authorization regardless of network location. Defense in Depth uses multiple layers but may still trust internal traffic. Castle and Moat is the traditional perimeter model."
     refs:
       - "https://www.nist.gov/publications/zero-trust-architecture"
@@ -1145,12 +1070,11 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "wan"]
     question: "Which WAN technology uses label switching to forward packets along predetermined paths through a service provider's network?"
-    choices:
-      - "A. MPLS"
-      - "B. DSL"
+      - "A. DSL"
+      - "B. MPLS"
       - "C. Cable modem"
       - "D. Dial-up"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "MPLS (Multiprotocol Label Switching) uses labels to determine forwarding paths, enabling traffic engineering and QoS across provider networks. DSL and cable modem are access technologies. Dial-up uses analog phone lines."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc3031"
@@ -1160,12 +1084,11 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "cloud"]
     question: "A company uses a cloud-based virtual network that connects their on-premises data center to AWS. What is this type of connection commonly called?"
-    choices:
-      - "A. Hybrid cloud with a VPN or direct connect"
-      - "B. Public cloud-only deployment"
-      - "C. Private cloud"
-      - "D. Community cloud"
-    answerIndex: 0
+      - "A. Public cloud-only deployment"
+      - "B. Private cloud"
+      - "C. Community cloud"
+      - "D. Hybrid cloud with a VPN or direct connect"
+    answerIndex: 3
     explanation: "A hybrid cloud combines on-premises infrastructure with cloud services, connected via site-to-site VPN or dedicated connections like AWS Direct Connect. Public cloud is entirely hosted. Private cloud is entirely on-premises. Community cloud is shared among organizations."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1175,12 +1098,11 @@ questions:
     difficulty: "medium"
     tags: ["networking-concepts", "tcp", "handshake"]
     question: "What is the correct sequence for the TCP three-way handshake?"
-    choices:
-      - "A. SYN → SYN-ACK → ACK"
-      - "B. ACK → SYN → SYN-ACK"
-      - "C. SYN → ACK → SYN-ACK"
-      - "D. SYN-ACK → SYN → ACK"
-    answerIndex: 0
+      - "A. ACK → SYN → SYN-ACK"
+      - "B. SYN → ACK → SYN-ACK"
+      - "C. SYN-ACK → SYN → ACK"
+      - "D. SYN → SYN-ACK → ACK"
+    answerIndex: 3
     explanation: "The TCP three-way handshake starts with the client sending SYN, the server responding with SYN-ACK, and the client completing with ACK. This establishes a reliable, bidirectional connection before data transfer begins."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc9293"
@@ -1190,12 +1112,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "disaster-recovery"]
     question: "Which disaster recovery site type has equipment pre-installed and data partially replicated, allowing recovery within hours to a day?"
-    choices:
-      - "A. Warm site"
-      - "B. Hot site"
-      - "C. Cold site"
-      - "D. Mobile site"
-    answerIndex: 0
+      - "A. Hot site"
+      - "B. Cold site"
+      - "C. Mobile site"
+      - "D. Warm site"
+    answerIndex: 3
     explanation: "A warm site has hardware installed and network connectivity but requires data restoration from backups, enabling recovery in hours. A hot site is fully replicated and can take over immediately. A cold site has only basic infrastructure and takes days/weeks."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1205,12 +1126,11 @@ questions:
     difficulty: "medium"
     tags: ["security", "hardening"]
     question: "Which action is part of network device hardening?"
-    choices:
-      - "A. Disabling unused ports and services"
-      - "B. Enabling all services for maximum functionality"
+      - "A. Enabling all services for maximum functionality"
+      - "B. Disabling unused ports and services"
       - "C. Using default credentials for consistency"
       - "D. Allowing Telnet for ease of management"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Device hardening includes disabling unused ports/services, changing default credentials, using encrypted management protocols (SSH over Telnet), and applying firmware updates. Leaving defaults or enabling unnecessary services increases the attack surface."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1220,12 +1140,11 @@ questions:
     difficulty: "hard"
     tags: ["infrastructure", "sdwan"]
     question: "What advantage does SD-WAN provide over traditional WAN with MPLS?"
-    choices:
-      - "A. Application-aware routing that can dynamically choose the best path across multiple transport types"
-      - "B. Higher physical bandwidth on each link"
-      - "C. Elimination of the need for encryption"
-      - "D. Built-in Layer 1 redundancy"
-    answerIndex: 0
+      - "A. Higher physical bandwidth on each link"
+      - "B. Elimination of the need for encryption"
+      - "C. Built-in Layer 1 redundancy"
+      - "D. Application-aware routing that can dynamically choose the best path across multiple transport types"
+    answerIndex: 3
     explanation: "SD-WAN provides application-aware routing, dynamically steering traffic across MPLS, broadband, and LTE based on real-time performance metrics. It doesn't increase physical bandwidth, still requires encryption for non-MPLS links, and doesn't provide physical redundancy."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1235,12 +1154,11 @@ questions:
     difficulty: "hard"
     tags: ["networking-concepts", "multicast"]
     question: "Which IPv4 address range is reserved for multicast traffic?"
-    choices:
-      - "A. 224.0.0.0 – 239.255.255.255"
-      - "B. 240.0.0.0 – 255.255.255.255"
-      - "C. 10.0.0.0 – 10.255.255.255"
-      - "D. 169.254.0.0 – 169.254.255.255"
-    answerIndex: 0
+      - "A. 240.0.0.0 – 255.255.255.255"
+      - "B. 10.0.0.0 – 10.255.255.255"
+      - "C. 169.254.0.0 – 169.254.255.255"
+      - "D. 224.0.0.0 – 239.255.255.255"
+    answerIndex: 3
     explanation: "Class D addresses (224.0.0.0/4) are reserved for multicast. 240.0.0.0/4 is reserved (Class E). 10.0.0.0/8 is private (RFC 1918). 169.254.0.0/16 is link-local (APIPA). Multicast allows one-to-many communication without flooding the entire network."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc5771"
@@ -1250,12 +1168,11 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "ip-conflict"]
     question: "Two devices on the same subnet are configured with the same static IP address. What symptom is most commonly observed?"
-    choices:
-      - "A. Intermittent connectivity for both devices as ARP cache entries fluctuate"
-      - "B. Both devices work perfectly with no issues"
+      - "A. Both devices work perfectly with no issues"
+      - "B. Intermittent connectivity for both devices as ARP cache entries fluctuate"
       - "C. Only the first device that booted retains connectivity"
       - "D. The switch port for both devices goes into err-disabled state"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "IP address conflicts cause intermittent connectivity because ARP responses from both devices update neighbors' ARP caches alternately. Traffic is randomly sent to one or the other. Modern OSes often detect and warn about conflicts, but network behavior remains unpredictable."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1265,12 +1182,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "radius", "tacacs"]
     question: "What is a key difference between RADIUS and TACACS+ for AAA?"
-    choices:
-      - "A. TACACS+ encrypts the entire packet body while RADIUS only encrypts the password"
-      - "B. RADIUS uses TCP while TACACS+ uses UDP"
+      - "A. RADIUS uses TCP while TACACS+ uses UDP"
+      - "B. TACACS+ encrypts the entire packet body while RADIUS only encrypts the password"
       - "C. TACACS+ is an open standard while RADIUS is Cisco-proprietary"
       - "D. RADIUS separates authentication and authorization while TACACS+ combines them"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "TACACS+ encrypts the entire packet payload providing better security, while RADIUS only encrypts the password field. RADIUS uses UDP (1812/1813); TACACS+ uses TCP (49). RADIUS is the open standard; TACACS+ is Cisco-developed. TACACS+ separates AAA functions; RADIUS combines authentication and authorization."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1280,7 +1196,6 @@ questions:
     difficulty: "hard"
     tags: ["infrastructure", "qos"]
     question: "An admin needs to ensure VoIP traffic gets priority over file downloads. Which QoS marking value in the DSCP field is commonly used for Expedited Forwarding (voice)?"
-    choices:
       - "A. DSCP 46 (EF)"
       - "B. DSCP 0 (Best Effort)"
       - "C. DSCP 8 (CS1)"
@@ -1295,12 +1210,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "encryption"]
     question: "Which encryption algorithm is considered insecure and should no longer be used for protecting network communications?"
-    choices:
-      - "A. DES (Data Encryption Standard)"
-      - "B. AES-256"
-      - "C. ChaCha20"
-      - "D. AES-128"
-    answerIndex: 0
+      - "A. AES-256"
+      - "B. ChaCha20"
+      - "C. AES-128"
+      - "D. DES (Data Encryption Standard)"
+    answerIndex: 3
     explanation: "DES uses a 56-bit key and is vulnerable to brute-force attacks with modern hardware. AES-128, AES-256, and ChaCha20 are all considered secure. 3DES is also deprecated due to the Sweet32 attack. AES is the current standard."
     refs:
       - "https://www.nist.gov/publications/data-encryption-standard-des"
@@ -1310,7 +1224,6 @@ questions:
     difficulty: "medium"
     tags: ["operations", "netflow"]
     question: "Which protocol collects IP traffic statistics including source/destination IP, ports, and byte counts, and exports them to a flow collector for analysis?"
-    choices:
       - "A. NetFlow / IPFIX"
       - "B. SNMP"
       - "C. CDP"
@@ -1325,12 +1238,11 @@ questions:
     difficulty: "medium"
     tags: ["networking-concepts", "proxy"]
     question: "What is the primary function of a forward proxy server?"
-    choices:
-      - "A. It makes requests to the internet on behalf of internal clients, providing caching and content filtering"
-      - "B. It distributes traffic across multiple backend servers"
+      - "A. It distributes traffic across multiple backend servers"
+      - "B. It makes requests to the internet on behalf of internal clients, providing caching and content filtering"
       - "C. It provides DNS resolution for external domains"
       - "D. It encrypts all internal LAN traffic"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "A forward proxy acts on behalf of clients, forwarding their requests to the internet. It can cache content and filter URLs. A reverse proxy (load balancer) distributes traffic to backend servers. DNS and encryption are separate functions."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1340,7 +1252,6 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "mtu"]
     question: "A user can browse websites but fails to download large files over a VPN tunnel. Small pings succeed but large pings (1400+ bytes with DF bit) fail. What is the most likely issue?"
-    choices:
       - "A. MTU/MSS mismatch — the VPN overhead causes packets exceeding the path MTU to be dropped"
       - "B. The DNS server is returning incorrect addresses"
       - "C. The VPN license has expired"
@@ -1355,12 +1266,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "dmz"]
     question: "A company hosts a public web server and wants to protect internal resources. Where should the web server be placed?"
-    choices:
-      - "A. In a DMZ (demilitarized zone) between two firewalls or on a separate firewall interface"
-      - "B. On the internal LAN alongside employee workstations"
-      - "C. Directly on the internet without any firewall"
-      - "D. On the same VLAN as the database servers"
-    answerIndex: 0
+      - "A. On the internal LAN alongside employee workstations"
+      - "B. Directly on the internet without any firewall"
+      - "C. On the same VLAN as the database servers"
+      - "D. In a DMZ (demilitarized zone) between two firewalls or on a separate firewall interface"
+    answerIndex: 3
     explanation: "A DMZ is a network segment that sits between the internet and internal network, protected by firewalls on both sides. Public-facing servers in the DMZ can be accessed from the internet while the internal network remains protected from direct exposure."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1370,7 +1280,6 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "protocols"]
     question: "Which protocol provides automatic IP address assignment to hosts on a network?"
-    choices:
       - "A. DHCP"
       - "B. DNS"
       - "C. SNMP"
@@ -1385,12 +1294,11 @@ questions:
     difficulty: "easy"
     tags: ["infrastructure", "rack"]
     question: "In a standard 19-inch server rack, what does 'U' measure?"
-    choices:
-      - "A. 1.75 inches (44.45 mm) of vertical rack space"
-      - "B. The width of the rack in inches"
+      - "A. The width of the rack in inches"
+      - "B. 1.75 inches (44.45 mm) of vertical rack space"
       - "C. The depth of the rack in centimeters"
       - "D. The weight capacity in kilograms"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "One rack unit (1U) equals 1.75 inches (44.45 mm) of vertical space in a standard 19-inch rack. A 42U rack is about 73.5 inches tall. The width (19 inches) and depth vary by manufacturer."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1400,12 +1308,11 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "bandwidth"]
     question: "What is the difference between bandwidth and throughput?"
-    choices:
-      - "A. Bandwidth is the theoretical maximum capacity; throughput is the actual data rate achieved"
-      - "B. They mean exactly the same thing"
-      - "C. Throughput is always higher than bandwidth"
-      - "D. Bandwidth measures latency; throughput measures jitter"
-    answerIndex: 0
+      - "A. They mean exactly the same thing"
+      - "B. Throughput is always higher than bandwidth"
+      - "C. Bandwidth measures latency; throughput measures jitter"
+      - "D. Bandwidth is the theoretical maximum capacity; throughput is the actual data rate achieved"
+    answerIndex: 3
     explanation: "Bandwidth is the maximum theoretical data rate of a link (e.g., 1 Gbps). Throughput is the actual measured data transfer rate, which is always lower due to overhead, congestion, and protocol inefficiencies."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1415,12 +1322,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "mfa"]
     question: "A company implements multi-factor authentication requiring a password and a fingerprint scan. Which authentication factors are being used?"
-    choices:
-      - "A. Something you know and something you are"
-      - "B. Something you know and something you have"
-      - "C. Something you are and something you have"
-      - "D. Two instances of something you know"
-    answerIndex: 0
+      - "A. Something you know and something you have"
+      - "B. Something you are and something you have"
+      - "C. Two instances of something you know"
+      - "D. Something you know and something you are"
+    answerIndex: 3
     explanation: "A password is 'something you know' and a fingerprint is 'something you are' (biometric). For true MFA, factors must be from different categories: know (passwords/PINs), have (tokens/smart cards), are (biometrics)."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1430,12 +1336,11 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "sdn"]
     question: "In a Software-Defined Networking (SDN) architecture, which plane is responsible for making forwarding decisions and is centralized in an SDN controller?"
-    choices:
-      - "A. Control plane"
-      - "B. Data plane"
-      - "C. Management plane"
+      - "A. Data plane"
+      - "B. Management plane"
+      - "C. Control plane"
       - "D. Physical plane"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "SDN separates the control plane (forwarding decisions) from the data plane (packet forwarding). The control plane is centralized in the SDN controller, which programs forwarding rules into network devices. The management plane handles configuration and monitoring."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1445,12 +1350,11 @@ questions:
     difficulty: "medium"
     tags: ["security", "certificate"]
     question: "A user's browser shows a certificate warning when accessing an internal website. The certificate is valid and not expired. What is the most likely cause?"
-    choices:
-      - "A. The certificate was issued by an internal CA that is not trusted by the browser"
-      - "B. The server's IP address changed"
+      - "A. The server's IP address changed"
+      - "B. The certificate was issued by an internal CA that is not trusted by the browser"
       - "C. The DNS TTL is too high"
       - "D. The server is using HTTP instead of HTTPS"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Browsers trust certificates from publicly recognized CAs. An internal/private CA certificate must be explicitly added to the browser's trust store. IP changes don't cause certificate warnings. DNS TTL is unrelated. HTTP wouldn't show a cert warning at all."
     refs:
       - "https://www.comptia.org/certifications/network"
@@ -1460,7 +1364,6 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "asymmetric-routing"]
     question: "A stateful firewall is dropping return traffic for sessions that appear to originate externally. Investigation reveals traffic takes a different path on the return. What is this condition called?"
-    choices:
       - "A. Asymmetric routing"
       - "B. Route poisoning"
       - "C. Split horizon"
@@ -1475,12 +1378,11 @@ questions:
     difficulty: "hard"
     tags: ["infrastructure", "virtualization"]
     question: "Which network virtualization technology allows creating multiple isolated Layer 2 networks over a shared Layer 3 infrastructure using a 24-bit segment ID?"
-    choices:
-      - "A. VXLAN"
-      - "B. Traditional VLAN (802.1Q)"
+      - "A. Traditional VLAN (802.1Q)"
+      - "B. VXLAN"
       - "C. GRE tunnel"
       - "D. MPLS"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "VXLAN (Virtual Extensible LAN) encapsulates Layer 2 frames in UDP and uses a 24-bit VNI (VXLAN Network Identifier) supporting up to 16 million segments. 802.1Q VLANs are limited to 4094. GRE is a generic tunneling protocol. MPLS uses labels, not segment IDs."
     refs:
       - "https://datatracker.ietf.org/doc/html/rfc7348"
@@ -1490,12 +1392,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "dos"]
     question: "A web server is overwhelmed by thousands of SYN packets from spoofed source addresses, exhausting its connection table. What type of attack is this?"
-    choices:
-      - "A. SYN flood attack"
-      - "B. DNS amplification attack"
-      - "C. ARP spoofing"
-      - "D. VLAN hopping"
-    answerIndex: 0
+      - "A. DNS amplification attack"
+      - "B. ARP spoofing"
+      - "C. VLAN hopping"
+      - "D. SYN flood attack"
+    answerIndex: 3
     explanation: "A SYN flood sends many TCP SYN packets with spoofed sources. The server allocates resources for half-open connections that never complete, exhausting its connection table. Mitigation includes SYN cookies, rate limiting, and firewall rules."
     refs:
       - "https://www.cloudflare.com/learning/ddos/syn-flood-ddos-attack/"
@@ -1505,12 +1406,11 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "spanning-tree"]
     question: "After a network topology change, some switches show ports stuck in STP blocking state for an extended period. Users on those segments lose connectivity for 30-50 seconds. What is the recommended improvement?"
-    choices:
-      - "A. Migrate from legacy STP (802.1D) to RSTP (802.1w) for faster convergence"
-      - "B. Disable STP entirely on all switches"
+      - "A. Disable STP entirely on all switches"
+      - "B. Migrate from legacy STP (802.1D) to RSTP (802.1w) for faster convergence"
       - "C. Increase the STP hello timer to 10 seconds"
       - "D. Set all ports to PortFast mode"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Legacy STP (802.1D) can take 30-50 seconds to converge. RSTP (802.1w) converges in seconds by proactively negotiating port roles. Disabling STP risks loops. Increasing hello timers slows convergence. PortFast on non-edge ports creates loop risk."
     refs:
       - "https://www.ieee802.org/1/pages/802.1w.html"
