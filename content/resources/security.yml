@@ -805,7 +805,7 @@ resources:
 
   - title: "CompTIA Security+ SY0-801 Exam Objectives (V8, Version 2.0)"
     type: exam-guide
-    url: https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf
+    url: https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf
     vendor: CompTIA
     certs: [Security+]
     tags: [official, exam-objectives, sy0-801, v8, 2026]
