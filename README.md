@@ -9,18 +9,18 @@
 [![Deploy to GitHub Pages](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/deploy.yml/badge.svg)](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/deploy.yml)
 [![CI](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/ci.yml/badge.svg)](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Questions](https://img.shields.io/badge/Questions-1%2C720%2B-0e5a8a)](https://thanhnguyxnorg.github.io/awesome-cert-sherpa/practice)
-[![Certifications](https://img.shields.io/badge/Certifications-17-2b6e5a)](https://thanhnguyxnorg.github.io/awesome-cert-sherpa/practice)
+[![Questions](https://img.shields.io/badge/Questions-1%2C792%2B-0e5a8a)](https://thanhnguyxnorg.github.io/awesome-cert-sherpa/practice)
+[![Certifications](https://img.shields.io/badge/Certifications-21-2b6e5a)](https://thanhnguyxnorg.github.io/awesome-cert-sherpa/practice)
 [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant-e07a2f)](CODE_OF_CONDUCT.md)
 
-CertSherpa is the field journal for climbing IT certifications — a hand-curated awesome list paired with a practice engine that never ships exam dumps. Every question is original, scenario-based, and mapped to published exam objectives.
+CertSherpa is the field journal for climbing IT certifications — a hand-curated awesome list paired with a practice engine that never ships exam dumps. Questions are independently written and aligned to published exam-domain themes; explicit task-level objective IDs are tracked where available, and legacy banks remain in the alignment audit queue.
 
 > **Tagline:** *Study smarter, summit higher.* 🏔️
 
 ## ✨ Highlights
 
-- **1,720 original practice questions** across 17 certifications
-- **473 curated resources** across 7 categories
+- **1,792 original practice questions** across 21 certifications
+- **481 curated resources** across 7 categories
 - **Strict anti-dump policy** — no leaked or NDA-violating material, ever
 - **Vendor-neutral coverage** — AWS, Azure, GCP, CompTIA, Cisco, Kubernetes, Linux, HashiCorp, ISC2, PMI
 - **Topographic field-journal UI** — paper, ink, and altimeter chips instead of generic SaaS gradients
@@ -30,21 +30,21 @@ CertSherpa is the field journal for climbing IT certifications — a hand-curate
 
 | Domain | Certifications | Bank size |
 |---|---|---|
-| Cloud | AWS SAA · AWS SAP-C03 · AWS DVA-C03 · AZ-900 · AZ-104 · GCP ACE | 621 |
+| Cloud | AWS SAA · SAP-C03 · DVA-C03 · CloudOps SOA-C03 · AZ-900 · AZ-104 · GCP ACE | 645 |
 | Security | CompTIA Security+ (SY0-701 / SY0-801) · CISSP (2024 / 2027) | 252 |
 | Networking | CCNA 200-301 (v1.1 / v2.0) · Network+ | 245 |
 | DevOps | CKA · Terraform Associate (004) | 265 |
 | Linux | LPIC-1 | 100 |
-| Data & AI | AWS AI Practitioner (AIF-C01) · Oracle Agentic AI Foundations · AWS MLS-C01 (legacy) | 127 |
+| Data & AI | AWS AI Practitioner (AIF-C01) · Data Engineer (DEA-C01) · GenAI Developer (AIP-C01) · ML Engineer (MLA-C01 / ME1-C02 beta) · Oracle Agentic AI Foundations · AWS MLS-C01 (legacy) | 175 |
 | PM & ITSM | PMP (2026) | 110 |
 
 > **Retired exam banks:** AWS Certified Machine Learning – Specialty (MLS-C01) ended on March 31, 2026, and AWS Solutions Architect – Professional (SAP-C02) ended on November 16, 2026. Their original questions remain historical study material; SAP-C03 is the current AWS professional-architect bank.
 >
-> **Exam transitions:** PMP's 2026 blueprint is live; CCNA 200-301 v2.0 begins February 3, 2027; the revised CISSP outline begins April 15, 2027. Bank metadata records current/upcoming versions and verification dates. See [the content refresh playbook](docs/CONTENT_REFRESH_PLAYBOOK.md).
+> **Exam transitions:** PMP's 2026 blueprint is live; CCNA 200-301 v2.0 begins February 3, 2027; the revised CISSP outline begins April 15, 2027. AWS Machine Learning Engineer Associate is transitioning from MLA-C01 to its updated ME1-C02 beta (the guide pages use MLA-C02 in the title). Bank metadata records current/upcoming versions and verification dates. See [the content refresh playbook](docs/CONTENT_REFRESH_PLAYBOOK.md).
 >
-> **Active version transitions:** AWS Developer Associate DVA-C03 and Security+ SY0-801 are current since December 1 and November 17, 2026, respectively. Security+ SY0-701 remains available in English through June 11, 2027. Separate question banks are maintained for DVA-C03, SY0-801, CCNA v2.0, and CISSP 2027 so questions are not mixed across exam outlines.
+> **Active version transitions:** AWS Developer Associate DVA-C03 and Security+ SY0-801 are current since December 1 and November 17, 2026. AWS CloudOps Associate, Data Engineer Associate, and Generative AI Developer Professional now have dedicated banks. Security+ SY0-701 remains available in English through June 11, 2027. Separate question banks are maintained for DVA-C03, SY0-801, CCNA v2.0, and CISSP 2027 so questions are not mixed across exam outlines.
 
-## ⚡ Quickstart
+## Coverage and freshness note\n\nThe question bank is version-separated and domain-aligned, but a passing schema check does not prove complete task-level coverage of an issuer blueprint. Some legacy questions carry topic tags without explicit `objectiveIds`; the validator reports this gap rather than treating topic tags as full objective coverage. Resource timestamps are also monitored separately from a verified live-link check.\n\n## ⚡ Quickstart
 
 ```bash
 git clone https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa.git
@@ -99,14 +99,14 @@ The site borrows from a Himalayan field journal:
 - **Type:** Fraunces (display, italic) · Inter (body) · JetBrains Mono (data)
 - **Signature elements:** topographic contour SVG, altimeter chips, trail-rope progress bar, ink-stamped verdicts, paper-tinted journal cards
 
-All tokens live in [`website/src/css/tokens.css`](website/src/css/tokens.css) as plain CSS custom properties so both Docusaurus' Infima theme and the Tailwind v4 utility layer pull from the same source of truth.
+Design tokens live in [`website/src/styles/theme.css`](website/src/styles/theme.css) as CSS custom properties used by the React application and Tailwind v4.
 
 ## 🗺️ Roadmap
 
 | Phase | Status | Description |
 |---|---|---|
-| 1 — Scaffold | ✅ | Docusaurus portal, Pages config, category structure |
-| 2 — Content | ✅ | 1,720 practice questions, 473 curated resources |
+| 1 — Scaffold | ✅ | React + Vite portal, Pages config, category structure |
+| 2 — Content | ✅ | 1,792 practice questions, 481 curated resources |
 | 3 — Community | ✅ | Issue/PR templates, Discussions, contribution workflow |
 | 4 — Practice Engine | ✅ | Picker → Quiz → Summit log with localStorage stats |
 | 5 — Visual rebuild | ✅ | Topographic Expedition design system |
@@ -119,7 +119,7 @@ All tokens live in [`website/src/css/tokens.css`](website/src/css/tokens.css) as
 
 - **No exam dumps** — real exam questions are forbidden.
 - **No NDA violations** — verbatim exam content is removed within 48 hours.
-- **Practice questions only** — original, objective-aligned, community-written.
+- **Practice questions only** — independently written; objective/domain alignment is documented, with legacy task-level mappings still under audit.
 - **Report violations:** [open an issue](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/issues/new/choose) and maintainers will triage within 48 hours.
 
 ## 🤝 Contributing
