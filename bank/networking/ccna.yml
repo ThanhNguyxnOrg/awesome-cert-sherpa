@@ -3,6 +3,14 @@ meta:
   cert: "CCNA"
   vendor: "Cisco"
   version: 1
+  examCode: "200-301"
+  examStatus: "transition"
+  examVersion: "v1.1"
+  nextExamVersion: "v2.0"
+  lastExamDate: "2027-02-02"
+  nextEffectiveDate: "2027-02-03"
+  lastVerified: "2026-12-21"
+  alignmentNote: "Current question content is tracked against CCNA 200-301 v1.1; a v2.0 objective audit is required before the February 2027 transition."
   description: "Original practice questions for Cisco CCNA 200-301"
 questions:
   - id: "ccna-v1-d1-001"
