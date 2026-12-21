@@ -907,13 +907,13 @@ resources:
 
   - title: "Oracle Agentic AI Foundations Associate – Free Learning Path and Practice Exam"
     type: practice-tool
-    url: https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239
+    url: https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate/163239
     vendor: Oracle
     certs: [Oracle-Agentic-AI-Foundations]
     tags: [official, free, practice-exam, agentic-ai, mcp]
     difficulty: intermediate
     language: [en]
-    notes: "Official Oracle learning path for the free 1Z0-1157-26 Agentic AI Foundations Associate certification, including course modules, skill checks, and exam preparation."
+    notes: "Current Oracle MyLearn learning path for the free 1Z0-1157-26 Agentic AI Foundations Associate exam. Includes 12+ hours of training, skill checks, labs, exam preparation, and a practice exam; the path is continuously updated. Learners must complete at least 80% before accessing the certification exam."
     last_verified: "2026-12-21"
 
   - title: "Google Cloud Generative AI Leader – Exam Guide and Sample Questions"
