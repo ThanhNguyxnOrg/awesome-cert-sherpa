@@ -19,6 +19,7 @@ questions:
     difficulty: "easy"
     tags: ["domain1", "risk", "governance", "policy"]
     question: "A regulated company is rolling out a new cloud-based HR system. Several teams want to start using it immediately, but security policies have not been updated to cover cloud data handling. As the security manager, what is the BEST first step?"
+    choices:
       - "A. Deploy a CASB immediately to block all risky cloud activity"
       - "B. Start with penetration testing to find technical weaknesses before updating policies"
       - "C. Allow use and rely on after-the-fact monitoring to detect issues"
@@ -35,6 +36,7 @@ questions:
     difficulty: "medium"
     tags: ["domain1", "risk", "third-party", "contracts"]
     question: "A critical SaaS provider reports a breach that may have exposed your customer data. Legal asks what contract element most directly enables you to verify the provider's controls and response. What should you point to?"
+    choices:
       - "A. A right-to-audit clause and defined incident notification timelines"
       - "B. A requirement that the provider uses encryption"
       - "C. A statement that the provider is 'industry compliant'"
@@ -51,6 +53,7 @@ questions:
     difficulty: "hard"
     tags: ["domain1", "risk", "risk-treatment", "metrics"]
     question: "An enterprise risk committee asks you to justify funding for a new security control by showing it reduces risk in a measurable way. Which approach BEST aligns with effective risk communication at the executive level?"
+    choices:
       - "A. Present a detailed list of vulnerabilities discovered in the last scan"
       - "B. Quantify expected risk reduction by comparing current and residual risk using a consistent method and assumptions"
       - "C. Share tool performance benchmarks and throughput metrics"
@@ -67,6 +70,7 @@ questions:
     difficulty: "easy"
     tags: ["domain1", "risk", "ethics", "compliance"]
     question: "During a compliance audit, a manager asks you to 'adjust' evidence to avoid a finding because remediation is already planned. What is the MOST appropriate response?"
+    choices:
       - "A. Adjust the evidence but document the plan to remediate later"
       - "B. Delay providing evidence until remediation is complete"
       - "C. Provide only partial evidence to reduce the auditor's scope"
@@ -83,6 +87,7 @@ questions:
     difficulty: "easy"
     tags: ["domain2", "asset", "data-classification", "handling"]
     question: "A business unit wants to email monthly sales forecasts to an external partner. The data is sensitive but not regulated. What is the BEST control to decide allowable handling and transmission requirements?"
+    choices:
       - "A. Require the partner to sign an NDA and skip technical controls"
       - "B. Apply data classification and map required handling controls to the classification level"
       - "C. Block all outbound email attachments by policy"
@@ -99,6 +104,7 @@ questions:
     difficulty: "medium"
     tags: ["domain2", "asset", "ownership", "inventory"]
     question: "A company is repeatedly surprised by security incidents involving 'unknown' systems. The CIO asks for a foundational fix that improves accountability across the lifecycle. What should you prioritize?"
+    choices:
       - "A. Increase the frequency of vulnerability scanning on known subnets"
       - "B. Deploy an endpoint detection tool to all managed laptops"
       - "C. Establish an authoritative asset inventory with assigned asset owners and lifecycle processes"
@@ -115,6 +121,7 @@ questions:
     difficulty: "hard"
     tags: ["domain2", "asset", "privacy", "retention"]
     question: "A marketing team wants to retain customer behavioral logs indefinitely 'for future analytics.' There is no clear business owner for the data set. What is the BEST security management action?"
+    choices:
       - "A. Require a defined business purpose, assign a data owner, and implement retention/disposal aligned to that purpose"
       - "B. Encrypt the logs at rest and approve indefinite retention"
       - "C. Move the logs to cheaper storage to reduce cost"
@@ -131,6 +138,7 @@ questions:
     difficulty: "easy"
     tags: ["domain3", "architecture", "defense-in-depth", "design"]
     question: "A product team proposes relying solely on a web application firewall (WAF) for a new internet-facing portal to meet security goals. As the security architect, what is the BEST response?"
+    choices:
       - "A. Approve it because WAFs stop most attacks"
       - "B. Require layered controls (secure coding, strong auth, monitoring) because a WAF alone is not sufficient"
       - "C. Replace the WAF with a next-generation firewall and skip other controls"
@@ -147,6 +155,7 @@ questions:
     difficulty: "medium"
     tags: ["domain3", "architecture", "crypto", "key-management"]
     question: "A global organization plans to encrypt sensitive database fields and asks how to manage encryption keys to reduce insider risk. Which design is BEST?"
+    choices:
       - "A. Store keys in the application configuration file alongside the code"
       - "B. Centralized key management with separation of duties and strict access controls (e.g., HSM/KMS)"
       - "C. Hard-code keys into the database stored procedures"
@@ -163,6 +172,7 @@ questions:
     difficulty: "hard"
     tags: ["domain3", "architecture", "resilience", "single-point-of-failure"]
     question: "A security team wants to implement a single centralized authentication service for all applications. Business leadership is concerned about availability impact. What is the BEST architectural guidance?"
+    choices:
       - "A. Reject centralization and keep separate credentials for each application"
       - "B. Centralize authentication and accept planned outages during maintenance windows"
       - "C. Replace authentication with IP-based allowlists to reduce complexity"
@@ -179,6 +189,7 @@ questions:
     difficulty: "easy"
     tags: ["domain3", "architecture", "threat-modeling", "requirements"]
     question: "A program manager asks why security is requesting threat modeling during the design phase rather than after development. What is the BEST justification?"
+    choices:
       - "A. Threat modeling replaces the need for security testing later"
       - "B. Early threat modeling identifies design-level risks and reduces rework cost by influencing requirements before coding"
       - "C. Threat modeling is required only for highly classified systems"
@@ -195,6 +206,7 @@ questions:
     difficulty: "easy"
     tags: ["domain4", "network", "segmentation", "least-privilege"]
     question: "A hospital network includes medical devices that cannot be patched quickly. Leadership wants a risk-reducing control that minimizes blast radius without disrupting operations. What is the BEST recommendation?"
+    choices:
       - "A. Disable all network access for the devices and switch to manual processes"
       - "B. Increase Wi-Fi transmit power to reduce connection drops"
       - "C. Allow devices to access the internet directly to receive updates"
@@ -211,6 +223,7 @@ questions:
     difficulty: "medium"
     tags: ["domain4", "network", "vpn", "remote-access"]
     question: "A company expands remote work and needs to ensure confidentiality and integrity of traffic over untrusted networks. What is the BEST management-level control choice?"
+    choices:
       - "A. Allow remote access only during business hours"
       - "B. Require secure remote access using strong authentication and encrypted tunnels with defined configuration standards"
       - "C. Rely on employees' home router firewalls for protection"
@@ -227,6 +240,7 @@ questions:
     difficulty: "hard"
     tags: ["domain4", "network", "zero-trust", "architecture"]
     question: "An organization is moving to a zero trust strategy. A business leader asks what changes most directly reduce implicit trust inside the corporate network. What is the BEST answer?"
+    choices:
       - "A. Enforce continuous verification based on identity, device posture, and least-privilege access to specific resources"
       - "B. Replace internal IP ranges with a new addressing scheme"
       - "C. Increase perimeter firewall rules to block more ports"
@@ -243,6 +257,7 @@ questions:
     difficulty: "medium"
     tags: ["domain4", "network", "dns", "availability"]
     question: "A distributed denial-of-service (DDoS) attack targets your public DNS and intermittently disrupts customer access. Which action is BEST to improve resilience while preserving business availability?"
+    choices:
       - "A. Disable DNSSEC to reduce overhead during attacks"
       - "B. Move DNS to a single on-prem server for tighter control"
       - "C. Use redundant authoritative DNS providers with DDoS protection and tested failover"
@@ -259,6 +274,7 @@ questions:
     difficulty: "easy"
     tags: ["domain5", "iam", "least-privilege", "provisioning"]
     question: "A new employee joins the finance team. The hiring manager asks for 'full access' to all finance applications to avoid delays. What is the BEST access management approach?"
+    choices:
       - "A. Grant administrator access temporarily and remove it after the first month"
       - "B. Clone access from a senior employee to ensure the new hire can work"
       - "C. Grant access to everything and rely on monitoring to catch misuse"
@@ -275,6 +291,7 @@ questions:
     difficulty: "medium"
     tags: ["domain5", "iam", "mfa", "risk-based-auth"]
     question: "An executive team complains that multi-factor authentication (MFA) slows them down, and requests an exemption for corporate email. What is the BEST risk-based response?"
+    choices:
       - "A. Exempt executives because they are trusted employees"
       - "B. Replace MFA with longer passwords to compensate"
       - "C. Disable MFA but increase security awareness training"
@@ -291,6 +308,7 @@ questions:
     difficulty: "hard"
     tags: ["domain5", "iam", "federation", "sso"]
     question: "Your organization adopts single sign-on (SSO) federation for dozens of SaaS apps. A security leader worries about 'one credential to rule them all.' What is the BEST compensating management control?"
+    choices:
       - "A. Strengthen the identity provider with phishing-resistant MFA, continuous monitoring, and strong incident response playbooks"
       - "B. Disable SSO and require separate passwords for each SaaS app"
       - "C. Allow password reuse to make separate logins manageable"
@@ -307,6 +325,7 @@ questions:
     difficulty: "hard"
     tags: ["domain5", "iam", "privileged-access", "pim"]
     question: "A cloud engineering team uses permanent administrative roles for convenience. An internal audit finds excessive standing privilege and poor traceability. What is the BEST remediation plan?"
+    choices:
       - "A. Require admins to sign an acceptable use policy annually"
       - "B. Move admin accounts to a shared mailbox to simplify management"
       - "C. Implement privileged access management with just-in-time elevation, approvals, and centralized logging"
@@ -323,6 +342,7 @@ questions:
     difficulty: "easy"
     tags: ["domain6", "testing", "audit", "assurance"]
     question: "A security manager needs to demonstrate that access reviews are happening and are effective. What evidence is MOST appropriate for an auditor?"
+    choices:
       - "A. A statement from IT that reviews are performed"
       - "B. A network diagram of the identity infrastructure"
       - "C. Documented access review records showing reviewers, dates, decisions, and follow-up actions"
@@ -339,6 +359,7 @@ questions:
     difficulty: "medium"
     tags: ["domain6", "testing", "vulnerability-management", "risk"]
     question: "A vulnerability scan reports hundreds of findings. The CISO asks which process best ensures remediation focuses on business risk rather than raw counts. What do you recommend?"
+    choices:
       - "A. Fix vulnerabilities strictly in order of CVSS score"
       - "B. Prioritize remediation using asset criticality, exploitability, exposure, and compensating controls"
       - "C. Remediate the newest findings first to keep reports clean"
@@ -355,6 +376,7 @@ questions:
     difficulty: "hard"
     tags: ["domain6", "testing", "pentest", "scope"]
     question: "A business unit requests a penetration test of a production payment system next week, but change freezes and peak season traffic are expected. What is the BEST security management decision?"
+    choices:
       - "A. Run the full test in production to get the most realistic results"
       - "B. Cancel testing entirely because it is too risky"
       - "C. Replace the test with a vulnerability scan only"
@@ -371,6 +393,7 @@ questions:
     difficulty: "easy"
     tags: ["domain7", "secops", "incident-response", "triage"]
     question: "A SOC analyst detects suspicious PowerShell activity on a user workstation and wants to immediately wipe the device. What is the BEST initial incident response action from a management perspective?"
+    choices:
       - "A. Preserve evidence and follow the incident response playbook, including containment steps appropriate to the suspected impact"
       - "B. Wipe the device immediately to eliminate the threat"
       - "C. Ignore it unless antivirus also triggers"
@@ -387,6 +410,7 @@ questions:
     difficulty: "medium"
     tags: ["domain7", "secops", "logging", "monitoring"]
     question: "After a ransomware incident, leadership asks why detection was late. The SOC claims logs were missing from key servers. What is the BEST long-term fix?"
+    choices:
       - "A. Purchase a new SIEM and assume it will solve logging gaps"
       - "B. Increase the number of SOC analysts without changing processes"
       - "C. Define logging requirements, ensure centralized collection and retention, and monitor log source health"
@@ -403,6 +427,7 @@ questions:
     difficulty: "hard"
     tags: ["domain7", "secops", "bcdr", "rto-rpo"]
     question: "A business impact analysis (BIA) identifies a customer portal with a 4-hour RTO and a 15-minute RPO. The IT director proposes nightly backups to meet both. What is the BEST assessment?"
+    choices:
       - "A. Nightly backups meet the RPO if restores are fast"
       - "B. Nightly backups cannot meet a 15-minute RPO; you need more frequent replication or backup strategies aligned to the RPO"
       - "C. RTO and RPO are interchangeable, so nightly backups are sufficient"
@@ -419,6 +444,7 @@ questions:
     difficulty: "medium"
     tags: ["domain7", "secops", "change-management", "operations"]
     question: "Operations wants to apply emergency patches directly to production to address a high-profile vulnerability. The change advisory board (CAB) worries about outages. What is the BEST management approach?"
+    choices:
       - "A. Use an expedited emergency change process with risk assessment, testing where feasible, approvals, and backout plans"
       - "B. Block all patching until the next regular maintenance window"
       - "C. Patch immediately with no approvals to reduce exposure time"
@@ -435,6 +461,7 @@ questions:
     difficulty: "easy"
     tags: ["domain8", "sdlc", "requirements", "security-by-design"]
     question: "A product owner says security requirements can be added after the MVP ships. What is the BEST management-level response?"
+    choices:
       - "A. Agree, because security is primarily a testing activity"
       - "B. Integrate security requirements into the backlog now because late changes increase cost and risk"
       - "C. Skip requirements and rely on a WAF"
@@ -451,6 +478,7 @@ questions:
     difficulty: "medium"
     tags: ["domain8", "sdlc", "supply-chain", "dependencies"]
     question: "A development team frequently adds open-source libraries without review. A recent incident involved a vulnerable dependency. What is the BEST program-level control?"
+    choices:
       - "A. Ban all open-source software"
       - "B. Allow any library if developers promise to update quickly"
       - "C. Run a penetration test once per year"
@@ -467,6 +495,7 @@ questions:
     difficulty: "hard"
     tags: ["domain8", "sdlc", "secure-design", "abuse-cases"]
     question: "A team is building an API used by partners. You discover that the functional requirements omit misuse scenarios such as credential stuffing and excessive data scraping. What is the BEST corrective action?"
+    choices:
       - "A. Assume partners are trusted and focus on performance"
       - "B. Add abuse cases and security acceptance criteria to requirements and test plans"
       - "C. Block all partner access until after launch"
@@ -483,6 +512,7 @@ questions:
     difficulty: "hard"
     tags: ["domain8", "sdlc", "devsecops", "ci-cd"]
     question: "A DevOps team wants to speed releases by removing manual security gates. What is the BEST management-aligned alternative that maintains assurance?"
+    choices:
       - "A. Remove all gates and rely on production monitoring"
       - "B. Automate security checks in CI/CD with defined thresholds, and require risk-based exceptions with approvals"
       - "C. Require developers to email the security team before each deploy"
@@ -502,6 +532,7 @@ questions:
     difficulty: "easy"
     tags: ["domain1", "governance", "security-policy"]
     question: "An organization's board of directors asks who bears ULTIMATE accountability for information security. Who is it?"
+    choices:
       - "A. Senior management / executive leadership"
       - "B. The Chief Information Security Officer (CISO)"
       - "C. The internal audit department"
@@ -518,6 +549,7 @@ questions:
     difficulty: "medium"
     tags: ["domain1", "risk-management", "quantitative"]
     question: "An asset valued at $500,000 has a 25% exposure factor for fire and an annualized rate of occurrence (ARO) of 0.1. What is the annualized loss expectancy (ALE)?"
+    choices:
       - "A. $50,000"
       - "B. $125,000"
       - "C. $500,000"
@@ -534,6 +566,7 @@ questions:
     difficulty: "hard"
     tags: ["domain1", "risk-management", "risk-treatment"]
     question: "After a risk assessment, management decides the cost of mitigating a specific risk exceeds the potential loss. They document this decision and proceed without additional controls. What risk treatment strategy is this?"
+    choices:
       - "A. Risk avoidance"
       - "B. Risk acceptance"
       - "C. Risk transference"
@@ -550,6 +583,7 @@ questions:
     difficulty: "medium"
     tags: ["domain1", "legal", "compliance", "privacy"]
     question: "Under GDPR, a company collects user data in Germany and processes it using a cloud provider in the US. Who is the data controller?"
+    choices:
       - "A. The US cloud provider hosting the data"
       - "B. The company that determines the purposes and means of processing"
       - "C. The German data protection authority"
@@ -566,6 +600,7 @@ questions:
     difficulty: "easy"
     tags: ["domain1", "ethics", "isc2-code"]
     question: "An ISC2 member discovers a colleague is fabricating compliance reports. According to the ISC2 Code of Ethics, what should the member do FIRST?"
+    choices:
       - "A. Confront the colleague privately and ask them to stop"
       - "B. Report the behavior through appropriate channels"
       - "C. Ignore it since it is not the member's direct responsibility"
@@ -582,6 +617,7 @@ questions:
     difficulty: "hard"
     tags: ["domain1", "bcp", "business-impact-analysis"]
     question: "During a business impact analysis, the finance department states their ERP system has a maximum tolerable downtime (MTD) of 24 hours, and recovery takes 8 hours. What is the Recovery Time Objective (RTO)?"
+    choices:
       - "A. Exactly 24 hours"
       - "B. Must be less than or equal to 24 hours, and the current 8-hour recovery meets it"
       - "C. 32 hours (MTD plus recovery time)"
@@ -598,6 +634,7 @@ questions:
     difficulty: "medium"
     tags: ["domain1", "security-awareness", "training"]
     question: "Which security awareness approach is MOST effective at reducing phishing susceptibility across an organization?"
+    choices:
       - "A. Annual compliance-focused presentations to all employees"
       - "B. Distributing security policy documents via email"
       - "C. Posting security tips on the company intranet"
@@ -614,6 +651,7 @@ questions:
     difficulty: "easy"
     tags: ["domain1", "governance", "security-roles"]
     question: "Who is typically responsible for classifying data in an organization?"
+    choices:
       - "A. The database administrator"
       - "B. The data owner (usually a business manager)"
       - "C. The security operations center analyst"
@@ -630,6 +668,7 @@ questions:
     difficulty: "hard"
     tags: ["domain1", "risk-management", "frameworks"]
     question: "An organization operating in both the US financial and healthcare sectors needs a unified risk management framework. Which approach BEST addresses both regulatory environments?"
+    choices:
       - "A. Implement HIPAA controls only, since they are the most restrictive"
       - "B. Use PCI DSS as the sole framework since it covers financial data"
       - "C. Create entirely separate security programs for each business unit"
@@ -646,6 +685,7 @@ questions:
     difficulty: "medium"
     tags: ["domain1", "legal", "investigation"]
     question: "During a forensic investigation, which type of evidence is MOST likely to be challenged as unreliable in court?"
+    choices:
       - "A. Oral testimony from a witness recalling events from memory"
       - "B. Original hard drive with documented chain of custody"
       - "C. Forensic image with cryptographic hash verification"
@@ -663,6 +703,7 @@ questions:
     difficulty: "easy"
     tags: ["domain2", "data-classification", "labeling"]
     question: "A government agency classifies a document as 'Secret.' What does this classification level typically indicate?"
+    choices:
       - "A. The document is available to the general public"
       - "B. The document contains routine internal communications"
       - "C. Unauthorized disclosure could cause serious damage to national security"
@@ -679,6 +720,7 @@ questions:
     difficulty: "medium"
     tags: ["domain2", "data-lifecycle", "retention"]
     question: "A company's legal department requires retaining email records for 7 years. The IT team proposes deleting emails after 3 years to save storage costs. What is the BEST course of action?"
+    choices:
       - "A. Retain emails for 7 years to meet legal and regulatory requirements"
       - "B. Delete after 3 years and accept the storage savings"
       - "C. Archive emails to tape and delete from primary storage after 1 year"
@@ -695,6 +737,7 @@ questions:
     difficulty: "hard"
     tags: ["domain2", "data-protection", "encryption", "cloud"]
     question: "A healthcare organization stores PHI in a public cloud. Which encryption strategy BEST protects data while maintaining operational flexibility?"
+    choices:
       - "A. Rely solely on the cloud provider's default server-side encryption"
       - "B. Encrypt only data in transit and leave data at rest unencrypted"
       - "C. Client-side encryption with customer-managed keys (BYOK) before uploading to the cloud"
@@ -711,6 +754,7 @@ questions:
     difficulty: "easy"
     tags: ["domain2", "data-handling", "sanitization"]
     question: "Before donating old company laptops to a charity, what is the MINIMUM data sanitization method that should be used?"
+    choices:
       - "A. Overwriting the entire disk with a secure erase utility"
       - "B. Deleting files and emptying the recycle bin"
       - "C. Formatting the hard drive with a quick format"
@@ -727,6 +771,7 @@ questions:
     difficulty: "medium"
     tags: ["domain2", "data-states", "dlp"]
     question: "A DLP solution is configured to monitor email attachments but employees are uploading sensitive files to personal cloud storage via web browsers. What additional DLP capability is needed?"
+    choices:
       - "A. Stronger email gateway rules"
       - "B. Network DLP on the mail server only"
       - "C. A policy reminder sent quarterly to all employees"
@@ -743,6 +788,7 @@ questions:
     difficulty: "hard"
     tags: ["domain2", "privacy", "data-minimization"]
     question: "A marketing team wants to collect customers' social security numbers during online registration for a loyalty program. As the security advisor, what principle should you emphasize?"
+    choices:
       - "A. Collect everything and restrict access through role-based controls"
       - "B. Collect the SSNs but store them in a separate encrypted database"
       - "C. Data minimization — collect only what is necessary for the stated purpose"
@@ -759,6 +805,7 @@ questions:
     difficulty: "medium"
     tags: ["domain2", "asset-management", "scoping"]
     question: "During an asset inventory, the security team discovers 200 unmanaged IoT devices on the corporate network. What is the FIRST priority?"
+    choices:
       - "A. Immediately disconnect all 200 devices"
       - "B. Install endpoint protection software on each IoT device"
       - "C. Add them to the existing VLAN without further assessment"
@@ -775,6 +822,7 @@ questions:
     difficulty: "easy"
     tags: ["domain2", "data-roles", "custodian"]
     question: "What is the PRIMARY responsibility of a data custodian?"
+    choices:
       - "A. Determining data classification levels"
       - "B. Approving data access requests from business units"
       - "C. Implementing and maintaining the technical controls that protect data"
@@ -792,6 +840,7 @@ questions:
     difficulty: "medium"
     tags: ["domain3", "security-models", "bell-lapadula"]
     question: "The Bell-LaPadula model enforces which security property?"
+    choices:
       - "A. Confidentiality — no read up, no write down"
       - "B. Integrity — no write up, no read down"
       - "C. Availability — ensuring systems remain operational"
@@ -808,6 +857,7 @@ questions:
     difficulty: "hard"
     tags: ["domain3", "cryptography", "pki"]
     question: "A certificate authority's root private key is compromised. What is the MOST critical immediate action?"
+    choices:
       - "A. Rotate only the certificates that are about to expire"
       - "B. Revoke the root certificate and all subordinate certificates, then reissue from a new root"
       - "C. Notify affected users and wait for the certificates to expire naturally"
@@ -824,6 +874,7 @@ questions:
     difficulty: "easy"
     tags: ["domain3", "cryptography", "symmetric"]
     question: "Which is a characteristic of symmetric encryption?"
+    choices:
       - "A. The same key is used for both encryption and decryption"
       - "B. Different keys are used for encryption and decryption"
       - "C. It is primarily used for digital signatures"
@@ -840,6 +891,7 @@ questions:
     difficulty: "medium"
     tags: ["domain3", "secure-design", "defense-in-depth"]
     question: "An architect proposes a single next-generation firewall as the sole security control for the data center perimeter. What is the PRIMARY concern?"
+    choices:
       - "A. Next-generation firewalls are too expensive for data centers"
       - "B. Firewalls cannot inspect encrypted traffic"
       - "C. The firewall will slow down all network traffic"
@@ -856,6 +908,7 @@ questions:
     difficulty: "hard"
     tags: ["domain3", "cryptography", "hashing"]
     question: "A developer stores user passwords using MD5 without salt. What is the PRIMARY vulnerability?"
+    choices:
       - "A. MD5 produces hashes that are too short to store"
       - "B. MD5 encryption can be decrypted with the right key"
       - "C. Unsalted MD5 hashes consume too much storage space"
@@ -872,6 +925,7 @@ questions:
     difficulty: "medium"
     tags: ["domain3", "security-models", "zero-trust"]
     question: "Which principle is MOST central to a Zero Trust architecture?"
+    choices:
       - "A. Trust internal users by default and verify external users"
       - "B. Use VPN tunnels to extend the trusted network perimeter"
       - "C. Implement firewalls at the network boundary only"
@@ -888,6 +942,7 @@ questions:
     difficulty: "easy"
     tags: ["domain3", "physical-security", "controls"]
     question: "Which physical security control is classified as a DETERRENT?"
+    choices:
       - "A. A mantrap at the building entrance"
       - "B. Security cameras in visible locations with warning signs"
       - "C. A motion-activated alarm system"
@@ -904,6 +959,7 @@ questions:
     difficulty: "hard"
     tags: ["domain3", "secure-design", "trusted-computing"]
     question: "What is the PRIMARY function of a Trusted Platform Module (TPM) in endpoint security?"
+    choices:
       - "A. Serve as a hardware firewall for network traffic filtering"
       - "B. Replace software-based antivirus with hardware-based malware detection"
       - "C. Provide hardware-based secure storage for cryptographic keys and platform integrity measurements"
@@ -920,6 +976,7 @@ questions:
     difficulty: "medium"
     tags: ["domain3", "site-planning", "facility"]
     question: "When selecting a site for a new data center, which factor is MOST important from a security perspective?"
+    choices:
       - "A. Proximity to the CEO's office for convenience"
       - "B. Having the largest possible parking lot"
       - "C. Being located in the most expensive real estate area"
@@ -936,6 +993,7 @@ questions:
     difficulty: "hard"
     tags: ["domain3", "cryptography", "key-management"]
     question: "An organization uses AES-256 for data encryption. The encryption keys are stored in plaintext on the same server as the encrypted data. What is the PRIMARY risk?"
+    choices:
       - "A. An attacker who compromises the server gains access to both encrypted data and the decryption keys"
       - "B. AES-256 is too slow for the server hardware"
       - "C. The keys will expire and data will become permanently inaccessible"
@@ -953,6 +1011,7 @@ questions:
     difficulty: "easy"
     tags: ["domain4", "network", "osi-model"]
     question: "At which OSI layer do routers primarily operate?"
+    choices:
       - "A. Layer 2 — Data Link"
       - "B. Layer 4 — Transport"
       - "C. Layer 7 — Application"
@@ -969,6 +1028,7 @@ questions:
     difficulty: "medium"
     tags: ["domain4", "network-attacks", "mitm"]
     question: "An attacker on the same network segment sends forged ARP replies to associate their MAC address with the default gateway's IP. What attack is this?"
+    choices:
       - "A. ARP spoofing / ARP poisoning"
       - "B. DNS cache poisoning"
       - "C. SYN flood attack"
@@ -985,6 +1045,7 @@ questions:
     difficulty: "hard"
     tags: ["domain4", "network-security", "tls"]
     question: "During a TLS 1.3 handshake, which improvement over TLS 1.2 MOST significantly reduces connection establishment time?"
+    choices:
       - "A. 1-RTT handshake (and 0-RTT for resumed sessions) by combining key exchange and parameters in fewer messages"
       - "B. Using longer encryption keys by default"
       - "C. Requiring client certificates for all connections"
@@ -1001,6 +1062,7 @@ questions:
     difficulty: "medium"
     tags: ["domain4", "network-security", "vpn"]
     question: "What is the PRIMARY difference between a site-to-site VPN and a remote access VPN?"
+    choices:
       - "A. Site-to-site connects entire networks together, while remote access connects individual users to a network"
       - "B. Site-to-site uses encryption but remote access does not"
       - "C. Remote access VPNs are always faster than site-to-site"
@@ -1017,6 +1079,7 @@ questions:
     difficulty: "easy"
     tags: ["domain4", "network", "dns"]
     question: "What is the PRIMARY purpose of DNSSEC?"
+    choices:
       - "A. To encrypt all DNS queries and responses"
       - "B. To speed up DNS resolution times"
       - "C. To authenticate DNS responses and ensure they have not been tampered with"
@@ -1033,6 +1096,7 @@ questions:
     difficulty: "hard"
     tags: ["domain4", "network-security", "microsegmentation"]
     question: "An organization implements microsegmentation in their data center. What is the PRIMARY security benefit?"
+    choices:
       - "A. Eliminating the need for network firewalls entirely"
       - "B. Limiting lateral movement by enforcing granular access policies between individual workloads"
       - "C. Improving network bandwidth by reducing broadcast traffic"
@@ -1049,6 +1113,7 @@ questions:
     difficulty: "medium"
     tags: ["domain4", "wireless", "security"]
     question: "Which wireless security protocol provides the STRONGEST protection for enterprise Wi-Fi networks?"
+    choices:
       - "A. WPA3-Enterprise with 192-bit security mode"
       - "B. WPA2-Personal with a strong passphrase"
       - "C. WEP with 128-bit key"
@@ -1065,6 +1130,7 @@ questions:
     difficulty: "easy"
     tags: ["domain4", "network", "protocols"]
     question: "Which protocol provides reliable, connection-oriented data delivery at the transport layer?"
+    choices:
       - "A. TCP (Transmission Control Protocol)"
       - "B. UDP (User Datagram Protocol)"
       - "C. ICMP (Internet Control Message Protocol)"
@@ -1081,6 +1147,7 @@ questions:
     difficulty: "hard"
     tags: ["domain4", "network-security", "ids-ips"]
     question: "A network IDS generates excessive false positives, causing analysts to ignore alerts. What is this phenomenon called, and what is the BEST remediation?"
+    choices:
       - "A. Alert fatigue — tune detection rules, create baselines, and implement alert prioritization"
       - "B. False negative overload — increase the sensitivity of all detection rules"
       - "C. Signature staleness — update signatures and increase logging verbosity"
@@ -1097,6 +1164,7 @@ questions:
     difficulty: "medium"
     tags: ["domain4", "network", "email-security"]
     question: "Which combination of email security protocols BEST prevents spoofing and ensures message integrity?"
+    choices:
       - "A. TLS encryption on the mail server only"
       - "B. S/MIME for all internal emails"
       - "C. POP3 with SSL/TLS"
@@ -1114,6 +1182,7 @@ questions:
     difficulty: "easy"
     tags: ["domain5", "iam", "authentication"]
     question: "Which authentication factor category does a fingerprint scan belong to?"
+    choices:
       - "A. Something you have (possession)"
       - "B. Something you know (knowledge)"
       - "C. Somewhere you are (location)"
@@ -1130,6 +1199,7 @@ questions:
     difficulty: "medium"
     tags: ["domain5", "iam", "access-control-models"]
     question: "A hospital needs to ensure that doctors can only access patient records in their own department during their scheduled shifts. Which access control model BEST supports this?"
+    choices:
       - "A. Attribute-based access control (ABAC) using department, role, and time attributes"
       - "B. Discretionary access control (DAC) where each doctor sets their own permissions"
       - "C. Mandatory access control (MAC) with security labels"
@@ -1146,6 +1216,7 @@ questions:
     difficulty: "hard"
     tags: ["domain5", "iam", "federation"]
     question: "An organization implements SAML-based SSO with a cloud provider. The cloud provider acts as the Service Provider (SP). Where does the user authenticate?"
+    choices:
       - "A. At the cloud provider's login page"
       - "B. At a shared authentication server managed by both parties"
       - "C. Authentication is not needed with SAML federation"
@@ -1162,6 +1233,7 @@ questions:
     difficulty: "medium"
     tags: ["domain5", "iam", "privileged-access"]
     question: "What is the PRIMARY purpose of a Privileged Access Management (PAM) solution?"
+    choices:
       - "A. Provide password reset capabilities for all users"
       - "B. Replace multi-factor authentication for administrators"
       - "C. Manage employee onboarding and offboarding workflows"
@@ -1178,6 +1250,7 @@ questions:
     difficulty: "easy"
     tags: ["domain5", "iam", "accountability"]
     question: "Which practice BEST ensures individual accountability for actions taken on a shared system?"
+    choices:
       - "A. Using a single shared admin account with a strong password"
       - "B. Implementing role-based access without individual logins"
       - "C. Assigning unique user accounts with individual credentials to each person"
@@ -1194,6 +1267,7 @@ questions:
     difficulty: "hard"
     tags: ["domain5", "iam", "kerberos"]
     question: "In a Kerberos authentication environment, what does the Ticket Granting Ticket (TGT) allow a user to do?"
+    choices:
       - "A. Request service tickets from the Ticket Granting Service without re-entering credentials"
       - "B. Directly access any service on the network without additional tickets"
       - "C. Bypass the Key Distribution Center for faster authentication"
@@ -1210,6 +1284,7 @@ questions:
     difficulty: "medium"
     tags: ["domain5", "iam", "mfa"]
     question: "A user logs in with a password and then receives a push notification on their registered smartphone to approve. How many authentication factors are used?"
+    choices:
       - "A. One factor — only the password matters"
       - "B. Two factors — something you know (password) and something you have (smartphone)"
       - "C. Three factors — password, phone, and push notification"
@@ -1226,6 +1301,7 @@ questions:
     difficulty: "easy"
     tags: ["domain5", "iam", "authorization"]
     question: "What is the principle of least privilege?"
+    choices:
       - "A. Users should have administrator access to troubleshoot their own issues"
       - "B. All users should have equal access to prevent discrimination"
       - "C. Users should be granted only the minimum permissions necessary to perform their job functions"
@@ -1243,6 +1319,7 @@ questions:
     difficulty: "medium"
     tags: ["domain6", "assessment", "vulnerability-scanning"]
     question: "A vulnerability scan reports a critical CVE on a production server, but the security team confirms the vulnerable software version is not actually installed. What type of result is this?"
+    choices:
       - "A. False negative"
       - "B. True positive"
       - "C. True negative"
@@ -1259,6 +1336,7 @@ questions:
     difficulty: "hard"
     tags: ["domain6", "assessment", "penetration-testing"]
     question: "During a penetration test, the tester gains initial access and then moves from a workstation to a domain controller by exploiting trust relationships. What technique is this?"
+    choices:
       - "A. Lateral movement / pivoting"
       - "B. Social engineering"
       - "C. Denial of service"
@@ -1275,6 +1353,7 @@ questions:
     difficulty: "easy"
     tags: ["domain6", "assessment", "audit"]
     question: "What is the PRIMARY purpose of a SOC 2 Type II report?"
+    choices:
       - "A. To evaluate the operating effectiveness of controls over a specified period of time"
       - "B. To certify that an organization is compliant with all regulations"
       - "C. To test for specific technical vulnerabilities in software"
@@ -1291,6 +1370,7 @@ questions:
     difficulty: "medium"
     tags: ["domain6", "testing", "code-review"]
     question: "Which software testing approach examines source code without executing the program?"
+    choices:
       - "A. Dynamic Application Security Testing (DAST)"
       - "B. Static Application Security Testing (SAST)"
       - "C. Penetration testing"
@@ -1307,6 +1387,7 @@ questions:
     difficulty: "hard"
     tags: ["domain6", "assessment", "metrics"]
     question: "An organization measures its Mean Time to Detect (MTTD) at 200 days. What does this metric indicate and what should be the priority?"
+    choices:
       - "A. Threats take an average of 200 days to discover — improving detection capabilities is critical"
       - "B. The organization resolves incidents in 200 days on average"
       - "C. Systems are unavailable for 200 days per year"
@@ -1323,6 +1404,7 @@ questions:
     difficulty: "medium"
     tags: ["domain6", "testing", "coverage"]
     question: "A security team performs vulnerability scans quarterly but only on internet-facing systems. What is the MOST significant gap in their assessment program?"
+    choices:
       - "A. Quarterly scanning is too frequent for most organizations"
       - "B. Internet-facing systems do not need scanning since they have firewalls"
       - "C. Internal systems and lateral movement paths are not assessed"
@@ -1339,6 +1421,7 @@ questions:
     difficulty: "easy"
     tags: ["domain6", "assessment", "log-review"]
     question: "What is the PRIMARY purpose of reviewing system logs as part of security assessment?"
+    choices:
       - "A. To measure application performance and response times"
       - "B. To verify that backups completed successfully"
       - "C. To generate compliance reports for auditors only"
@@ -1355,6 +1438,7 @@ questions:
     difficulty: "hard"
     tags: ["domain6", "assessment", "bug-bounty"]
     question: "An organization launches a public bug bounty program. What is the MOST important prerequisite?"
+    choices:
       - "A. Ensuring all systems are fully patched before the program starts"
       - "B. Limiting the program to internal employees only"
       - "C. Having a mature vulnerability management process to triage, prioritize, and remediate reported findings efficiently"
@@ -1372,6 +1456,7 @@ questions:
     difficulty: "easy"
     tags: ["domain7", "operations", "incident-response"]
     question: "What is the correct order of the NIST incident response lifecycle phases?"
+    choices:
       - "A. Detection → Containment → Preparation → Recovery"
       - "B. Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-Incident Activity"
       - "C. Eradication → Detection → Recovery → Preparation"
@@ -1388,6 +1473,7 @@ questions:
     difficulty: "medium"
     tags: ["domain7", "operations", "forensics"]
     question: "An investigator needs to collect evidence from a running server suspected of compromise. In what order should volatile evidence be collected?"
+    choices:
       - "A. Disk first, then memory, since disk data is more important"
       - "B. Network logs first, then shut down the server and image the disk"
       - "C. Memory (RAM) first, then network connections, running processes, and finally disk"
@@ -1404,6 +1490,7 @@ questions:
     difficulty: "hard"
     tags: ["domain7", "operations", "disaster-recovery"]
     question: "An organization maintains a warm site for disaster recovery. A catastrophic event destroys the primary data center. What should the team expect regarding recovery at the warm site?"
+    choices:
       - "A. The warm site is immediately operational with current data and applications"
       - "B. The warm site only provides office space and desks, with no IT equipment"
       - "C. The warm site has hardware and connectivity but requires data restoration and system configuration before becoming operational"
@@ -1420,6 +1507,7 @@ questions:
     difficulty: "medium"
     tags: ["domain7", "operations", "change-management"]
     question: "A developer pushes an urgent patch to production without following the change management process, and it causes a service outage. What type of change was this?"
+    choices:
       - "A. A standard change with pre-approved procedures"
       - "B. An emergency change with proper authorization"
       - "C. An unauthorized change that bypassed required approvals and testing"
@@ -1436,6 +1524,7 @@ questions:
     difficulty: "easy"
     tags: ["domain7", "operations", "patch-management"]
     question: "What is the FIRST step in an effective patch management process?"
+    choices:
       - "A. Apply all available patches immediately to all systems"
       - "B. Wait for vendors to automatically push patches"
       - "C. Inventory all systems and identify which need patching"
@@ -1452,6 +1541,7 @@ questions:
     difficulty: "hard"
     tags: ["domain7", "operations", "siem"]
     question: "An organization's SIEM correlates events from firewalls, IDS, and endpoint agents. What BEST describes the value of this correlation?"
+    choices:
       - "A. SIEM eliminates the need for individual security tools"
       - "B. Correlation reduces the total number of log events stored"
       - "C. Combining events from multiple sources reveals attack patterns that individual sources cannot detect alone"
@@ -1468,6 +1558,7 @@ questions:
     difficulty: "medium"
     tags: ["domain7", "operations", "backup"]
     question: "An organization performs a full backup on Sunday, and incremental backups Monday through Saturday. On Thursday, the system fails. How many backup sets are needed for full restoration?"
+    choices:
       - "A. One — only Sunday's full backup"
       - "B. Four — Sunday's full backup plus Monday, Tuesday, and Wednesday incrementals"
       - "C. Two — Sunday's full and Wednesday's incremental only"
@@ -1484,6 +1575,7 @@ questions:
     difficulty: "easy"
     tags: ["domain7", "operations", "separation-of-duties"]
     question: "Why should the person who requests a new user account NOT be the same person who approves and creates it?"
+    choices:
       - "A. It ensures faster account creation through parallelism"
       - "B. It is required only by HIPAA and no other regulation"
       - "C. Separation of duties prevents any single individual from having unchecked control over a critical process"
@@ -1501,6 +1593,7 @@ questions:
     difficulty: "medium"
     tags: ["domain8", "sdlc", "secure-coding"]
     question: "A web application directly concatenates user input into SQL queries. What vulnerability does this create?"
+    choices:
       - "A. Cross-site scripting (XSS)"
       - "B. SQL injection"
       - "C. Cross-site request forgery (CSRF)"
@@ -1517,6 +1610,7 @@ questions:
     difficulty: "hard"
     tags: ["domain8", "sdlc", "threat-modeling"]
     question: "A development team uses STRIDE to perform threat modeling on a new microservices application. Which threat category addresses the risk of a user denying they performed a transaction?"
+    choices:
       - "A. Spoofing"
       - "B. Tampering"
       - "C. Repudiation"
@@ -1533,6 +1627,7 @@ questions:
     difficulty: "easy"
     tags: ["domain8", "sdlc", "testing"]
     question: "A tester is given the application's source code and full documentation before testing. What type of testing is this?"
+    choices:
       - "A. Black-box testing (zero knowledge)"
       - "B. White-box testing (full knowledge)"
       - "C. Gray-box testing (partial knowledge)"
@@ -1549,6 +1644,7 @@ questions:
     difficulty: "medium"
     tags: ["domain8", "sdlc", "api-security"]
     question: "A REST API returns detailed error messages including stack traces and database schema information in production. What security principle does this violate?"
+    choices:
       - "A. Defense in depth — multiple layers of API gateways are needed"
       - "B. Least privilege — the API has too many permissions"
       - "C. Fail securely — errors should not reveal internal implementation details"
@@ -1565,6 +1661,7 @@ questions:
     difficulty: "hard"
     tags: ["domain8", "sdlc", "supply-chain"]
     question: "A software company discovers that a widely-used open-source library included in their product has a known backdoor. What supply chain security practice would have BEST mitigated this risk?"
+    choices:
       - "A. Only using proprietary software with no open-source components"
       - "B. Trusting all packages from major package registries without verification"
       - "C. Manually reviewing every line of code in all open-source dependencies"
@@ -1581,6 +1678,7 @@ questions:
     difficulty: "medium"
     tags: ["domain8", "database-security", "injection"]
     question: "What is the MOST effective defense against SQL injection attacks?"
+    choices:
       - "A. Use parameterized queries (prepared statements) for all database interactions"
       - "B. Validate input by checking for SQL keywords and blocking them"
       - "C. Use stored procedures without parameterization"
@@ -1597,6 +1695,7 @@ questions:
     difficulty: "easy"
     tags: ["domain8", "sdlc", "maturity"]
     question: "In the Capability Maturity Model Integration (CMMI), at which level are processes documented, standardized, and integrated across the organization?"
+    choices:
       - "A. Level 1 — Initial"
       - "B. Level 2 — Managed"
       - "C. Level 3 — Defined"
@@ -1613,6 +1712,7 @@ questions:
     difficulty: "hard"
     tags: ["domain8", "sdlc", "ai-security"]
     question: "A company deploys a machine learning model that makes loan approval decisions. An adversary subtly modifies training data to bias the model against certain demographics. What type of attack is this?"
+    choices:
       - "A. Model inversion attack"
       - "B. Denial of service attack"
       - "C. Data poisoning attack"
