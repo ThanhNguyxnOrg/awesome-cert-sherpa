@@ -24,7 +24,7 @@ questions:
     answerIndex: 0
     explanation: "Amazon Data Firehose is a managed delivery service for streaming data into destinations such as S3 and supports buffering and transformation. DNS, backup, and CloudTrail Lake are not general-purpose clickstream delivery services."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
     author: "CertSherpa maintainers"
 
@@ -41,7 +41,7 @@ questions:
     answerIndex: 1
     explanation: "Glue crawlers can infer schemas from supported data sources and populate the Glue Data Catalog. CloudFront, IAM analysis, and DNS monitoring do not catalog datasets."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
     author: "CertSherpa maintainers"
 
@@ -58,7 +58,7 @@ questions:
     answerIndex: 2
     explanation: "A governed schema registry/catalog and compatibility policy make producer changes explicit and support validation. Untyped payloads and lifecycle policies do not enforce schema contracts."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
     author: "CertSherpa maintainers"
 
@@ -75,7 +75,7 @@ questions:
     answerIndex: 3
     explanation: "Columnar formats reduce scanned data, and appropriate partitioning lets query engines prune partitions for common filters. One giant object or per-event buckets add overhead."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
     author: "CertSherpa maintainers"
 
@@ -92,7 +92,7 @@ questions:
     answerIndex: 1
     explanation: "Redshift workload management controls query concurrency, priorities, and resource allocation. S3 versioning, DNS routing, and KMS rotation are not query scheduling features."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
     author: "CertSherpa maintainers"
 
@@ -109,7 +109,7 @@ questions:
     answerIndex: 2
     explanation: "A partition key groups a customer's records and a sort key supports ordered, targeted queries. Scans and low-cardinality keys create avoidable cost and scaling problems."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
     author: "CertSherpa maintainers"
 
@@ -126,7 +126,7 @@ questions:
     answerIndex: 3
     explanation: "Glue Data Quality evaluates data against defined rules and can provide quality metrics and results as part of the data pipeline. CDN, DNS, and password controls do not validate dataset contents."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
     author: "CertSherpa maintainers"
 
@@ -143,7 +143,7 @@ questions:
     answerIndex: 0
     explanation: "Step Functions models multi-step workflows and supports retry, catch, and conditional branching. Lifecycle rules, dashboards, and DNS records do not orchestrate dependent pipeline tasks."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
     author: "CertSherpa maintainers"
 
@@ -160,7 +160,7 @@ questions:
     answerIndex: 2
     explanation: "Pipeline-specific metrics reveal throughput drops, lag, rejects, and duration changes that infrastructure CPU metrics alone may miss. CloudWatch can aggregate and alert on these signals."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
     author: "CertSherpa maintainers"
 
@@ -177,7 +177,7 @@ questions:
     answerIndex: 3
     explanation: "Lake Formation centralizes data lake permissions and supports fine-grained access controls for integrated services. Public bucket policies expose data, and DNS or alarms are not authorization systems."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
     author: "CertSherpa maintainers"
 
@@ -194,6 +194,22 @@ questions:
     answerIndex: 0
     explanation: "Customer managed KMS keys provide control over key policies, rotation, and lifecycle; CloudTrail records relevant API activity. A key stored beside ciphertext defeats the security objective."
     refs:
-      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
 
+    author: "CertSherpa maintainers"
+  - id: "dea-c01-d4-003"
+    difficulty: "hard"
+    tags: ["domain-4","lake-formation","cross-account-sharing","governance"]
+    objectiveIds: ["DEA-C01-D4"]
+    question: "An organization shares curated data lake tables with analytics teams in other AWS accounts. Producers must retain control of permissions and revoke access centrally without making the underlying S3 objects public. Which pattern best meets this requirement?"
+    choices:
+      - "A. Copy every table into a public S3 bucket and send consumers the object URLs."
+      - "B. Create one IAM user per analyst in the producer account and distribute long-lived keys."
+      - "C. Use AWS Lake Formation cross-account data sharing with scoped permissions and consumer-side resource links."
+      - "D. Publish the table names in Route 53 and allow all accounts to query the bucket directly."
+    answerIndex: 2
+    explanation: "Lake Formation supports governed cross-account sharing of cataloged data with permissions managed by the data lake owner. Resource links let consumers discover shared resources without exposing the underlying S3 data publicly or distributing producer credentials."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
+      - "https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html"
     author: "CertSherpa maintainers"
