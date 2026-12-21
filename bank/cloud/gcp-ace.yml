@@ -5,11 +5,11 @@ meta:
   version: 1
   examCode: "Associate Cloud Engineer"
   examStatus: "current"
-  examVersion: "Current official exam guide"
-  blueprintVersion: "Current public ACE exam guide, verified 2026-12-21"
+  examVersion: "2026-06-30 guide"
+  blueprintVersion: "June 30 2026 English exam guide"
   lastVerified: "2026-12-21"
-  domainWeights: {"Setting up a cloud solution environment":20,"Planning and configuring a cloud solution":17.5,"Deploying and implementing a cloud solution":25,"Ensuring successful operation of a cloud solution":20,"Configuring access and security":17.5}
-  alignmentNote: "The official Google Cloud exam guide currently lists five weighted sections. The existing question set requires an objective-level coverage audit before claiming complete alignment to every current task statement."
+  domainWeights: {"Setting up a cloud solution environment":20,"Planning and implementing a cloud solution":30,"Ensuring the successful operation of a cloud solution":30,"Configuring access and security":20}
+  alignmentNote: "Updated to the Google-issued English guide intended for exams on or after June 30, 2026. The current public web HTML may still expose the earlier five-section guide; this bank follows the new dated PDF. Newly added questions are mapped at section level only."
   description: "Original practice questions for Google Cloud Associate Cloud Engineer"
 
 questions:
@@ -1412,3 +1412,195 @@ questions:
     refs:
       - "https://cloud.google.com/security-command-center/docs/concepts-security-command-center-overview"
     author: "ThanhNguyxn"
+
+  - id: "ace26-d1-101"
+    difficulty: "medium"
+    tags: ["organization","cloud-asset-inventory"]
+    objectiveIds: ["ACE-2026-D1","organization","cloud-asset-inventory"]
+    question: "An organization is onboarding several Google Cloud projects. The platform team needs a searchable inventory of assets and a way to analyze resource configurations across the organization. Which combination is the best starting point?"
+    choices:
+      - "A. Create one Cloud Monitoring dashboard per project and use it as the authoritative inventory."
+      - "B. Configure Cloud Asset Inventory at the appropriate organization or folder scope and use Gemini Cloud Assist to analyze the resulting resource inventory."
+      - "C. Enable Cloud Logging sinks only; logs automatically provide a complete current resource inventory."
+      - "D. Move every project into a single VPC; network membership becomes the asset inventory."
+    answerIndex: 1
+    explanation: "Cloud Asset Inventory provides resource inventory and metadata across scopes; Gemini Cloud Assist can help analyze those resources. Monitoring dashboards and log sinks serve different operational purposes and do not replace asset inventory."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d1-102"
+    difficulty: "medium"
+    tags: ["workforce-identity-federation","identity"]
+    objectiveIds: ["ACE-2026-D1","workforce-identity-federation","identity"]
+    question: "A company wants employees from its existing identity provider to access Google Cloud without creating and rotating separate Google user passwords. Which capability best fits this requirement?"
+    choices:
+      - "A. Create a long-lived service account key for each employee and email it to the user."
+      - "B. Grant every employee the basic Owner role in every project."
+      - "C. Use a Cloud Storage signed URL as the identity provider."
+      - "D. Use Workforce Identity Federation to federate identities from the external identity provider."
+    answerIndex: 3
+    explanation: "Workforce Identity Federation lets external identities access Google Cloud resources through federation rather than duplicating user credentials. Long-lived service-account keys and broad Owner grants violate least-privilege and credential-management practices."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d1-103"
+    difficulty: "easy"
+    tags: ["billing","budgets"]
+    objectiveIds: ["ACE-2026-D1","billing","budgets"]
+    question: "A new project has been linked to a billing account. The finance team wants an alert when monthly spend approaches a threshold, but does not want to stop workloads automatically. What should the engineer configure?"
+    choices:
+      - "A. Create a Cloud Billing budget with alert thresholds and notification recipients."
+      - "B. Set a project quota equal to the monthly dollar budget."
+      - "C. Create a VPC firewall rule that blocks traffic when spend reaches the threshold."
+      - "D. Disable billing exports so the project cannot exceed the budget."
+    answerIndex: 0
+    explanation: "Billing budgets and alert thresholds notify stakeholders about spend; a budget alert does not itself stop resource usage. Quotas and firewall rules are not financial controls."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d2-101"
+    difficulty: "medium"
+    tags: ["compute","agent-runtime"]
+    objectiveIds: ["ACE-2026-D2","compute","agent-runtime"]
+    question: "A team is deploying a managed AI agent that uses tools and must be hosted as an agent workload on Google Cloud. Which platform is explicitly named for this workload in the revised Associate Cloud Engineer guide?"
+    choices:
+      - "A. A Cloud Storage static website bucket."
+      - "B. A Compute Engine unmanaged instance group used as a relational database."
+      - "C. Agent Runtime on Gemini Enterprise Agent Platform."
+      - "D. Cloud DNS private zones."
+    answerIndex: 2
+    explanation: "The revised guide names Agent Runtime on Gemini Enterprise Agent Platform among compute choices and calls out deploying an agent there. The other options are not managed agent execution platforms."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d2-102"
+    difficulty: "hard"
+    tags: ["gpu","tpu","compute-selection"]
+    objectiveIds: ["ACE-2026-D2","gpu","tpu","compute-selection"]
+    question: "A machine-learning workload requires hardware acceleration. The application team has not yet selected a model framework or deployment pattern. What should the cloud engineer do first?"
+    choices:
+      - "A. Always select the largest available GPU because it guarantees the lowest total cost."
+      - "B. Use a standard e2 VM because accelerators cannot be attached to Google Cloud workloads."
+      - "C. Compare GPU and TPU suitability against the workload's framework, performance, availability, and cost requirements before selecting the compute platform."
+      - "D. Deploy to Cloud DNS because it provides globally distributed compute."
+    answerIndex: 2
+    explanation: "The revised exam guide explicitly includes identifying whether GPUs or TPUs are appropriate. Selection should follow workload compatibility and performance/cost needs, not a blanket assumption about either accelerator."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d2-103"
+    difficulty: "hard"
+    tags: ["networking","cloud-ngfw"]
+    objectiveIds: ["ACE-2026-D2","networking","cloud-ngfw"]
+    question: "A security team wants centralized network firewall policy with rules that can target secure tags and service accounts, rather than managing only per-VM firewall rules. Which Google Cloud capability should the engineer evaluate?"
+    choices:
+      - "A. Cloud NAT, because it evaluates application-layer firewall rules for every VM."
+      - "B. Cloud Next Generation Firewall policies, using policy attributes and secure Tags or service accounts as appropriate."
+      - "C. Cloud DNS forwarding zones, because they enforce packet filtering for all subnets."
+      - "D. Cloud Storage object lifecycle rules, because they control VPC ingress and egress."
+    answerIndex: 1
+    explanation: "The new guide names Cloud NGFW policy rules and use of Tags and service accounts. Cloud NAT, DNS and storage lifecycle policies address different functions."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d3-101"
+    difficulty: "medium"
+    tags: ["gke","autoscaling"]
+    objectiveIds: ["ACE-2026-D3","gke","autoscaling"]
+    question: "A GKE application has variable request volume. The cluster should scale workloads based on observed resource consumption without operators manually changing replica counts. Which Kubernetes capability should the engineer configure?"
+    choices:
+      - "A. A static NodePort service with no workload controller."
+      - "B. A Cloud Storage lifecycle policy on the container image bucket."
+      - "C. A manually edited hosts file on each worker node."
+      - "D. Horizontal Pod Autoscaling, with appropriate resource requests and metrics available to the workload."
+    answerIndex: 3
+    explanation: "Horizontal Pod Autoscaling adjusts replica counts based on configured metrics. Appropriate resource requests and metrics are necessary for reliable autoscaling; service type and storage lifecycle do not scale Pods."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d3-102"
+    difficulty: "medium"
+    tags: ["cloud-run","traffic-splitting"]
+    objectiveIds: ["ACE-2026-D3","cloud-run","traffic-splitting"]
+    question: "A team is releasing a new Cloud Run revision and wants to send a small portion of production traffic to it before increasing the rollout. Which feature should the engineer use?"
+    choices:
+      - "A. Configure traffic splitting between Cloud Run revisions and gradually adjust the percentage."
+      - "B. Create a second billing account and migrate the service to it."
+      - "C. Change the Cloud Run service URL for all users before validating the revision."
+      - "D. Disable autoscaling so the new revision receives all requests."
+    answerIndex: 0
+    explanation: "Cloud Run supports traffic splitting between revisions, allowing staged rollout and rollback. Changing the public URL or disabling autoscaling does not provide controlled percentage-based rollout."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d3-103"
+    difficulty: "hard"
+    tags: ["database-center","cmek"]
+    objectiveIds: ["ACE-2026-D3","database-center","cmek"]
+    question: "A platform team manages many databases and must review fleet health while ensuring supported data resources use customer-controlled encryption keys. Which pair of capabilities best addresses these needs?"
+    choices:
+      - "A. Use Cloud DNS for database health and rely only on Google-managed encryption for every resource."
+      - "B. Use Database Center for database fleet visibility and configure customer-managed encryption keys where supported."
+      - "C. Use Cloud NAT to rotate database encryption keys and monitor SQL query plans."
+      - "D. Use a project budget as a substitute for database inventory and encryption."
+    answerIndex: 1
+    explanation: "The updated guide explicitly mentions Database Center and CMEK. Database Center helps manage the database fleet; CMEK gives the customer control of key lifecycle for supported services."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d3-104"
+    difficulty: "medium"
+    tags: ["monitoring","prometheus","cloud-hub"]
+    objectiveIds: ["ACE-2026-D3","monitoring","prometheus","cloud-hub"]
+    question: "An operations team needs resource alerts, Prometheus-compatible metrics, and a consolidated view of active events and application health. Which approach best matches the revised guide?"
+    choices:
+      - "A. Use only Cloud Billing exports because they contain all application metrics and health events."
+      - "B. Create a static route for each alert and use Cloud DNS as the metrics backend."
+      - "C. Configure Cloud Monitoring alerts, deploy Google Cloud Managed Service for Prometheus where needed, and use Cloud Hub for active events and health."
+      - "D. Store metric samples as object names in Cloud Storage and inspect them manually."
+    answerIndex: 2
+    explanation: "The new guide includes Cloud Monitoring alerts, Managed Service for Prometheus, and Cloud Hub. Billing exports and networking services do not replace observability systems."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d4-101"
+    difficulty: "medium"
+    tags: ["iam","policy-inheritance"]
+    objectiveIds: ["ACE-2026-D4","iam","policy-inheritance"]
+    question: "A project is inside a folder whose inherited IAM policy grants a group a role. A project administrator wants to understand whether the inherited grant applies to the project. What should the administrator inspect?"
+    choices:
+      - "A. Inspect only the project's firewall rules because IAM is inherited through VPC networks."
+      - "B. Create a duplicate user account in the project to override the folder binding."
+      - "C. Disable the folder so all inherited permissions are automatically removed without impact."
+      - "D. Review the IAM policy and resource hierarchy, including inherited bindings from the organization and folder."
+    answerIndex: 3
+    explanation: "IAM policy inheritance follows the resource hierarchy. Administrators should inspect inherited bindings and role grants at the applicable organization, folder, and project levels."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
+
+  - id: "ace26-d4-102"
+    difficulty: "hard"
+    tags: ["service-accounts","impersonation","workload-identity-federation"]
+    objectiveIds: ["ACE-2026-D4","service-accounts","impersonation","workload-identity-federation"]
+    question: "A CI system outside Google Cloud must obtain short-lived credentials to deploy to a project. The team wants to avoid distributing service-account key files. Which design is preferred?"
+    choices:
+      - "A. Use Workload Identity Federation and grant the external principal permission to impersonate a narrowly scoped service account."
+      - "B. Create one permanent service-account key and store it in the CI repository."
+      - "C. Grant the external CI identity the basic Owner role at organization scope."
+      - "D. Use a user's personal OAuth refresh token in the pipeline."
+    answerIndex: 0
+    explanation: "Workload Identity Federation allows external workloads to obtain short-lived credentials without long-lived service-account keys. Service-account impersonation can then scope permissions to the deployment role."
+    refs:
+      - "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+    author: "CertSherpa maintainers"
