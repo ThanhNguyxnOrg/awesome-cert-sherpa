@@ -1026,3 +1026,37 @@ resources:
     language: [en]
     notes: "Official revision history. CLF-C02 guide version 1.3 was published 2026-10-29; changes to the guide can be reflected on the exam approximately one month later."
     last_verified: "2026-12-21"
+
+
+  - title: "Google Associate Cloud Engineer Exam Guide (June 30, 2026 — English)"
+    type: exam-guide
+    url: https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf
+    vendor: Google Cloud
+    certs: [GCP-ACE]
+    tags: [exam-guide, associate, updated-2026, ai-tooling, official, pdf]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official English standard-exam guide for exams on or after June 30, 2026. It replaces the older five-section guide for English candidates and uses four sections weighted approximately 20%, 30%, 30%, and 20%; it adds current scope such as Agent Runtime, Gemini Enterprise Agent Platform Workbench, Cloud NGFW, Database Center, Cloud Hub, GPUs/TPUs, and AI-assisted operations."
+    last_verified: "2026-12-21"
+
+  - title: "AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Guide"
+    type: exam-guide
+    url: https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html
+    vendor: AWS
+    certs: [AWS-CloudOps]
+    tags: [exam-guide, associate, cloudops, official]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official SOA-C03 exam guide for CloudOps Engineer – Associate. Current content covers monitoring, reliability, deployment/automation, security/compliance, and networking/content delivery."
+    last_verified: "2026-12-21"
+
+  - title: "AWS CloudOps Engineer Associate SOA-C03 Exam Guide Revision History"
+    type: official-doc
+    url: https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/soa-03-revisions.html
+    vendor: AWS
+    certs: [AWS-CloudOps]
+    tags: [exam-guide, revision-history, associate, official]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official revision history. Version 1.2 was published October 29, 2026 and adds or updates scope including Bedrock, AWS DevOps Agent, Kiro, AWS Security Agent, CloudFormation/CDK, event-driven automation, AWS Config conformance packs, and disaster-recovery patterns."
+    last_verified: "2026-12-21"
