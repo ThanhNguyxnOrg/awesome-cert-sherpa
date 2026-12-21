@@ -14,6 +14,7 @@ questions:
     difficulty: "easy"
     tags: ["OSI", "DNS", "troubleshooting"]
     question: "A user reports they can ping 8.8.8.8 but cannot open https://example.com by name. Other users are unaffected. Which component is MOST likely failing on the user's workstation?"
+    choices:
       - "A. Default gateway configuration"
       - "B. Ethernet duplex setting"
       - "C. DNS client configuration"
@@ -28,6 +29,7 @@ questions:
     difficulty: "easy"
     tags: ["TCP", "UDP", "applications"]
     question: "A company is deploying a new VoIP system and wants to minimize latency and jitter on the call media stream. Which transport protocol is MOST appropriate for the voice media traffic?"
+    choices:
       - "A. TCP"
       - "B. ICMP"
       - "C. UDP"
@@ -42,6 +44,7 @@ questions:
     difficulty: "easy"
     tags: ["ports", "TLS", "web"]
     question: "A firewall rule must allow users to browse secure websites. Which destination port should be permitted for standard HTTPS traffic?"
+    choices:
       - "A. 22"
       - "B. 80"
       - "C. 443"
@@ -56,6 +59,7 @@ questions:
     difficulty: "easy"
     tags: ["subnetting", "IPv4", "addressing"]
     question: "A small office uses the network 192.168.50.0/24 for user devices. How many usable host IP addresses are available in this subnet?"
+    choices:
       - "A. 252"
       - "B. 256"
       - "C. 254"
@@ -70,6 +74,7 @@ questions:
     difficulty: "easy"
     tags: ["IPv6", "addressing", "link-local"]
     question: "An engineer sees an interface with the address fe80::1a2b:3c4d:5e6f:7a8b/64. What type of IPv6 address is this?"
+    choices:
       - "A. Unique local"
       - "B. Global unicast"
       - "C. Link-local"
@@ -84,6 +89,7 @@ questions:
     difficulty: "easy"
     tags: ["switching", "MAC", "Ethernet"]
     question: "A Layer 2 switch receives a unicast frame destined for a MAC address that is not in its MAC address table. What will the switch do by default?"
+    choices:
       - "A. Drop the frame silently"
       - "B. Forward the frame only to the default gateway"
       - "C. Flood the frame out all ports except the incoming port"
@@ -98,6 +104,7 @@ questions:
     difficulty: "easy"
     tags: ["wireless", "802.11ax", "Wi-Fi 6"]
     question: "A conference center is upgrading Wi-Fi to handle many clients in a dense area. Which IEEE standard is associated with Wi-Fi 6 and improvements like OFDMA?"
+    choices:
       - "A. 802.11ax"
       - "B. 802.11n"
       - "C. 802.11ac"
@@ -112,6 +119,7 @@ questions:
     difficulty: "easy"
     tags: ["monitoring", "SNMP", "operations"]
     question: "A monitoring system is configured to query interface counters every 5 minutes and also receive unsolicited alerts when a link goes down. Which SNMP mechanisms are being used?"
+    choices:
       - "A. Polling and traps"
       - "B. Trunking and tagging"
       - "C. NAT and PAT"
@@ -126,6 +134,7 @@ questions:
     difficulty: "easy"
     tags: ["logging", "syslog", "operations"]
     question: "A network team wants routers and switches to send timestamped event messages to a central collector for retention and correlation. Which protocol is MOST commonly used for this purpose?"
+    choices:
       - "A. SMB"
       - "B. LDAP"
       - "C. NTP"
@@ -140,6 +149,7 @@ questions:
     difficulty: "easy"
     tags: ["troubleshooting", "methodology", "process"]
     question: "A help desk technician receives a ticket: 'Internet is down.' According to a standard troubleshooting methodology, what should the technician do FIRST?"
+    choices:
       - "A. Replace the user's network cable"
       - "B. Identify the problem and gather information"
       - "C. Escalate to the ISP immediately"
@@ -154,6 +164,7 @@ questions:
     difficulty: "medium"
     tags: ["VLAN", "trunking", "implementation"]
     question: "A new switch is added between an access switch and the distribution layer. Users on VLAN 20 lose connectivity to resources beyond their switch, but VLAN 10 users remain fine. The uplink is configured as a trunk on the distribution switch. What is the MOST likely issue on the new switch?"
+    choices:
       - "A. The uplink is configured as an access port in VLAN 10"
       - "B. The switch has an incorrect system time"
       - "C. The switch is using a different spanning-tree mode"
@@ -168,6 +179,7 @@ questions:
     difficulty: "medium"
     tags: ["STP", "switching", "loops"]
     question: "After a wiring change, intermittent outages occur and switch CPU spikes. Two access switches were accidentally connected with two parallel cables, creating a loop. Which feature is designed to prevent Layer 2 loops by blocking redundant paths?"
+    choices:
       - "A. STP"
       - "B. NAT"
       - "C. DHCP snooping"
@@ -182,6 +194,7 @@ questions:
     difficulty: "medium"
     tags: ["DHCP", "operations", "availability"]
     question: "A remote site has 120 wireless tablets but only a /25 DHCP scope. During busy hours, users report they 'can't join Wi-Fi' and devices show APIPA addresses. Which change is the BEST immediate mitigation without readdressing the entire site?"
+    choices:
       - "A. Disable the SSID"
       - "B. Replace the wireless access points"
       - "C. Shorten the DHCP lease duration"
@@ -196,6 +209,7 @@ questions:
     difficulty: "medium"
     tags: ["NAT", "PAT", "edge"]
     question: "A branch office has 200 internal hosts using RFC1918 addresses and a single public IPv4 address from the ISP. Users can browse the web successfully. Which technology is MOST likely allowing many internal connections to share one public IP?"
+    choices:
       - "A. Static routing"
       - "B. Port Address Translation (PAT)"
       - "C. Link aggregation"
@@ -210,6 +224,7 @@ questions:
     difficulty: "medium"
     tags: ["AAA", "802.1X", "RADIUS"]
     question: "A company enables 802.1X on wired switch ports so employees must authenticate before gaining network access. Which back-end AAA protocol is MOST commonly used with 802.1X for network access control?"
+    choices:
       - "A. FTP"
       - "B. TFTP"
       - "C. RADIUS"
@@ -225,6 +240,7 @@ questions:
     difficulty: "medium"
     tags: ["VPN", "IPsec", "implementation"]
     question: "Two offices need an always-on encrypted tunnel between their edge firewalls to allow internal subnets to communicate securely over the Internet. What type of VPN best fits this requirement?"
+    choices:
       - "A. Client-to-site VPN"
       - "B. Split-tunnel VPN"
       - "C. Site-to-site VPN"
@@ -239,6 +255,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "IDS", "IPS"]
     question: "A security team wants a device that can automatically block suspicious traffic patterns in-line, rather than only generating alerts. Which solution best meets this requirement?"
+    choices:
       - "A. IDS"
       - "B. NetFlow collector"
       - "C. IPS"
@@ -253,6 +270,7 @@ questions:
     difficulty: "medium"
     tags: ["wireless", "security", "WPA3"]
     question: "A retailer wants to reduce the risk of offline password guessing attacks against a guest Wi-Fi network while still using a shared passphrase. Which wireless security option is the BEST choice?"
+    choices:
       - "A. WEP"
       - "B. WPA2-Personal (PSK)"
       - "C. WPA3-Personal (SAE)"
@@ -267,6 +285,7 @@ questions:
     difficulty: "medium"
     tags: ["routing", "implementation", "static"]
     question: "A small branch office has one WAN link to headquarters and no redundant paths. The network engineer wants simple, predictable routing with minimal overhead. Which routing approach is MOST appropriate?"
+    choices:
       - "A. BGP"
       - "B. OSPF with multiple areas"
       - "C. Static routes"
@@ -281,6 +300,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "documentation", "change-management"]
     question: "During an outage, the on-call engineer cannot quickly identify which switch port connects to a failed access point in a warehouse. Which documentation artifact would MOST directly reduce time to resolution in the future?"
+    choices:
       - "A. A list of default vendor passwords"
       - "B. A port-to-device mapping (rack/port documentation)"
       - "C. A marketing network overview slide"
@@ -295,6 +315,7 @@ questions:
     difficulty: "hard"
     tags: ["subnetting", "IPv4", "planning"]
     question: "You are given 192.168.10.0/24 and must create subnets that support at least 50 hosts each. Which subnet and prefix provides the FIRST usable host range while meeting the requirement?"
+    choices:
       - "A. 192.168.10.0/26 with usable range 192.168.10.1-192.168.10.62"
       - "B. 192.168.10.0/27 with usable range 192.168.10.1-192.168.10.30"
       - "C. 192.168.10.0/28 with usable range 192.168.10.1-192.168.10.14"
@@ -309,6 +330,7 @@ questions:
     difficulty: "hard"
     tags: ["IPv6", "ICMPv6", "SLAAC"]
     question: "After a firewall change, IPv6 clients on a LAN can still ping each other by link-local address but no longer receive a default gateway or global IPv6 address. The router interface is up. What traffic is MOST likely being blocked?"
+    choices:
       - "A. DNS over HTTPS (TCP 443)"
       - "B. Router Advertisement (ICMPv6 type 134)"
       - "C. ARP broadcasts"
@@ -324,6 +346,7 @@ questions:
     difficulty: "hard"
     tags: ["TCP", "MTU", "troubleshooting"]
     question: "Users can access most websites, but file uploads to a specific SaaS application consistently fail at around 1,400 bytes when on a VPN. A packet capture shows repeated retransmissions and no progress after TCP SYN/SYN-ACK completes. Which change is MOST likely to resolve this issue?"
+    choices:
       - "A. Allow ICMP 'Packet Too Big' messages for Path MTU Discovery"
       - "B. Disable DNS recursion on the internal DNS server"
       - "C. Set the switch ports to half-duplex"
@@ -339,6 +362,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "VLAN", "switch-hardening"]
     question: "A penetration test report warns of potential VLAN hopping via switchport auto-trunking and double-tagging. Which switch configuration is the BEST mitigation on user-facing ports?"
+    choices:
       - "A. Enable dynamic routing on all access switches"
       - "B. Increase the DHCP lease time"
       - "C. Disable STP on all VLANs"
@@ -354,6 +378,7 @@ questions:
     difficulty: "hard"
     tags: ["802.1X", "certificates", "NTP"]
     question: "After enabling EAP-TLS for wired 802.1X, several laptops fail to authenticate. The RADIUS logs show 'certificate not yet valid' for the client certificate. What is the MOST likely root cause?"
+    choices:
       - "A. The laptop system clocks are incorrect"
       - "B. The switch uplinks are set to the wrong native VLAN"
       - "C. The DHCP server is not authoritative"
@@ -369,6 +394,7 @@ questions:
     difficulty: "hard"
     tags: ["QoS", "DSCP", "voice"]
     question: "A hospital experiences choppy VoIP calls only during large file transfers. The WAN link is congested. Which change BEST prioritizes voice traffic end-to-end on an IP network?"
+    choices:
       - "A. Lower the STP priority on the access switches"
       - "B. Disable WPA3 on the wireless network"
       - "C. Convert all static routes to dynamic routes"
@@ -383,6 +409,7 @@ questions:
     difficulty: "hard"
     tags: ["DNS", "operations", "split-horizon"]
     question: "An internal web app should resolve to 10.20.30.40 for employees, but internal users are instead being sent to the public IP of the app and hitting a WAF login page. External users are fine. What is the MOST likely fix?"
+    choices:
       - "A. Disable NAT on the perimeter firewall"
       - "B. Change the app to use UDP instead of TCP"
       - "C. Create or correct an internal DNS zone/record so internal clients resolve the private IP"
@@ -397,6 +424,7 @@ questions:
     difficulty: "hard"
     tags: ["tcpdump", "firewall", "troubleshooting"]
     question: "A developer reports that an API call to a partner endpoint resets immediately. A packet capture on the client shows SYN, SYN-ACK, ACK, then an immediate RST from an internal firewall IP. What is the MOST likely explanation?"
+    choices:
       - "A. The DNS server returned an NXDOMAIN response"
       - "B. The firewall is actively terminating the session due to policy or inspection"
       - "C. The switch is flooding unknown unicasts"
@@ -412,6 +440,7 @@ questions:
     difficulty: "hard"
     tags: ["cabling", "testing", "NEXT"]
     question: "A new Cat6 run passes a basic continuity test but users report frequent CRC errors and low throughput. A cable certifier reports high NEXT (near-end crosstalk). What is the MOST likely cause?"
+    choices:
       - "A. Excessive untwisting of pairs at the termination point"
       - "B. The router is missing a default route"
       - "C. The DHCP scope is too small"
@@ -426,6 +455,7 @@ questions:
     difficulty: "hard"
     tags: ["disaster-recovery", "RPO", "RTO"]
     question: "A business impact analysis states the company can tolerate at most 15 minutes of data loss for its order database. Which metric does this requirement describe?"
+    choices:
       - "A. RTO"
       - "B. RPO"
       - "C. MTBF"
@@ -440,6 +470,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "osi-model"]
     question: "Which OSI layer is responsible for logical addressing and routing packets between networks?"
+    choices:
       - "A. Layer 2 — Data Link"
       - "B. Layer 4 — Transport"
       - "C. Layer 3 — Network"
@@ -454,6 +485,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "ipv4"]
     question: "Which IPv4 address class provides a default subnet mask of 255.255.0.0?"
+    choices:
       - "A. Class A"
       - "B. Class B"
       - "C. Class C"
@@ -468,6 +500,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "ports"]
     question: "Which well-known port is used by HTTPS?"
+    choices:
       - "A. 443"
       - "B. 80"
       - "C. 22"
@@ -482,6 +515,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "dhcp"]
     question: "What is the correct order of the DHCP lease process (DORA)?"
+    choices:
       - "A. Discover, Open, Request, Accept"
       - "B. Demand, Offer, Reply, Acknowledge"
       - "C. Discover, Offer, Request, Acknowledge"
@@ -496,6 +530,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "topology"]
     question: "Which network topology connects all devices to a single central cable or backbone?"
+    choices:
       - "A. Star"
       - "B. Ring"
       - "C. Bus"
@@ -510,6 +545,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "wireless"]
     question: "Which wireless frequency band provides greater range but is more susceptible to interference from household devices like microwaves?"
+    choices:
       - "A. 5 GHz"
       - "B. 6 GHz"
       - "C. 60 GHz"
@@ -524,6 +560,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "protocols"]
     question: "Which protocol is used to send email from a client to a mail server?"
+    choices:
       - "A. POP3"
       - "B. IMAP"
       - "C. SMTP"
@@ -538,6 +575,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "vlans"]
     question: "What is the primary purpose of creating VLANs on a switch?"
+    choices:
       - "A. To increase the speed of all ports"
       - "B. To encrypt traffic between devices"
       - "C. To segment broadcast domains without requiring separate physical switches"
@@ -552,6 +590,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "nat"]
     question: "What does NAT (Network Address Translation) allow a network to do?"
+    choices:
       - "A. Map private IP addresses to public IP addresses for internet access"
       - "B. Encrypt all outbound traffic"
       - "C. Assign IP addresses automatically to hosts"
@@ -566,6 +605,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "dns"]
     question: "Which DNS record type maps a hostname to an IPv4 address?"
+    choices:
       - "A. AAAA record"
       - "B. MX record"
       - "C. A record"
@@ -580,6 +620,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "subnetting"]
     question: "A network uses the address 10.0.0.0 with a subnet mask of 255.255.255.192 (/26). How many usable host addresses are in each subnet?"
+    choices:
       - "A. 62"
       - "B. 64"
       - "C. 30"
@@ -594,6 +635,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "ipv6"]
     question: "How long is an IPv6 address in bits?"
+    choices:
       - "A. 128 bits"
       - "B. 64 bits"
       - "C. 32 bits"
@@ -608,6 +650,7 @@ questions:
     difficulty: "easy"
     tags: ["infrastructure", "switches"]
     question: "What type of device operates at Layer 2 and uses MAC address tables to forward frames?"
+    choices:
       - "A. Router"
       - "B. Firewall"
       - "C. Access point"
@@ -622,6 +665,7 @@ questions:
     difficulty: "easy"
     tags: ["infrastructure", "cabling"]
     question: "What is the maximum cable length for a single Cat5e/Cat6 copper Ethernet run?"
+    choices:
       - "A. 50 meters (164 feet)"
       - "B. 100 meters (328 feet)"
       - "C. 200 meters (656 feet)"
@@ -636,6 +680,7 @@ questions:
     difficulty: "easy"
     tags: ["infrastructure", "fiber"]
     question: "Which type of fiber optic cable uses a larger core (typically 50 or 62.5 micrometers) and supports multiple light paths?"
+    choices:
       - "A. Single-mode fiber (SMF)"
       - "B. Coaxial cable"
       - "C. Shielded twisted pair"
@@ -650,6 +695,7 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "routing"]
     question: "A company has two WAN links — a primary 100 Mbps fiber and a backup 10 Mbps DSL. The admin wants the DSL link to be used only when the fiber link fails. Which routing concept achieves this?"
+    choices:
       - "A. Equal-cost multipath routing"
       - "B. Floating static route with a higher administrative distance on the DSL path"
       - "C. Policy-based routing to prefer DSL"
@@ -664,6 +710,7 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "wireless", "security"]
     question: "An enterprise deploys WPA2-Enterprise for wireless security. Which authentication framework does this use?"
+    choices:
       - "A. 802.1X with EAP and a RADIUS server"
       - "B. Pre-shared key (PSK) entered on each client"
       - "C. MAC address filtering on the access point"
@@ -678,6 +725,7 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "poe"]
     question: "Which IEEE standard defines PoE+ that can deliver up to 30W per port?"
+    choices:
       - "A. 802.3af"
       - "B. 802.3bt"
       - "C. 802.3az"
@@ -692,6 +740,7 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "load-balancer"]
     question: "A web application receives traffic through a load balancer configured with round-robin scheduling. What does this mean?"
+    choices:
       - "A. Each new request is sent to the next server in sequential order"
       - "B. All requests go to the server with the fewest active connections"
       - "C. Requests are directed based on the client's geographic location"
@@ -706,6 +755,7 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "vpn"]
     question: "Which VPN type creates a secure tunnel between two sites (e.g., branch offices) and encrypts all traffic between the site gateways?"
+    choices:
       - "A. Site-to-site VPN"
       - "B. Remote access VPN"
       - "C. SSL VPN portal"
@@ -720,6 +770,7 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "dns", "hierarchy"]
     question: "In the DNS hierarchy, which server type is queried first by a recursive DNS resolver when it doesn't have a cached answer?"
+    choices:
       - "A. TLD (Top-Level Domain) name server"
       - "B. Authoritative name server"
       - "C. The client's local hosts file"
@@ -734,6 +785,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "monitoring", "snmp"]
     question: "An admin sets up SNMP monitoring and wants the network device to proactively send alerts when thresholds are exceeded. Which SNMP message type enables this?"
+    choices:
       - "A. Get"
       - "B. Set"
       - "C. Walk"
@@ -748,6 +800,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "documentation"]
     question: "A technician is troubleshooting a connectivity issue and needs to verify the physical cable path from patch panel to switch. Which documentation should they consult?"
+    choices:
       - "A. Network wiring diagram and cable management records"
       - "B. The firewall rule set"
       - "C. The DNS zone file"
@@ -762,6 +815,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "change-management"]
     question: "Before implementing a major switch firmware upgrade across the enterprise, what should be completed according to change management best practices?"
+    choices:
       - "A. Immediately deploy to all switches during business hours"
       - "B. Test only on the core switches first"
       - "C. Update the firmware and inform users afterward"
@@ -776,6 +830,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "backup"]
     question: "An organization performs a full backup every Sunday and incremental backups Monday through Saturday. On Wednesday, the server crashes. Which backups are needed to restore?"
+    choices:
       - "A. Only Wednesday's incremental backup"
       - "B. Sunday's full backup plus Monday's, Tuesday's, and Wednesday's incremental backups"
       - "C. Sunday's full backup only"
@@ -790,6 +845,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "syslog"]
     question: "A syslog server receives a message with severity level 3. What does this severity represent?"
+    choices:
       - "A. Warning — warning conditions"
       - "B. Critical — critical conditions"
       - "C. Emergency — system is unusable"
@@ -804,6 +860,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "scanning"]
     question: "A security admin runs a port scan on a server and discovers TCP port 3306 is open. Which service is most likely running?"
+    choices:
       - "A. Microsoft SQL Server"
       - "B. PostgreSQL"
       - "C. Apache web server"
@@ -818,6 +875,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "performance"]
     question: "Users complain about slow file transfers to a NAS. The admin checks the switch port and sees high utilization at 95%. What is the most effective short-term solution?"
+    choices:
       - "A. Configure link aggregation (LACP) to increase available bandwidth"
       - "B. Reboot the NAS"
       - "C. Change the DNS server"
@@ -832,6 +890,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "ipam"]
     question: "A network team notices IP address conflicts appearing on the network. Which tool or practice would best prevent this?"
+    choices:
       - "A. Assigning all addresses statically"
       - "B. Disabling ARP on all hosts"
       - "C. IP Address Management (IPAM) system with centralized DHCP"
@@ -846,6 +905,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "firewall"]
     question: "Which type of firewall inspects traffic at the application layer and can make decisions based on the content of HTTP headers, URIs, and payloads?"
+    choices:
       - "A. Stateless packet filter"
       - "B. Circuit-level gateway"
       - "C. Next-generation firewall (NGFW) / Layer 7 firewall"
@@ -860,6 +920,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "ids-ips"]
     question: "What is the key difference between an IDS and an IPS?"
+    choices:
       - "A. An IDS blocks traffic; an IPS only logs events"
       - "B. An IDS operates at Layer 2; an IPS operates at Layer 7"
       - "C. An IDS detects and alerts on threats; an IPS actively blocks them"
@@ -874,6 +935,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "802.1x"]
     question: "In an 802.1X network access control deployment, which three roles are involved?"
+    choices:
       - "A. Client, switch, DHCP server"
       - "B. Supplicant, authenticator, authentication server"
       - "C. Host, gateway, DNS server"
@@ -888,6 +950,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "vpn", "ipsec"]
     question: "Which two protocols make up the IPsec suite for VPN encryption and authentication?"
+    choices:
       - "A. ESP (Encapsulating Security Payload) and AH (Authentication Header)"
       - "B. SSL and TLS"
       - "C. SSH and SCP"
@@ -902,6 +965,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "acl"]
     question: "An admin creates an ACL on a router to deny all traffic from 192.168.5.0/24 to the server at 10.0.0.50. Where should this ACL be applied for optimal performance?"
+    choices:
       - "A. As close to the destination as possible"
       - "B. As close to the source as possible (inbound on the interface facing 192.168.5.0/24)"
       - "C. On the loopback interface"
@@ -916,6 +980,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "social-engineering"]
     question: "An employee receives a phone call from someone claiming to be from IT support, asking for their password to 'fix an urgent issue.' What type of attack is this?"
+    choices:
       - "A. Smishing (SMS phishing)"
       - "B. Tailgating"
       - "C. Evil twin"
@@ -930,6 +995,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "segmentation"]
     question: "A company wants to isolate IoT devices from the corporate network for security. Which approach is most appropriate?"
+    choices:
       - "A. Connect IoT devices using crossover cables"
       - "B. Place IoT devices in a separate VLAN with restricted ACLs"
       - "C. Assign IoT devices static IP addresses"
@@ -944,6 +1010,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "methodology"]
     question: "A user reports they cannot access a specific website. Other users can access it fine. Following the CompTIA troubleshooting methodology, what is the correct first step?"
+    choices:
       - "A. Identify the problem by gathering information and questioning the user"
       - "B. Establish a theory of probable cause"
       - "C. Test the theory by replacing the network cable"
@@ -958,6 +1025,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "tools"]
     question: "A technician suspects a cable is causing intermittent connectivity. The cable passes a basic continuity test. Which tool provides the most detailed analysis of cable performance including crosstalk and attenuation?"
+    choices:
       - "A. Tone generator and probe"
       - "B. Cable certifier"
       - "C. Loopback plug"
@@ -972,6 +1040,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "wireless"]
     question: "Users in a large office report intermittent Wi-Fi disconnections. A site survey reveals excessive co-channel interference. What is the best remediation?"
+    choices:
       - "A. Increase all AP transmit power to maximum"
       - "B. Switch all APs to the same channel for consistency"
       - "C. Adjust AP channel assignments to minimize overlap and reduce AP transmit power"
@@ -986,6 +1055,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "routing"]
     question: "A remote branch office suddenly loses connectivity to headquarters. Traceroute from the branch stops at the third hop. The admin confirms the branch router is up. What is the most likely issue?"
+    choices:
       - "A. A routing loop or missing route at the third hop router"
       - "B. The branch office DNS server is down"
       - "C. The DHCP lease expired at the branch"
@@ -1000,6 +1070,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "dns"]
     question: "An admin runs 'nslookup server1.example.com' and gets a valid IP, but 'ping server1.example.com' fails while 'ping <IP>' succeeds from the same host. What should be checked?"
+    choices:
       - "A. The DNS TTL value"
       - "B. The DHCP relay agent"
       - "C. The switch port VLAN assignment"
@@ -1014,6 +1085,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "performance"]
     question: "A network experiences high latency and packet loss during business hours. A bandwidth monitor shows regular 95% utilization on the WAN link from 9 AM to 5 PM. What is the most effective long-term solution?"
+    choices:
       - "A. Disable all non-essential VLANs"
       - "B. Reboot the WAN router every morning"
       - "C. Implement QoS policies to prioritize critical traffic and consider upgrading WAN bandwidth"
@@ -1028,6 +1100,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "switching"]
     question: "After adding a new switch to the network, a broadcast storm occurs. STP was disabled on the new switch for 'faster convergence.' What should the admin do first?"
+    choices:
       - "A. Unplug all uplinks and start troubleshooting DNS"
       - "B. Re-enable STP on the new switch to break the Layer 2 loop"
       - "C. Increase the MTU on all switches"
@@ -1042,6 +1115,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "mitm"]
     question: "A penetration tester successfully performs an ARP spoofing attack on the LAN, intercepting traffic between two hosts. Which security measure would have prevented this?"
+    choices:
       - "A. Enabling HTTPS on the web server"
       - "B. Configuring a longer DHCP lease time"
       - "C. Using a stronger Wi-Fi password"
@@ -1056,6 +1130,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "zero-trust"]
     question: "Which security model assumes no implicit trust for any user or device, regardless of whether they are inside or outside the network perimeter?"
+    choices:
       - "A. Defense in Depth"
       - "B. Zero Trust"
       - "C. Castle and Moat"
@@ -1070,6 +1145,7 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "wan"]
     question: "Which WAN technology uses label switching to forward packets along predetermined paths through a service provider's network?"
+    choices:
       - "A. DSL"
       - "B. MPLS"
       - "C. Cable modem"
@@ -1084,6 +1160,7 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "cloud"]
     question: "A company uses a cloud-based virtual network that connects their on-premises data center to AWS. What is this type of connection commonly called?"
+    choices:
       - "A. Public cloud-only deployment"
       - "B. Private cloud"
       - "C. Community cloud"
@@ -1098,6 +1175,7 @@ questions:
     difficulty: "medium"
     tags: ["networking-concepts", "tcp", "handshake"]
     question: "What is the correct sequence for the TCP three-way handshake?"
+    choices:
       - "A. ACK → SYN → SYN-ACK"
       - "B. SYN → ACK → SYN-ACK"
       - "C. SYN-ACK → SYN → ACK"
@@ -1112,6 +1190,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "disaster-recovery"]
     question: "Which disaster recovery site type has equipment pre-installed and data partially replicated, allowing recovery within hours to a day?"
+    choices:
       - "A. Hot site"
       - "B. Cold site"
       - "C. Mobile site"
@@ -1126,6 +1205,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "hardening"]
     question: "Which action is part of network device hardening?"
+    choices:
       - "A. Enabling all services for maximum functionality"
       - "B. Disabling unused ports and services"
       - "C. Using default credentials for consistency"
@@ -1140,6 +1220,7 @@ questions:
     difficulty: "hard"
     tags: ["infrastructure", "sdwan"]
     question: "What advantage does SD-WAN provide over traditional WAN with MPLS?"
+    choices:
       - "A. Higher physical bandwidth on each link"
       - "B. Elimination of the need for encryption"
       - "C. Built-in Layer 1 redundancy"
@@ -1154,6 +1235,7 @@ questions:
     difficulty: "hard"
     tags: ["networking-concepts", "multicast"]
     question: "Which IPv4 address range is reserved for multicast traffic?"
+    choices:
       - "A. 240.0.0.0 – 255.255.255.255"
       - "B. 10.0.0.0 – 10.255.255.255"
       - "C. 169.254.0.0 – 169.254.255.255"
@@ -1168,6 +1250,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "ip-conflict"]
     question: "Two devices on the same subnet are configured with the same static IP address. What symptom is most commonly observed?"
+    choices:
       - "A. Both devices work perfectly with no issues"
       - "B. Intermittent connectivity for both devices as ARP cache entries fluctuate"
       - "C. Only the first device that booted retains connectivity"
@@ -1182,6 +1265,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "radius", "tacacs"]
     question: "What is a key difference between RADIUS and TACACS+ for AAA?"
+    choices:
       - "A. RADIUS uses TCP while TACACS+ uses UDP"
       - "B. TACACS+ encrypts the entire packet body while RADIUS only encrypts the password"
       - "C. TACACS+ is an open standard while RADIUS is Cisco-proprietary"
@@ -1196,6 +1280,7 @@ questions:
     difficulty: "hard"
     tags: ["infrastructure", "qos"]
     question: "An admin needs to ensure VoIP traffic gets priority over file downloads. Which QoS marking value in the DSCP field is commonly used for Expedited Forwarding (voice)?"
+    choices:
       - "A. DSCP 46 (EF)"
       - "B. DSCP 0 (Best Effort)"
       - "C. DSCP 8 (CS1)"
@@ -1210,6 +1295,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "encryption"]
     question: "Which encryption algorithm is considered insecure and should no longer be used for protecting network communications?"
+    choices:
       - "A. AES-256"
       - "B. ChaCha20"
       - "C. AES-128"
@@ -1224,6 +1310,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "netflow"]
     question: "Which protocol collects IP traffic statistics including source/destination IP, ports, and byte counts, and exports them to a flow collector for analysis?"
+    choices:
       - "A. NetFlow / IPFIX"
       - "B. SNMP"
       - "C. CDP"
@@ -1238,6 +1325,7 @@ questions:
     difficulty: "medium"
     tags: ["networking-concepts", "proxy"]
     question: "What is the primary function of a forward proxy server?"
+    choices:
       - "A. It distributes traffic across multiple backend servers"
       - "B. It makes requests to the internet on behalf of internal clients, providing caching and content filtering"
       - "C. It provides DNS resolution for external domains"
@@ -1252,6 +1340,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "mtu"]
     question: "A user can browse websites but fails to download large files over a VPN tunnel. Small pings succeed but large pings (1400+ bytes with DF bit) fail. What is the most likely issue?"
+    choices:
       - "A. MTU/MSS mismatch — the VPN overhead causes packets exceeding the path MTU to be dropped"
       - "B. The DNS server is returning incorrect addresses"
       - "C. The VPN license has expired"
@@ -1266,6 +1355,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "dmz"]
     question: "A company hosts a public web server and wants to protect internal resources. Where should the web server be placed?"
+    choices:
       - "A. On the internal LAN alongside employee workstations"
       - "B. Directly on the internet without any firewall"
       - "C. On the same VLAN as the database servers"
@@ -1280,6 +1370,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "protocols"]
     question: "Which protocol provides automatic IP address assignment to hosts on a network?"
+    choices:
       - "A. DHCP"
       - "B. DNS"
       - "C. SNMP"
@@ -1294,6 +1385,7 @@ questions:
     difficulty: "easy"
     tags: ["infrastructure", "rack"]
     question: "In a standard 19-inch server rack, what does 'U' measure?"
+    choices:
       - "A. The width of the rack in inches"
       - "B. 1.75 inches (44.45 mm) of vertical rack space"
       - "C. The depth of the rack in centimeters"
@@ -1308,6 +1400,7 @@ questions:
     difficulty: "easy"
     tags: ["networking-concepts", "bandwidth"]
     question: "What is the difference between bandwidth and throughput?"
+    choices:
       - "A. They mean exactly the same thing"
       - "B. Throughput is always higher than bandwidth"
       - "C. Bandwidth measures latency; throughput measures jitter"
@@ -1322,6 +1415,7 @@ questions:
     difficulty: "medium"
     tags: ["operations", "mfa"]
     question: "A company implements multi-factor authentication requiring a password and a fingerprint scan. Which authentication factors are being used?"
+    choices:
       - "A. Something you know and something you have"
       - "B. Something you are and something you have"
       - "C. Two instances of something you know"
@@ -1336,6 +1430,7 @@ questions:
     difficulty: "medium"
     tags: ["infrastructure", "sdn"]
     question: "In a Software-Defined Networking (SDN) architecture, which plane is responsible for making forwarding decisions and is centralized in an SDN controller?"
+    choices:
       - "A. Data plane"
       - "B. Management plane"
       - "C. Control plane"
@@ -1350,6 +1445,7 @@ questions:
     difficulty: "medium"
     tags: ["security", "certificate"]
     question: "A user's browser shows a certificate warning when accessing an internal website. The certificate is valid and not expired. What is the most likely cause?"
+    choices:
       - "A. The server's IP address changed"
       - "B. The certificate was issued by an internal CA that is not trusted by the browser"
       - "C. The DNS TTL is too high"
@@ -1364,6 +1460,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "asymmetric-routing"]
     question: "A stateful firewall is dropping return traffic for sessions that appear to originate externally. Investigation reveals traffic takes a different path on the return. What is this condition called?"
+    choices:
       - "A. Asymmetric routing"
       - "B. Route poisoning"
       - "C. Split horizon"
@@ -1378,6 +1475,7 @@ questions:
     difficulty: "hard"
     tags: ["infrastructure", "virtualization"]
     question: "Which network virtualization technology allows creating multiple isolated Layer 2 networks over a shared Layer 3 infrastructure using a 24-bit segment ID?"
+    choices:
       - "A. Traditional VLAN (802.1Q)"
       - "B. VXLAN"
       - "C. GRE tunnel"
@@ -1392,6 +1490,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "dos"]
     question: "A web server is overwhelmed by thousands of SYN packets from spoofed source addresses, exhausting its connection table. What type of attack is this?"
+    choices:
       - "A. DNS amplification attack"
       - "B. ARP spoofing"
       - "C. VLAN hopping"
@@ -1406,6 +1505,7 @@ questions:
     difficulty: "hard"
     tags: ["troubleshooting", "spanning-tree"]
     question: "After a network topology change, some switches show ports stuck in STP blocking state for an extended period. Users on those segments lose connectivity for 30-50 seconds. What is the recommended improvement?"
+    choices:
       - "A. Disable STP entirely on all switches"
       - "B. Migrate from legacy STP (802.1D) to RSTP (802.1w) for faster convergence"
       - "C. Increase the STP hello timer to 10 seconds"
