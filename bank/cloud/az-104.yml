@@ -8,11 +8,6 @@ meta:
   examVersion: "AZ-104"
   blueprintVersion: "skills measured as of 2026-04-17"
   lastVerified: "2026-12-21"
-  examCode: "AZ-104"
-  examStatus: "current"
-  examVersion: "2026-04-17"
-  blueprintVersion: "skills measured as of 2026-04-17"
-  lastVerified: "2026-12-21"
   description: "Original practice questions for Microsoft Azure Administrator Associate (AZ-104)"
 questions:
   - id: "az104-v1-d1-001"
