@@ -14,8 +14,8 @@ resources:
     tags: [exam-objectives, official]
     difficulty: intermediate
     language: [en]
-    notes: "Official exam objectives PDF — the blueprint for every Security+ study plan."
-    last_verified: "2026-02-14"
+    notes: "Official SY0-701 (V7) objectives. SY0-801 (V8) launched 2026-11-17 as the current version; English SY0-701 remains available until its published retirement date of 2027-06-11. Use the separate SY0-801 objectives for the current exam."
+    last_verified: "2026-12-21"
 
   - title: "CompTIA Security+ Certification Page"
     type: official-doc
@@ -25,8 +25,8 @@ resources:
     tags: [certification, overview, official]
     difficulty: intermediate
     language: [en]
-    notes: "Official Security+ page with exam details, pricing, and renewal info."
-    last_verified: "2026-02-14"
+    notes: "Official CompTIA certification portal. Security+ SY0-801 (V8) became the current exam on 2026-11-17; English SY0-701 is in transition until 2027-06-11. Check the version-specific objectives before studying."
+    last_verified: "2026-12-21"
 
   - title: "Professor Messer – CompTIA SY0-701 Security+ Course"
     type: video
@@ -801,4 +801,26 @@ resources:
     difficulty: advanced
     language: [en]
     notes: "ISC2's 2026-11-24 announcement explains the revised CISSP outline effective 2027-04-15. It retains eight domains and updates terminology and topics including AI ethics, privacy, supply-chain risk, cloud-native protection, and post-quantum cryptography."
+    last_verified: "2026-12-21"
+
+  - title: "CompTIA Security+ SY0-801 Exam Objectives (V8, Version 2.0)"
+    type: exam-guide
+    url: https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf
+    vendor: CompTIA
+    certs: [Security+]
+    tags: [official, exam-objectives, sy0-801, v8, 2026]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official SY0-801 V8 objective PDF. Domain weights: General Security Concepts 16%, Threats, Vulnerabilities, and Attacks 24%, Security Architecture 19%, Security Operations 27%, Security Program Management and Oversight 14%. SY0-801 launched 2026-11-17."
+    last_verified: "2026-12-21"
+
+  - title: "ISC2 CISSP Exam Outline – Effective April 15, 2027"
+    type: exam-guide
+    url: https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf
+    vendor: ISC2
+    certs: [CISSP]
+    tags: [official, exam-outline, 2027, transition, eight-domains]
+    difficulty: advanced
+    language: [en]
+    notes: "Official revised CISSP exam outline effective 2027-04-15. It retains eight domains but updates task statements and weights; candidates testing before 2027-04-15 should continue using the existing outline."
     last_verified: "2026-12-21"
