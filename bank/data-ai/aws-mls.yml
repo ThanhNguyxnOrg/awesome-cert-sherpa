@@ -37,7 +37,7 @@ questions:
       - "C. Amazon Kinesis Data Firehose delivering directly to Amazon S3 with buffering and compression enabled."
       - "D. Amazon EMR cluster running a long-lived Spark job that writes every record to S3 immediately."
     answerIndex: 2
-    explanation: "Kinesis Data Firehose is designed for managed delivery into S3 and supports buffering, compression, and automatic scaling with minimal code. Option A is incorrect because writing individual events to S3 with custom consumers creates many small objects and adds significant operational overhead."
+    explanation: "Kinesis Data Firehose is designed for managed delivery into S3 and supports buffering, compression, and automatic scaling with minimal code. Option C is incorrect because writing individual events to S3 with custom consumers creates many small objects and adds significant operational overhead."
     refs:
       - "https://docs.aws.amazon.com/firehose/latest/dev/"
       - "https://docs.aws.amazon.com/kinesis/latest/dev/"
@@ -117,7 +117,7 @@ questions:
       - "C. SageMaker Data Wrangler to perform imputations and export the transformed data to S3 or a SageMaker Processing job."
       - "D. Amazon S3 Select to rewrite the source objects in place with imputed values."
     answerIndex: 2
-    explanation: "Data Wrangler provides interactive data preparation steps such as imputing missing values and can export reproducible flows for processing and training. Option A is incorrect because CloudWatch is for metrics and logs, not for transforming datasets or applying imputation logic."
+    explanation: "Data Wrangler provides interactive data preparation steps such as imputing missing values and can export reproducible flows for processing and training. Option C is incorrect because CloudWatch is for metrics and logs, not for transforming datasets or applying imputation logic."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -148,7 +148,7 @@ questions:
       - "C. Data leakage from future information due to random splitting; use a chronological split or rolling-window backtesting."
       - "D. Not enough IAM permissions; grant SageMaker FullAccess to the training role."
     answerIndex: 2
-    explanation: "Random shuffling in time series can leak future patterns into training, making offline metrics overly optimistic while failing in forward-looking production predictions. Option B is incorrect because file format choices affect performance and cost, but they do not fix the fundamental evaluation error caused by temporal leakage."
+    explanation: "Random shuffling in time series can leak future patterns into training, making offline metrics overly optimistic while failing in forward-looking production predictions. Option A is incorrect because file format choices affect performance and cost, but they do not fix the fundamental evaluation error caused by temporal leakage."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
     author: "ThanhNguyxn"
@@ -163,7 +163,7 @@ questions:
       - "C. Precision and recall (or PR AUC) because they focus on the minority class performance."
       - "D. Training loss only because it always correlates with business outcomes."
     answerIndex: 2
-    explanation: "With extreme class imbalance, accuracy can be dominated by the majority class, so precision/recall-based metrics better reflect minority detection performance. Option A is incorrect because accuracy is not threshold-independent and often masks poor minority-class recall in highly imbalanced datasets."
+    explanation: "With extreme class imbalance, accuracy can be dominated by the majority class, so precision/recall-based metrics better reflect minority detection performance. Option C is incorrect because accuracy is not threshold-independent and often masks poor minority-class recall in highly imbalanced datasets."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
     author: "ThanhNguyxn"
@@ -208,7 +208,7 @@ questions:
       - "C. SageMaker Principal Component Analysis (PCA)"
       - "D. SageMaker Neural Topic Model (NTM)"
     answerIndex: 1
-    explanation: "Linear Learner is designed for large-scale linear classification and regression and works well with sparse, high-dimensional feature spaces common in CTR problems. Option A is incorrect because K-means is an unsupervised clustering algorithm and does not produce a supervised binary classifier."
+    explanation: "Linear Learner is designed for large-scale linear classification and regression and works well with sparse, high-dimensional feature spaces common in CTR problems. Option B is incorrect because K-means is an unsupervised clustering algorithm and does not produce a supervised binary classifier."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -240,7 +240,7 @@ questions:
       - "C. Factorization Machines"
       - "D. Sequence-to-sequence"
     answerIndex: 2
-    explanation: "Factorization Machines are well-suited for sparse datasets and can model pairwise interactions between users, items, and additional features, which is common in recommender systems. Option B is incorrect because KNN can struggle at large scale with high-dimensional sparse data and typically requires expensive nearest-neighbor searches at inference time."
+    explanation: "Factorization Machines are well-suited for sparse datasets and can model pairwise interactions between users, items, and additional features, which is common in recommender systems. Option A is incorrect because KNN can struggle at large scale with high-dimensional sparse data and typically requires expensive nearest-neighbor searches at inference time."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/fact-machines.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -256,7 +256,7 @@ questions:
       - "C. BlazingText"
       - "D. Principal Component Analysis (PCA)"
     answerIndex: 1
-    explanation: "DeepAR is designed for forecasting large collections of related time series and produces probabilistic forecasts, which is useful for uncertainty-aware planning. Option A is incorrect because clustering groups similar items but does not directly produce next-period numeric forecasts with uncertainty bounds."
+    explanation: "DeepAR is designed for forecasting large collections of related time series and produces probabilistic forecasts, which is useful for uncertainty-aware planning. Option B is incorrect because clustering groups similar items but does not directly produce next-period numeric forecasts with uncertainty bounds."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/deepar.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -272,7 +272,7 @@ questions:
       - "C. Principal Component Analysis (PCA)"
       - "D. Object2Vec"
     answerIndex: 2
-    explanation: "PCA performs dimensionality reduction by projecting data into orthogonal components and helps quantify explained variance for component selection. Option A is incorrect because Random Cut Forest focuses on anomaly scoring rather than providing a low-dimensional representation for general feature reduction."
+    explanation: "PCA performs dimensionality reduction by projecting data into orthogonal components and helps quantify explained variance for component selection. Option C is incorrect because Random Cut Forest focuses on anomaly scoring rather than providing a low-dimensional representation for general feature reduction."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/pca.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -288,7 +288,7 @@ questions:
       - "C. K-means"
       - "D. Logistic Regression"
     answerIndex: 2
-    explanation: "K-means is a standard unsupervised clustering algorithm used for segmentation when labels are not available. Option A is incorrect because Linear Learner is supervised and requires labeled targets for training."
+    explanation: "K-means is a standard unsupervised clustering algorithm used for segmentation when labels are not available. Option C is incorrect because Linear Learner is supervised and requires labeled targets for training."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/k-means.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -320,7 +320,7 @@ questions:
       - "C. Amazon S3 Object Lock to prevent changes to the training dataset."
       - "D. Amazon SageMaker Clarify to generate SHAP-based feature attributions for predictions."
     answerIndex: 3
-    explanation: "SageMaker Clarify supports model explainability by computing feature attributions (including SHAP) that help explain individual predictions in a consistent workflow. Option C is incorrect because Object Lock helps with immutability and retention but does not generate any explanation of model behavior."
+    explanation: "SageMaker Clarify supports model explainability by computing feature attributions (including SHAP) that help explain individual predictions in a consistent workflow. Option B is incorrect because Object Lock helps with immutability and retention but does not generate any explanation of model behavior."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -336,7 +336,7 @@ questions:
       - "C. SageMaker Automatic Model Tuning (hyperparameter tuning jobs)"
       - "D. Amazon Athena prepared statements"
     answerIndex: 2
-    explanation: "Automatic Model Tuning runs multiple training jobs with different hyperparameters and can use strategies such as Bayesian optimization to find better configurations based on a defined objective metric. Option A is incorrect because Batch Transform is an inference option and does not perform hyperparameter search or manage training experiments."
+    explanation: "Automatic Model Tuning runs multiple training jobs with different hyperparameters and can use strategies such as Bayesian optimization to find better configurations based on a defined objective metric. Option C is incorrect because Batch Transform is an inference option and does not perform hyperparameter search or manage training experiments."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -352,7 +352,7 @@ questions:
       - "C. L2 regularization can only be used for neural networks, not linear models."
       - "D. L1 regularization can drive some weights exactly to zero, acting like implicit feature selection."
     answerIndex: 3
-    explanation: "L1 penalizes absolute weight values and often yields sparse solutions where some coefficients become exactly zero, which can simplify models. Option C is incorrect because L2 regularization (ridge) is widely used in linear models and many other model families, not only neural networks."
+    explanation: "L1 penalizes absolute weight values and often yields sparse solutions where some coefficients become exactly zero, which can simplify models. Option B is incorrect because L2 regularization (ridge) is widely used in linear models and many other model families, not only neural networks."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
     author: "ThanhNguyxn"
@@ -383,7 +383,7 @@ questions:
       - "C. Use k-fold cross-validation (for example, via SageMaker Processing) and aggregate metrics across folds."
       - "D. Disable data shuffling to ensure the same split is used forever."
     answerIndex: 2
-    explanation: "K-fold cross-validation evaluates the model across multiple splits, reducing sensitivity to any single partition and providing a more stable performance estimate. Option A is incorrect because evaluating on the training data produces optimistically biased metrics and does not measure generalization."
+    explanation: "K-fold cross-validation evaluates the model across multiple splits, reducing sensitivity to any single partition and providing a more stable performance estimate. Option C is incorrect because evaluating on the training data produces optimistically biased metrics and does not measure generalization."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -399,7 +399,7 @@ questions:
       - "C. SageMaker Batch Transform"
       - "D. Amazon Athena to run SQL that invokes the model directly for each row"
     answerIndex: 2
-    explanation: "Batch Transform is designed for large-scale offline inference and writes results to S3 without requiring a long-lived endpoint. Option A is incorrect because keeping a real-time endpoint running for a once-daily batch job can be unnecessarily expensive and is not optimized for bulk batch throughput."
+    explanation: "Batch Transform is designed for large-scale offline inference and writes results to S3 without requiring a long-lived endpoint. Option C is incorrect because keeping a real-time endpoint running for a once-daily batch job can be unnecessarily expensive and is not optimized for bulk batch throughput."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -415,7 +415,7 @@ questions:
       - "C. Use AWS Glue to deploy models into the Glue Data Catalog for online inference."
       - "D. SageMaker multi-model endpoints to host many models behind a single endpoint and load models on demand."
     answerIndex: 3
-    explanation: "Multi-model endpoints let you host many models behind one endpoint and dynamically load them as needed, which is cost-effective for many low-traffic models. Option A is incorrect because maintaining thousands of always-on endpoints typically increases cost and management overhead significantly."
+    explanation: "Multi-model endpoints let you host many models behind one endpoint and dynamically load them as needed, which is cost-effective for many low-traffic models. Option D is incorrect because maintaining thousands of always-on endpoints typically increases cost and management overhead significantly."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -447,7 +447,7 @@ questions:
       - "C. Amazon Kinesis Data Firehose to compress logs before storing them."
       - "D. SageMaker Model Monitor with baseline constraints and a monitoring schedule that publishes metrics to Amazon CloudWatch."
     answerIndex: 3
-    explanation: "Model Monitor can establish baselines from training data, run scheduled monitoring jobs, and emit drift and constraint metrics to CloudWatch for alerting. Option A is incorrect because schema inference does not measure statistical drift in feature values or detect shifts in distributions that affect model performance."
+    explanation: "Model Monitor can establish baselines from training data, run scheduled monitoring jobs, and emit drift and constraint metrics to CloudWatch for alerting. Option D is incorrect because schema inference does not measure statistical drift in feature values or detect shifts in distributions that affect model performance."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
@@ -463,7 +463,7 @@ questions:
       - "C. SageMaker Model Registry with an approval status gate integrated into a CI/CD pipeline."
       - "D. Disable CloudTrail so deployments cannot be changed after the fact."
     answerIndex: 2
-    explanation: "Model Registry supports model versioning, metadata, and an approval status that can be used as a control point before automated deployment proceeds, creating an auditable release process. Option A is incorrect because making artifacts broadly accessible undermines least privilege and does not enforce an approval workflow."
+    explanation: "Model Registry supports model versioning, metadata, and an approval status that can be used as a control point before automated deployment proceeds, creating an auditable release process. Option C is incorrect because making artifacts broadly accessible undermines least privilege and does not enforce an approval workflow."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
