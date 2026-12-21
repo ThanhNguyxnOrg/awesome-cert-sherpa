@@ -20,7 +20,7 @@ questions:
       - "C. Disable RBAC and rely on namespace naming conventions."
       - "D. Create a Role in team-a with get/list/watch on pods and pods/log, then bind it with a RoleBinding."
     answerIndex: 3
-    explanation: "A namespaced Role plus RoleBinding provides least-privilege access scoped to team-a. It gives read-only access to pods and logs without cluster-wide permissions. Options B and C are over-privileged, and D removes an essential security control."
+    explanation: "A namespaced Role plus RoleBinding provides least-privilege access scoped to team-a. It gives read-only access to pods and logs without cluster-wide permissions. Options A and B are over-privileged, and D removes an essential security control."
     refs:
       - "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
     author: "ThanhNguyxn"
