@@ -17,12 +17,11 @@ questions:
     difficulty: "easy"
     tags: ["projects", "resource-manager", "setup"]
     question: "Your team needs a new isolated environment for a proof-of-concept with separate IAM and billing tracking. What should you create first in Google Cloud?"
-    choices:
-      - "A. A new folder under the existing organization"
-      - "B. A new project"
+      - "A. A new project"
+      - "B. A new folder under the existing organization"
       - "C. A new VPC network"
       - "D. A new service account"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "A project is the primary isolation boundary for resources, IAM policies, and billing association in Google Cloud. Creating a VPC network (C) does not provide separate billing or IAM boundaries by itself; it is created inside a project."
     refs:
       - "https://cloud.google.com/resource-manager/docs/creating-managing-projects"
@@ -32,12 +31,11 @@ questions:
     difficulty: "easy"
     tags: ["billing", "setup", "cost-management"]
     question: "A developer created resources in a new project, but the project has no billing account attached and deployments fail. What is the most direct fix?"
-    choices:
       - "A. Enable the Compute Engine API"
-      - "B. Link the project to an active Cloud Billing account"
-      - "C. Add the developer to the Owner role"
+      - "B. Add the developer to the Owner role"
+      - "C. Link the project to an active Cloud Billing account"
       - "D. Create a new organization"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Many paid services require an active billing account linked to the project before resource creation can succeed. Enabling an API (A) is often necessary, but it will not resolve charges-based restrictions if billing is not enabled."
     refs:
       - "https://cloud.google.com/billing/docs/how-to/manage-billing-account"
@@ -47,12 +45,11 @@ questions:
     difficulty: "easy"
     tags: ["iam", "principle-of-least-privilege", "setup"]
     question: "You need to grant a contractor read-only access to view Compute Engine VM details but not modify anything. Which role is the best fit?"
-    choices:
       - "A. Compute Admin"
-      - "B. Compute Viewer"
-      - "C. Project Owner"
+      - "B. Project Owner"
+      - "C. Compute Viewer"
       - "D. Security Admin"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Compute Viewer provides read-only permissions to view Compute Engine resources without write access. Compute Admin (A) allows creating and changing instances, which violates least privilege for a read-only requirement."
     refs:
       - "https://cloud.google.com/iam/docs/understanding-roles"
@@ -62,12 +59,11 @@ questions:
     difficulty: "easy"
     tags: ["iam", "service-accounts", "auth"]
     question: "A workload running on a Compute Engine VM must call Cloud Storage APIs without using a user login. What is the recommended identity mechanism?"
-    choices:
       - "A. Use a user account and store its password on the VM"
-      - "B. Attach a service account to the VM with appropriate IAM roles"
-      - "C. Create an API key and embed it in the application"
+      - "B. Create an API key and embed it in the application"
+      - "C. Attach a service account to the VM with appropriate IAM roles"
       - "D. Use an SSH key to authenticate to Cloud Storage"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "A service account attached to the VM provides an application identity and can obtain short-lived tokens for Google APIs. API keys (C) do not represent an IAM principal and are not appropriate for authorizing access to resources like Cloud Storage objects."
     refs:
       - "https://cloud.google.com/iam/docs/service-accounts"
@@ -77,7 +73,6 @@ questions:
     difficulty: "easy"
     tags: ["compute-engine", "vm", "planning"]
     question: "A small internal tool needs a Linux VM that can be started and stopped manually and has predictable performance. Which service should you choose?"
-    choices:
       - "A. Compute Engine"
       - "B. Cloud Functions"
       - "C. Cloud Run"
@@ -92,7 +87,6 @@ questions:
     difficulty: "easy"
     tags: ["vpc", "networking", "deploy"]
     question: "You need a private IP range for a new application network in a project. What resource do you create to define the IP ranges?"
-    choices:
       - "A. A VPC network with one or more subnets"
       - "B. A Cloud Router"
       - "C. A Cloud NAT"
@@ -107,12 +101,11 @@ questions:
     difficulty: "easy"
     tags: ["gke", "containers", "planning"]
     question: "A team wants to run containerized workloads with Kubernetes and prefers a managed control plane. Which service best matches?"
-    choices:
-      - "A. Google Kubernetes Engine (GKE)"
-      - "B. Compute Engine managed instance groups"
-      - "C. Cloud Functions"
+      - "A. Compute Engine managed instance groups"
+      - "B. Cloud Functions"
+      - "C. Google Kubernetes Engine (GKE)"
       - "D. Cloud Storage"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "GKE is Google Cloud's managed Kubernetes offering, providing a managed control plane and integrated cluster operations. Managed instance groups (B) can run VMs but do not provide Kubernetes primitives like pods, services, and deployments."
     refs:
       - "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview"
@@ -122,7 +115,6 @@ questions:
     difficulty: "easy"
     tags: ["cloud-storage", "buckets", "data"]
     question: "You need to store static website assets that will be served globally and updated occasionally. Which storage option is the simplest?"
-    choices:
       - "A. Cloud Storage bucket"
       - "B. Cloud SQL instance"
       - "C. Cloud Spanner database"
@@ -137,12 +129,11 @@ questions:
     difficulty: "easy"
     tags: ["cloud-operations", "monitoring", "logging"]
     question: "An app team wants to view request logs for Cloud Run services in a central place. Which Google Cloud product provides this out of the box?"
-    choices:
-      - "A. Cloud Logging"
-      - "B. Cloud KMS"
+      - "A. Cloud KMS"
+      - "B. Cloud Logging"
       - "C. Cloud Armor"
       - "D. Cloud DNS"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Cloud Logging collects and stores logs from many Google Cloud services, including Cloud Run. Cloud KMS (B) is for key management and does not provide log collection or viewing."
     refs:
       - "https://cloud.google.com/logging/docs"
@@ -152,12 +143,11 @@ questions:
     difficulty: "easy"
     tags: ["security", "kms", "encryption"]
     question: "Compliance requires customer-managed encryption keys (CMEK) for sensitive data stored in supported services. Which product manages these keys?"
-    choices:
-      - "A. Cloud KMS"
-      - "B. Cloud Logging"
-      - "C. Cloud Build"
-      - "D. Cloud CDN"
-    answerIndex: 0
+      - "A. Cloud Logging"
+      - "B. Cloud Build"
+      - "C. Cloud CDN"
+      - "D. Cloud KMS"
+    answerIndex: 3
     explanation: "Cloud KMS is used to create and manage cryptographic keys for encrypting data in supported services. Cloud Logging (B) stores and queries logs; it is not a key management service."
     refs:
       - "https://cloud.google.com/kms/docs"
@@ -167,12 +157,11 @@ questions:
     difficulty: "medium"
     tags: ["iam", "custom-roles", "least-privilege"]
     question: "A team needs a role that allows starting and stopping Compute Engine instances but not deleting them or changing disks. What is the best approach?"
-    choices:
-      - "A. Grant Project Owner"
-      - "B. Grant Compute Admin"
-      - "C. Create a custom IAM role with only instance start/stop permissions"
+      - "A. Create a custom IAM role with only instance start/stop permissions"
+      - "B. Grant Project Owner"
+      - "C. Grant Compute Admin"
       - "D. Use a service account key shared by the team"
-    answerIndex: 2
+    answerIndex: 0
     explanation: "A custom IAM role lets you grant only the required permissions, aligning with least privilege for start/stop operations. Compute Admin (B) includes broader permissions like creating and deleting instances, which exceeds the stated requirement."
     refs:
       - "https://cloud.google.com/iam/docs/creating-custom-roles"
@@ -182,12 +171,11 @@ questions:
     difficulty: "medium"
     tags: ["projects", "folders", "resource-hierarchy"]
     question: "Your organization wants to group projects by department and apply IAM policies at the department level. Which resource hierarchy feature supports this?"
-    choices:
       - "A. Labels on resources"
-      - "B. Folders"
-      - "C. VPC Shared subnets"
+      - "B. VPC Shared subnets"
+      - "C. Folders"
       - "D. Instance templates"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Folders allow grouping projects and applying IAM policies and organization policies at that folder node. Labels (A) are useful for filtering and billing reports but do not provide policy inheritance in the resource hierarchy."
     refs:
       - "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
@@ -197,12 +185,11 @@ questions:
     difficulty: "medium"
     tags: ["compute-engine", "mig", "autoscaling"]
     question: "A web app on Compute Engine must scale out automatically based on CPU usage and replace unhealthy VMs. What is the recommended pattern?"
-    choices:
       - "A. A single VM with a larger machine type"
-      - "B. A managed instance group with autoscaling and health checks"
-      - "C. A Cloud Storage bucket with a lifecycle rule"
+      - "B. A Cloud Storage bucket with a lifecycle rule"
+      - "C. A managed instance group with autoscaling and health checks"
       - "D. A Cloud SQL read replica"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Managed instance groups (MIGs) support autoscaling, autohealing, and rolling updates for VM fleets. Upsizing a single VM (A) improves vertical capacity but does not provide high availability or automatic replacement of unhealthy instances."
     refs:
       - "https://cloud.google.com/compute/docs/instance-groups"
@@ -212,7 +199,6 @@ questions:
     difficulty: "medium"
     tags: ["load-balancing", "ha", "deploy"]
     question: "You have users across multiple regions and want a single anycast IP that routes to the closest healthy backend for a web application. Which load balancer fits best?"
-    choices:
       - "A. Internal TCP/UDP load balancer"
       - "B. External HTTP(S) load balancer"
       - "C. Cloud NAT"
@@ -227,12 +213,11 @@ questions:
     difficulty: "medium"
     tags: ["cloud-run", "serverless", "containers"]
     question: "A team has a container image and wants it to scale to zero when idle and scale up quickly on HTTP requests, without managing servers. What should they use?"
-    choices:
-      - "A. Cloud Run"
-      - "B. Compute Engine"
+      - "A. Compute Engine"
+      - "B. Cloud Run"
       - "C. Cloud Storage"
       - "D. Cloud DNS"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Cloud Run runs stateless containers and supports request-driven autoscaling including scale-to-zero. Compute Engine (B) requires managing VM capacity and does not natively scale to zero based on HTTP request load without additional automation."
     refs:
       - "https://cloud.google.com/run/docs/overview/what-is-cloud-run"
@@ -242,12 +227,11 @@ questions:
     difficulty: "medium"
     tags: ["cloud-functions", "event-driven", "deploy"]
     question: "You need to run code whenever a new object is uploaded to a Cloud Storage bucket, without provisioning infrastructure. Which service is the best fit?"
-    choices:
-      - "A. Cloud Functions"
-      - "B. Compute Engine"
+      - "A. Compute Engine"
+      - "B. Cloud Functions"
       - "C. Cloud Spanner"
       - "D. BigQuery"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Cloud Functions is designed for event-driven execution, including triggers from Cloud Storage events. Compute Engine (B) can run any code, but you would need to build and maintain the event listener and VM lifecycle yourself."
     refs:
       - "https://cloud.google.com/functions/docs/calling/storage"
@@ -257,12 +241,11 @@ questions:
     difficulty: "medium"
     tags: ["cloud-sql", "database", "deploy"]
     question: "An application needs a managed MySQL database with automated backups and patching handled by Google. Which product should you choose?"
-    choices:
-      - "A. Cloud SQL"
-      - "B. Cloud Storage"
-      - "C. Cloud Pub/Sub"
+      - "A. Cloud Storage"
+      - "B. Cloud Pub/Sub"
+      - "C. Cloud SQL"
       - "D. Cloud CDN"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Cloud SQL provides managed relational databases like MySQL with maintenance features such as backups and patching. Cloud Storage (B) stores objects and does not provide SQL engines, transactions, or relational querying."
     refs:
       - "https://cloud.google.com/sql/docs/introduction"
@@ -272,12 +255,11 @@ questions:
     difficulty: "medium"
     tags: ["pubsub", "messaging", "deploy"]
     question: "Two microservices need decoupled, asynchronous communication with at-least-once delivery. Which service is most appropriate?"
-    choices:
-      - "A. Cloud Pub/Sub"
-      - "B. Cloud Storage"
-      - "C. Cloud Load Balancing"
+      - "A. Cloud Storage"
+      - "B. Cloud Load Balancing"
+      - "C. Cloud Pub/Sub"
       - "D. Cloud KMS"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Cloud Pub/Sub provides durable messaging with subscription-based delivery and supports at-least-once semantics. Cloud Storage (B) can store files, but using it as a queue is a poor fit and does not provide built-in subscription delivery or acknowledgment handling."
     refs:
       - "https://cloud.google.com/pubsub/docs/overview"
@@ -287,12 +269,11 @@ questions:
     difficulty: "medium"
     tags: ["monitoring", "alerting", "operations"]
     question: "Your SRE team needs an alert when a Cloud Run service starts returning elevated 5xx error rates. What should they configure?"
-    choices:
-      - "A. A Cloud Monitoring alerting policy on request/error metrics"
-      - "B. A Cloud KMS key rotation schedule"
-      - "C. A Cloud Storage lifecycle policy"
+      - "A. A Cloud KMS key rotation schedule"
+      - "B. A Cloud Storage lifecycle policy"
+      - "C. A Cloud Monitoring alerting policy on request/error metrics"
       - "D. A new VPC subnet"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Cloud Monitoring can create alerting policies on service metrics, including error rates and latency, and notify responders. A storage lifecycle policy (C) manages object retention and does not detect or alert on HTTP errors."
     refs:
       - "https://cloud.google.com/monitoring/docs/alerting"
@@ -302,7 +283,6 @@ questions:
     difficulty: "medium"
     tags: ["app-engine", "platform", "planning"]
     question: "A team wants a fully managed platform for a web app with automatic scaling and minimal operational work, and they can follow supported runtimes. Which service is a good fit?"
-    choices:
       - "A. App Engine"
       - "B. Compute Engine"
       - "C. Cloud Interconnect"
@@ -317,12 +297,11 @@ questions:
     difficulty: "hard"
     tags: ["cloud-storage", "security", "uniform-bucket-level-access"]
     question: "A security audit requires that object ACLs are not used and that access is controlled only by IAM at the bucket level. Which setting should you enable on the bucket?"
-    choices:
-      - "A. Object versioning"
-      - "B. Uniform bucket-level access"
+      - "A. Uniform bucket-level access"
+      - "B. Object versioning"
       - "C. Autoclass"
       - "D. Requester pays"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Uniform bucket-level access disables object ACLs and enforces IAM-only permission checks at the bucket level, matching the audit requirement. Object versioning (A) helps with recovery from overwrites/deletes but does not change whether ACLs are used for access control."
     refs:
       - "https://cloud.google.com/storage/docs/uniform-bucket-level-access"
@@ -332,12 +311,11 @@ questions:
     difficulty: "hard"
     tags: ["vpc", "shared-vpc", "org"]
     question: "Your company wants a central networking team to manage VPCs while application teams deploy projects that use those shared networks. What is the recommended design?"
-    choices:
-      - "A. Put all workloads in one project"
-      - "B. Use Shared VPC with a host project and service projects"
+      - "A. Use Shared VPC with a host project and service projects"
+      - "B. Put all workloads in one project"
       - "C. Use Cloud Storage buckets as network boundaries"
       - "D. Use only external IP addresses for all services"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Shared VPC allows a host project to own and administer networks while service projects attach resources to shared subnets, enabling centralized network control. Consolidating everything into one project (A) reduces separation of duties and makes IAM and billing segmentation harder across teams."
     refs:
       - "https://cloud.google.com/vpc/docs/shared-vpc"
@@ -347,12 +325,11 @@ questions:
     difficulty: "hard"
     tags: ["gke", "security", "workload-identity"]
     question: "A GKE workload must access Google APIs without storing long-lived service account keys in the cluster. What is the best approach?"
-    choices:
       - "A. Download a JSON service account key and mount it as a secret"
-      - "B. Use Workload Identity to bind a Kubernetes service account to a Google service account"
-      - "C. Use a user account OAuth token cached in the container image"
+      - "B. Use a user account OAuth token cached in the container image"
+      - "C. Use Workload Identity to bind a Kubernetes service account to a Google service account"
       - "D. Use SSH to authenticate from the pod to Google APIs"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Workload Identity lets pods obtain short-lived credentials by mapping Kubernetes service accounts to Google service accounts, avoiding key distribution. Mounting a JSON key (A) introduces long-lived credentials that are harder to rotate and increases the blast radius if compromised."
     refs:
       - "https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity"
@@ -362,12 +339,11 @@ questions:
     difficulty: "hard"
     tags: ["iam", "service-accounts", "security"]
     question: "A CI pipeline needs to deploy to multiple projects. Security requires avoiding user accounts and minimizing credential sprawl. What is the best practice?"
-    choices:
       - "A. Share one user account password with the CI system"
-      - "B. Use a dedicated service account per pipeline and grant it roles in target projects"
-      - "C. Use an API key for all deployments"
-      - "D. Use an SSH key stored in the repo"
-    answerIndex: 1
+      - "B. Use an API key for all deployments"
+      - "C. Use an SSH key stored in the repo"
+      - "D. Use a dedicated service account per pipeline and grant it roles in target projects"
+    answerIndex: 3
     explanation: "A dedicated service account provides a non-human identity and can be granted only the roles needed in each project, supporting least privilege and auditability. API keys (C) do not provide fine-grained IAM authorization for deployments and are not an identity for resource access."
     refs:
       - "https://cloud.google.com/iam/docs/service-accounts"
@@ -377,12 +353,11 @@ questions:
     difficulty: "hard"
     tags: ["kms", "security", "iam"]
     question: "You encrypted application secrets with a Cloud KMS key. Only the app runtime should decrypt; developers should not be able to decrypt in production. What is the best IAM design?"
-    choices:
       - "A. Grant developers the Cloud KMS CryptoKey Decrypter role on the key"
-      - "B. Grant the app service account the Cloud KMS CryptoKey Decrypter role, and restrict developers"
-      - "C. Put the key in a different region"
+      - "B. Put the key in a different region"
+      - "C. Grant the app service account the Cloud KMS CryptoKey Decrypter role, and restrict developers"
       - "D. Store the key material in the application repository"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Granting the decrypt permission to the application service account ensures only the runtime identity can decrypt, while developers can be limited to encrypt or view-only permissions. Granting developers decryption (A) violates the requirement and increases the risk of unauthorized access to production secrets."
     refs:
       - "https://cloud.google.com/kms/docs/reference/permissions-and-roles"
@@ -392,12 +367,11 @@ questions:
     difficulty: "hard"
     tags: ["logging", "operations", "routing"]
     question: "You must retain audit logs for 1 year in a separate project and prevent developers from deleting them. What is the best solution?"
-    choices:
       - "A. Export logs to BigQuery in the same project"
-      - "B. Configure a log sink to route logs to a different project and restrict IAM on the destination"
-      - "C. Ask developers to download logs weekly"
-      - "D. Turn off audit logs to reduce storage"
-    answerIndex: 1
+      - "B. Ask developers to download logs weekly"
+      - "C. Turn off audit logs to reduce storage"
+      - "D. Configure a log sink to route logs to a different project and restrict IAM on the destination"
+    answerIndex: 3
     explanation: "A log sink can route selected logs to a destination project where IAM controls can prevent deletion by developers. Keeping exports in the same project (A) makes it harder to enforce separation of duties because project-level admins may still modify or delete resources."
     refs:
       - "https://cloud.google.com/logging/docs/export/configure_export_v2"
@@ -407,12 +381,11 @@ questions:
     difficulty: "hard"
     tags: ["spanner", "database", "planning"]
     question: "A global application needs a strongly consistent relational database with high availability across regions and horizontal scaling. Which database is the best fit?"
-    choices:
-      - "A. Cloud SQL for MySQL"
-      - "B. Cloud Spanner"
+      - "A. Cloud Spanner"
+      - "B. Cloud SQL for MySQL"
       - "C. Cloud Storage"
       - "D. Memorystore"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Cloud Spanner provides horizontal scaling and strong consistency with multi-region configurations for high availability. Cloud SQL (A) is managed but typically scales vertically and requires more careful design for multi-region strong consistency at global scale."
     refs:
       - "https://cloud.google.com/spanner/docs/overview"
@@ -422,12 +395,11 @@ questions:
     difficulty: "hard"
     tags: ["cloud-run", "security", "iam"]
     question: "You want a Cloud Run service to be callable only by specific internal services, not the public internet. What is the most appropriate configuration?"
-    choices:
       - "A. Allow unauthenticated invocations and rely on obscurity"
-      - "B. Require authentication and grant the Cloud Run Invoker role only to approved identities"
-      - "C. Put the container image in a private bucket"
+      - "B. Put the container image in a private bucket"
+      - "C. Require authentication and grant the Cloud Run Invoker role only to approved identities"
       - "D. Disable logging for the service"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Cloud Run can require authenticated requests, and IAM can restrict invocations by granting the Invoker role only to specific principals. Making the image private (C) controls who can pull the image, but it does not control who can send HTTP requests to the running service."
     refs:
       - "https://cloud.google.com/run/docs/authenticating/service-to-service"
@@ -437,12 +409,11 @@ questions:
     difficulty: "hard"
     tags: ["cloud-sql", "networking", "private-ip"]
     question: "A production Cloud SQL instance must not have a public IP and should be reachable only from resources in your VPC. What should you configure?"
-    choices:
       - "A. Enable a public IP and restrict with Cloud Armor"
-      - "B. Configure Cloud SQL with private IP connectivity"
-      - "C. Store the database in Cloud Storage"
+      - "B. Store the database in Cloud Storage"
+      - "C. Configure Cloud SQL with private IP connectivity"
       - "D. Use Cloud DNS to hide the public IP"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Private IP for Cloud SQL uses a VPC-only address so the instance is reachable only within your network, meeting the non-public requirement. Cloud DNS (D) only affects name resolution and does not remove or secure a public IP endpoint."
     refs:
       - "https://cloud.google.com/sql/docs/mysql/configure-private-ip"
@@ -452,12 +423,11 @@ questions:
     difficulty: "hard"
     tags: ["bigquery", "security", "iam"]
     question: "A user should be able to run queries against a BigQuery dataset but must not be able to export tables. What is a least-privilege approach?"
-    choices:
       - "A. Grant BigQuery Admin on the project"
-      - "B. Grant BigQuery Data Viewer and BigQuery Job User, and avoid permissions that allow extract/export"
-      - "C. Grant Owner on the dataset"
-      - "D. Grant Storage Admin on the project"
-    answerIndex: 1
+      - "B. Grant Owner on the dataset"
+      - "C. Grant Storage Admin on the project"
+      - "D. Grant BigQuery Data Viewer and BigQuery Job User, and avoid permissions that allow extract/export"
+    answerIndex: 3
     explanation: "BigQuery Job User plus Data Viewer commonly enables running query jobs and reading data while avoiding broader dataset/project admin capabilities. BigQuery Admin (A) is overly permissive and includes management actions that are unnecessary and could enable exporting or altering access policies."
     refs:
       - "https://cloud.google.com/bigquery/docs/access-control"
@@ -467,12 +437,11 @@ questions:
     difficulty: "easy"
     tags: ["setup", "projects", "resource-hierarchy"]
     question: "What is the lowest-level resource container in the Google Cloud resource hierarchy?"
-    choices:
-      - "A. Organization"
-      - "B. Folder"
-      - "C. Project"
+      - "A. Project"
+      - "B. Organization"
+      - "C. Folder"
       - "D. Billing account"
-    answerIndex: 2
+    answerIndex: 0
     explanation: "Projects are the base-level organizing entity in GCP. Resources like VMs, buckets, and databases all belong to a project. Organizations and folders sit above projects in the hierarchy."
     refs:
       - "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
@@ -482,7 +451,6 @@ questions:
     difficulty: "easy"
     tags: ["setup", "cloud-sdk", "gcloud"]
     question: "Which command initializes the gcloud CLI and sets up a default project and authentication?"
-    choices:
       - "A. gcloud config set"
       - "B. gcloud init"
       - "C. gcloud auth login"
@@ -497,12 +465,11 @@ questions:
     difficulty: "easy"
     tags: ["setup", "billing", "accounts"]
     question: "What must be linked to a Google Cloud project before any billable resources can be created?"
-    choices:
-      - "A. A Cloud Storage bucket"
-      - "B. A billing account"
+      - "A. A billing account"
+      - "B. A Cloud Storage bucket"
       - "C. A VPC network"
       - "D. A service account"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "A billing account must be linked to a project to enable the creation of billable resources. Without this link, resource creation for paid services will fail."
     refs:
       - "https://cloud.google.com/billing/docs/how-to/manage-billing-account"
@@ -512,12 +479,11 @@ questions:
     difficulty: "easy"
     tags: ["setup", "apis", "enabling"]
     question: "Before you can use a Google Cloud service like Cloud Run in a project, what step is often required?"
-    choices:
-      - "A. Create a VPC"
-      - "B. Enable the service's API in the project"
+      - "A. Enable the service's API in the project"
+      - "B. Create a VPC"
       - "C. Create a Cloud Storage bucket"
       - "D. Configure Cloud DNS"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Most GCP services require their API to be enabled in the project before use. This can be done via the console or gcloud services enable command."
     refs:
       - "https://cloud.google.com/apis/docs/getting-started"
@@ -527,12 +493,11 @@ questions:
     difficulty: "easy"
     tags: ["setup", "iam", "roles"]
     question: "Which IAM role type is defined and managed by Google and bundles permissions for common job functions?"
-    choices:
-      - "A. Basic roles"
-      - "B. Predefined roles"
+      - "A. Predefined roles"
+      - "B. Basic roles"
       - "C. Custom roles"
       - "D. Service account roles"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Predefined roles are created and maintained by Google, offering fine-grained permissions for specific services. Basic roles (Owner, Editor, Viewer) are broad and not recommended for production."
     refs:
       - "https://cloud.google.com/iam/docs/understanding-roles"
@@ -542,12 +507,11 @@ questions:
     difficulty: "easy"
     tags: ["setup", "cloud-shell"]
     question: "What is Cloud Shell in Google Cloud?"
-    choices:
       - "A. A managed Kubernetes cluster"
-      - "B. A browser-based terminal with the gcloud CLI and common tools pre-installed"
-      - "C. A virtual machine size option"
+      - "B. A virtual machine size option"
+      - "C. A browser-based terminal with the gcloud CLI and common tools pre-installed"
       - "D. A DNS management service"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Cloud Shell is a free, browser-based shell environment with the Google Cloud SDK, kubectl, and other tools pre-installed. It includes 5 GB of persistent home directory storage."
     refs:
       - "https://cloud.google.com/shell/docs/overview"
@@ -557,12 +521,11 @@ questions:
     difficulty: "easy"
     tags: ["setup", "regions", "zones"]
     question: "What is the relationship between regions and zones in Google Cloud?"
-    choices:
-      - "A. A zone contains multiple regions"
-      - "B. A region contains multiple zones, each representing an isolated failure domain"
+      - "A. A region contains multiple zones, each representing an isolated failure domain"
+      - "B. A zone contains multiple regions"
       - "C. Regions and zones are the same thing"
       - "D. Zones are only used for DNS"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "A region is a geographic area that contains multiple zones. Each zone is an independent failure domain within a region, providing isolation from infrastructure failures."
     refs:
       - "https://cloud.google.com/compute/docs/regions-zones"
@@ -572,12 +535,11 @@ questions:
     difficulty: "easy"
     tags: ["setup", "labels"]
     question: "What is the primary purpose of labels in Google Cloud?"
-    choices:
       - "A. To enforce security policies"
-      - "B. To organize resources and track costs using key-value metadata"
-      - "C. To encrypt data at rest"
-      - "D. To define network routes"
-    answerIndex: 1
+      - "B. To encrypt data at rest"
+      - "C. To define network routes"
+      - "D. To organize resources and track costs using key-value metadata"
+    answerIndex: 3
     explanation: "Labels are key-value pairs attached to resources that help organize them and enable cost attribution by filtering billing reports. They do not enforce policies or encrypt data."
     refs:
       - "https://cloud.google.com/resource-manager/docs/creating-managing-labels"
@@ -587,12 +549,11 @@ questions:
     difficulty: "easy"
     tags: ["setup", "iam", "basic-roles"]
     question: "Which basic IAM role grants read-only access to all resources in a project?"
-    choices:
       - "A. Owner"
       - "B. Editor"
-      - "C. Viewer"
-      - "D. Browser"
-    answerIndex: 2
+      - "C. Browser"
+      - "D. Viewer"
+    answerIndex: 3
     explanation: "The Viewer basic role grants read-only access to existing resources and data. Editor can modify resources, and Owner has full control including IAM management."
     refs:
       - "https://cloud.google.com/iam/docs/understanding-roles#basic"
@@ -602,12 +563,11 @@ questions:
     difficulty: "easy"
     tags: ["planning", "compute-engine", "machine-types"]
     question: "Which Compute Engine machine type family is optimized for memory-intensive workloads like in-memory databases?"
-    choices:
       - "A. E2 (general-purpose)"
-      - "B. N2 (general-purpose)"
-      - "C. M2 (memory-optimized)"
+      - "B. M2 (memory-optimized)"
+      - "C. N2 (general-purpose)"
       - "D. C2 (compute-optimized)"
-    answerIndex: 2
+    answerIndex: 1
     explanation: "M2 machine types are memory-optimized, offering the highest memory-to-vCPU ratios for workloads like SAP HANA and large in-memory databases. E2 and N2 are general-purpose."
     refs:
       - "https://cloud.google.com/compute/docs/machine-resource"
@@ -617,12 +577,11 @@ questions:
     difficulty: "easy"
     tags: ["planning", "storage", "classes"]
     question: "Which Cloud Storage class offers the lowest storage cost for data accessed less than once a year?"
-    choices:
       - "A. Standard"
       - "B. Nearline"
-      - "C. Coldline"
-      - "D. Archive"
-    answerIndex: 3
+      - "C. Archive"
+      - "D. Coldline"
+    answerIndex: 2
     explanation: "Archive storage has the lowest per-GB storage cost but the highest retrieval cost, designed for data accessed less than once a year. Nearline is for monthly access, Coldline for quarterly."
     refs:
       - "https://cloud.google.com/storage/docs/storage-classes"
@@ -632,12 +591,11 @@ questions:
     difficulty: "medium"
     tags: ["planning", "networking", "vpc"]
     question: "In Google Cloud, VPC networks are global resources. What does this mean for subnet placement?"
-    choices:
-      - "A. Subnets must all be in the same region"
-      - "B. Subnets are regional resources within a global VPC, and a single VPC can have subnets in multiple regions"
+      - "A. Subnets are regional resources within a global VPC, and a single VPC can have subnets in multiple regions"
+      - "B. Subnets must all be in the same region"
       - "C. Subnets span all regions automatically"
       - "D. You cannot create subnets in a VPC"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "GCP VPCs are global, meaning a single VPC can contain subnets in different regions. Each subnet is a regional resource with its own IP range, but they all belong to the same VPC."
     refs:
       - "https://cloud.google.com/vpc/docs/vpc"
@@ -647,12 +605,11 @@ questions:
     difficulty: "medium"
     tags: ["planning", "compute", "preemptible"]
     question: "A batch processing job is fault-tolerant and can be restarted if interrupted. Which VM type offers the lowest cost?"
-    choices:
-      - "A. Standard VM"
-      - "B. Spot VM (preemptible)"
+      - "A. Spot VM (preemptible)"
+      - "B. Standard VM"
       - "C. Sole-tenant node"
       - "D. Committed use VM"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Spot VMs (formerly preemptible VMs) offer up to 60-91% discount but can be reclaimed by Google with 30 seconds notice. They are ideal for fault-tolerant batch workloads."
     refs:
       - "https://cloud.google.com/compute/docs/instances/spot"
@@ -662,12 +619,11 @@ questions:
     difficulty: "medium"
     tags: ["planning", "database", "selection"]
     question: "A team needs a managed NoSQL document database with automatic scaling and real-time synchronization for a mobile app. Which service should they choose?"
-    choices:
       - "A. Cloud SQL"
       - "B. Cloud Spanner"
-      - "C. Firestore"
-      - "D. Bigtable"
-    answerIndex: 2
+      - "C. Bigtable"
+      - "D. Firestore"
+    answerIndex: 3
     explanation: "Firestore is a serverless NoSQL document database with real-time listeners and offline support, ideal for mobile and web apps. Cloud SQL is relational, and Bigtable is for wide-column analytical workloads."
     refs:
       - "https://cloud.google.com/firestore/docs/overview"
@@ -677,12 +633,11 @@ questions:
     difficulty: "medium"
     tags: ["planning", "compute", "committed-use"]
     question: "A company runs production VMs 24/7 and wants to reduce compute costs with a 1 or 3 year commitment. What should they use?"
-    choices:
       - "A. Spot VMs"
-      - "B. Committed use discounts (CUDs)"
-      - "C. Sustained use discounts"
+      - "B. Sustained use discounts"
+      - "C. Committed use discounts (CUDs)"
       - "D. Free tier instances"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Committed use discounts provide up to 57% savings for a 1 or 3-year commitment to a specific amount of vCPUs and memory. Spot VMs are interruptible and not suitable for always-on production workloads."
     refs:
       - "https://cloud.google.com/compute/docs/instances/committed-use-discounts-overview"
@@ -692,12 +647,11 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "compute-engine", "instance-templates"]
     question: "You need to create multiple identical VMs for a stateless web tier. What should you create first?"
-    choices:
       - "A. A snapshot"
-      - "B. An instance template"
-      - "C. A Cloud Storage bucket"
-      - "D. A firewall rule"
-    answerIndex: 1
+      - "B. A Cloud Storage bucket"
+      - "C. A firewall rule"
+      - "D. An instance template"
+    answerIndex: 3
     explanation: "An instance template defines the machine type, boot disk image, network, and other properties, enabling you to create identical VMs or managed instance groups from a single template."
     refs:
       - "https://cloud.google.com/compute/docs/instance-templates"
@@ -707,12 +661,11 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "compute-engine", "managed-instance-groups"]
     question: "Which feature automatically replaces unhealthy VMs in a managed instance group?"
-    choices:
-      - "A. Autoscaling"
-      - "B. Autohealing"
+      - "A. Autohealing"
+      - "B. Autoscaling"
       - "C. Load balancing"
       - "D. Instance migration"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Autohealing uses health checks to detect and automatically recreate unhealthy VMs in a managed instance group. Autoscaling adjusts the number of instances based on load, not health."
     refs:
       - "https://cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs"
@@ -722,12 +675,11 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "gke", "cluster"]
     question: "Which command creates a new GKE cluster with 3 nodes in zone us-central1-a?"
-    choices:
-      - "A. gcloud container clusters create my-cluster --zone us-central1-a --num-nodes 3"
-      - "B. gcloud compute instances create my-cluster --count 3"
-      - "C. kubectl create cluster my-cluster"
+      - "A. gcloud compute instances create my-cluster --count 3"
+      - "B. kubectl create cluster my-cluster"
+      - "C. gcloud container clusters create my-cluster --zone us-central1-a --num-nodes 3"
       - "D. gcloud app deploy my-cluster"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "The gcloud container clusters create command creates a GKE cluster with the specified zone and node count. kubectl manages workloads on existing clusters but does not create GKE clusters."
     refs:
       - "https://cloud.google.com/kubernetes-engine/docs/how-to/creating-a-zonal-cluster"
@@ -737,12 +689,11 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "cloud-run", "containers"]
     question: "A developer wants to deploy a containerised API that scales to zero when there is no traffic. Which service should they use?"
-    choices:
-      - "A. Compute Engine"
-      - "B. GKE"
-      - "C. Cloud Run"
+      - "A. Cloud Run"
+      - "B. Compute Engine"
+      - "C. GKE"
       - "D. App Engine Flex"
-    answerIndex: 2
+    answerIndex: 0
     explanation: "Cloud Run is a fully managed serverless platform for containers that automatically scales to zero when there is no traffic, eliminating idle costs. GKE always has at least one node running."
     refs:
       - "https://cloud.google.com/run/docs/overview/what-is-cloud-run"
@@ -752,12 +703,11 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "cloud-functions", "serverless"]
     question: "Which service lets you deploy a single function that triggers when a message is published to a Pub/Sub topic?"
-    choices:
       - "A. Cloud Run"
-      - "B. Cloud Functions"
-      - "C. Compute Engine"
-      - "D. Cloud Composer"
-    answerIndex: 1
+      - "B. Compute Engine"
+      - "C. Cloud Composer"
+      - "D. Cloud Functions"
+    answerIndex: 3
     explanation: "Cloud Functions is an event-driven serverless platform where individual functions can be triggered by events like Pub/Sub messages, HTTP requests, or Cloud Storage changes."
     refs:
       - "https://cloud.google.com/functions/docs/concepts/overview"
@@ -767,12 +717,11 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "app-engine", "versions"]
     question: "How do you deploy a new version of an App Engine application and gradually shift traffic to it?"
-    choices:
       - "A. Delete the old version first"
-      - "B. Deploy the new version and use traffic splitting to gradually route traffic"
-      - "C. Create a new project for the new version"
-      - "D. Use Cloud DNS to redirect traffic"
-    answerIndex: 1
+      - "B. Create a new project for the new version"
+      - "C. Use Cloud DNS to redirect traffic"
+      - "D. Deploy the new version and use traffic splitting to gradually route traffic"
+    answerIndex: 3
     explanation: "App Engine supports deploying multiple versions simultaneously and using traffic splitting to gradually shift traffic by percentage, enabling canary deployments."
     refs:
       - "https://cloud.google.com/appengine/docs/standard/splitting-traffic"
@@ -782,7 +731,6 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "networking", "load-balancing"]
     question: "Which load balancer type should you use to distribute HTTPS traffic to backend services across multiple regions?"
-    choices:
       - "A. Internal TCP/UDP Load Balancer"
       - "B. External HTTP(S) Load Balancer (global)"
       - "C. Network Load Balancer"
@@ -797,12 +745,11 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "networking", "firewall"]
     question: "You need to allow SSH access to a specific VM from a single IP address. What should you create?"
-    choices:
       - "A. A VPC peering connection"
-      - "B. A VPC firewall rule allowing TCP port 22 from the source IP with a target tag matching the VM"
-      - "C. A Cloud NAT gateway"
-      - "D. A Cloud Armor security policy"
-    answerIndex: 1
+      - "B. A Cloud NAT gateway"
+      - "C. A Cloud Armor security policy"
+      - "D. A VPC firewall rule allowing TCP port 22 from the source IP with a target tag matching the VM"
+    answerIndex: 3
     explanation: "VPC firewall rules control ingress and egress traffic. A rule allowing TCP:22 from the specific source IP, targeting the VM via a network tag, provides precise SSH access control."
     refs:
       - "https://cloud.google.com/vpc/docs/firewalls"
@@ -812,7 +759,6 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "storage", "lifecycle"]
     question: "You want logs stored in a Cloud Storage bucket to automatically move from Standard to Coldline after 30 days. What should you configure?"
-    choices:
       - "A. A transfer service job"
       - "B. A lifecycle management rule with a SetStorageClass action"
       - "C. A Pub/Sub notification"
@@ -827,12 +773,11 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "cloud-sql", "ha"]
     question: "How do you configure a Cloud SQL instance for high availability within a region?"
-    choices:
       - "A. Create a read replica in another region"
-      - "B. Enable high availability, which creates a standby instance in another zone within the same region"
-      - "C. Use Cloud Spanner instead"
+      - "B. Use Cloud Spanner instead"
+      - "C. Enable high availability, which creates a standby instance in another zone within the same region"
       - "D. Take daily backups"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Cloud SQL regional HA creates a primary and standby instance in different zones within the same region with synchronous replication and automatic failover. Read replicas are for scaling reads, not HA failover."
     refs:
       - "https://cloud.google.com/sql/docs/mysql/high-availability"
@@ -842,7 +787,6 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "gke", "deployments"]
     question: "You need to update a GKE deployment with zero downtime, rolling out new pods gradually while keeping old pods running until new ones pass health checks. Which strategy should you use?"
-    choices:
       - "A. Recreate strategy"
       - "B. Rolling update strategy"
       - "C. Delete all pods and recreate"
@@ -857,12 +801,11 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "networking", "cloud-nat"]
     question: "VMs in a private subnet with no external IP addresses need to access the internet for software updates. What should you configure?"
-    choices:
-      - "A. Assign external IPs to all VMs"
-      - "B. Configure Cloud NAT on the subnet's Cloud Router"
+      - "A. Configure Cloud NAT on the subnet's Cloud Router"
+      - "B. Assign external IPs to all VMs"
       - "C. Create a VPN tunnel to the internet"
       - "D. Use Cloud DNS"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Cloud NAT provides outbound internet access for VMs without external IP addresses by performing network address translation at the subnet level through a Cloud Router."
     refs:
       - "https://cloud.google.com/nat/docs/overview"
@@ -872,12 +815,11 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "compute", "startup-scripts"]
     question: "You want every new VM in a managed instance group to automatically install and configure a monitoring agent on boot. What is the best approach?"
-    choices:
-      - "A. SSH into each VM after creation"
-      - "B. Add a startup script to the instance template"
+      - "A. Add a startup script to the instance template"
+      - "B. SSH into each VM after creation"
       - "C. Create a Cloud Function to monitor VMs"
       - "D. Use Cloud DNS"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Startup scripts in the instance template run automatically when each VM boots, ensuring consistent configuration across all instances in the group without manual intervention."
     refs:
       - "https://cloud.google.com/compute/docs/instances/startup-scripts"
@@ -887,7 +829,6 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "artifact-registry", "containers"]
     question: "Where should you store container images for GKE deployments within Google Cloud?"
-    choices:
       - "A. Cloud Storage"
       - "B. Artifact Registry"
       - "C. BigQuery"
@@ -902,12 +843,11 @@ questions:
     difficulty: "easy"
     tags: ["deploying", "cloud-storage", "gsutil"]
     question: "Which command copies a local file to a Cloud Storage bucket?"
-    choices:
-      - "A. gcloud storage cp local-file.txt gs://my-bucket/"
-      - "B. gcloud compute scp local-file.txt gs://my-bucket/"
+      - "A. gcloud compute scp local-file.txt gs://my-bucket/"
+      - "B. gcloud storage cp local-file.txt gs://my-bucket/"
       - "C. kubectl cp local-file.txt gs://my-bucket/"
       - "D. gcloud sql import gs://my-bucket/ local-file.txt"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "The gcloud storage cp command (or gsutil cp) copies files between local filesystems and Cloud Storage buckets. gcloud compute scp copies files to/from VM instances, not buckets."
     refs:
       - "https://cloud.google.com/storage/docs/gsutil/commands/cp"
@@ -917,12 +857,11 @@ questions:
     difficulty: "easy"
     tags: ["deploying", "iam", "service-accounts"]
     question: "What is the default identity used by a Compute Engine VM to access Google Cloud APIs?"
-    choices:
-      - "A. The project owner's user account"
-      - "B. The VM's attached service account"
+      - "A. The VM's attached service account"
+      - "B. The project owner's user account"
       - "C. An API key stored in metadata"
       - "D. The billing account credentials"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Compute Engine VMs use an attached service account as their identity when calling Google Cloud APIs. By default, VMs use the Compute Engine default service account."
     refs:
       - "https://cloud.google.com/compute/docs/access/service-accounts"
@@ -932,12 +871,11 @@ questions:
     difficulty: "easy"
     tags: ["deploying", "compute", "snapshots"]
     question: "What is the purpose of a persistent disk snapshot in Google Cloud?"
-    choices:
       - "A. To monitor disk I/O performance"
-      - "B. To create a point-in-time backup of a persistent disk"
-      - "C. To increase disk throughput"
-      - "D. To encrypt the disk"
-    answerIndex: 1
+      - "B. To increase disk throughput"
+      - "C. To encrypt the disk"
+      - "D. To create a point-in-time backup of a persistent disk"
+    answerIndex: 3
     explanation: "Snapshots capture the state of a persistent disk at a specific point in time for backup and recovery purposes. They are incremental after the first full snapshot."
     refs:
       - "https://cloud.google.com/compute/docs/disks/create-snapshots"
@@ -947,12 +885,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "monitoring", "uptime-checks"]
     question: "You need to verify that your public-facing web application is reachable from multiple global locations. Which Cloud Monitoring feature should you use?"
-    choices:
       - "A. Custom metrics"
-      - "B. Uptime checks"
-      - "C. Log-based metrics"
+      - "B. Log-based metrics"
+      - "C. Uptime checks"
       - "D. Trace analysis"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Uptime checks in Cloud Monitoring periodically test the availability of URLs, TCP ports, or other endpoints from multiple global locations and can trigger alerts on failures."
     refs:
       - "https://cloud.google.com/monitoring/uptime-checks"
@@ -962,12 +899,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "logging", "exclusion"]
     question: "Your Cloud Logging costs are too high because verbose debug logs are being ingested. How can you reduce costs without losing all logs?"
-    choices:
       - "A. Delete the logs bucket"
-      - "B. Create a logging exclusion filter to exclude debug-level log entries from ingestion"
-      - "C. Disable Cloud Logging entirely"
-      - "D. Move to a different region"
-    answerIndex: 1
+      - "B. Disable Cloud Logging entirely"
+      - "C. Move to a different region"
+      - "D. Create a logging exclusion filter to exclude debug-level log entries from ingestion"
+    answerIndex: 3
     explanation: "Exclusion filters prevent specified log entries from being ingested into Cloud Logging, reducing costs while keeping other logs. Disabling logging entirely removes all observability."
     refs:
       - "https://cloud.google.com/logging/docs/exclusions"
@@ -977,12 +913,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "monitoring", "alerting"]
     question: "How do you get notified when CPU utilization on a Compute Engine instance exceeds 90% for 5 minutes?"
-    choices:
-      - "A. Check the Cloud Console manually"
-      - "B. Create a Cloud Monitoring alerting policy with a CPU utilization threshold condition"
+      - "A. Create a Cloud Monitoring alerting policy with a CPU utilization threshold condition"
+      - "B. Check the Cloud Console manually"
       - "C. Set up a cron job on the VM"
       - "D. Use Cloud DNS health checks"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Cloud Monitoring alerting policies can be configured with metric threshold conditions (like CPU > 90% for 5 min) and notification channels (email, Slack, PagerDuty) for automated alerting."
     refs:
       - "https://cloud.google.com/monitoring/alerts"
@@ -992,12 +927,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "logging", "audit-logs"]
     question: "Which type of Cloud Audit Log records when a user creates, modifies, or deletes a Google Cloud resource?"
-    choices:
       - "A. Data Access audit logs"
-      - "B. Admin Activity audit logs"
-      - "C. System Event audit logs"
-      - "D. Policy Denied audit logs"
-    answerIndex: 1
+      - "B. System Event audit logs"
+      - "C. Policy Denied audit logs"
+      - "D. Admin Activity audit logs"
+    answerIndex: 3
     explanation: "Admin Activity audit logs record API calls that modify the configuration or metadata of resources. They are always enabled and cannot be disabled. Data Access logs record data read/write operations."
     refs:
       - "https://cloud.google.com/logging/docs/audit"
@@ -1007,12 +941,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "error-reporting"]
     question: "Which service automatically groups and counts application errors, providing a centralized view across GCP services?"
-    choices:
       - "A. Cloud Trace"
-      - "B. Error Reporting"
-      - "C. Cloud Profiler"
+      - "B. Cloud Profiler"
+      - "C. Error Reporting"
       - "D. Cloud Debugger"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Error Reporting aggregates and displays errors produced by cloud services, analyzing stack traces and grouping them by root cause. Cloud Trace tracks request latency, not errors."
     refs:
       - "https://cloud.google.com/error-reporting/docs/overview"
@@ -1022,12 +955,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "budgets", "billing"]
     question: "How can you receive an alert when your Google Cloud spending reaches 80% of a monthly budget?"
-    choices:
       - "A. Use Cloud Monitoring CPU alerts"
-      - "B. Create a budget in Cloud Billing with alert thresholds"
-      - "C. Check invoices manually"
-      - "D. Use Cloud Armor"
-    answerIndex: 1
+      - "B. Check invoices manually"
+      - "C. Use Cloud Armor"
+      - "D. Create a budget in Cloud Billing with alert thresholds"
+    answerIndex: 3
     explanation: "Cloud Billing budgets let you set spending thresholds (e.g., 50%, 80%, 100%) and trigger email notifications or Pub/Sub messages when actual or forecasted spend reaches those thresholds."
     refs:
       - "https://cloud.google.com/billing/docs/how-to/budgets"
@@ -1037,12 +969,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "maintenance", "live-migration"]
     question: "What happens to a running Compute Engine VM during a scheduled host maintenance event by default?"
-    choices:
       - "A. The VM is terminated"
-      - "B. The VM is live migrated to another host with no noticeable downtime"
-      - "C. The VM is stopped and restarted manually"
-      - "D. The VM's data is deleted"
-    answerIndex: 1
+      - "B. The VM is stopped and restarted manually"
+      - "C. The VM's data is deleted"
+      - "D. The VM is live migrated to another host with no noticeable downtime"
+    answerIndex: 3
     explanation: "By default, Compute Engine uses live migration to move running instances to another host during maintenance, avoiding downtime. The VM continues running throughout the migration."
     refs:
       - "https://cloud.google.com/compute/docs/instances/live-migration-process"
@@ -1052,7 +983,6 @@ questions:
     difficulty: "medium"
     tags: ["operations", "deployment-manager"]
     question: "Which Google Cloud service allows you to define and deploy infrastructure resources using YAML configuration files?"
-    choices:
       - "A. Cloud Build"
       - "B. Cloud Deployment Manager"
       - "C. Cloud Scheduler"
@@ -1067,7 +997,6 @@ questions:
     difficulty: "hard"
     tags: ["operations", "trace", "performance"]
     question: "Your distributed application has intermittent slow responses. Which service helps you trace requests across microservices to identify bottlenecks?"
-    choices:
       - "A. Cloud Logging"
       - "B. Cloud Trace"
       - "C. Cloud Monitoring dashboards"
@@ -1082,7 +1011,6 @@ questions:
     difficulty: "hard"
     tags: ["operations", "gke", "hpa"]
     question: "You want your GKE deployment to automatically add more pods when CPU utilization exceeds 70%. What should you configure?"
-    choices:
       - "A. A Cluster Autoscaler"
       - "B. A Horizontal Pod Autoscaler (HPA)"
       - "C. A node pool resize"
@@ -1097,12 +1025,11 @@ questions:
     difficulty: "easy"
     tags: ["deploying", "networking", "vpc-peering"]
     question: "Two teams in separate projects need their VMs to communicate using internal IP addresses. What should you configure?"
-    choices:
       - "A. Public IP addresses on all VMs"
-      - "B. VPC Network Peering between the two project VPCs"
-      - "C. Cloud CDN"
+      - "B. Cloud CDN"
+      - "C. VPC Network Peering between the two project VPCs"
       - "D. Cloud Armor"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "VPC Network Peering allows VMs in different VPC networks (even across projects) to communicate using internal IP addresses without traffic going through the public internet."
     refs:
       - "https://cloud.google.com/vpc/docs/vpc-peering"
@@ -1112,12 +1039,11 @@ questions:
     difficulty: "easy"
     tags: ["deploying", "pub-sub", "messaging"]
     question: "Which Google Cloud service provides asynchronous messaging between independent applications?"
-    choices:
       - "A. Cloud SQL"
-      - "B. Cloud Pub/Sub"
-      - "C. Cloud DNS"
-      - "D. Cloud Armor"
-    answerIndex: 1
+      - "B. Cloud DNS"
+      - "C. Cloud Armor"
+      - "D. Cloud Pub/Sub"
+    answerIndex: 3
     explanation: "Cloud Pub/Sub is a fully managed messaging service for asynchronous, event-driven communication between services. Publishers send messages to topics; subscribers receive them."
     refs:
       - "https://cloud.google.com/pubsub/docs/overview"
@@ -1127,12 +1053,11 @@ questions:
     difficulty: "easy"
     tags: ["security", "encryption", "default"]
     question: "How is data at rest encrypted in Google Cloud by default?"
-    choices:
       - "A. It is not encrypted"
-      - "B. Data at rest is encrypted by default using Google-managed encryption keys (GMEK)"
-      - "C. Customers must enable encryption manually"
+      - "B. Customers must enable encryption manually"
+      - "C. Data at rest is encrypted by default using Google-managed encryption keys (GMEK)"
       - "D. Encryption is only available for premium tier"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Google Cloud encrypts all data at rest by default using Google-managed encryption keys at no additional charge. Customers can optionally use CMEK or CSEK for more control."
     refs:
       - "https://cloud.google.com/security/encryption/default-encryption"
@@ -1142,7 +1067,6 @@ questions:
     difficulty: "medium"
     tags: ["security", "iam", "conditions"]
     question: "You want to grant a developer access to Cloud Storage buckets only during business hours (9 AM to 5 PM). Which IAM feature enables this?"
-    choices:
       - "A. Basic roles"
       - "B. IAM Conditions"
       - "C. VPC Service Controls"
@@ -1157,12 +1081,11 @@ questions:
     difficulty: "medium"
     tags: ["security", "vpc-service-controls"]
     question: "You need to prevent data exfiltration by ensuring that BigQuery data in a project cannot be copied to buckets outside your organization. Which feature should you use?"
-    choices:
       - "A. VPC firewall rules"
-      - "B. VPC Service Controls with a service perimeter"
-      - "C. Cloud Armor"
-      - "D. Cloud NAT"
-    answerIndex: 1
+      - "B. Cloud Armor"
+      - "C. Cloud NAT"
+      - "D. VPC Service Controls with a service perimeter"
+    answerIndex: 3
     explanation: "VPC Service Controls create a security perimeter around Google Cloud resources that prevents data from being accessed or exfiltrated outside the defined perimeter boundary."
     refs:
       - "https://cloud.google.com/vpc-service-controls/docs/overview"
@@ -1172,12 +1095,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "org-policy", "constraints"]
     question: "You want to ensure that no one in your organization can create VMs with external IP addresses. Which feature enforces this across all projects?"
-    choices:
       - "A. IAM deny policies"
-      - "B. Organization Policy with the compute.vmExternalIpAccess constraint"
-      - "C. Firewall rules"
-      - "D. Cloud Armor"
-    answerIndex: 1
+      - "B. Firewall rules"
+      - "C. Cloud Armor"
+      - "D. Organization Policy with the compute.vmExternalIpAccess constraint"
+    answerIndex: 3
     explanation: "Organization policies enforce constraints across the resource hierarchy. The compute.vmExternalIpAccess constraint can restrict which VMs are allowed external IPs, applied at the org, folder, or project level."
     refs:
       - "https://cloud.google.com/resource-manager/docs/organization-policy/overview"
@@ -1187,7 +1109,6 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "cloud-build", "cicd"]
     question: "You want to automatically build and deploy a container to Cloud Run every time code is pushed to a GitHub repository. Which service orchestrates this?"
-    choices:
       - "A. Cloud Scheduler"
       - "B. Cloud Build with a trigger connected to the GitHub repository"
       - "C. Cloud Tasks"
@@ -1202,7 +1123,6 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "networking", "interconnect"]
     question: "An enterprise needs a dedicated, high-bandwidth private connection between its on-premises data center and Google Cloud. Which service should they use?"
-    choices:
       - "A. Cloud VPN"
       - "B. Dedicated Interconnect"
       - "C. Cloud CDN"
@@ -1217,12 +1137,11 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "gke", "private-cluster"]
     question: "You want to create a GKE cluster where nodes do not have external IP addresses and the control plane is only accessible from authorized networks. What should you configure?"
-    choices:
-      - "A. A standard public cluster"
-      - "B. A private cluster with authorized networks"
+      - "A. A private cluster with authorized networks"
+      - "B. A standard public cluster"
       - "C. A cluster with only preemptible nodes"
       - "D. A cluster with Cloud Armor"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "A private GKE cluster assigns internal IP addresses to nodes and can restrict control plane access to specified authorized networks, reducing the cluster's exposure to the internet."
     refs:
       - "https://cloud.google.com/kubernetes-engine/docs/concepts/private-cluster-concept"
@@ -1232,12 +1151,11 @@ questions:
     difficulty: "easy"
     tags: ["planning", "bigquery", "serverless"]
     question: "Which characteristic makes BigQuery different from traditional data warehouses?"
-    choices:
       - "A. BigQuery requires you to provision and manage clusters"
-      - "B. BigQuery is serverless — you pay per query and storage, with no cluster management"
-      - "C. BigQuery only supports CSV files"
-      - "D. BigQuery cannot handle more than 1 TB of data"
-    answerIndex: 1
+      - "B. BigQuery only supports CSV files"
+      - "C. BigQuery cannot handle more than 1 TB of data"
+      - "D. BigQuery is serverless — you pay per query and storage, with no cluster management"
+    answerIndex: 3
     explanation: "BigQuery is a serverless data warehouse that separates storage and compute. You do not need to provision clusters; you pay for queries processed and data stored."
     refs:
       - "https://cloud.google.com/bigquery/docs/introduction"
@@ -1247,7 +1165,6 @@ questions:
     difficulty: "easy"
     tags: ["planning", "dataflow", "etl"]
     question: "Which Google Cloud service provides managed Apache Beam pipelines for batch and streaming data processing?"
-    choices:
       - "A. Cloud Dataproc"
       - "B. Cloud Dataflow"
       - "C. Cloud Pub/Sub"
@@ -1262,7 +1179,6 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "cloud-sql", "backups"]
     question: "Which Cloud SQL feature creates daily backups of your database automatically?"
-    choices:
       - "A. On-demand backups"
       - "B. Automated backups"
       - "C. Read replicas"
@@ -1277,12 +1193,11 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "memorystore", "caching"]
     question: "An application needs a low-latency, in-memory cache compatible with Redis. Which Google Cloud service should they use?"
-    choices:
       - "A. Cloud SQL"
-      - "B. Memorystore for Redis"
-      - "C. Firestore"
-      - "D. Cloud Bigtable"
-    answerIndex: 1
+      - "B. Firestore"
+      - "C. Cloud Bigtable"
+      - "D. Memorystore for Redis"
+    answerIndex: 3
     explanation: "Memorystore for Redis is a fully managed Redis service providing sub-millisecond data access for caching and session management. Cloud SQL is a relational database, not an in-memory cache."
     refs:
       - "https://cloud.google.com/memorystore/docs/redis/redis-overview"
@@ -1292,12 +1207,11 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "networking", "cloud-armor"]
     question: "How do you protect a global HTTP(S) load balancer from SQL injection and cross-site scripting attacks?"
-    choices:
       - "A. VPC firewall rules"
-      - "B. Cloud Armor WAF security policies"
-      - "C. Cloud NAT"
-      - "D. Cloud DNS"
-    answerIndex: 1
+      - "B. Cloud NAT"
+      - "C. Cloud DNS"
+      - "D. Cloud Armor WAF security policies"
+    answerIndex: 3
     explanation: "Cloud Armor provides WAF capabilities with preconfigured rules for OWASP Top 10 threats including SQL injection and XSS, applied to external HTTP(S) load balancers."
     refs:
       - "https://cloud.google.com/armor/docs/cloud-armor-overview"
@@ -1307,12 +1221,11 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "networking", "private-google-access"]
     question: "VMs with only internal IP addresses need to access Google Cloud APIs like Cloud Storage. What should you enable on the subnet?"
-    choices:
-      - "A. Cloud NAT"
-      - "B. Private Google Access"
+      - "A. Private Google Access"
+      - "B. Cloud NAT"
       - "C. External IP addresses"
       - "D. Cloud VPN"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Private Google Access allows VMs with only internal IPs to reach Google APIs and services without needing external IP addresses or Cloud NAT for that specific traffic."
     refs:
       - "https://cloud.google.com/vpc/docs/configure-private-google-access"
@@ -1322,7 +1235,6 @@ questions:
     difficulty: "hard"
     tags: ["operations", "gke", "node-auto-provisioning"]
     question: "Your GKE cluster needs to automatically create new node pools with the right machine types to schedule pending pods. Which feature enables this?"
-    choices:
       - "A. Horizontal Pod Autoscaler"
       - "B. Node Auto-Provisioning"
       - "C. Cluster Autoscaler"
@@ -1337,12 +1249,11 @@ questions:
     difficulty: "hard"
     tags: ["security", "secret-manager"]
     question: "An application running on Cloud Run needs to access database credentials securely at runtime without embedding them in code or environment variables. Which service should you use?"
-    choices:
-      - "A. Cloud Storage"
-      - "B. Secret Manager"
+      - "A. Secret Manager"
+      - "B. Cloud Storage"
       - "C. Cloud KMS"
       - "D. Firestore"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Secret Manager stores, manages, and accesses secrets as binary blobs or text strings. Cloud Run can mount secrets directly. Cloud KMS manages encryption keys but does not store arbitrary secrets."
     refs:
       - "https://cloud.google.com/secret-manager/docs/overview"
@@ -1352,12 +1263,11 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "gke", "services"]
     question: "You have a GKE deployment and want to expose it to the internet with a stable IP address and Google-managed SSL certificate. What Kubernetes resource should you create?"
-    choices:
       - "A. A ClusterIP Service"
-      - "B. An Ingress resource with a Google-managed certificate"
-      - "C. A NodePort Service"
-      - "D. A ConfigMap"
-    answerIndex: 1
+      - "B. A NodePort Service"
+      - "C. A ConfigMap"
+      - "D. An Ingress resource with a Google-managed certificate"
+    answerIndex: 3
     explanation: "A Kubernetes Ingress resource backed by GKE's Ingress controller provisions a Google Cloud HTTP(S) load balancer with a stable IP and supports Google-managed SSL certificates."
     refs:
       - "https://cloud.google.com/kubernetes-engine/docs/concepts/ingress"
@@ -1367,12 +1277,11 @@ questions:
     difficulty: "easy"
     tags: ["planning", "dataproc", "big-data"]
     question: "Which Google Cloud service provides managed Apache Spark and Hadoop clusters?"
-    choices:
       - "A. Cloud Dataflow"
-      - "B. Cloud Dataproc"
-      - "C. Cloud Pub/Sub"
+      - "B. Cloud Pub/Sub"
+      - "C. Cloud Dataproc"
       - "D. BigQuery"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Cloud Dataproc is a managed service for running Apache Spark, Hadoop, Hive, and Pig workloads. Dataflow runs Apache Beam pipelines, which is a different processing framework."
     refs:
       - "https://cloud.google.com/dataproc/docs/concepts/overview"
@@ -1382,7 +1291,6 @@ questions:
     difficulty: "easy"
     tags: ["planning", "cloud-dns"]
     question: "Which service provides a scalable, reliable, and managed authoritative DNS service on Google Cloud?"
-    choices:
       - "A. Cloud CDN"
       - "B. Cloud DNS"
       - "C. Cloud Armor"
@@ -1397,12 +1305,11 @@ questions:
     difficulty: "medium"
     tags: ["operations", "cloud-profiler"]
     question: "You want to identify CPU and memory hotspots in your production application code with minimal performance overhead. Which service should you use?"
-    choices:
       - "A. Cloud Trace"
-      - "B. Cloud Profiler"
-      - "C. Cloud Logging"
+      - "B. Cloud Logging"
+      - "C. Cloud Profiler"
       - "D. Error Reporting"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Cloud Profiler continuously gathers CPU and heap profiling data from production applications with minimal overhead, helping developers identify and fix performance bottlenecks in code."
     refs:
       - "https://cloud.google.com/profiler/docs/about-profiler"
@@ -1412,7 +1319,6 @@ questions:
     difficulty: "medium"
     tags: ["deploying", "compute", "custom-images"]
     question: "You need to ensure all VMs in your organization start with your company's hardened OS configuration. What should you create?"
-    choices:
       - "A. A startup script"
       - "B. A custom image based on your hardened configuration"
       - "C. A firewall rule"
@@ -1427,12 +1333,11 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "networking", "cloud-vpn"]
     question: "A remote office needs secure connectivity to a Google Cloud VPC over the internet. Which service provides an encrypted IPsec tunnel?"
-    choices:
       - "A. Dedicated Interconnect"
-      - "B. Cloud VPN"
-      - "C. VPC Peering"
+      - "B. VPC Peering"
+      - "C. Cloud VPN"
       - "D. Cloud CDN"
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Cloud VPN establishes IPsec tunnels between on-premises networks and Google Cloud VPCs over the public internet. Dedicated Interconnect provides a private physical connection without using the internet."
     refs:
       - "https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview"
@@ -1442,7 +1347,6 @@ questions:
     difficulty: "hard"
     tags: ["operations", "logging", "sinks"]
     question: "You need to export all Cloud Logging entries matching a specific filter to BigQuery for long-term analysis. What should you configure?"
-    choices:
       - "A. A logging alert"
       - "B. A log sink with a BigQuery dataset destination and a filter"
       - "C. A Cloud Storage transfer job"
@@ -1457,7 +1361,6 @@ questions:
     difficulty: "hard"
     tags: ["security", "cmek", "encryption"]
     question: "Your compliance requirements mandate that you control the encryption keys for Cloud Storage data. Which key management approach should you use?"
-    choices:
       - "A. Google-managed encryption keys (default)"
       - "B. Customer-managed encryption keys (CMEK) with Cloud KMS"
       - "C. Disable encryption"
@@ -1472,12 +1375,11 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "gke", "network-policy"]
     question: "You want to restrict pod-to-pod communication in a GKE cluster so that only the frontend pods can talk to the backend pods. What should you configure?"
-    choices:
       - "A. VPC firewall rules"
-      - "B. Kubernetes Network Policies"
-      - "C. Cloud Armor"
-      - "D. IAM roles"
-    answerIndex: 1
+      - "B. Cloud Armor"
+      - "C. IAM roles"
+      - "D. Kubernetes Network Policies"
+    answerIndex: 3
     explanation: "Kubernetes Network Policies define how groups of pods are allowed to communicate with each other and other network endpoints, providing micro-segmentation within the cluster."
     refs:
       - "https://cloud.google.com/kubernetes-engine/docs/how-to/network-policy"
@@ -1487,12 +1389,11 @@ questions:
     difficulty: "hard"
     tags: ["deploying", "bigtable", "nosql"]
     question: "A real-time analytics platform needs to handle millions of writes per second with single-digit millisecond latency for time-series data. Which service is best suited?"
-    choices:
       - "A. Cloud SQL"
-      - "B. Cloud Bigtable"
-      - "C. Firestore"
-      - "D. Cloud Memorystore"
-    answerIndex: 1
+      - "B. Firestore"
+      - "C. Cloud Memorystore"
+      - "D. Cloud Bigtable"
+    answerIndex: 3
     explanation: "Cloud Bigtable is a fully managed, wide-column NoSQL database designed for high-throughput, low-latency workloads like time-series data, IoT, and analytics. Cloud SQL is relational and not optimized for this scale."
     refs:
       - "https://cloud.google.com/bigtable/docs/overview"
@@ -1502,7 +1403,6 @@ questions:
     difficulty: "hard"
     tags: ["operations", "scc", "security"]
     question: "Which Google Cloud service provides centralized visibility into security misconfigurations and vulnerabilities across your entire organization?"
-    choices:
       - "A. Cloud Monitoring"
       - "B. Security Command Center"
       - "C. Cloud Armor"
