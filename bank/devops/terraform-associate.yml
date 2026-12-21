@@ -3,6 +3,11 @@ meta:
   cert: "Terraform-Associate"
   vendor: "HashiCorp"
   version: 1
+  examCode: "Terraform Associate"
+  examStatus: "current"
+  examVersion: "004"
+  platformVersion: "Terraform 1.12"
+  lastVerified: "2026-12-21"
   description: "Original practice questions for HashiCorp Terraform Associate (004)"
 questions:
   - id: "tf-v1-d1-001"
