@@ -25,8 +25,8 @@ resources:
     tags: [kubernetes, reference, official]
     difficulty: intermediate
     language: [en]
-    notes: "The primary reference during CKA/CKAD/CKS exams — allowed in the exam."
-    last_verified: "2026-02-14"
+    notes: "Official Kubernetes documentation and command/API reference. CKA candidates should use the exam environment version currently specified by the Linux Foundation (Kubernetes 1.37 as verified 2026-12-21), rather than relying on version-pinned older API references."
+    last_verified: "2026-12-21"
 
   - title: "Kubernetes the Hard Way"
     type: tutorial
@@ -664,14 +664,14 @@ resources:
 
   - title: "Kubernetes API Reference"
     type: reference
-    url: https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.31/
+    url: https://kubernetes.io/docs/reference/kubernetes-api/
     vendor: CNCF
     certs: [CKA, CKAD, CKS]
     tags: [kubernetes, api, reference, official]
     difficulty: intermediate
     language: [en]
-    notes: "Complete Kubernetes API reference — allowed during exams. Covers all resource types, fields, and operations."
-    last_verified: "2026-02-14"
+    notes: "Version-current Kubernetes API reference. The old v1.31-pinned URL was replaced with the version-current documentation path; use the CKA exam environment version (Kubernetes 1.37 as verified 2026-12-21) when practicing commands and API fields."
+    last_verified: "2026-12-21"
 
   - title: "Kubernetes by Example"
     type: tutorial
