@@ -62,7 +62,7 @@ questions:
       - "C. SaaS"
       - "D. Colocation"
     answerIndex: 1
-    explanation: "PaaS provides managed runtime and infrastructure so developers can focus on application code. Option B is wrong because IaaS still requires the customer to manage OS-level maintenance."
+    explanation: "PaaS provides managed runtime and infrastructure so developers can focus on application code. Option A is wrong because IaaS still requires the customer to manage OS-level maintenance."
     refs: ["https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/"]
     author: "ThanhNguyxn"
 
@@ -188,7 +188,7 @@ questions:
       - "C. Hot"
       - "D. Premium"
     answerIndex: 0
-    explanation: "The Cool tier is optimized for infrequent access while still supporting relatively quick online retrieval. Option A is wrong because Archive has lower cost but higher retrieval latency and is not intended for immediate access scenarios."
+    explanation: "The Cool tier is optimized for infrequent access while still supporting relatively quick online retrieval. Option B is wrong because Archive has lower cost but higher retrieval latency and is not intended for immediate access scenarios."
     refs: ["https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"]
     author: "ThanhNguyxn"
 
@@ -230,7 +230,7 @@ questions:
       - "C. Azure Functions"
       - "D. Virtual Machine Scale Sets"
     answerIndex: 0
-    explanation: "Azure Virtual Desktop is designed to deliver managed virtual desktops and remote applications to end users. Option A is wrong because scale sets provide VM scaling primitives but not a complete virtual desktop platform."
+    explanation: "Azure Virtual Desktop is designed to deliver managed virtual desktops and remote applications to end users. Option D is wrong because scale sets provide VM scaling primitives but not a complete virtual desktop platform."
     refs: ["https://learn.microsoft.com/en-us/azure/virtual-desktop/overview"]
     author: "ThanhNguyxn"
 
@@ -258,7 +258,7 @@ questions:
       - "C. Configure an NSG rule for outbound HTTPS."
       - "D. Enable Defender for Cloud recommendations."
     answerIndex: 1
-    explanation: "Azure RBAC controls what actions identities can perform on resources at defined scopes, which is exactly needed for delete permissions. Option B is wrong because Conditional Access controls sign-in conditions, not fine-grained Azure resource authorization actions."
+    explanation: "Azure RBAC controls what actions identities can perform on resources at defined scopes, which is exactly needed for delete permissions. Option A is wrong because Conditional Access controls sign-in conditions, not fine-grained Azure resource authorization actions."
     refs: ["https://learn.microsoft.com/en-us/azure/role-based-access-control/overview", "https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview"]
     author: "ThanhNguyxn"
 
@@ -300,7 +300,7 @@ questions:
       - "C. Number of tags on the VM"
       - "D. VM size and total running hours"
     answerIndex: 3
-    explanation: "VM pricing is primarily driven by the selected SKU and the amount of time the VM runs. Option B is wrong because tags help with organization and reporting but do not directly change compute pricing."
+    explanation: "VM pricing is primarily driven by the selected SKU and the amount of time the VM runs. Option C is wrong because tags help with organization and reporting but do not directly change compute pricing."
     refs: ["https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/", "https://learn.microsoft.com/en-us/azure/virtual-machines/"]
     author: "ThanhNguyxn"
 
@@ -314,7 +314,7 @@ questions:
       - "C. Azure Cost Management anomaly detection"
       - "D. Microsoft Purview"
     answerIndex: 1
-    explanation: "The Azure Pricing Calculator is intended for estimating costs before deployment based on selected services and configurations. Option B is wrong because Cost Management analyzes and optimizes spend after resources are already in use."
+    explanation: "The Azure Pricing Calculator is intended for estimating costs before deployment based on selected services and configurations. Option C is wrong because Cost Management analyzes and optimizes spend after resources are already in use."
     refs: ["https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview", "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/"]
     author: "ThanhNguyxn"
 
@@ -342,7 +342,7 @@ questions:
       - "C. RBAC role assignments"
       - "D. Application Insights"
     answerIndex: 0
-    explanation: "Azure Policy can enforce or audit configuration standards and report compliance across scopes. Option C is wrong because locks prevent modification or deletion but do not evaluate configuration compliance rules."
+    explanation: "Azure Policy can enforce or audit configuration standards and report compliance across scopes. Option B is wrong because locks prevent modification or deletion but do not evaluate configuration compliance rules."
     refs: ["https://learn.microsoft.com/en-us/azure/governance/policy/overview"]
     author: "ThanhNguyxn"
 
@@ -356,7 +356,7 @@ questions:
       - "C. Use autoscale rules"
       - "D. Apply a CanNotDelete lock"
     answerIndex: 3
-    explanation: "A CanNotDelete lock blocks accidental deletion while allowing authorized updates, which matches the requirement. Option D is wrong because Reader role also blocks configuration updates and is therefore too restrictive for this scenario."
+    explanation: "A CanNotDelete lock blocks accidental deletion while allowing authorized updates, which matches the requirement. Option A is wrong because Reader role also blocks configuration updates and is therefore too restrictive for this scenario."
     refs: ["https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"]
     author: "ThanhNguyxn"
 
@@ -398,7 +398,7 @@ questions:
       - "C. Use Azure Arc-enabled servers"
       - "D. Rely on Service Health alerts"
     answerIndex: 0
-    explanation: "Bicep is a higher-level, readable language for ARM-based infrastructure as code and supports repeatable deployments. Option C is wrong because manual portal creation is not version-controlled and is prone to configuration drift."
+    explanation: "Bicep is a higher-level, readable language for ARM-based infrastructure as code and supports repeatable deployments. Option B is wrong because manual portal creation is not version-controlled and is prone to configuration drift."
     refs: ["https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview", "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview"]
     author: "ThanhNguyxn"
 
@@ -412,7 +412,7 @@ questions:
       - "C. Azure Policy"
       - "D. Application Insights"
     answerIndex: 3
-    explanation: "Application Insights collects application performance telemetry such as requests, dependencies, failures, and response times. Option D is wrong because Service Health reports Azure platform issues, not app-level telemetry from your code."
+    explanation: "Application Insights collects application performance telemetry such as requests, dependencies, failures, and response times. Option A is wrong because Service Health reports Azure platform issues, not app-level telemetry from your code."
     refs: ["https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview", "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"]
     author: "ThanhNguyxn"
 
@@ -538,7 +538,7 @@ questions:
       - "C. Use Azure Pricing Calculator"
       - "D. Deploy two or more instances across Availability Zones and load balance them"
     answerIndex: 3
-    explanation: "Availability Zones provide datacenter-level isolation within a region, and deploying multiple instances across zones behind a load balancer improves resiliency. Option D is wrong because scaling up one VM does not protect against a datacenter or zonal failure."
+    explanation: "Availability Zones provide datacenter-level isolation within a region, and deploying multiple instances across zones behind a load balancer improves resiliency. Option B is wrong because scaling up one VM does not protect against a datacenter or zonal failure."
     refs: ["https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
     author: "ThanhNguyxn"
 
@@ -552,7 +552,7 @@ questions:
       - "C. Azure Advisor security recommendations only"
       - "D. Azure Firewall"
     answerIndex: 1
-    explanation: "Cost analysis in Azure Cost Management provides views and filters for historical spend by dimensions such as service, resource group, and subscription. Option B is wrong because Service Health reports platform incidents and maintenance, not cost breakdowns."
+    explanation: "Cost analysis in Azure Cost Management provides views and filters for historical spend by dimensions such as service, resource group, and subscription. Option A is wrong because Service Health reports platform incidents and maintenance, not cost breakdowns."
     refs: ["https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/cost-analysis-common-uses"]
     author: "ThanhNguyxn"
 
@@ -580,7 +580,7 @@ questions:
       - "C. Azure Repos"
       - "D. Azure DNS"
     answerIndex: 1
-    explanation: "Azure Boards is used for Agile planning, work item tracking, and dashboards/boards for managing delivery. Option B is wrong because Pipelines is for CI/CD automation and does not provide backlog and sprint planning features."
+    explanation: "Azure Boards is used for Agile planning, work item tracking, and dashboards/boards for managing delivery. Option A is wrong because Pipelines is for CI/CD automation and does not provide backlog and sprint planning features."
     refs: ["https://learn.microsoft.com/en-us/azure/devops/boards/get-started/what-is-azure-boards?view=azure-devops"]
     author: "ThanhNguyxn"
 
@@ -594,7 +594,7 @@ questions:
       - "C. Azure Advisor"
       - "D. Azure Arc"
     answerIndex: 1
-    explanation: "Availability sets distribute VMs across fault and update domains to reduce the impact of planned maintenance and localized hardware failures. Option B is wrong because resource groups are administrative containers and do not influence physical placement or fault isolation."
+    explanation: "Availability sets distribute VMs across fault and update domains to reduce the impact of planned maintenance and localized hardware failures. Option A is wrong because resource groups are administrative containers and do not influence physical placement or fault isolation."
     refs: ["https://learn.microsoft.com/en-us/azure/virtual-machines/availability"]
     author: "ThanhNguyxn"
 
@@ -636,7 +636,7 @@ questions:
       - "C. About 4 minutes"
       - "D. About 43 minutes"
     answerIndex: 3
-    explanation: "A 99.9% SLA allows 0.1% downtime. In a 30-day month there are about 43,200 minutes, and 0.1% of that is about 43.2 minutes, so option D is the closest. Option D is wrong because 4.3 hours is closer to a 99% SLA, not 99.9%."
+    explanation: "A 99.9% SLA allows 0.1% downtime. In a 30-day month there are about 43,200 minutes, and 0.1% of that is about 43.2 minutes, so option D is the closest. Option A is wrong because 4.3 hours is closer to a 99% SLA, not 99.9%."
     refs: ["https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/reliability"]
     author: "ThanhNguyxn"
 
@@ -692,7 +692,7 @@ questions:
       - "C. Azure Pricing Calculator"
       - "D. Azure Advisor"
     answerIndex: 2
-    explanation: "The Azure Pricing Calculator is intended for pre-deployment cost estimates based on selected services and configurations. Option C is wrong because cost analysis is used for analyzing costs after resources are running."
+    explanation: "The Azure Pricing Calculator is intended for pre-deployment cost estimates based on selected services and configurations. Option A is wrong because cost analysis is used for analyzing costs after resources are running."
     refs: ["https://learn.microsoft.com/en-us/azure/cost-management-billing/cost-management-billing-overview"]
     author: "ThanhNguyxn"
 
