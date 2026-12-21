@@ -3,6 +3,13 @@ meta:
   cert: "GCP-ACE"
   vendor: "Google Cloud"
   version: 1
+  examCode: "Associate Cloud Engineer"
+  examStatus: "current"
+  examVersion: "Current official exam guide"
+  blueprintVersion: "Current public ACE exam guide, verified 2026-12-21"
+  lastVerified: "2026-12-21"
+  domainWeights: {"Setting up a cloud solution environment":20,"Planning and configuring a cloud solution":17.5,"Deploying and implementing a cloud solution":25,"Ensuring successful operation of a cloud solution":20,"Configuring access and security":17.5}
+  alignmentNote: "The official Google Cloud exam guide currently lists five weighted sections. The existing question set requires an objective-level coverage audit before claiming complete alignment to every current task statement."
   description: "Original practice questions for Google Cloud Associate Cloud Engineer"
 
 questions:
