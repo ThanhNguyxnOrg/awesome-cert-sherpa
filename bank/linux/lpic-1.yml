@@ -13,6 +13,7 @@ questions:
     difficulty: "hard"
     tags: ["system-architecture", "boot", "grub"]
     question: "A server fails to boot after a kernel update. You can still reach the GRUB menu. Which action is the safest first step to restore service quickly?"
+    choices:
       - "A. Run fsck on the root filesystem from GRUB"
       - "B. Select the previous kernel entry from GRUB and boot it"
       - "C. Reinstall the OS immediately to avoid downtime"
@@ -28,6 +29,7 @@ questions:
     difficulty: "medium"
     tags: ["systemd", "runlevels", "targets"]
     question: "You need to boot a system into a non-graphical multi-user environment for maintenance. Which systemd target should you set as default?"
+    choices:
       - "A. graphical.target"
       - "B. multi-user.target"
       - "C. rescue.target"
@@ -43,6 +45,7 @@ questions:
     difficulty: "easy"
     tags: ["package-management", "apt", "debian"]
     question: "A Debian-based host cannot install packages because the package index is outdated. Which command refreshes package metadata without upgrading installed packages?"
+    choices:
       - "A. apt-get upgrade"
       - "B. apt-get dist-upgrade"
       - "C. dpkg -i"
@@ -57,6 +60,7 @@ questions:
     difficulty: "medium"
     tags: ["package-management", "dpkg", "debian"]
     question: "A .deb package installation was interrupted, leaving dpkg in a broken state. Which command is typically used to configure unpacked packages and finish the pending work?"
+    choices:
       - "A. dpkg --purge -a"
       - "B. apt-get source -a"
       - "C. rpm --rebuilddb"
@@ -71,6 +75,7 @@ questions:
     difficulty: "easy"
     tags: ["package-management", "rpm", "redhat"]
     question: "On an RPM-based system, you want to verify which package installed the file /usr/bin/rsync. Which command is appropriate?"
+    choices:
       - "A. rpm -qi /usr/bin/rsync"
       - "B. rpm -ql /usr/bin/rsync"
       - "C. rpm -qa /usr/bin/rsync"
@@ -85,6 +90,7 @@ questions:
     difficulty: "hard"
     tags: ["package-management", "dnf", "yum"]
     question: "A RHEL-like system needs only security updates during a maintenance window to minimize change risk. Which approach is most appropriate using dnf?"
+    choices:
       - "A. Use 'dnf clean all' and reboot to apply security patches"
       - "B. Use 'rpm -Uvh --security' to upgrade from repositories"
       - "C. Use 'dnf update --security' to apply updates tied to security advisories"
@@ -100,6 +106,7 @@ questions:
     difficulty: "easy"
     tags: ["gnu-unix", "pipes", "redirects"]
     question: "You need to count only the lines containing the word 'ERROR' in a log stream produced by a command. Which pipeline does this correctly?"
+    choices:
       - "A. command > grep 'ERROR' > wc -l"
       - "B. command | grep 'ERROR' | wc -l"
       - "C. command | wc -l | grep 'ERROR'"
@@ -114,6 +121,7 @@ questions:
     difficulty: "medium"
     tags: ["gnu-unix", "redirects", "stderr"]
     question: "A script should capture both stdout and stderr from a command into the same file for troubleshooting. Which redirection is correct in POSIX-like shells?"
+    choices:
       - "A. command 2> out.log >1&2"
       - "B. command < out.log 2>&1"
       - "C. command |& out.log"
@@ -128,6 +136,7 @@ questions:
     difficulty: "hard"
     tags: ["gnu-unix", "regex", "grep"]
     question: "You need to match lines that start with 'UID=' followed by exactly 4 digits (e.g., UID=0123). Which grep command is correct using extended regular expressions?"
+    choices:
       - "A. grep '^UID=[0-9]{4}$' file"
       - "B. grep -E '^UID=[0-9][4]$' file"
       - "C. grep -E '^UID=[0-9]{4}$' file"
@@ -143,6 +152,7 @@ questions:
     difficulty: "easy"
     tags: ["process-management", "signals", "kill"]
     question: "A process is stuck and ignores SIGTERM. You need to force it to stop immediately. Which signal is most appropriate?"
+    choices:
       - "A. SIGKILL (kill -9)"
       - "B. SIGSTOP (kill -19)"
       - "C. SIGHUP (kill -1)"
@@ -157,6 +167,7 @@ questions:
     difficulty: "easy"
     tags: ["filesystems", "fhs", "layout"]
     question: "You are deploying a third-party application installed by the admin and not managed by the distribution package manager. According to the FHS, where should its locally installed binaries typically go?"
+    choices:
       - "A. /bin"
       - "B. /usr/local/bin"
       - "C. /sbin"
@@ -171,6 +182,7 @@ questions:
     difficulty: "medium"
     tags: ["filesystems", "mount", "fstab"]
     question: "A new data disk must mount persistently at /data after reboot. You prefer a stable identifier that does not change if device names (like /dev/sdb) reorder. What should you use in /etc/fstab?"
+    choices:
       - "A. The filesystem UUID (e.g., UUID=...)"
       - "B. The current device node (e.g., /dev/sdb1)"
       - "C. The major:minor device numbers"
@@ -185,6 +197,7 @@ questions:
     difficulty: "easy"
     tags: ["security", "permissions", "chmod"]
     question: "A shared script should be readable and executable by everyone, but writable only by the owner. Which numeric mode matches this requirement?"
+    choices:
       - "A. 777"
       - "B. 755"
       - "C. 644"
@@ -199,6 +212,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "permissions", "umask"]
     question: "A user has umask 027. If a program creates a new regular file with requested mode 666, what permissions will the file actually have?"
+    choices:
       - "A. 666"
       - "B. 600"
       - "C. 650"
@@ -213,6 +227,7 @@ questions:
     difficulty: "hard"
     tags: ["devices", "udev", "hardware"]
     question: "A USB serial adapter appears as /dev/ttyUSB0 sometimes and /dev/ttyUSB1 other times, breaking an application. What is the best practice to provide a stable device path?"
+    choices:
       - "A. Hardcode /dev/ttyUSB0 in the application"
       - "B. Disable hotplug so the device name never changes"
       - "C. Create a udev rule that assigns a persistent symlink based on device attributes"
@@ -228,9 +243,10 @@ questions:
     difficulty: "easy"
     tags: ["shell", "expansion", "quoting"]
     question: "A script must preserve spaces in a variable when passing it as a single argument. Which is correct?"
+    choices:
       - "A. command $VAR"
       - "B. command '$VAR'"
-      - "C. command \\\"$VAR\\\""
+      - "C. command \"$VAR\""
       - "D. command `VAR`"
     answerIndex: 2
     explanation: "Double-quoting expands the variable while preserving it as one word, so spaces are not split by the shell. Unquoted $VAR is subject to word splitting, and single quotes prevent expansion so '$VAR' passes the literal characters."
@@ -242,6 +258,7 @@ questions:
     difficulty: "medium"
     tags: ["shell", "scripting", "exit-status"]
     question: "A deployment script should stop immediately if any command fails to avoid partial changes. Which bash option best enforces this behavior?"
+    choices:
       - "A. set -u"
       - "B. set -x"
       - "C. set -e"
@@ -256,6 +273,7 @@ questions:
     difficulty: "medium"
     tags: ["user-interfaces", "display-manager", "systemd"]
     question: "A workstation should boot into a graphical login screen by default. On a systemd host, what is the most appropriate default target?"
+    choices:
       - "A. multi-user.target"
       - "B. emergency.target"
       - "C. halt.target"
@@ -270,6 +288,7 @@ questions:
     difficulty: "easy"
     tags: ["administration", "users", "groups"]
     question: "A new employee needs an account with a home directory and default shell /bin/bash. Which command is the most typical approach?"
+    choices:
       - "A. addgroup -m -s /bin/bash username"
       - "B. useradd -m -s /bin/bash username"
       - "C. passwd -m -s /bin/bash username"
@@ -284,6 +303,7 @@ questions:
     difficulty: "medium"
     tags: ["administration", "cron", "scheduling"]
     question: "A maintenance job must run every day at 03:30 as root. Which file location is the most direct place to configure this without editing a user's crontab?"
+    choices:
       - "A. /var/log/cron"
       - "B. /etc/profile"
       - "C. /etc/rc.local"
@@ -298,6 +318,7 @@ questions:
     difficulty: "hard"
     tags: ["administration", "logging", "journalctl"]
     question: "A systemd-based server rebooted unexpectedly. You need to view logs from the previous boot only to correlate events leading up to the reboot. Which journalctl invocation is designed for this?"
+    choices:
       - "A. journalctl -b -1"
       - "B. journalctl -k -1"
       - "C. journalctl --vacuum-time=1d"
@@ -313,6 +334,7 @@ questions:
     difficulty: "medium"
     tags: ["system-services", "time", "timedatectl"]
     question: "After migrating a VM, the system time drifts. You want to confirm whether network time synchronization is enabled and whether the clock is currently synchronized on a systemd host. Which command is most appropriate?"
+    choices:
       - "A. timedatectl status"
       - "B. date --ntp"
       - "C. hwclock --systohc --status"
@@ -327,6 +349,7 @@ questions:
     difficulty: "hard"
     tags: ["system-services", "mta", "mail"]
     question: "A monitoring script calls 'mail' to send alerts, but messages never leave the host. You suspect no Mail Transfer Agent is running. Which local check most directly confirms an MTA is listening for SMTP on the standard port?"
+    choices:
       - "A. cat /etc/aliases"
       - "B. ls /var/mail"
       - "C. echo test | mail -s test root"
@@ -342,6 +365,7 @@ questions:
     difficulty: "medium"
     tags: ["system-services", "printing", "cups"]
     question: "A user reports that print jobs are stuck in the queue on a CUPS-managed system. Which command lists queued print jobs for the current user?"
+    choices:
       - "A. lprm -a"
       - "B. lpq"
       - "C. lpc status"
@@ -356,6 +380,7 @@ questions:
     difficulty: "easy"
     tags: ["networking", "iproute2", "troubleshooting"]
     question: "A host has no network connectivity. You want to quickly view the IPv4 addresses assigned to all interfaces. Which command is appropriate?"
+    choices:
       - "A. ifconfig -a4"
       - "B. ip -4 addr show"
       - "C. route -4 show"
@@ -370,6 +395,7 @@ questions:
     difficulty: "medium"
     tags: ["networking", "dns", "name-resolution"]
     question: "Users can ping 8.8.8.8 but cannot resolve domain names. Which file is the most direct place to check for configured DNS resolvers on a traditional Linux system?"
+    choices:
       - "A. /etc/hosts.allow"
       - "B. /etc/nsswitch.conf"
       - "C. /etc/resolv.conf"
@@ -384,6 +410,7 @@ questions:
     difficulty: "hard"
     tags: ["networking", "troubleshooting", "traceroute"]
     question: "A remote service is intermittently unreachable. You want to see the network path and identify where packets stop. Which tool is specifically designed to display hop-by-hop routing path?"
+    choices:
       - "A. dig"
       - "B. traceroute"
       - "C. arp"
@@ -399,6 +426,7 @@ questions:
     difficulty: "easy"
     tags: ["security", "ssh", "remote-access"]
     question: "An admin wants to disable direct root logins over SSH while keeping key-based access for normal users. Which sshd_config directive controls this?"
+    choices:
       - "A. PermitRootLogin"
       - "B. PasswordAuthentication"
       - "C. AuthorizedKeysFile"
@@ -413,6 +441,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "gpg", "integrity"]
     question: "A vendor provides an installer file and a detached signature (installer.sig). You already imported the vendor's public key. Which command verifies that the signature matches the file?"
+    choices:
       - "A. gpg --verify installer.sig installer"
       - "B. gpg --decrypt installer.sig installer"
       - "C. gpg --sign installer.sig installer"
@@ -428,6 +457,7 @@ questions:
     difficulty: "hard"
     tags: ["security", "iptables", "firewall"]
     question: "A host firewall should allow incoming SSH (TCP/22) but drop all other inbound traffic by default. Assuming a clean ruleset, which rule best allows SSH while leaving the default policy to handle the rest?"
+    choices:
       - "A. iptables -A OUTPUT -p tcp --dport 22 -j ACCEPT"
       - "B. iptables -A INPUT -p udp --dport 22 -j ACCEPT"
       - "C. iptables -A INPUT -p tcp --dport 22 -j ACCEPT"
@@ -443,6 +473,7 @@ questions:
     difficulty: "easy"
     tags: ["system-architecture", "bios-uefi", "boot"]
     question: "What is the primary difference between BIOS and UEFI firmware?"
+    choices:
       - "A. BIOS is faster than UEFI for modern hardware"
       - "B. UEFI supports GPT partition tables and larger disks natively, while BIOS uses MBR"
       - "C. UEFI cannot boot from USB devices"
@@ -457,6 +488,7 @@ questions:
     difficulty: "easy"
     tags: ["system-architecture", "kernel", "modules"]
     question: "Which command lists all currently loaded kernel modules?"
+    choices:
       - "A. lsmod"
       - "B. modinfo"
       - "C. insmod --list"
@@ -471,6 +503,7 @@ questions:
     difficulty: "easy"
     tags: ["system-architecture", "dmesg", "hardware"]
     question: "Which command displays kernel ring buffer messages, useful for diagnosing hardware detection at boot?"
+    choices:
       - "A. syslog"
       - "B. journalctl --hardware"
       - "C. dmesg"
@@ -485,6 +518,7 @@ questions:
     difficulty: "medium"
     tags: ["system-architecture", "udev", "devices"]
     question: "What is the role of udev in a Linux system?"
+    choices:
       - "A. It schedules cron jobs for device maintenance"
       - "B. It manages network interface IP addresses"
       - "C. It compiles kernel modules on demand"
@@ -499,6 +533,7 @@ questions:
     difficulty: "medium"
     tags: ["system-architecture", "proc", "pseudo-filesystem"]
     question: "What type of information does the /proc filesystem provide?"
+    choices:
       - "A. Permanent storage for user configuration files"
       - "B. Runtime information about the kernel, processes, and hardware configuration"
       - "C. Backup copies of system binaries"
@@ -513,6 +548,7 @@ questions:
     difficulty: "easy"
     tags: ["linux-install", "package-management", "apt"]
     question: "Which command installs a package named 'nginx' on a Debian-based system?"
+    choices:
       - "A. yum install nginx"
       - "B. pacman -S nginx"
       - "C. apt install nginx"
@@ -527,6 +563,7 @@ questions:
     difficulty: "easy"
     tags: ["linux-install", "package-management", "rpm"]
     question: "Which command queries whether the package 'httpd' is installed on an RPM-based system?"
+    choices:
       - "A. rpm -q httpd"
       - "B. rpm -i httpd"
       - "C. rpm -e httpd"
@@ -541,6 +578,7 @@ questions:
     difficulty: "medium"
     tags: ["linux-install", "package-management", "dpkg"]
     question: "Which command lists all files installed by a specific .deb package?"
+    choices:
       - "A. dpkg -L <package-name>"
       - "B. dpkg -l <package-name>"
       - "C. dpkg -S <package-name>"
@@ -555,6 +593,7 @@ questions:
     difficulty: "medium"
     tags: ["linux-install", "grub", "bootloader"]
     question: "After modifying /etc/default/grub, which command regenerates the GRUB2 configuration file?"
+    choices:
       - "A. grub-install /dev/sda"
       - "B. update-rc.d grub defaults"
       - "C. grub-reboot 0"
@@ -569,6 +608,7 @@ questions:
     difficulty: "medium"
     tags: ["linux-install", "shared-libraries", "ldconfig"]
     question: "Which command updates the dynamic linker cache after installing a new shared library?"
+    choices:
       - "A. ldd"
       - "B. ld"
       - "C. ldmod"
@@ -583,6 +623,7 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "ls", "files"]
     question: "Which option makes 'ls' display hidden files (those starting with a dot)?"
+    choices:
       - "A. -l"
       - "B. -a"
       - "C. -h"
@@ -597,6 +638,7 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "cp", "files"]
     question: "Which 'cp' option copies directories recursively?"
+    choices:
       - "A. -r"
       - "B. -f"
       - "C. -v"
@@ -611,6 +653,7 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "grep", "text-processing"]
     question: "Which grep option makes the search case-insensitive?"
+    choices:
       - "A. -v"
       - "B. -i"
       - "C. -c"
@@ -625,6 +668,7 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "find", "file-search"]
     question: "Which command finds all files larger than 100MB in the /var directory?"
+    choices:
       - "A. find /var -size +100M"
       - "B. find /var -maxsize 100M"
       - "C. locate /var --size 100M"
@@ -639,6 +683,7 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "sed", "text-processing"]
     question: "Which sed command replaces all occurrences of 'foo' with 'bar' in a file and edits it in place?"
+    choices:
       - "A. sed 's/foo/bar/' file.txt"
       - "B. sed -e 'replace foo bar' file.txt"
       - "C. sed --modify 's/foo/bar/g' file.txt"
@@ -653,6 +698,7 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "awk", "text-processing"]
     question: "Which awk command prints the third field of each line in a colon-delimited file?"
+    choices:
       - "A. awk '{print $3}' file"
       - "B. awk -d: '{print $3}' file"
       - "C. awk -F: '{print $3}' file"
@@ -667,6 +713,7 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "pipe", "redirection"]
     question: "What does the command 'ls -l | wc -l' do?"
+    choices:
       - "A. Lists files and counts their total size"
       - "B. Lists files sorted by line count"
       - "C. Counts the number of words in file names"
@@ -681,6 +728,7 @@ questions:
     difficulty: "hard"
     tags: ["gnu-commands", "xargs", "pipeline"]
     question: "What does the command 'find /tmp -name '*.log' -print0 | xargs -0 rm' accomplish?"
+    choices:
       - "A. Lists all .log files and then removes the xargs command"
       - "B. Compresses all .log files in /tmp"
       - "C. Moves all .log files to the trash"
@@ -695,6 +743,7 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "tar", "archiving"]
     question: "Which command creates a gzip-compressed tar archive of the /etc directory?"
+    choices:
       - "A. tar xzf etc-backup.tar.gz /etc"
       - "B. tar czf etc-backup.tar.gz /etc"
       - "C. gzip /etc > etc-backup.tar.gz"
@@ -709,6 +758,7 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "sort-uniq", "text-processing"]
     question: "Which command pipeline counts the number of unique lines in a file?"
+    choices:
       - "A. uniq -c file.txt"
       - "B. cat file.txt | count --unique"
       - "C. sort file.txt | uniq -c"
@@ -723,6 +773,7 @@ questions:
     difficulty: "easy"
     tags: ["devices-filesystems", "fdisk", "partitions"]
     question: "Which command is traditionally used to create and manage MBR partition tables on a disk?"
+    choices:
       - "A. mkfs"
       - "B. fdisk"
       - "C. mount"
@@ -737,6 +788,7 @@ questions:
     difficulty: "easy"
     tags: ["devices-filesystems", "mkfs", "filesystem"]
     question: "Which command creates an ext4 filesystem on /dev/sdb1?"
+    choices:
       - "A. mkfs.ext4 /dev/sdb1"
       - "B. format /dev/sdb1 ext4"
       - "C. fsck.ext4 /dev/sdb1"
@@ -751,6 +803,7 @@ questions:
     difficulty: "medium"
     tags: ["devices-filesystems", "mount", "fstab"]
     question: "In /etc/fstab, what does the 'noatime' mount option do?"
+    choices:
       - "A. Disables all timestamps on the filesystem"
       - "B. Mounts the filesystem as read-only"
       - "C. Prevents updating the file access timestamp on reads, improving performance"
@@ -765,6 +818,7 @@ questions:
     difficulty: "medium"
     tags: ["devices-filesystems", "lvm", "storage"]
     question: "What is the correct order of LVM components from physical storage to usable filesystem?"
+    choices:
       - "A. Volume Group (VG) → Physical Volume (PV) → Logical Volume (LV)"
       - "B. Physical Volume (PV) → Volume Group (VG) → Logical Volume (LV)"
       - "C. Logical Volume (LV) → Volume Group (VG) → Physical Volume (PV)"
@@ -779,6 +833,7 @@ questions:
     difficulty: "medium"
     tags: ["devices-filesystems", "df-du", "disk-usage"]
     question: "What is the difference between 'df' and 'du' commands?"
+    choices:
       - "A. df shows directory usage while du shows filesystem usage"
       - "B. Both commands show identical information"
       - "C. df works only on ext4 while du works on all filesystems"
@@ -793,6 +848,7 @@ questions:
     difficulty: "easy"
     tags: ["shells-scripting", "bash", "variables"]
     question: "How do you assign the value 'hello' to a variable named 'greeting' in bash?"
+    choices:
       - "A. set greeting = hello"
       - "B. greeting=hello"
       - "C. $greeting = hello"
@@ -807,6 +863,7 @@ questions:
     difficulty: "easy"
     tags: ["shells-scripting", "bash", "shebang"]
     question: "What does the first line '#!/bin/bash' in a script indicate?"
+    choices:
       - "A. It is a comment that can be safely removed"
       - "B. It sets the script's file permissions"
       - "C. It specifies the interpreter that should execute the script"
@@ -821,6 +878,7 @@ questions:
     difficulty: "medium"
     tags: ["shells-scripting", "bash", "exit-codes"]
     question: "What does an exit code of 0 mean when a command finishes?"
+    choices:
       - "A. The command encountered a fatal error"
       - "B. The command executed successfully"
       - "C. The command was not found"
@@ -835,6 +893,7 @@ questions:
     difficulty: "medium"
     tags: ["shells-scripting", "bash", "conditionals"]
     question: "In a bash script, which construct tests if a file exists?"
+    choices:
       - "A. if [ -x /path/to/file ]; then"
       - "B. if [ -d /path/to/file ]; then"
       - "C. if [ -f /path/to/file ]; then"
@@ -849,6 +908,7 @@ questions:
     difficulty: "medium"
     tags: ["shells-scripting", "bash", "loops"]
     question: "Which bash loop iterates over each file in the current directory?"
+    choices:
       - "A. for f in *; do echo $f; done"
       - "B. while f in *; do echo $f; done"
       - "C. foreach f (*) echo $f end"
@@ -863,6 +923,7 @@ questions:
     difficulty: "hard"
     tags: ["shells-scripting", "regex", "text-processing"]
     question: "In an extended regular expression, what does the pattern '^[0-9]{3}-[0-9]{4}$' match?"
+    choices:
       - "A. Any string containing digits and hyphens"
       - "B. A string consisting of exactly 3 digits, a hyphen, and exactly 4 digits"
       - "C. A string starting with 3 zeros"
@@ -877,6 +938,7 @@ questions:
     difficulty: "medium"
     tags: ["shells-scripting", "bash", "environment"]
     question: "What is the difference between 'export VAR=value' and 'VAR=value' in bash?"
+    choices:
       - "A. export writes the variable to a configuration file"
       - "B. export makes the variable read-only"
       - "C. There is no difference in modern bash"
@@ -891,6 +953,7 @@ questions:
     difficulty: "easy"
     tags: ["ui-desktops", "display-server", "x11"]
     question: "What is the DISPLAY environment variable used for in X11?"
+    choices:
       - "A. It sets the screen resolution"
       - "B. It controls the desktop wallpaper"
       - "C. It defines the default terminal emulator"
@@ -905,6 +968,7 @@ questions:
     difficulty: "medium"
     tags: ["ui-desktops", "wayland", "display-server"]
     question: "What is Wayland's primary architectural difference from X11?"
+    choices:
       - "A. Wayland requires a dedicated GPU while X11 does not"
       - "B. Wayland's compositor acts as the display server directly, removing the need for a separate X server"
       - "C. Wayland cannot handle multiple monitors"
@@ -919,6 +983,7 @@ questions:
     difficulty: "easy"
     tags: ["admin-tasks", "useradd", "user-management"]
     question: "Which command creates a new user account named 'developer' with a home directory?"
+    choices:
       - "A. adduser -create developer"
       - "B. usercreate developer"
       - "C. useradd -m developer"
@@ -933,6 +998,7 @@ questions:
     difficulty: "easy"
     tags: ["admin-tasks", "crontab", "scheduling"]
     question: "What does the cron expression '0 3 * * 1' mean?"
+    choices:
       - "A. Run every 3 minutes on the first day of the month"
       - "B. Run at 3:00 AM every Monday"
       - "C. Run at 3:00 AM on January 1st"
@@ -947,6 +1013,7 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "chmod", "permissions"]
     question: "What permission does the octal value 755 represent?"
+    choices:
       - "A. Owner: rwx, Group: rwx, Others: r--"
       - "B. Owner: rwx, Group: r-x, Others: r-x"
       - "C. Owner: rw-, Group: r-x, Others: r-x"
@@ -961,6 +1028,7 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "chown", "ownership"]
     question: "Which command changes the owner of file.txt to user 'alice' and group 'developers'?"
+    choices:
       - "A. chown alice:developers file.txt"
       - "B. chmod alice:developers file.txt"
       - "C. chgrp alice:developers file.txt"
@@ -975,6 +1043,7 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "cat", "files"]
     question: "Which command displays the contents of a file to standard output?"
+    choices:
       - "A. echo"
       - "B. write"
       - "C. type"
@@ -989,6 +1058,7 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "head-tail", "text-processing"]
     question: "Which command displays the last 20 lines of a log file and continues to follow new output?"
+    choices:
       - "A. head -n 20 -f logfile"
       - "B. cat -n 20 -f logfile"
       - "C. less -f logfile"
@@ -1003,6 +1073,7 @@ questions:
     difficulty: "hard"
     tags: ["gnu-commands", "redirection", "file-descriptors"]
     question: "What does the redirection '2>&1' accomplish in bash?"
+    choices:
       - "A. Redirects standard output to standard error"
       - "B. Creates a new file descriptor numbered 2"
       - "C. Redirects standard error (fd 2) to the same destination as standard output (fd 1)"
@@ -1017,6 +1088,7 @@ questions:
     difficulty: "medium"
     tags: ["devices-filesystems", "swap", "memory"]
     question: "Which commands are used to enable a swap partition?"
+    choices:
       - "A. mkswap to format it, then swapon to activate it"
       - "B. fdisk to create it, then mount to activate it"
       - "C. mkfs.swap to format it, then enable-swap to activate it"
@@ -1031,6 +1103,7 @@ questions:
     difficulty: "hard"
     tags: ["devices-filesystems", "fsck", "repair"]
     question: "Why should fsck NOT be run on a mounted filesystem?"
+    choices:
       - "A. fsck cannot detect the filesystem type when mounted"
       - "B. It may corrupt data because the filesystem state can change while fsck operates"
       - "C. The kernel prevents fsck from running on mounted filesystems entirely"
@@ -1045,6 +1118,7 @@ questions:
     difficulty: "easy"
     tags: ["system-architecture", "runlevels", "systemd"]
     question: "In systemd, what is the equivalent of the traditional SysVinit runlevel 3 (multi-user, no GUI)?"
+    choices:
       - "A. graphical.target"
       - "B. rescue.target"
       - "C. multi-user.target"
@@ -1059,6 +1133,7 @@ questions:
     difficulty: "medium"
     tags: ["system-architecture", "systemd", "services"]
     question: "Which systemctl command enables a service to start automatically at boot?"
+    choices:
       - "A. systemctl start <service>"
       - "B. systemctl activate <service>"
       - "C. systemctl enable <service>"
@@ -1073,6 +1148,7 @@ questions:
     difficulty: "medium"
     tags: ["system-architecture", "journalctl", "logging"]
     question: "Which command shows only error-level messages from the systemd journal?"
+    choices:
       - "A. journalctl --level=error"
       - "B. journalctl -f error"
       - "C. journalctl --errors-only"
@@ -1087,6 +1163,7 @@ questions:
     difficulty: "easy"
     tags: ["linux-install", "disk-layout", "partitions"]
     question: "Which directory is required to be on the root (/) partition in a Linux system?"
+    choices:
       - "A. /etc"
       - "B. /home"
       - "C. /var"
@@ -1101,6 +1178,7 @@ questions:
     difficulty: "hard"
     tags: ["admin-tasks", "sudo", "security"]
     question: "In /etc/sudoers, what does the line 'alice ALL=(ALL:ALL) NOPASSWD: /usr/bin/systemctl restart nginx' allow?"
+    choices:
       - "A. User alice has full root access without a password"
       - "B. User alice can restart nginx via systemctl on any host without entering a password"
       - "C. User alice can run any systemctl command without a password"
@@ -1115,6 +1193,7 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "processes", "signals"]
     question: "What signal does 'kill -9' send to a process?"
+    choices:
       - "A. SIGTERM — requests graceful shutdown"
       - "B. SIGKILL — forces immediate termination that cannot be caught or ignored"
       - "C. SIGHUP — reloads configuration"
@@ -1129,6 +1208,7 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "processes", "background"]
     question: "How do you move a currently running foreground process to the background in bash?"
+    choices:
       - "A. Press Ctrl+Z to suspend it, then type 'bg' to resume in background"
       - "B. Press Ctrl+C then restart with '&'"
       - "C. Type 'background' while the process is running"
@@ -1143,6 +1223,7 @@ questions:
     difficulty: "hard"
     tags: ["gnu-commands", "process-substitution", "advanced"]
     question: "What does the bash syntax 'diff <(sort file1) <(sort file2)' accomplish?"
+    choices:
       - "A. Sorts both files in place and then deletes them"
       - "B. Creates a diff patch for both files simultaneously"
       - "C. Compares the sorted contents of file1 and file2 without creating temporary files"
@@ -1157,6 +1238,7 @@ questions:
     difficulty: "easy"
     tags: ["shells-scripting", "alias", "customization"]
     question: "Which command creates a temporary alias 'll' for 'ls -la' in the current shell session?"
+    choices:
       - "A. set ll='ls -la'"
       - "B. shortcut ll='ls -la'"
       - "C. alias ll='ls -la'"
@@ -1171,6 +1253,7 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "networking", "ip-command"]
     question: "Which command displays all network interfaces and their IP addresses using the modern ip utility?"
+    choices:
       - "A. ifconfig -a"
       - "B. netstat -i"
       - "C. ip addr show"
@@ -1185,6 +1268,7 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "networking", "ss"]
     question: "Which command lists all listening TCP ports on the system?"
+    choices:
       - "A. ss -tlnp"
       - "B. netstat -r"
       - "C. ip port list"
@@ -1199,6 +1283,7 @@ questions:
     difficulty: "hard"
     tags: ["admin-tasks", "pam", "authentication"]
     question: "What is the role of PAM (Pluggable Authentication Modules) in Linux?"
+    choices:
       - "A. It manages network packet filtering"
       - "B. It schedules automated tasks"
       - "C. It provides a flexible framework for authenticating users across different services"
@@ -1213,6 +1298,7 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "which-whereis", "commands"]
     question: "Which command shows the full path of an executable command?"
+    choices:
       - "A. where"
       - "B. locate"
       - "C. which"
@@ -1227,6 +1313,7 @@ questions:
     difficulty: "medium"
     tags: ["linux-install", "package-management", "yum-dnf"]
     question: "Which command lists all available updates on a Red Hat-based system using dnf?"
+    choices:
       - "A. dnf list-updates"
       - "B. dnf show available"
       - "C. dnf check-update"
@@ -1241,6 +1328,7 @@ questions:
     difficulty: "hard"
     tags: ["shells-scripting", "bash", "functions"]
     question: "In a bash function, how are positional parameters different from the script's positional parameters?"
+    choices:
       - "A. Functions cannot access any positional parameters"
       - "B. Functions share the same positional parameters as the script"
       - "C. Functions use $arg1, $arg2 instead of $1, $2"
@@ -1255,6 +1343,7 @@ questions:
     difficulty: "medium"
     tags: ["devices-filesystems", "symlinks", "hardlinks"]
     question: "What is the key difference between a hard link and a symbolic link?"
+    choices:
       - "A. A hard link shares the same inode as the original; a symbolic link is a separate file pointing to a path"
       - "B. Hard links work across filesystems; symbolic links do not"
       - "C. Symbolic links share inodes; hard links use separate inodes"
@@ -1269,6 +1358,7 @@ questions:
     difficulty: "easy"
     tags: ["admin-tasks", "passwd", "user-management"]
     question: "Which file stores the encrypted user passwords on most modern Linux systems?"
+    choices:
       - "A. /etc/shadow"
       - "B. /etc/passwd"
       - "C. /etc/security/passwords"
@@ -1283,6 +1373,7 @@ questions:
     difficulty: "hard"
     tags: ["system-architecture", "initramfs", "boot"]
     question: "What is the purpose of initramfs in the Linux boot process?"
+    choices:
       - "A. It permanently stores the kernel image"
       - "B. It manages the GRUB bootloader configuration"
       - "C. It initializes the swap partition"
@@ -1297,6 +1388,7 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "groups", "user-management"]
     question: "Which command adds an existing user 'bob' to the supplementary group 'docker' without removing existing group memberships?"
+    choices:
       - "A. usermod -aG docker bob"
       - "B. usermod -G docker bob"
       - "C. groupadd docker bob"
@@ -1311,6 +1403,7 @@ questions:
     difficulty: "hard"
     tags: ["devices-filesystems", "raid", "storage"]
     question: "What is the minimum number of disks required for a RAID 5 array?"
+    choices:
       - "A. 2"
       - "B. 4"
       - "C. 5"
@@ -1325,6 +1418,7 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "man", "documentation"]
     question: "Which command displays the manual page for the 'ls' command?"
+    choices:
       - "A. man ls"
       - "B. help ls"
       - "C. info ls"
@@ -1339,6 +1433,7 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "at", "scheduling"]
     question: "Which command schedules a one-time task to run at 2:30 PM today?"
+    choices:
       - "A. cron 14:30"
       - "B. schedule 14:30"
       - "C. batch 14:30"
@@ -1353,6 +1448,7 @@ questions:
     difficulty: "hard"
     tags: ["shells-scripting", "bash", "traps"]
     question: "What does 'trap cleanup EXIT' do in a bash script?"
+    choices:
       - "A. Calls the 'cleanup' function whenever the script exits, regardless of how it exits"
       - "B. Prevents the script from exiting"
       - "C. Traps only SIGTERM signals"
@@ -1367,6 +1463,7 @@ questions:
     difficulty: "easy"
     tags: ["gnu-commands", "touch", "files"]
     question: "What does the 'touch' command do when the specified file does not exist?"
+    choices:
       - "A. Displays an error message"
       - "B. Creates a directory with the specified name"
       - "C. Opens the file in a text editor"
@@ -1381,6 +1478,7 @@ questions:
     difficulty: "medium"
     tags: ["admin-tasks", "locale", "internationalization"]
     question: "Which environment variable sets the default locale for all categories in Linux?"
+    choices:
       - "A. LANG"
       - "B. LOCALE"
       - "C. LC_DEFAULT"
@@ -1395,6 +1493,7 @@ questions:
     difficulty: "hard"
     tags: ["system-architecture", "systemd", "timers"]
     question: "What is the systemd equivalent of a cron job?"
+    choices:
       - "A. A .cron unit file"
       - "B. A .schedule unit file"
       - "C. A .timer unit file paired with a .service unit file"
@@ -1409,6 +1508,7 @@ questions:
     difficulty: "medium"
     tags: ["gnu-commands", "cut", "text-processing"]
     question: "Which command extracts the first and third fields from a comma-delimited file?"
+    choices:
       - "A. cut -d, -f1,3 file.csv"
       - "B. awk '{print $1,$3}' file.csv"
       - "C. cut -c1,3 file.csv"
