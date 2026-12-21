@@ -215,7 +215,7 @@ questions:
       - "C. Link aggregation"
       - "D. Spanning tree root guard"
     answerIndex: 1
-    explanation: "PAT (often called NAT overload) multiplexes multiple internal sessions onto a single public IP by tracking unique source port translations. Static routing affects path selection but does not rewrite addresses, so B is wrong. Link aggregation and root guard are Layer 2 features unrelated to sharing a public IP."
+    explanation: "PAT (often called NAT overload) multiplexes multiple internal sessions onto a single public IP by tracking unique source port translations. Static routing affects path selection but does not rewrite addresses, so A is wrong. Link aggregation and root guard are Layer 2 features unrelated to sharing a public IP."
     refs:
       - "https://en.wikipedia.org/wiki/Network_address_translation"
     author: "ThanhNguyxn"
@@ -230,7 +230,7 @@ questions:
       - "C. RADIUS"
       - "D. SIP"
     answerIndex: 2
-    explanation: "802.1X commonly uses RADIUS between the authenticator (switch) and the authentication server for centralized AAA decisions. FTP and TFTP transfer files and do not provide authentication policies for port access, so B and C are wrong. SIP is used for VoIP signaling, not network access control."
+    explanation: "802.1X commonly uses RADIUS between the authenticator (switch) and the authentication server for centralized AAA decisions. FTP and TFTP transfer files and do not provide authentication policies for port access, so B and B are wrong. SIP is used for VoIP signaling, not network access control."
     refs:
       - "https://www.rfc-editor.org/rfc/rfc2865"
       - "https://en.wikipedia.org/wiki/IEEE_802.1X"
@@ -291,7 +291,7 @@ questions:
       - "C. Static routes"
       - "D. EIGRP with route summarization"
     answerIndex: 2
-    explanation: "With a single exit path, static routes are simple, stable, and add virtually no protocol overhead. BGP and multi-area OSPF add complexity that is unnecessary for a single-path branch, so B and C are wrong. Dynamic protocols can be valuable, but the scenario specifically prioritizes minimal overhead and predictability."
+    explanation: "With a single exit path, static routes are simple, stable, and add virtually no protocol overhead. BGP and multi-area OSPF add complexity that is unnecessary for a single-path branch, so B and B are wrong. Dynamic protocols can be valuable, but the scenario specifically prioritizes minimal overhead and predictability."
     refs:
       - "https://en.wikipedia.org/wiki/Static_routing"
     author: "ThanhNguyxn"
@@ -306,7 +306,7 @@ questions:
       - "C. A marketing network overview slide"
       - "D. A DNS cache on the engineer's laptop"
     answerIndex: 1
-    explanation: "A port-to-device map (including patch panel and switch port details) lets responders locate the physical connection rapidly during incidents. Default passwords are a security risk and do not aid cabling identification, so B is wrong. High-level slides lack the needed port-level detail for hands-on troubleshooting."
+    explanation: "A port-to-device map (including patch panel and switch port details) lets responders locate the physical connection rapidly during incidents. Default passwords are a security risk and do not aid cabling identification, so A is wrong. High-level slides lack the needed port-level detail for hands-on troubleshooting."
     refs:
       - "https://www.cisco.com/c/en/us/support/docs/field-notices/639/fn63942.html"
     author: "ThanhNguyxn"
@@ -368,7 +368,7 @@ questions:
       - "C. Disable STP on all VLANs"
       - "D. Force access mode and disable trunk negotiation on edge ports"
     answerIndex: 3
-    explanation: "Setting user ports to access mode and disabling trunk negotiation (e.g., disabling DTP) prevents an attacker from forming an unintended trunk and reduces VLAN hopping risk. Dynamic routing does not affect Layer 2 trunk negotiation, so B is wrong. Disabling STP increases the risk of Layer 2 loops and outages, making D both unsafe and unrelated to the core mitigation."
+    explanation: "Setting user ports to access mode and disabling trunk negotiation (e.g., disabling DTP) prevents an attacker from forming an unintended trunk and reduces VLAN hopping risk. Dynamic routing does not affect Layer 2 trunk negotiation, so A is wrong. Disabling STP increases the risk of Layer 2 loops and outages, making D both unsafe and unrelated to the core mitigation."
     refs:
       - "https://en.wikipedia.org/wiki/VLAN_hopping"
       - "https://en.wikipedia.org/wiki/IEEE_802.1Q"
@@ -400,7 +400,7 @@ questions:
       - "C. Convert all static routes to dynamic routes"
       - "D. Mark and queue voice with DSCP EF and enforce QoS policies at the WAN edge"
     answerIndex: 3
-    explanation: "Voice quality during congestion improves when voice packets are marked (commonly DSCP EF) and placed into priority queues on congested interfaces like the WAN edge. STP priority affects Layer 2 path selection and does not solve WAN queuing problems, so B is wrong. Changing routing protocols does not directly provide traffic prioritization under congestion, making D incorrect."
+    explanation: "Voice quality during congestion improves when voice packets are marked (commonly DSCP EF) and placed into priority queues on congested interfaces like the WAN edge. STP priority affects Layer 2 path selection and does not solve WAN queuing problems, so A is wrong. Changing routing protocols does not directly provide traffic prioritization under congestion, making D incorrect."
     refs:
       - "https://en.wikipedia.org/wiki/Differentiated_services"
     author: "ThanhNguyxn"
@@ -415,7 +415,7 @@ questions:
       - "C. Create or correct an internal DNS zone/record so internal clients resolve the private IP"
       - "D. Enable STP BPDU guard on trunk links"
     answerIndex: 2
-    explanation: "This is a classic split-horizon DNS issue: internal clients should resolve a private address while external clients resolve the public address. Fixing the internal DNS zone/record ensures internal name resolution returns 10.20.30.40. Disabling NAT would break Internet connectivity and is unrelated to internal name resolution, so B is wrong."
+    explanation: "This is a classic split-horizon DNS issue: internal clients should resolve a private address while external clients resolve the public address. Fixing the internal DNS zone/record ensures internal name resolution returns 10.20.30.40. Disabling NAT would break Internet connectivity and is unrelated to internal name resolution, so A is wrong."
     refs:
       - "https://www.cloudflare.com/learning/dns/dns-records/"
     author: "ThanhNguyxn"
@@ -430,7 +430,7 @@ questions:
       - "C. The switch is flooding unknown unicasts"
       - "D. The client has an incorrect subnet mask"
     answerIndex: 1
-    explanation: "A TCP RST generated by a firewall address strongly suggests the firewall is enforcing a rule or inspection action that resets the connection after it is established. DNS NXDOMAIN would prevent reaching the partner IP in the first place and would not produce a TCP RST from the firewall, so B is wrong. An incorrect subnet mask would typically cause broader connectivity failures rather than a consistent, policy-like reset after the handshake."
+    explanation: "A TCP RST generated by a firewall address strongly suggests the firewall is enforcing a rule or inspection action that resets the connection after it is established. DNS NXDOMAIN would prevent reaching the partner IP in the first place and would not produce a TCP RST from the firewall, so A is wrong. An incorrect subnet mask would typically cause broader connectivity failures rather than a consistent, policy-like reset after the handshake."
     refs:
       - "https://www.rfc-editor.org/rfc/rfc793"
       - "https://www.cisco.com/c/en/us/support/docs/security/asa-5500-x-series-next-generation-firewalls/200556-TCP-Reset-Issues.html"
