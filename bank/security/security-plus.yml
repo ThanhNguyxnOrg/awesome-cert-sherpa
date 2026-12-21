@@ -3,6 +3,16 @@ meta:
   cert: "Security+"
   vendor: "CompTIA"
   version: 1
+  examCode: "SY0-701"
+  examStatus: "transition"
+  examVersion: "SY0-701"
+  lastExamDate: "2027-06-11"
+  nextExamVersion: "SY0-801"
+  nextEffectiveDate: "2026-11-17"
+  lastVerified: "2026-12-21"
+  domainWeights: {"General Security Concepts":12,"Threats, Vulnerabilities, and Mitigations":22,"Security Architecture":18,"Security Operations":28,"Security Program Management and Oversight":20}
+  nextDomainWeights: {"General Security Concepts":16,"Threats, Vulnerabilities, and Attacks":24,"Security Architecture":19,"Security Operations":27,"Security Program Management and Oversight":14}
+  alignmentNote: "This set is for SY0-701 only. SY0-801 launched 2026-11-17 and has a separate bank. The English SY0-701 exam retires 2027-06-11; do not treat this bank as SY0-801 preparation."
   description: "Original practice questions for CompTIA Security+ (SY0-701)"
 questions:
   - id: "sec701-general-001"
