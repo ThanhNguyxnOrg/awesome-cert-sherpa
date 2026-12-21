@@ -20,7 +20,7 @@ questions:
       - "C. Configure the S3 bucket ACL as public-read and rely on object key randomness."
       - "D. Attach an IAM role to the EC2 instances with least-privilege S3 read permissions."
     answerIndex: 3
-    explanation: "Using an IAM role for EC2 provides temporary credentials through the instance metadata service and enforces least privilege without embedded secrets. Option B is incorrect because static IAM user keys on instances increase credential leakage risk and operational overhead."
+    explanation: "Using an IAM role for EC2 provides temporary credentials through the instance metadata service and enforces least privilege without embedded secrets. Option A is incorrect because static IAM user keys on instances increase credential leakage risk and operational overhead."
     refs:
       - "https://docs.aws.amazon.com/IAM/latest/UserGuide/"
       - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/"
@@ -51,7 +51,7 @@ questions:
       - "C. Rely only on network ACLs for all filtering and remove all security groups."
       - "D. Place the database in a public subnet and restrict 3306 to the ALB security group."
     answerIndex: 1
-    explanation: "Referencing security groups between tiers enforces least-privilege east-west traffic while keeping the database private. Option C is incorrect because NACLs are stateless and subnet-level, making them less precise than security groups for tier-to-tier controls."
+    explanation: "Referencing security groups between tiers enforces least-privilege east-west traffic while keeping the database private. Option B is incorrect because NACLs are stateless and subnet-level, making them less precise than security groups for tier-to-tier controls."
     refs:
       - "https://docs.aws.amazon.com/vpc/latest/userguide/"
     author: "ThanhNguyxn"
@@ -66,7 +66,7 @@ questions:
       - "C. Use Amazon Cognito user pools for employee access to the AWS Management Console."
       - "D. Deploy AWS Directory Service in each account and manually map permissions."
     answerIndex: 1
-    explanation: "IAM Identity Center provides centralized workforce federation and permission management across accounts, and SCPs enforce preventative guardrails organization-wide. Option C is incorrect because Cognito is intended for application end-user authentication, not primary workforce access to AWS accounts."
+    explanation: "IAM Identity Center provides centralized workforce federation and permission management across accounts, and SCPs enforce preventative guardrails organization-wide. Option D is incorrect because Cognito is intended for application end-user authentication, not primary workforce access to AWS accounts."
     refs:
       - "https://docs.aws.amazon.com/singlesignon/latest/userguide/"
       - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
@@ -82,7 +82,7 @@ questions:
       - "C. Use AWS KMS customer managed keys for S3 default encryption and RDS encryption, and audit usage with CloudTrail."
       - "D. Encrypt only EBS volumes and leave S3 and RDS defaults unchanged."
     answerIndex: 2
-    explanation: "KMS customer managed keys give fine-grained key policies, rotation options, and auditable API events through CloudTrail. Option A is incorrect because AWS managed keys provide less direct policy control and may not meet stricter customer-managed compliance requirements."
+    explanation: "KMS customer managed keys give fine-grained key policies, rotation options, and auditable API events through CloudTrail. Option C is incorrect because AWS managed keys provide less direct policy control and may not meet stricter customer-managed compliance requirements."
     refs:
       - "https://docs.aws.amazon.com/kms/latest/developerguide/"
       - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/"
@@ -98,7 +98,7 @@ questions:
       - "C. Store credentials in a private S3 object and read it on each invocation."
       - "D. Store plaintext credentials in Systems Manager Parameter Store and rotate manually."
     answerIndex: 0
-    explanation: "AWS Secrets Manager is purpose-built for secret storage and automated rotation workflows for supported databases. Option B is incorrect because environment variables are not a rotation mechanism and typically require deployment updates to change values cleanly."
+    explanation: "AWS Secrets Manager is purpose-built for secret storage and automated rotation workflows for supported databases. Option A is incorrect because environment variables are not a rotation mechanism and typically require deployment updates to change values cleanly."
     refs:
       - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/"
       - "https://docs.aws.amazon.com/lambda/latest/dg/"
@@ -130,7 +130,7 @@ questions:
       - "C. Move the ALB to private subnets and require users to connect through VPN clients."
       - "D. Implement subnet-level NACL deny rules for known bad IP addresses only."
     answerIndex: 1
-    explanation: "CloudFront with WAF provides application-layer inspection and filtering, while Shield Advanced adds enhanced DDoS protections and response support. Option D is incorrect because static IP denies cannot handle evolving L7 attacks such as SQL injection payload patterns."
+    explanation: "CloudFront with WAF provides application-layer inspection and filtering, while Shield Advanced adds enhanced DDoS protections and response support. Option B is incorrect because static IP denies cannot handle evolving L7 attacks such as SQL injection payload patterns."
     refs:
       - "https://docs.aws.amazon.com/waf/latest/developerguide/"
       - "https://aws.amazon.com/shield/"
@@ -146,7 +146,7 @@ questions:
       - "C. Deploy AWS Client VPN on every on-premises server."
       - "D. Use AWS Direct Connect as primary connectivity and Site-to-Site VPN as encrypted backup with dynamic route failover."
     answerIndex: 3
-    explanation: "Direct Connect provides dedicated private connectivity and predictable network performance, and Site-to-Site VPN adds encrypted failover for resilience. Option A is incorrect because internet-only connectivity does not provide dedicated private path characteristics or network-level backup design."
+    explanation: "Direct Connect provides dedicated private connectivity and predictable network performance, and Site-to-Site VPN adds encrypted failover for resilience. Option D is incorrect because internet-only connectivity does not provide dedicated private path characteristics or network-level backup design."
     refs:
       - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/"
       - "https://docs.aws.amazon.com/vpn/latest/s2svpn/"
@@ -192,7 +192,7 @@ questions:
       - "C. Use SNS topics to represent each workflow stage."
       - "D. Run a cron-driven orchestration script on an EC2 instance."
     answerIndex: 1
-    explanation: "Step Functions provides native workflow orchestration with branching, retries, timeouts, and execution history for serverless steps. Option C is incorrect because SNS supports event fan-out but does not model deterministic multi-step workflow state."
+    explanation: "Step Functions provides native workflow orchestration with branching, retries, timeouts, and execution history for serverless steps. Option D is incorrect because SNS supports event fan-out but does not model deterministic multi-step workflow state."
     refs:
       - "https://docs.aws.amazon.com/step-functions/latest/dg/"
     author: "ThanhNguyxn"
@@ -207,7 +207,7 @@ questions:
       - "C. Use Amazon Route 53 failover routing with health checks for the primary and secondary endpoints."
       - "D. Use a manual DNS record update during incidents."
     answerIndex: 2
-    explanation: "Route 53 failover routing with health checks is designed for active-passive endpoint switching during outages. Option A is incorrect because latency policies choose closest endpoints and do not inherently enforce healthy primary-to-secondary failover behavior."
+    explanation: "Route 53 failover routing with health checks is designed for active-passive endpoint switching during outages. Option C is incorrect because latency policies choose closest endpoints and do not inherently enforce healthy primary-to-secondary failover behavior."
     refs:
       - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/"
     author: "ThanhNguyxn"
@@ -269,7 +269,7 @@ questions:
       - "C. Send requests to Kinesis Data Firehose and process nightly."
       - "D. Front the processor with API Gateway and SQS FIFO using deduplication, then consume with idempotent Lambda logic."
     answerIndex: 3
-    explanation: "SQS FIFO deduplication plus idempotent consumers reduces duplicate processing when retries occur and preserves ordered handling where needed. Option A is incorrect because disabling retries sacrifices reliability while still not preventing client-side duplicate submissions."
+    explanation: "SQS FIFO deduplication plus idempotent consumers reduces duplicate processing when retries occur and preserves ordered handling where needed. Option D is incorrect because disabling retries sacrifices reliability while still not preventing client-side duplicate submissions."
     refs:
       - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/"
       - "https://docs.aws.amazon.com/lambda/latest/dg/"
@@ -301,7 +301,7 @@ questions:
       - "C. Amazon DynamoDB with a well-designed partition key."
       - "D. Amazon Redshift cluster."
     answerIndex: 2
-    explanation: "DynamoDB is optimized for massive scale key-value access with single-digit millisecond performance when data modeling is correct. Option D is incorrect because Redshift is an analytical warehouse and not intended for high-throughput transactional key-value lookups."
+    explanation: "DynamoDB is optimized for massive scale key-value access with single-digit millisecond performance when data modeling is correct. Option C is incorrect because Redshift is an analytical warehouse and not intended for high-throughput transactional key-value lookups."
     refs:
       - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/"
     author: "ThanhNguyxn"
@@ -316,7 +316,7 @@ questions:
       - "C. S3 Standard as a direct POSIX file system replacement."
       - "D. Instance store volumes synchronized manually between hosts."
     answerIndex: 1
-    explanation: "Amazon EFS is a managed NFS file system designed for shared, concurrent access from many EC2 instances. Option A is incorrect because standard EBS usage does not provide broad multi-instance shared POSIX semantics needed by this workload."
+    explanation: "Amazon EFS is a managed NFS file system designed for shared, concurrent access from many EC2 instances. Option B is incorrect because standard EBS usage does not provide broad multi-instance shared POSIX semantics needed by this workload."
     refs:
       - "https://docs.aws.amazon.com/efs/latest/ug/"
       - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/"
@@ -378,7 +378,7 @@ questions:
       - "C. Expose the service publicly through CloudFront and use IP allow lists."
       - "D. Route traffic through NAT gateways in each consumer VPC."
     answerIndex: 0
-    explanation: "AWS PrivateLink enables private, scalable service consumption across accounts without managing peering mesh complexity. Option B is incorrect because full-mesh peering quickly becomes hard to operate and does not scale well as VPC count grows."
+    explanation: "AWS PrivateLink enables private, scalable service consumption across accounts without managing peering mesh complexity. Option A is incorrect because full-mesh peering quickly becomes hard to operate and does not scale well as VPC count grows."
     refs:
       - "https://docs.aws.amazon.com/vpc/latest/privatelink/"
       - "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/"
@@ -394,7 +394,7 @@ questions:
       - "C. Use only Spot Instances for all baseline and peak traffic."
       - "D. Buy Dedicated Hosts for every instance."
     answerIndex: 1
-    explanation: "Compute Savings Plans reduce baseline compute spend while retaining flexibility across instance families and Regions, and On-Demand covers unpredictable bursts. Option C is incorrect because Spot interruptions make it unsuitable as the sole capacity source for critical baseline production traffic."
+    explanation: "Compute Savings Plans reduce baseline compute spend while retaining flexibility across instance families and Regions, and On-Demand covers unpredictable bursts. Option D is incorrect because Spot interruptions make it unsuitable as the sole capacity source for critical baseline production traffic."
     refs:
       - "https://docs.aws.amazon.com/savingsplans/latest/userguide/"
       - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/"
@@ -410,7 +410,7 @@ questions:
       - "C. Use S3 Lifecycle to transition from S3 Standard to S3 Standard-IA, then to S3 Glacier Deep Archive."
       - "D. Convert older objects to EC2 instance store backups."
     answerIndex: 2
-    explanation: "Lifecycle transitions align storage class cost with changing access patterns and long-term archival requirements automatically. Option A is incorrect because it keeps infrequently accessed data in the most expensive hot tier longer than necessary."
+    explanation: "Lifecycle transitions align storage class cost with changing access patterns and long-term archival requirements automatically. Option C is incorrect because it keeps infrequently accessed data in the most expensive hot tier longer than necessary."
     refs:
       - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/"
     author: "ThanhNguyxn"
@@ -440,7 +440,7 @@ questions:
       - "C. Dedicated Hosts with long-term commitment."
       - "D. Standard Reserved Instances only, regardless of runtime variation."
     answerIndex: 1
-    explanation: "Spot Instances usually provide the lowest compute price for interruptible batch workloads, and checkpointing protects job progress during reclamation events. Option C is incorrect because Dedicated Hosts are specialized for licensing or isolation needs and are generally not the cheapest batch option."
+    explanation: "Spot Instances usually provide the lowest compute price for interruptible batch workloads, and checkpointing protects job progress during reclamation events. Option B is incorrect because Dedicated Hosts are specialized for licensing or isolation needs and are generally not the cheapest batch option."
     refs:
       - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
       - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/"
@@ -456,7 +456,7 @@ questions:
       - "C. Move reporting data to Redshift provisioned clusters for all workloads."
       - "D. Use Aurora Serverless v2 with appropriate minimum and maximum ACU settings."
     answerIndex: 3
-    explanation: "Aurora Serverless v2 automatically scales capacity with demand, improving cost efficiency for spiky and intermittent database usage. Option A is incorrect because constant peak-sized provisioning causes unnecessary spend during idle windows."
+    explanation: "Aurora Serverless v2 automatically scales capacity with demand, improving cost efficiency for spiky and intermittent database usage. Option D is incorrect because constant peak-sized provisioning causes unnecessary spend during idle windows."
     refs:
       - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
       - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/"
@@ -487,7 +487,7 @@ questions:
       - "C. Use Amazon Cognito user pools with an API Gateway authorizer to validate JWTs."
       - "D. Put the API behind an Application Load Balancer and use security groups for authentication."
     answerIndex: 2
-    explanation: "Cognito user pools provide managed user sign-in and JWT tokens, and API Gateway authorizers can validate tokens centrally before invoking Lambda. Option A is incorrect because Secrets Manager is not an identity provider and pushing password validation into every function increases risk and maintenance burden."
+    explanation: "Cognito user pools provide managed user sign-in and JWT tokens, and API Gateway authorizers can validate tokens centrally before invoking Lambda. Option C is incorrect because Secrets Manager is not an identity provider and pushing password validation into every function increases risk and maintenance burden."
     refs:
       - "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html"
       - "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html"
@@ -519,7 +519,7 @@ questions:
       - "C. Amazon SWF workflows"
       - "D. AWS Batch job queues"
     answerIndex: 0
-    explanation: "Express workflows are optimized for high-volume, short-duration executions and are typically more cost-effective at very high throughput. Option B is incorrect because Standard workflows are better suited for long-running, durable orchestrations and can be more expensive at extremely high request rates."
+    explanation: "Express workflows are optimized for high-volume, short-duration executions and are typically more cost-effective at very high throughput. Option A is incorrect because Standard workflows are better suited for long-running, durable orchestrations and can be more expensive at extremely high request rates."
     refs:
       - "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-standard-vs-express.html"
     author: "ThanhNguyxn"
@@ -549,7 +549,7 @@ questions:
       - "C. AWS Database Migration Service (AWS DMS)"
       - "D. Amazon Athena"
     answerIndex: 3
-    explanation: "Athena lets you query data directly in S3 using SQL and is well suited for ad-hoc log analytics with minimal operations. Option A is incorrect because provisioning and operating a database cluster adds management overhead that the scenario explicitly wants to avoid."
+    explanation: "Athena lets you query data directly in S3 using SQL and is well suited for ad-hoc log analytics with minimal operations. Option D is incorrect because provisioning and operating a database cluster adds management overhead that the scenario explicitly wants to avoid."
     refs:
       - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
     author: "ThanhNguyxn"
@@ -580,7 +580,7 @@ questions:
       - "C. Use an S3 event notification to trigger the job at 2 AM."
       - "D. Use AWS CloudTrail to invoke the job on schedule."
     answerIndex: 1
-    explanation: "EventBridge schedules can trigger Lambda on a cron expression without keeping compute running, which matches the serverless requirement. Option A is incorrect because maintaining an always-on EC2 instance adds patching and uptime overhead for a simple scheduled task."
+    explanation: "EventBridge schedules can trigger Lambda on a cron expression without keeping compute running, which matches the serverless requirement. Option B is incorrect because maintaining an always-on EC2 instance adds patching and uptime overhead for a simple scheduled task."
     refs:
       - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-schedule.html"
       - "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
@@ -596,7 +596,7 @@ questions:
       - "C. Cache POST requests in CloudFront to reduce writes to the database."
       - "D. Move the API to an EC2 instance and disable retries from clients."
     answerIndex: 0
-    explanation: "SQS buffers bursts and decouples ingestion from processing, while Lambda reserved concurrency limits throughput to protect downstream systems and DLQs preserve failed messages for investigation. Option B is incorrect because scaling the database for peak does not address burst smoothing and can be very expensive for infrequent spikes."
+    explanation: "SQS buffers bursts and decouples ingestion from processing, while Lambda reserved concurrency limits throughput to protect downstream systems and DLQs preserve failed messages for investigation. Option A is incorrect because scaling the database for peak does not address burst smoothing and can be very expensive for infrequent spikes."
     refs:
       - "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-aws-services.html"
       - "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
@@ -612,7 +612,7 @@ questions:
       - "C. Replace RDS with Amazon S3 and store rows as objects."
       - "D. Use Amazon RDS Proxy in front of the database and configure the Lambda function to connect through the proxy endpoint."
     answerIndex: 3
-    explanation: "RDS Proxy pools and multiplexes database connections, which is a common way to stabilize connection usage for serverless workloads like Lambda. Option B is incorrect because disabling TLS reduces security and does not solve the underlying connection management pattern."
+    explanation: "RDS Proxy pools and multiplexes database connections, which is a common way to stabilize connection usage for serverless workloads like Lambda. Option D is incorrect because disabling TLS reduces security and does not solve the underlying connection management pattern."
     refs:
       - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
       - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
@@ -628,7 +628,7 @@ questions:
       - "C. The table is using on-demand capacity mode."
       - "D. The partition key has low cardinality, causing hot partitions."
     answerIndex: 3
-    explanation: "Hot partitions commonly occur when many requests target the same partition key values, so improving key cardinality or adding write sharding is often the first fix. Option C is incorrect because on-demand capacity can still experience partition-level hot spots when the access pattern is skewed."
+    explanation: "Hot partitions commonly occur when many requests target the same partition key values, so improving key cardinality or adding write sharding is often the first fix. Option B is incorrect because on-demand capacity can still experience partition-level hot spots when the access pattern is skewed."
     refs:
       - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
     author: "ThanhNguyxn"
@@ -673,7 +673,7 @@ questions:
       - "C. AWS Snowball Edge"
       - "D. Amazon EBS snapshots"
     answerIndex: 1
-    explanation: "Kinesis Data Firehose is designed for fully managed streaming delivery into destinations like S3 with buffering, compression, and optional transformations. Option A is incorrect because Storage Gateway targets hybrid file and block integration patterns rather than event-stream ingestion."
+    explanation: "Kinesis Data Firehose is designed for fully managed streaming delivery into destinations like S3 with buffering, compression, and optional transformations. Option B is incorrect because Storage Gateway targets hybrid file and block integration patterns rather than event-stream ingestion."
     refs:
       - "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
     author: "ThanhNguyxn"
@@ -688,7 +688,7 @@ questions:
       - "C. Use a Pass state to call Lambda for each image."
       - "D. Use an Activity task that runs on an EC2 instance."
     answerIndex: 1
-    explanation: "Map states are built for running the same set of steps over a list of items and can control concurrency to manage downstream limits. Option A is incorrect because Choice states implement conditional branching, not scalable iteration over thousands of items."
+    explanation: "Map states are built for running the same set of steps over a list of items and can control concurrency to manage downstream limits. Option B is incorrect because Choice states implement conditional branching, not scalable iteration over thousands of items."
     refs:
       - "https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-map-state.html"
     author: "ThanhNguyxn"
@@ -703,7 +703,7 @@ questions:
       - "C. Use DynamoDB Global Tables across both Regions."
       - "D. Use S3 cross-Region replication and store each record as an object."
     answerIndex: 2
-    explanation: "DynamoDB Global Tables provide multi-Region replication with local reads and writes, supporting active-active patterns with managed conflict resolution behavior. Option A is incorrect because Multi-AZ is within a single Region and snapshot copy is not an active-active write replication mechanism."
+    explanation: "DynamoDB Global Tables provide multi-Region replication with local reads and writes, supporting active-active patterns with managed conflict resolution behavior. Option C is incorrect because Multi-AZ is within a single Region and snapshot copy is not an active-active write replication mechanism."
     refs:
       - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
     author: "ThanhNguyxn"
@@ -765,7 +765,7 @@ questions:
       - "C. Use DynamoDB as the analytics warehouse and scan tables for joins."
       - "D. Use Amazon SQS to stream historical files to EC2 and join locally."
     answerIndex: 1
-    explanation: "Redshift is optimized for analytical SQL and joins, and Redshift Spectrum extends queries to S3 data without fully loading all files into the cluster. Option A is incorrect because an OLTP database like MySQL is not designed for large-scale analytical joins over PB-scale history and will perform poorly and cost more to operate."
+    explanation: "Redshift is optimized for analytical SQL and joins, and Redshift Spectrum extends queries to S3 data without fully loading all files into the cluster. Option B is incorrect because an OLTP database like MySQL is not designed for large-scale analytical joins over PB-scale history and will perform poorly and cost more to operate."
     refs:
       - "https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html"
       - "https://docs.aws.amazon.com/redshift/latest/dg/welcome.html"
@@ -781,7 +781,7 @@ questions:
       - "C. Use S3 Transfer Acceleration to speed up API calls."
       - "D. Enable Lambda provisioned concurrency for the function (optionally with Auto Scaling) and keep API Gateway integration."
     answerIndex: 3
-    explanation: "Provisioned concurrency keeps a set of Lambda environments initialized and ready to respond, which reduces or eliminates cold-start latency for latency-sensitive APIs. Option A is incorrect because longer timeouts do not reduce initialization time and can increase the impact of slow invocations."
+    explanation: "Provisioned concurrency keeps a set of Lambda environments initialized and ready to respond, which reduces or eliminates cold-start latency for latency-sensitive APIs. Option D is incorrect because longer timeouts do not reduce initialization time and can increase the impact of slow invocations."
     refs:
       - "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
       - "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-api-gateway.html"
@@ -797,7 +797,7 @@ questions:
       - "C. Enable S3 Transfer Acceleration on the bucket."
       - "D. Convert the bucket to S3 One Zone-IA at creation time."
     answerIndex: 1
-    explanation: "S3 Standard-IA is designed for infrequently accessed data that still requires millisecond retrieval, and a lifecycle rule automates the transition. Option A is incorrect because Glacier Deep Archive has retrieval times of 12-48 hours, which does not meet the minutes-level availability requirement."
+    explanation: "S3 Standard-IA is designed for infrequently accessed data that still requires millisecond retrieval, and a lifecycle rule automates the transition. Option B is incorrect because Glacier Deep Archive has retrieval times of 12-48 hours, which does not meet the minutes-level availability requirement."
     refs:
       - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
     author: "ThanhNguyxn"
@@ -812,7 +812,7 @@ questions:
       - "C. Amazon EFS mounted at boot."
       - "D. S3 bucket mounted with s3fs."
     answerIndex: 1
-    explanation: "EBS volumes are persistent block storage that survive instance stop/start cycles and can be configured to persist on termination. Option A is incorrect because instance store volumes are ephemeral and all data is lost when the instance stops or terminates."
+    explanation: "EBS volumes are persistent block storage that survive instance stop/start cycles and can be configured to persist on termination. Option B is incorrect because instance store volumes are ephemeral and all data is lost when the instance stops or terminates."
     refs:
       - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html"
     author: "ThanhNguyxn"
@@ -827,7 +827,7 @@ questions:
       - "C. Failover routing policy with a health check on the primary endpoint."
       - "D. Multivalue answer routing policy."
     answerIndex: 2
-    explanation: "Failover routing lets you define primary and secondary records with health checks so traffic automatically shifts to the secondary when the primary is unhealthy. Option A is incorrect because simple routing returns a single record with no health-check-based failover capability."
+    explanation: "Failover routing lets you define primary and secondary records with health checks so traffic automatically shifts to the secondary when the primary is unhealthy. Option C is incorrect because simple routing returns a single record with no health-check-based failover capability."
     refs:
       - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html"
     author: "ThanhNguyxn"
@@ -872,7 +872,7 @@ questions:
       - "C. An S3 bucket policy denying s3:DeleteObject."
       - "D. S3 Object Lock in Compliance mode with a 365-day retention period."
     answerIndex: 3
-    explanation: "S3 Object Lock in Compliance mode prevents any user, including the root account, from deleting or overwriting objects for the retention duration. Option A is incorrect because versioning preserves prior versions but does not prevent a user with appropriate permissions from permanently deleting version markers."
+    explanation: "S3 Object Lock in Compliance mode prevents any user, including the root account, from deleting or overwriting objects for the retention duration. Option D is incorrect because versioning preserves prior versions but does not prevent a user with appropriate permissions from permanently deleting version markers."
     refs:
       - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
     author: "ThanhNguyxn"
@@ -887,7 +887,7 @@ questions:
       - "C. AWS OpsWorks with time-based instances."
       - "D. EC2 Auto Scaling with target tracking scaling policies."
     answerIndex: 3
-    explanation: "EC2 Auto Scaling with target tracking automatically adjusts the number of instances to maintain a target metric value such as average CPU utilization. Option C is incorrect because OpsWorks time-based instances scale on a schedule, not dynamically based on real-time CPU metrics."
+    explanation: "EC2 Auto Scaling with target tracking automatically adjusts the number of instances to maintain a target metric value such as average CPU utilization. Option B is incorrect because OpsWorks time-based instances scale on a schedule, not dynamically based on real-time CPU metrics."
     refs:
       - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
     author: "ThanhNguyxn"
@@ -902,7 +902,7 @@ questions:
       - "C. AWS Trusted Advisor cost optimization checks."
       - "D. Amazon Detective investigation graphs."
     answerIndex: 1
-    explanation: "The IAM Credential Report lists all users and key ages, and the AWS Config access-keys-rotated rule continuously evaluates key rotation compliance. Option A is incorrect because Amazon Inspector assesses EC2 and container workloads for software vulnerabilities, not IAM credential rotation."
+    explanation: "The IAM Credential Report lists all users and key ages, and the AWS Config access-keys-rotated rule continuously evaluates key rotation compliance. Option B is incorrect because Amazon Inspector assesses EC2 and container workloads for software vulnerabilities, not IAM credential rotation."
     refs:
       - "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
     author: "ThanhNguyxn"
@@ -917,7 +917,7 @@ questions:
       - "C. Migrate the database to Amazon DynamoDB."
       - "D. Deploy an Amazon ElastiCache for Redis cluster and implement a cache-aside pattern in the application."
     answerIndex: 3
-    explanation: "ElastiCache for Redis provides sub-millisecond read latency for frequently accessed data and the cache-aside pattern requires minimal code changes. Option B is incorrect because RDS Multi-AZ provides high availability failover, not read scaling — read replicas would be needed for read scaling."
+    explanation: "ElastiCache for Redis provides sub-millisecond read latency for frequently accessed data and the cache-aside pattern requires minimal code changes. Option A is incorrect because RDS Multi-AZ provides high availability failover, not read scaling — read replicas would be needed for read scaling."
     refs:
       - "https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/WhatIs.html"
     author: "ThanhNguyxn"
@@ -932,7 +932,7 @@ questions:
       - "C. Use Amazon CloudFront with an S3 origin, an ACM certificate, and Origin Access Control."
       - "D. Use AWS Global Accelerator with the S3 bucket as an endpoint."
     answerIndex: 2
-    explanation: "CloudFront caches content at edge locations worldwide for low latency, ACM provides free managed TLS certificates, and OAC restricts S3 access to CloudFront only. Option A is incorrect because S3 website endpoints do not natively support HTTPS with custom domains."
+    explanation: "CloudFront caches content at edge locations worldwide for low latency, ACM provides free managed TLS certificates, and OAC restricts S3 access to CloudFront only. Option C is incorrect because S3 website endpoints do not natively support HTTPS with custom domains."
     refs:
       - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GettingStarted.SimpleDistribution.html"
     author: "ThanhNguyxn"
@@ -947,7 +947,7 @@ questions:
       - "C. Amazon Aurora Global Database with a secondary cluster in another region."
       - "D. Amazon RDS MySQL with automated backups copied to another region."
     answerIndex: 2
-    explanation: "Aurora Global Database uses dedicated replication infrastructure that achieves sub-second RPO and enables cross-region failover within approximately one minute. Option A is incorrect because RDS cross-region read replicas use asynchronous binlog replication with typically higher lag and manual promotion takes significantly longer."
+    explanation: "Aurora Global Database uses dedicated replication infrastructure that achieves sub-second RPO and enables cross-region failover within approximately one minute. Option C is incorrect because RDS cross-region read replicas use asynchronous binlog replication with typically higher lag and manual promotion takes significantly longer."
     refs:
       - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
     author: "ThanhNguyxn"
@@ -962,7 +962,7 @@ questions:
       - "C. Place orders into an SQS queue and configure a Lambda consumer with reserved concurrency matching the downstream limit."
       - "D. Use Amazon Kinesis Data Firehose to batch orders into S3 for later processing."
     answerIndex: 2
-    explanation: "SQS provides a durable buffer that absorbs traffic spikes, and Lambda reserved concurrency caps the processing rate to protect the downstream service. Option B is incorrect because a load balancer distributes traffic but does not buffer requests or limit the total rate reaching the backend."
+    explanation: "SQS provides a durable buffer that absorbs traffic spikes, and Lambda reserved concurrency caps the processing rate to protect the downstream service. Option A is incorrect because a load balancer distributes traffic but does not buffer requests or limit the total rate reaching the backend."
     refs:
       - "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
     author: "ThanhNguyxn"
@@ -977,7 +977,7 @@ questions:
       - "C. DynamoDB Global Tables with replicas in us-west-2 and eu-west-1."
       - "D. Amazon ElastiCache Global Datastore with Redis."
     answerIndex: 2
-    explanation: "DynamoDB Global Tables provide fully replicated, multi-region, multi-active tables with single-digit millisecond performance for reads and writes in each region. Option B is incorrect because RDS read replicas in another region only support reads, not local writes, and PostgreSQL does not provide single-digit millisecond write latency cross-region natively."
+    explanation: "DynamoDB Global Tables provide fully replicated, multi-region, multi-active tables with single-digit millisecond performance for reads and writes in each region. Option A is incorrect because RDS read replicas in another region only support reads, not local writes, and PostgreSQL does not provide single-digit millisecond write latency cross-region natively."
     refs:
       - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
     author: "ThanhNguyxn"
@@ -992,7 +992,7 @@ questions:
       - "C. Use an S3 Lifecycle rule to encrypt objects after upload."
       - "D. Apply a bucket policy that denies s3:PutObject requests lacking the x-amz-server-side-encryption header set to aws:kms with the specified key ID."
     answerIndex: 3
-    explanation: "A bucket policy condition on the encryption header proactively denies non-compliant uploads before the object is stored. Option B is incorrect because a CloudWatch alarm is reactive and would only detect unencrypted objects after they are already stored, violating the compliance requirement."
+    explanation: "A bucket policy condition on the encryption header proactively denies non-compliant uploads before the object is stored. Option A is incorrect because a CloudWatch alarm is reactive and would only detect unencrypted objects after they are already stored, violating the compliance requirement."
     refs:
       - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
     author: "ThanhNguyxn"
@@ -1007,7 +1007,7 @@ questions:
       - "C. Use AWS Transit Gateway to connect all VPCs and the Direct Connect gateway."
       - "D. Set up a VPN connection from each VPC individually to the on-premises data center."
     answerIndex: 2
-    explanation: "Transit Gateway acts as a central hub that supports thousands of VPC attachments and integrates with Direct Connect gateway for on-premises connectivity, avoiding the N-squared peering mesh. Option A is incorrect because peering 15 VPCs requires 105 individual peering connections that do not support transitive routing, making management impractical."
+    explanation: "Transit Gateway acts as a central hub that supports thousands of VPC attachments and integrates with Direct Connect gateway for on-premises connectivity, avoiding the N-squared peering mesh. Option C is incorrect because peering 15 VPCs requires 105 individual peering connections that do not support transitive routing, making management impractical."
     refs:
       - "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
     author: "ThanhNguyxn"
@@ -1037,7 +1037,7 @@ questions:
       - "C. Enable RDS Storage Auto Scaling."
       - "D. Create one or more RDS read replicas and direct read queries to the replica endpoints."
     answerIndex: 3
-    explanation: "Read replicas offload read traffic from the primary, reducing its CPU load proportionally to the share of reads redirected. Option A is incorrect because Multi-AZ provides a standby for failover but the standby does not serve read traffic under normal conditions."
+    explanation: "Read replicas offload read traffic from the primary, reducing its CPU load proportionally to the share of reads redirected. Option D is incorrect because Multi-AZ provides a standby for failover but the standby does not serve read traffic under normal conditions."
     refs:
       - "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
     author: "ThanhNguyxn"
@@ -1082,7 +1082,7 @@ questions:
       - "C. Store credentials in AWS Secrets Manager with automatic rotation enabled for the RDS database."
       - "D. Use IAM database authentication and embed the token in the configuration file."
     answerIndex: 2
-    explanation: "Secrets Manager natively supports automatic rotation of RDS credentials with pre-built Lambda rotation functions, requiring minimal setup. Option B is incorrect because Parameter Store plaintext parameters provide no encryption and no built-in rotation capability."
+    explanation: "Secrets Manager natively supports automatic rotation of RDS credentials with pre-built Lambda rotation functions, requiring minimal setup. Option A is incorrect because Parameter Store plaintext parameters provide no encryption and no built-in rotation capability."
     refs:
       - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
     author: "ThanhNguyxn"
@@ -1097,7 +1097,7 @@ questions:
       - "C. Transition to S3 Intelligent-Tiering at 90 days with no further changes."
       - "D. Delete data at 90 days and restore from backups if audited."
     answerIndex: 1
-    explanation: "Tiering from Standard to Glacier Flexible Retrieval and then Deep Archive progressively reduces storage costs for data that transitions from infrequent access to archive. Option A is incorrect because keeping 50 TB in Standard for 7 years costs significantly more than archival tiers for data that is never accessed."
+    explanation: "Tiering from Standard to Glacier Flexible Retrieval and then Deep Archive progressively reduces storage costs for data that transitions from infrequent access to archive. Option B is incorrect because keeping 50 TB in Standard for 7 years costs significantly more than archival tiers for data that is never accessed."
     refs:
       - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
     author: "ThanhNguyxn"
@@ -1112,7 +1112,7 @@ questions:
       - "C. Attach a Service Control Policy to the development OU that denies ec2:RunInstances for instance types larger than t3.large."
       - "D. Configure AWS Config to terminate large instances after launch."
     answerIndex: 2
-    explanation: "SCPs provide centralized preventative guardrails at the organization level and can deny specific instance types across all accounts in an OU. Option B is incorrect because Budgets only sends alerts and does not prevent the launch of non-compliant resources."
+    explanation: "SCPs provide centralized preventative guardrails at the organization level and can deny specific instance types across all accounts in an OU. Option A is incorrect because Budgets only sends alerts and does not prevent the launch of non-compliant resources."
     refs:
       - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
     author: "ThanhNguyxn"
@@ -1127,7 +1127,7 @@ questions:
       - "C. AWS Client VPN for all on-premises servers."
       - "D. AWS Direct Connect for the primary path and a site-to-site VPN over the internet as a backup."
     answerIndex: 3
-    explanation: "Direct Connect provides dedicated, low-latency private connectivity and a site-to-site VPN provides an encrypted, cost-effective backup path. Option A is incorrect because VPN connections traverse the public internet and cannot guarantee the consistent latency needed for financial transactions."
+    explanation: "Direct Connect provides dedicated, low-latency private connectivity and a site-to-site VPN provides an encrypted, cost-effective backup path. Option D is incorrect because VPN connections traverse the public internet and cannot guarantee the consistent latency needed for financial transactions."
     refs:
       - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
     author: "ThanhNguyxn"
@@ -1142,7 +1142,7 @@ questions:
       - "C. sc1 (Cold HDD)."
       - "D. io2 Block Express."
     answerIndex: 3
-    explanation: "io2 Block Express supports up to 256,000 IOPS with sub-millisecond latency and 99.999% durability, meeting all stated requirements. Option A is incorrect because gp3 volumes are limited to 16,000 IOPS, far below the 50,000 requirement."
+    explanation: "io2 Block Express supports up to 256,000 IOPS with sub-millisecond latency and 99.999% durability, meeting all stated requirements. Option D is incorrect because gp3 volumes are limited to 16,000 IOPS, far below the 50,000 requirement."
     refs:
       - "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
     author: "ThanhNguyxn"
@@ -1187,7 +1187,7 @@ questions:
       - "C. AWS Security Hub without any detective services enabled."
       - "D. Amazon GuardDuty enabled across the organization with a delegated administrator account."
     answerIndex: 3
-    explanation: "GuardDuty uses ML and threat intelligence to analyze CloudTrail, VPC Flow Logs, and DNS logs to detect unauthorized behavior, crypto-mining, and compromised credentials. Option A is incorrect because Macie specializes in discovering and protecting sensitive data in S3, not detecting runtime threats like crypto-mining or credential compromise."
+    explanation: "GuardDuty uses ML and threat intelligence to analyze CloudTrail, VPC Flow Logs, and DNS logs to detect unauthorized behavior, crypto-mining, and compromised credentials. Option D is incorrect because Macie specializes in discovering and protecting sensitive data in S3, not detecting runtime threats like crypto-mining or credential compromise."
     refs:
       - "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
     author: "ThanhNguyxn"
@@ -1202,7 +1202,7 @@ questions:
       - "C. Amazon EFS with mount targets in both Availability Zones."
       - "D. Amazon FSx for Windows File Server."
     answerIndex: 2
-    explanation: "Amazon EFS provides a fully managed, elastic, POSIX-compliant NFS file system that can be mounted concurrently by instances across multiple AZs. Option A is incorrect because EBS Multi-Attach is limited to a single AZ and only supports io1/io2 volumes with cluster-aware applications, not general POSIX file sharing."
+    explanation: "Amazon EFS provides a fully managed, elastic, POSIX-compliant NFS file system that can be mounted concurrently by instances across multiple AZs. Option C is incorrect because EBS Multi-Attach is limited to a single AZ and only supports io1/io2 volumes with cluster-aware applications, not general POSIX file sharing."
     refs:
       - "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
     author: "ThanhNguyxn"
@@ -1247,7 +1247,7 @@ questions:
       - "C. S3 Cross-Region Replication with delete marker replication enabled and destination bucket owner override in a different account."
       - "D. Lambda triggered by S3 events to copy objects to the destination bucket."
     answerIndex: 2
-    explanation: "CRR with delete marker replication and ownership override provides automatic, near-real-time replication including deletes, with the destination account owning the replica objects for isolation. Option B is incorrect because DataSync scheduled every 15 minutes introduces batch delays and does not replicate delete markers natively."
+    explanation: "CRR with delete marker replication and ownership override provides automatic, near-real-time replication including deletes, with the destination account owning the replica objects for isolation. Option A is incorrect because DataSync scheduled every 15 minutes introduces batch delays and does not replicate delete markers natively."
     refs:
       - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
     author: "ThanhNguyxn"
@@ -1292,7 +1292,7 @@ questions:
       - "C. A partition placement group with seven partitions."
       - "D. Dedicated Hosts with default networking."
     answerIndex: 1
-    explanation: "Cluster placement groups place instances on the same underlying hardware rack for minimal network latency, and EFA provides OS-bypass networking required for HPC workloads. Option A is incorrect because spread placement groups intentionally distribute instances across distinct hardware to reduce correlated failure, which increases inter-node latency."
+    explanation: "Cluster placement groups place instances on the same underlying hardware rack for minimal network latency, and EFA provides OS-bypass networking required for HPC workloads. Option B is incorrect because spread placement groups intentionally distribute instances across distinct hardware to reduce correlated failure, which increases inter-node latency."
     refs:
       - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html"
     author: "ThanhNguyxn"
@@ -1307,7 +1307,7 @@ questions:
       - "C. AWS CloudFormation StackSets with automatic deployment enabled for the organization and service-managed permissions."
       - "D. Create an AMI with all security tools pre-installed."
     answerIndex: 2
-    explanation: "CloudFormation StackSets with auto-deployment and service-managed permissions automatically deploys and updates stacks across existing and new accounts in the organization. Option A is incorrect because manual deployment does not scale to 200 accounts and cannot automatically deploy when new accounts are created."
+    explanation: "CloudFormation StackSets with auto-deployment and service-managed permissions automatically deploys and updates stacks across existing and new accounts in the organization. Option C is incorrect because manual deployment does not scale to 200 accounts and cannot automatically deploy when new accounts are created."
     refs:
       - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html"
     author: "ThanhNguyxn"
@@ -1367,7 +1367,7 @@ questions:
       - "C. Amazon Aurora provisioned with a db.r6g.large instance."
       - "D. Amazon Aurora Serverless v2 with a minimum ACU of 0.5 and maximum ACU scaled to expected peak."
     answerIndex: 3
-    explanation: "Aurora Serverless v2 scales compute capacity in fine-grained ACU increments based on demand, handling zero-to-peak transitions automatically while remaining MySQL-compatible. Option C is incorrect because a provisioned Aurora instance runs at a fixed capacity and does not scale down during idle periods, resulting in unnecessary costs."
+    explanation: "Aurora Serverless v2 scales compute capacity in fine-grained ACU increments based on demand, handling zero-to-peak transitions automatically while remaining MySQL-compatible. Option B is incorrect because a provisioned Aurora instance runs at a fixed capacity and does not scale down during idle periods, resulting in unnecessary costs."
     refs:
       - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
     author: "ThanhNguyxn"
@@ -1427,7 +1427,7 @@ questions:
       - "C. Amazon ECS with a continuously running task."
       - "D. AWS Lambda with an S3 event trigger."
     answerIndex: 3
-    explanation: "Lambda provides event-driven, serverless compute with per-invocation billing and native S3 event integration, ideal for short-duration transformations. Option A is incorrect because an EC2 instance with a polling cron job incurs continuous compute costs regardless of whether files are uploaded."
+    explanation: "Lambda provides event-driven, serverless compute with per-invocation billing and native S3 event integration, ideal for short-duration transformations. Option D is incorrect because an EC2 instance with a polling cron job incurs continuous compute costs regardless of whether files are uploaded."
     refs:
       - "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html"
     author: "ThanhNguyxn"
@@ -1517,7 +1517,7 @@ questions:
       - "C. Increase the CloudWatch alarm evaluation period to 15 minutes."
       - "D. Enable predictive scaling in the Auto Scaling group to pre-warm capacity based on historical patterns."
     answerIndex: 3
-    explanation: "Predictive scaling uses ML to forecast demand and pre-provisions instances before traffic arrives, eliminating reactive scaling lag. Option C is incorrect because increasing the alarm evaluation period delays the scaling response further, worsening latency spikes."
+    explanation: "Predictive scaling uses ML to forecast demand and pre-provisions instances before traffic arrives, eliminating reactive scaling lag. Option B is incorrect because increasing the alarm evaluation period delays the scaling response further, worsening latency spikes."
     refs:
       - "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
     author: "ThanhNguyxn"
@@ -1532,7 +1532,7 @@ questions:
       - "C. Call each microservice synchronously from the order service."
       - "D. Write order events to S3 and have each service poll the bucket."
     answerIndex: 1
-    explanation: "SNS-to-SQS fanout delivers a copy of each message to every subscribed queue, allowing each service to consume at its own rate independently. Option A is incorrect because a single SQS queue delivers each message to only one consumer, meaning only one of the three services would receive each order event."
+    explanation: "SNS-to-SQS fanout delivers a copy of each message to every subscribed queue, allowing each service to consume at its own rate independently. Option B is incorrect because a single SQS queue delivers each message to only one consumer, meaning only one of the three services would receive each order event."
     refs:
       - "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
     author: "ThanhNguyxn"
@@ -1547,7 +1547,7 @@ questions:
       - "C. Use AWS DataSync to copy the Oracle data files to S3 and import into Aurora."
       - "D. Use AWS Snowball to transfer the database to Aurora."
     answerIndex: 1
-    explanation: "SCT converts Oracle-specific schema objects and code to PostgreSQL equivalents, and DMS with CDC provides ongoing replication to minimize cutover downtime. Option A is incorrect because Oracle SQL dump files contain Oracle-specific syntax and data types that are not directly compatible with PostgreSQL, requiring conversion."
+    explanation: "SCT converts Oracle-specific schema objects and code to PostgreSQL equivalents, and DMS with CDC provides ongoing replication to minimize cutover downtime. Option B is incorrect because Oracle SQL dump files contain Oracle-specific syntax and data types that are not directly compatible with PostgreSQL, requiring conversion."
     refs:
       - "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
       - "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
@@ -1563,7 +1563,7 @@ questions:
       - "C. AWS Control Tower with Account Factory."
       - "D. A custom Lambda function that calls the Organizations CreateAccount API."
     answerIndex: 2
-    explanation: "Control Tower automates landing zone setup with guardrails, centralized logging, Account Factory for self-service provisioning, and drift detection. Option A is incorrect because manual account creation with individual deployments does not scale to 50 teams and lacks automated guardrails and logging."
+    explanation: "Control Tower automates landing zone setup with guardrails, centralized logging, Account Factory for self-service provisioning, and drift detection. Option C is incorrect because manual account creation with individual deployments does not scale to 50 teams and lacks automated guardrails and logging."
     refs:
       - "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
     author: "ThanhNguyxn"
@@ -1578,7 +1578,7 @@ questions:
       - "C. Enable S3 requester pays to discourage direct access."
       - "D. Configure Origin Access Control (OAC) on CloudFront and update the S3 bucket policy to allow only the CloudFront distribution's OAC principal."
     answerIndex: 3
-    explanation: "OAC creates a trusted relationship between the CloudFront distribution and S3 bucket, and the bucket policy denies access from any other principal, preventing direct S3 access. Option A is incorrect because CloudFront IP ranges change and maintaining a bucket policy with IP ranges is unreliable and operationally burdensome."
+    explanation: "OAC creates a trusted relationship between the CloudFront distribution and S3 bucket, and the bucket policy denies access from any other principal, preventing direct S3 access. Option D is incorrect because CloudFront IP ranges change and maintaining a bucket policy with IP ranges is unreliable and operationally burdensome."
     refs:
       - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
     author: "ThanhNguyxn"
@@ -1608,7 +1608,7 @@ questions:
       - "C. Amazon Comprehend Medical for NER on all objects."
       - "D. Amazon Macie with automated sensitive data discovery jobs."
     answerIndex: 3
-    explanation: "Macie uses ML and pattern matching to automatically discover, classify, and alert on sensitive data like PII and PHI stored in S3. Option B is incorrect because Config rules check encryption configuration but cannot inspect the content of objects to identify sensitive data within them."
+    explanation: "Macie uses ML and pattern matching to automatically discover, classify, and alert on sensitive data like PII and PHI stored in S3. Option A is incorrect because Config rules check encryption configuration but cannot inspect the content of objects to identify sensitive data within them."
     refs:
       - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
     author: "ThanhNguyxn"
@@ -1623,7 +1623,7 @@ questions:
       - "C. Run EKS with Fargate profiles that map each team's namespace to dedicated Fargate compute."
       - "D. Deploy all workloads on a single large EC2 instance."
     answerIndex: 2
-    explanation: "EKS Fargate profiles launch each pod on its own isolated compute environment based on namespace or label selectors, providing compute isolation without managing nodes. Option A is incorrect because running separate clusters per team creates significant operational overhead and cost, and defeats the purpose of a shared platform."
+    explanation: "EKS Fargate profiles launch each pod on its own isolated compute environment based on namespace or label selectors, providing compute isolation without managing nodes. Option C is incorrect because running separate clusters per team creates significant operational overhead and cost, and defeats the purpose of a shared platform."
     refs:
       - "https://docs.aws.amazon.com/eks/latest/userguide/fargate.html"
     author: "ThanhNguyxn"
@@ -1638,7 +1638,7 @@ questions:
       - "C. Use rsync over a VPN to copy data and maintain two copies manually."
       - "D. Use AWS DataSync to migrate data to EFS, then deploy AWS Storage Gateway File Gateway on-premises for NFS access to the data in AWS."
     answerIndex: 3
-    explanation: "DataSync efficiently migrates large datasets to EFS, and Storage Gateway File Gateway provides a local NFS cache that transparently backs to AWS storage for ongoing hybrid access. Option A is incorrect because EFS cannot be mounted directly from on-premises without a VPN/Direct Connect, and Snowball Edge is for data transfer, not ongoing NFS access."
+    explanation: "DataSync efficiently migrates large datasets to EFS, and Storage Gateway File Gateway provides a local NFS cache that transparently backs to AWS storage for ongoing hybrid access. Option D is incorrect because EFS cannot be mounted directly from on-premises without a VPN/Direct Connect, and Snowball Edge is for data transfer, not ongoing NFS access."
     refs:
       - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
       - "https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html"
@@ -1654,7 +1654,7 @@ questions:
       - "C. S3 Object Lambda to filter access per application."
       - "D. S3 Access Points, one per application, each with its own access policy."
     answerIndex: 3
-    explanation: "S3 Access Points provide dedicated endpoints with independent policies for each application, simplifying access management for shared buckets. Option A is incorrect because creating separate buckets fragments the data and increases operational overhead with data duplication or cross-bucket references."
+    explanation: "S3 Access Points provide dedicated endpoints with independent policies for each application, simplifying access management for shared buckets. Option D is incorrect because creating separate buckets fragments the data and increases operational overhead with data duplication or cross-bucket references."
     refs:
       - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"
     author: "ThanhNguyxn"
@@ -1699,7 +1699,7 @@ questions:
       - "C. Self-managed Samba server on EC2."
       - "D. Amazon FSx for Windows File Server."
     answerIndex: 3
-    explanation: "FSx for Windows File Server is a fully managed Windows-native file system supporting SMB, AD integration, DFS, and Windows NTFS ACLs. Option A is incorrect because EFS is a Linux NFS file system that does not natively support SMB protocol or Windows ACLs."
+    explanation: "FSx for Windows File Server is a fully managed Windows-native file system supporting SMB, AD integration, DFS, and Windows NTFS ACLs. Option D is incorrect because EFS is a Linux NFS file system that does not natively support SMB protocol or Windows ACLs."
     refs:
       - "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
     author: "ThanhNguyxn"
@@ -1729,7 +1729,7 @@ questions:
       - "C. Terminate TLS on EC2 instances behind the ALB using Let's Encrypt."
       - "D. Request a public certificate from AWS Certificate Manager and associate it with the ALB HTTPS listener."
     answerIndex: 3
-    explanation: "ACM provides free public certificates with automatic renewal that integrate directly with ALB for TLS termination with zero manual effort. Option C is incorrect because terminating TLS on EC2 instances adds operational overhead for certificate management on each instance and prevents the ALB from inspecting HTTP traffic for routing."
+    explanation: "ACM provides free public certificates with automatic renewal that integrate directly with ALB for TLS termination with zero manual effort. Option B is incorrect because terminating TLS on EC2 instances adds operational overhead for certificate management on each instance and prevents the ALB from inspecting HTTP traffic for routing."
     refs:
       - "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
     author: "ThanhNguyxn"
@@ -1789,7 +1789,7 @@ questions:
       - "C. No data transfer charges — traffic between instances in the same AZ and VPC is free."
       - "D. $0.02 per GB for VPC-internal traffic."
     answerIndex: 2
-    explanation: "Data transfer between instances within the same Availability Zone using private IP addresses in the same VPC is free. Option B is incorrect because cross-AZ charges only apply when traffic crosses Availability Zone boundaries, which is not the case here."
+    explanation: "Data transfer between instances within the same Availability Zone using private IP addresses in the same VPC is free. Option A is incorrect because cross-AZ charges only apply when traffic crosses Availability Zone boundaries, which is not the case here."
     refs:
       - "https://aws.amazon.com/ec2/pricing/on-demand/#Data_Transfer_within_the_same_AWS_Region"
     author: "ThanhNguyxn"
@@ -1804,7 +1804,7 @@ questions:
       - "C. Cost allocation tags applied to resources and activated in the Billing console."
       - "D. Resource groups without tags."
     answerIndex: 2
-    explanation: "Cost allocation tags allow resources to be categorized by department and appear as filterable dimensions in Cost Explorer and billing reports. Option A is incorrect because separate IAM users provide identity separation but do not categorize resource costs — resources created by different users still appear as undifferentiated account-level costs without tags."
+    explanation: "Cost allocation tags allow resources to be categorized by department and appear as filterable dimensions in Cost Explorer and billing reports. Option C is incorrect because separate IAM users provide identity separation but do not categorize resource costs — resources created by different users still appear as undifferentiated account-level costs without tags."
     refs:
       - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
     author: "ThanhNguyxn"
