@@ -9,7 +9,7 @@ meta:
   effectiveDate: "2026-07"
   lastVerified: "2026-12-21"
   domainWeights: {"People":33,"Process":41,"Business Environment":26}
-  alignmentNote: "Domain weights describe the July 2026 PMI blueprint. Existing questions still need a full task-level coverage audit against the updated outline."
+  alignmentNote: "Domain weights describe the July 2026 PMI blueprint. Ten additional original 2026 questions cover AI-assisted decision support, hybrid delivery, stakeholder engagement, benefits/outcomes, sustainability, and business-environment changes; the full legacy bank still needs a task-level coverage audit against the updated outline."
   description: "Original practice questions for PMI Project Management Professional (PMP)"
 
 questions:
@@ -1522,3 +1522,163 @@ questions:
     refs:
       - "https://www.pmi.org/pmbok-guide-standards"
     author: "ThanhNguyxn"
+
+  - id: "pmp-2026-people-001"
+    difficulty: "medium"
+    tags: ["people", "stakeholders", "engagement", "2026-blueprint"]
+    question: "A project has a new regulator who can delay acceptance, while an existing executive sponsor is becoming less engaged. What should the project manager do first?"
+    choices:
+      - "A. Reassess stakeholder influence, needs, and engagement, then adapt the engagement approach and communication cadence."
+      - "B. Keep the original stakeholder register unchanged to preserve baseline stability."
+      - "C. Ask the project team to contact the regulator independently without coordination."
+      - "D. Escalate both stakeholders to the portfolio board before understanding their concerns."
+    answerIndex: 0
+    explanation: "Stakeholder engagement is continuous. The project manager should update the stakeholder analysis and tailor the engagement strategy to changing influence and expectations before selecting interventions."
+    refs:
+      - "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf"
+      - "https://www.pmi.org/certifications/project-management-pmp/new-exam"
+    author: "CertSherpa maintainers"
+
+  - id: "pmp-2026-people-002"
+    difficulty: "medium"
+    tags: ["people", "team", "conflict-management", "hybrid", "2026-blueprint"]
+    question: "A hybrid team has members in several time zones. A disagreement is escalating because remote contributors are excluded from informal decisions made in the office. What is the best response?"
+    choices:
+      - "A. Establish inclusive decision and collaboration agreements, make decisions transparent, and choose communication methods accessible to all team members."
+      - "B. Require remote members to accept decisions made in the office to reduce delay."
+      - "C. Move all decisions to email and prohibit live discussion."
+      - "D. Ask the sponsor to replace the remote contributors."
+    answerIndex: 0
+    explanation: "A healthy hybrid team needs explicit working agreements, equitable participation, and transparent decisions. The project manager should adapt communication and collaboration to the team's context rather than privilege one location."
+    refs:
+      - "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf"
+      - "https://www.pmi.org/pmbok-guide-standards"
+    author: "CertSherpa maintainers"
+
+  - id: "pmp-2026-people-003"
+    difficulty: "medium"
+    tags: ["people", "leadership", "change", "2026-blueprint"]
+    question: "A team is adopting an AI-assisted planning tool. Several experienced members distrust its recommendations, while less experienced members accept every output without question. What should the project manager do?"
+    choices:
+      - "A. Facilitate training and team agreements that require validation of AI outputs, preserve professional judgment, and create a safe process for raising concerns."
+      - "B. Require everyone to follow AI-generated plans without review for consistency."
+      - "C. Ban all discussion of the tool and let each person use it privately."
+      - "D. Replace experienced members who challenge the tool."
+    answerIndex: 0
+    explanation: "The project manager should enable responsible adoption through training, transparency, validation, and psychological safety. AI outputs are decision support, not a substitute for accountable professional judgment."
+    refs:
+      - "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf"
+      - "https://www.pmi.org/certifications/project-management-pmp/new-exam"
+    author: "CertSherpa maintainers"
+
+  - id: "pmp-2026-process-001"
+    difficulty: "medium"
+    tags: ["process", "hybrid", "delivery-approach", "2026-blueprint"]
+    question: "A project has a stable regulatory approval phase but uncertain user-interface requirements that evolve through customer feedback. Which delivery strategy best fits?"
+    choices:
+      - "A. Use a hybrid approach: plan the regulatory phase predictively while delivering the interface iteratively with frequent feedback."
+      - "B. Force every work package into a single predictive sequence."
+      - "C. Use an entirely adaptive approach and remove all compliance milestones."
+      - "D. Delay all delivery until every user-interface requirement is fixed."
+    answerIndex: 0
+    explanation: "A hybrid approach combines predictive governance where requirements and approvals are stable with adaptive delivery where learning and change are expected. The approach should fit the work and its constraints."
+    refs:
+      - "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf"
+      - "https://www.pmi.org/certifications/project-management-pmp/new-exam"
+    author: "CertSherpa maintainers"
+
+  - id: "pmp-2026-process-002"
+    difficulty: "hard"
+    tags: ["process", "ai", "planning", "risk", "2026-blueprint"]
+    question: "An AI tool forecasts a project delay based on schedule and team data. The forecast conflicts with the project manager's latest supplier information. What should the project manager do?"
+    choices:
+      - "A. Validate the data, assumptions, and model limitations, reconcile the supplier evidence, and update the forecast with documented judgment."
+      - "B. Accept the forecast because the tool processed more data than a human can."
+      - "C. Ignore the forecast and delete the source data."
+      - "D. Change the baseline immediately without impact analysis."
+    answerIndex: 0
+    explanation: "AI-supported analysis is useful only when its data and assumptions are validated. The project manager should combine quantitative insight with verified context, document the rationale, and follow change control before altering a baseline."
+    refs:
+      - "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf"
+      - "https://www.pmi.org/certifications/project-management-pmp/new-exam"
+    author: "CertSherpa maintainers"
+
+  - id: "pmp-2026-process-003"
+    difficulty: "medium"
+    tags: ["process", "benefits-realization", "outcomes", "2026-blueprint"]
+    question: "A project is delivering its agreed features on schedule, but the expected reduction in customer processing time is not occurring. What should the project manager recommend?"
+    choices:
+      - "A. Reassess whether the delivered outputs are producing the intended outcomes, engage the benefit owner, and identify corrective actions."
+      - "B. Declare success because scope and schedule baselines were met."
+      - "C. Add more features without checking the business case."
+      - "D. Close the project and stop measuring performance."
+    answerIndex: 0
+    explanation: "A project is judged by the value and outcomes it enables, not only by outputs. The project manager should work with the benefit owner to investigate adoption, assumptions, and corrective actions."
+    refs:
+      - "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf"
+      - "https://www.pmi.org/certifications/project-management-pmp/new-exam"
+    author: "CertSherpa maintainers"
+
+  - id: "pmp-2026-process-004"
+    difficulty: "medium"
+    tags: ["process", "sustainability", "procurement", "2026-blueprint"]
+    question: "A procurement decision compares two suppliers with similar price and delivery time. One supplier has materially lower lifecycle emissions and stronger evidence of responsible sourcing. How should the project manager proceed?"
+    choices:
+      - "A. Evaluate sustainability and responsible-sourcing criteria alongside cost, quality, risk, and requirements using the approved procurement decision process."
+      - "B. Select the lowest initial price and ignore lifecycle impact."
+      - "C. Choose the supplier with the best marketing claim without validating evidence."
+      - "D. Remove procurement criteria to accelerate the decision."
+    answerIndex: 0
+    explanation: "Sustainability should be considered as part of value and lifecycle impact, not as an unverified marketing preference. The decision must use documented criteria and evidence consistent with procurement governance."
+    refs:
+      - "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf"
+      - "https://www.pmi.org/certifications/project-management-pmp/new-exam"
+    author: "CertSherpa maintainers"
+
+  - id: "pmp-2026-business-001"
+    difficulty: "medium"
+    tags: ["business", "business-environment", "value", "strategy", "2026-blueprint"]
+    question: "A project remains technically feasible, but a market change has reduced its expected strategic value and a new initiative now better supports the organization's priorities. What should the project manager do?"
+    choices:
+      - "A. Present updated business, risk, and benefit information to the governance body so it can reassess continued alignment and investment."
+      - "B. Continue unchanged because the charter cannot be reconsidered after approval."
+      - "C. Hide the market change until the next phase gate."
+      - "D. Add scope to make the original project appear more valuable."
+    answerIndex: 0
+    explanation: "Projects operate within a changing business environment. Updated evidence should support governance decisions about continued investment, prioritization, and alignment with organizational strategy."
+    refs:
+      - "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf"
+      - "https://www.pmi.org/certifications/project-management-pmp/new-exam"
+    author: "CertSherpa maintainers"
+
+  - id: "pmp-2026-business-002"
+    difficulty: "hard"
+    tags: ["business", "compliance", "governance", "2026-blueprint"]
+    question: "A new privacy regulation takes effect before a product launch. The change affects data retention, vendor contracts, and customer communications. What is the most appropriate response?"
+    choices:
+      - "A. Assess the regulatory change across the project and product lifecycle, involve legal and compliance stakeholders, and integrate required actions into plans and governance."
+      - "B. Treat the regulation as an operational issue unrelated to the project."
+      - "C. Ask the vendor to decide whether the organization must comply."
+      - "D. Delay communicating the change until after release."
+    answerIndex: 0
+    explanation: "External regulatory changes can affect requirements, procurement, operations, and benefits. The project manager coordinates the right specialists and integrates compliance obligations into controlled plans and decisions."
+    refs:
+      - "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf"
+      - "https://www.pmi.org/certifications/project-management-pmp/new-exam"
+    author: "CertSherpa maintainers"
+
+  - id: "pmp-2026-business-003"
+    difficulty: "medium"
+    tags: ["business", "sustainability", "business-case", "2026-blueprint"]
+    question: "An approved business case assumed that a facility would operate for ten years. New energy and environmental requirements materially change operating costs and expected benefits. What should happen next?"
+    choices:
+      - "A. Revalidate the business case and benefit assumptions using updated lifecycle costs and sustainability requirements, then seek a governance decision if the change is material."
+      - "B. Keep the old business case because approval has already been granted."
+      - "C. Remove sustainability costs from the forecast to preserve the original return."
+      - "D. Transfer all financial assumptions to the supplier."
+    answerIndex: 0
+    explanation: "The business case is a living justification for investment. Material shifts in lifecycle cost, risk, and sustainability assumptions should be assessed and presented for appropriate governance decisions."
+    refs:
+      - "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf"
+      - "https://www.pmi.org/certifications/project-management-pmp/new-exam"
+    author: "CertSherpa maintainers"
