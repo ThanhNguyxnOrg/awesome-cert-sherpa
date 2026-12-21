@@ -786,7 +786,7 @@ questions:
       - "C. Azure Functions with a Blob trigger"
       - "D. Azure Batch with a pool running 24/7"
     answerIndex: 2
-    explanation: "Azure Functions can run code automatically in response to blob uploads using a Blob trigger, which matches an event-driven, low-ops requirement. Option A is incorrect because it requires always-on infrastructure and patching for a workload that should run only when events occur."
+    explanation: "Azure Functions can run code automatically in response to blob uploads using a Blob trigger, which matches an event-driven, low-ops requirement. Option C is incorrect because it requires always-on infrastructure and patching for a workload that should run only when events occur."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview"
     author: "ThanhNguyxn"
@@ -801,7 +801,7 @@ questions:
       - "C. Azure Logic Apps with built-in connectors"
       - "D. Azure Application Gateway rewrite rules"
     answerIndex: 2
-    explanation: "Logic Apps is designed for workflow automation with SaaS and Azure connectors, enabling low-code orchestration across email, storage, and Teams. Option A is incorrect because it adds unnecessary operational overhead when a managed workflow service meets the requirement."
+    explanation: "Logic Apps is designed for workflow automation with SaaS and Azure connectors, enabling low-code orchestration across email, storage, and Teams. Option C is incorrect because it adds unnecessary operational overhead when a managed workflow service meets the requirement."
     refs:
       - "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview"
     author: "ThanhNguyxn"
@@ -816,7 +816,7 @@ questions:
       - "C. Azure DNS"
       - "D. Azure Application Gateway (WAF)"
     answerIndex: 3
-    explanation: "Application Gateway provides Layer 7 features such as path-based routing and can run in WAF mode for OWASP protections. Option A is incorrect because Load Balancer is Layer 4 and cannot inspect HTTP paths or provide WAF features."
+    explanation: "Application Gateway provides Layer 7 features such as path-based routing and can run in WAF mode for OWASP protections. Option D is incorrect because Load Balancer is Layer 4 and cannot inspect HTTP paths or provide WAF features."
     refs:
       - "https://learn.microsoft.com/en-us/azure/application-gateway/overview"
     author: "ThanhNguyxn"
@@ -846,7 +846,7 @@ questions:
       - "C. Azure Traffic Manager"
       - "D. Azure Key Vault"
     answerIndex: 3
-    explanation: "Azure Key Vault is designed to securely store and control access to secrets, keys, and certificates with auditing. Option B is incorrect because file shares do not provide the same secret management, access governance, and cryptographic key protections."
+    explanation: "Azure Key Vault is designed to securely store and control access to secrets, keys, and certificates with auditing. Option A is incorrect because file shares do not provide the same secret management, access governance, and cryptographic key protections."
     refs:
       - "https://learn.microsoft.com/en-us/azure/key-vault/general/overview"
     author: "ThanhNguyxn"
@@ -861,7 +861,7 @@ questions:
       - "C. A storage account key stored in a local text file"
       - "D. System-assigned managed identity for the VM and Azure RBAC on the storage account"
     answerIndex: 3
-    explanation: "Managed identities provide an automatically managed identity in Microsoft Entra ID and can obtain tokens without storing secrets. Option C is incorrect because storage account keys are high-privilege secrets that are difficult to rotate safely when embedded in servers."
+    explanation: "Managed identities provide an automatically managed identity in Microsoft Entra ID and can obtain tokens without storing secrets. Option B is incorrect because storage account keys are high-privilege secrets that are difficult to rotate safely when embedded in servers."
     refs:
       - "https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview"
       - "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
@@ -877,7 +877,7 @@ questions:
       - "C. A resource group delete lock only"
       - "D. Azure Backup in a Recovery Services vault"
     answerIndex: 3
-    explanation: "Azure Backup provides policy-based VM backups, retention, and restore operations through a Recovery Services vault. Option A is incorrect because Site Recovery focuses on replication and failover for disaster recovery, not point-in-time backup retention and restore for accidental deletion."
+    explanation: "Azure Backup provides policy-based VM backups, retention, and restore operations through a Recovery Services vault. Option D is incorrect because Site Recovery focuses on replication and failover for disaster recovery, not point-in-time backup retention and restore for accidental deletion."
     refs:
       - "https://learn.microsoft.com/en-us/azure/backup/backup-overview"
     author: "ThanhNguyxn"
@@ -892,7 +892,7 @@ questions:
       - "C. A log alert rule based on a KQL query in Azure Monitor"
       - "D. An Azure Backup policy"
     answerIndex: 2
-    explanation: "Log alert rules can run KQL queries against a Log Analytics workspace and trigger action groups based on query results over time windows. Option A is incorrect because CPU metrics are unrelated to identity sign-in events and cannot detect authentication attack patterns."
+    explanation: "Log alert rules can run KQL queries against a Log Analytics workspace and trigger action groups based on query results over time windows. Option C is incorrect because CPU metrics are unrelated to identity sign-in events and cannot detect authentication attack patterns."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-types#log-alerts"
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview"
@@ -908,7 +908,7 @@ questions:
       - "C. Diagnostic settings to send logs to the Log Analytics workspace"
       - "D. A resource lock"
     answerIndex: 2
-    explanation: "Diagnostic settings are the standard mechanism to export Azure resource logs and metrics to destinations such as Log Analytics. Option B is incorrect because NSG flow logs capture network flows at the NSG level and are not equivalent to Application Gateway access logs and WAF logs."
+    explanation: "Diagnostic settings are the standard mechanism to export Azure resource logs and metrics to destinations such as Log Analytics. Option A is incorrect because NSG flow logs capture network flows at the NSG level and are not equivalent to Application Gateway access logs and WAF logs."
     refs:
       - "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings"
       - "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-diagnostics"
@@ -971,7 +971,7 @@ questions:
       - "C. Azure Resource Locks"
       - "D. Azure DDoS Protection"
     answerIndex: 1
-    explanation: "Azure Site Recovery provides replication, failover, and test failover capabilities for supported workloads, enabling DR to a secondary region. Option A is incorrect because backups provide restore points but do not offer orchestrated VM failover and continuous replication behavior."
+    explanation: "Azure Site Recovery provides replication, failover, and test failover capabilities for supported workloads, enabling DR to a secondary region. Option B is incorrect because backups provide restore points but do not offer orchestrated VM failover and continuous replication behavior."
     refs:
       - "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview"
     author: "ThanhNguyxn"
@@ -1081,7 +1081,7 @@ questions:
       - "C. Azure Policy initiatives"
       - "D. Resource locks"
     answerIndex: 1
-    explanation: "Recovery plans in Azure Site Recovery orchestrate failover with groups, sequencing, and optional scripts, which is suited for multi-tier application recovery. Option A is incorrect because backups restore data but do not orchestrate ordered failover and application startup."
+    explanation: "Recovery plans in Azure Site Recovery orchestrate failover with groups, sequencing, and optional scripts, which is suited for multi-tier application recovery. Option B is incorrect because backups restore data but do not orchestrate ordered failover and application startup."
     refs:
       - "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-create-recovery-plans"
       - "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview"
