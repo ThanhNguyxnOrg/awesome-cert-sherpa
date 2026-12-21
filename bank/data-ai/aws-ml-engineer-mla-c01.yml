@@ -9,9 +9,9 @@ meta:
   blueprintVersion: "MLA-C01"
   lastVerified: "2026-12-21"
   lastExamDate: "2027-01-13"
-  nextExamVersion: "MLA-C02 beta (AWS certification page also labels it ME1-C02)"
+  nextExamVersion: "ME1-C02 beta (AWS comparison guide page uses MLA-C02)"
   domainWeights: {"Data Preparation for Machine Learning":28,"ML Model Development":26,"Deployment and Orchestration of ML Workflows":22,"ML Solution Monitoring, Maintenance, and Security":24}
-  alignmentNote: "Current MLA-C01 bank retained as a separate version during transition. AWS states the final current-exam day is 2027-01-13 on its current certification page. This is AWS Certified Machine Learning Engineer Associate, not the retired MLS-C01 Specialty exam."
+  alignmentNote: "Current MLA-C01 bank retained as a separate version during transition. AWS states the final current-exam day is 2027-01-13 on its current certification page. This is AWS Certified Machine Learning Engineer Associate, not the retired MLS-C01 Specialty exam. The current exam is available in English through 2026-09-28 and in the remaining published languages through 2027-01-13; the updated beta is English-only."
 questions:
   - id: "mla-c01-d1-001"
     difficulty: "medium"
