@@ -51,7 +51,7 @@ git clone https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa.git
 cd awesome-cert-sherpa
 pnpm install
 
-# Local docs site at http://localhost:3000/awesome-cert-sherpa/
+# Vite dev server at http://localhost:5173/awesome-cert-sherpa/
 pnpm dev
 
 # Validate the question bank against bank/schema.json
