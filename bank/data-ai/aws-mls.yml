@@ -3,6 +3,12 @@ meta:
   cert: "AWS-MLS"
   vendor: "AWS"
   version: 1
+  examCode: "MLS-C01"
+  examStatus: "retired"
+  examVersion: "MLS-C01"
+  lastExamDate: "2026-03-31"
+  lastVerified: "2026-12-21"
+  alignmentNote: "Historical AWS MLS-C01 questions. This certification exam retired on 2026-03-31 and is not a current AWS certification path."
   description: "Historical practice questions for AWS Certified Machine Learning – Specialty (MLS-C01; exam retired 2026-03-31)."
 questions:
   - id: "mls-data-001"
