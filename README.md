@@ -72,6 +72,7 @@ awesome-cert-sherpa/
 │   ├── src/app/components/   # The visual system (compass, peaks, paper buttons)
 │   ├── src/app/pages/        # Basecamp, Practice, Resources, Field Journal
 ├── content/          # Curated resource YAML + source registry
+├── docs/             # Data freshness and exam-version maintenance playbook
 ├── bank/             # Question bank YAML (schema-validated)
 ├── tools/            # Validator + bank build pipeline (TypeScript)
 ├── .github/          # Issue templates + Actions workflows
