@@ -22,7 +22,7 @@ questions:
       - "C. Deploy a transit gateway in each Region, peer the transit gateways, and connect on-premises through a Direct Connect gateway"
       - "D. Expose each shared service over CloudFront and remove private network connectivity"
     answerIndex: 2
-    explanation: "Using AWS Transit Gateway with inter-Region peering and a Direct Connect gateway gives scalable transitive routing and centralizes network attachments. This pattern reduces operational overhead compared to managing dozens of peering relationships. Option C is incorrect because VPC peering is non-transitive and full-mesh peering becomes operationally complex at this scale."
+    explanation: "Using AWS Transit Gateway with inter-Region peering and a Direct Connect gateway gives scalable transitive routing and centralizes network attachments. This pattern reduces operational overhead compared to managing dozens of peering relationships. Option A is incorrect because VPC peering is non-transitive and full-mesh peering becomes operationally complex at this scale."
     refs:
       - "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
       - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html"
@@ -69,7 +69,7 @@ questions:
       - "C. Apply restrictive security groups in shared VPCs"
       - "D. Configure AWS Budgets alerts for every account"
     answerIndex: 0
-    explanation: "SCPs enforce organization-level permission boundaries that account admins cannot bypass, and Control Tower adds managed guardrail governance. This combination gives centralized, scalable preventive control across many accounts. Option A is incorrect because per-account IAM policies are harder to guarantee and can be altered by local administrators."
+    explanation: "SCPs enforce organization-level permission boundaries that account admins cannot bypass, and Control Tower adds managed guardrail governance. This combination gives centralized, scalable preventive control across many accounts. Option B is incorrect because per-account IAM policies are harder to guarantee and can be altered by local administrators."
     refs:
       - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
       - "https://docs.aws.amazon.com/controltower/latest/userguide/controls.html"
@@ -85,7 +85,7 @@ questions:
       - "C. Purchase Compute Savings Plans in the management account and use organization-wide benefit sharing"
       - "D. Disable Auto Scaling so instances run at constant utilization"
     answerIndex: 2
-    explanation: "Compute Savings Plans apply broadly across instance families, Regions, and even Fargate usage, making them suitable for variable multi-account consumption. Organization sharing allows unused commitment in one account to offset usage in others. Option C is incorrect because Spot-only production strategies can violate availability requirements when capacity is reclaimed."
+    explanation: "Compute Savings Plans apply broadly across instance families, Regions, and even Fargate usage, making them suitable for variable multi-account consumption. Organization sharing allows unused commitment in one account to offset usage in others. Option B is incorrect because Spot-only production strategies can violate availability requirements when capacity is reclaimed."
     refs:
       - "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
       - "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
@@ -163,7 +163,7 @@ questions:
       - "C. Amazon RDS read replicas within one Region only"
       - "D. Amazon EBS snapshots every minute"
     answerIndex: 0
-    explanation: "Aurora Global Database is designed for low-latency cross-Region replication and rapid regional failover, aligning with stringent BC targets. It minimizes data loss compared to snapshot-based recovery models. Option A is incorrect because Multi-AZ protects within a Region and does not provide cross-Region DR."
+    explanation: "Aurora Global Database is designed for low-latency cross-Region replication and rapid regional failover, aligning with stringent BC targets. It minimizes data loss compared to snapshot-based recovery models. Option B is incorrect because Multi-AZ protects within a Region and does not provide cross-Region DR."
     refs:
       - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
     author: "ThanhNguyxn"
@@ -254,7 +254,7 @@ questions:
       - "C. Add CloudFront between API Gateway and the database"
       - "D. Buffer requests in Amazon SQS and process asynchronously with Lambda using reserved concurrency and a dead-letter queue"
     answerIndex: 3
-    explanation: "SQS decouples ingestion from processing and smooths spikes, while Lambda concurrency controls protect downstream dependencies. A DLQ captures failed events for replay and investigation without data loss. Option D is incorrect because permanent overprovisioning is expensive and does not address queueing and back-pressure design."
+    explanation: "SQS decouples ingestion from processing and smooths spikes, while Lambda concurrency controls protect downstream dependencies. A DLQ captures failed events for replay and investigation without data loss. Option B is incorrect because permanent overprovisioning is expensive and does not address queueing and back-pressure design."
     refs:
       - "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
     author: "ThanhNguyxn"
@@ -269,7 +269,7 @@ questions:
       - "C. Store catalog rows in S3 and query with S3 Select for every request"
       - "D. Use Amazon Redshift as the primary OLTP database"
     answerIndex: 0
-    explanation: "DynamoDB Global Tables provide multi-Region, low-latency local reads, and DAX further reduces read latency for hot keys. This combination is optimized for globally distributed, read-heavy workloads. Option A is incorrect because cross-Region latency and failover complexity remain higher with a single-Region primary relational model."
+    explanation: "DynamoDB Global Tables provide multi-Region, low-latency local reads, and DAX further reduces read latency for hot keys. This combination is optimized for globally distributed, read-heavy workloads. Option B is incorrect because cross-Region latency and failover complexity remain higher with a single-Region primary relational model."
     refs:
       - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
       - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
@@ -285,7 +285,7 @@ questions:
       - "C. Enable detailed monitoring only on production EC2 instances"
       - "D. Export all logs to local files on bastion hosts"
     answerIndex: 0
-    explanation: "CloudWatch cross-account observability enables centralized visibility while preserving account boundaries and controlled access. Standardized dashboards and alarms improve incident response consistency. Option A is incorrect because manual reporting delays response and cannot support real-time operational excellence."
+    explanation: "CloudWatch cross-account observability enables centralized visibility while preserving account boundaries and controlled access. Standardized dashboards and alarms improve incident response consistency. Option B is incorrect because manual reporting delays response and cannot support real-time operational excellence."
     refs:
       - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html"
     author: "ThanhNguyxn"
@@ -427,7 +427,7 @@ questions:
       - "C. Keep the monolith unchanged and scale vertically only"
       - "D. Migrate directly to a single DynamoDB table without domain decomposition"
     answerIndex: 0
-    explanation: "The strangler approach allows gradual extraction of high-change domains while keeping core business operations stable. It reduces migration risk and enables iterative release of modern components. Option A is incorrect because big-bang rewrites carry high delivery and outage risk for critical systems."
+    explanation: "The strangler approach allows gradual extraction of high-change domains while keeping core business operations stable. It reduces migration risk and enables iterative release of modern components. Option B is incorrect because big-bang rewrites carry high delivery and outage risk for critical systems."
     refs:
       - "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html"
     author: "ThanhNguyxn"
@@ -490,7 +490,7 @@ questions:
       - "C. Use only IAM user policies to standardize accounts."
       - "D. Use AWS Control Tower with AWS Organizations and guardrails for baseline governance."
     answerIndex: 3
-    explanation: "AWS Control Tower builds and governs a multi-account landing zone on top of AWS Organizations, including guardrails and account factory provisioning. Option A is incorrect because manual provisioning does not scale and leads to inconsistent baselines and audit gaps."
+    explanation: "AWS Control Tower builds and governs a multi-account landing zone on top of AWS Organizations, including guardrails and account factory provisioning. Option B is incorrect because manual provisioning does not scale and leads to inconsistent baselines and audit gaps."
     refs:
       - "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
       - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
@@ -506,7 +506,7 @@ questions:
       - "C. Enable GuardDuty only in the management account because it automatically covers member accounts."
       - "D. Use GuardDuty with AWS Organizations and configure a delegated administrator account for centralized management."
     answerIndex: 3
-    explanation: "GuardDuty integrates with AWS Organizations to support organization-wide enablement and centralized administration through a delegated admin account. Option B is incorrect because GuardDuty must be enabled for member accounts (often via organization settings); enabling it only in the management account does not automatically monitor all member accounts by default."
+    explanation: "GuardDuty integrates with AWS Organizations to support organization-wide enablement and centralized administration through a delegated admin account. Option C is incorrect because GuardDuty must be enabled for member accounts (often via organization settings); enabling it only in the management account does not automatically monitor all member accounts by default."
     refs:
       - "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_organizations.html"
     author: "ThanhNguyxn"
@@ -521,7 +521,7 @@ questions:
       - "C. Amazon Macie"
       - "D. AWS Cloud Map"
     answerIndex: 2
-    explanation: "Amazon Macie is designed to discover, classify, and protect sensitive data in S3 using managed data identification techniques. Option A is incorrect because Inspector focuses on vulnerability management for compute and container workloads, not S3 data classification."
+    explanation: "Amazon Macie is designed to discover, classify, and protect sensitive data in S3 using managed data identification techniques. Option B is incorrect because Inspector focuses on vulnerability management for compute and container workloads, not S3 data classification."
     refs:
       - "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
     author: "ThanhNguyxn"
@@ -567,7 +567,7 @@ questions:
       - "C. VPC peering between on-premises and AWS"
       - "D. AWS Client VPN on all servers"
     answerIndex: 1
-    explanation: "Direct Connect provides dedicated private connectivity and consistent performance, and a Site-to-Site VPN provides encrypted backup over the internet for resilience. Option B is incorrect because VPN alone does not provide dedicated circuit characteristics and can have variable performance."
+    explanation: "Direct Connect provides dedicated private connectivity and consistent performance, and a Site-to-Site VPN provides encrypted backup over the internet for resilience. Option A is incorrect because VPN alone does not provide dedicated circuit characteristics and can have variable performance."
     refs:
       - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
       - "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
@@ -583,7 +583,7 @@ questions:
       - "C. AWS Config rules only"
       - "D. AWS Backup with organization-wide backup policies"
     answerIndex: 3
-    explanation: "AWS Backup provides centralized policy-based backup management and supports backup policies across AWS Organizations. Option A is incorrect because manual scripting is error-prone and does not provide consistent compliance reporting or centralized governance at organization scale."
+    explanation: "AWS Backup provides centralized policy-based backup management and supports backup policies across AWS Organizations. Option B is incorrect because manual scripting is error-prone and does not provide consistent compliance reporting or centralized governance at organization scale."
     refs:
       - "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
       - "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-policies.html"
@@ -599,7 +599,7 @@ questions:
       - "C. Move all VPCs into the networking account to avoid sharing."
       - "D. Use AWS Resource Access Manager (RAM) to share the transit gateway across accounts and OUs."
     answerIndex: 3
-    explanation: "AWS RAM is designed to share resources like transit gateways across accounts in an organization with controlled permissions. Option D is incorrect because VPC peering does not attach VPCs to a transit gateway and would also create unscalable mesh complexity."
+    explanation: "AWS RAM is designed to share resources like transit gateways across accounts in an organization with controlled permissions. Option A is incorrect because VPC peering does not attach VPCs to a transit gateway and would also create unscalable mesh complexity."
     refs:
       - "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
       - "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-sharing.html"
@@ -615,7 +615,7 @@ questions:
       - "C. Use only an internet gateway and IPsec from each instance"
       - "D. Use CloudFront to route all private traffic"
     answerIndex: 0
-    explanation: "A Direct Connect gateway provides a scalable hub for connecting Direct Connect to multiple VPC or transit gateway environments with centralized management of attachments. Option A is incorrect because terminating Direct Connect per VPC does not scale and significantly increases operational overhead."
+    explanation: "A Direct Connect gateway provides a scalable hub for connecting Direct Connect to multiple VPC or transit gateway environments with centralized management of attachments. Option B is incorrect because terminating Direct Connect per VPC does not scale and significantly increases operational overhead."
     refs:
       - "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways-intro.html"
       - "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-dx.html"
@@ -631,7 +631,7 @@ questions:
       - "C. AWS Elastic Disaster Recovery (DRS)"
       - "D. AWS DataSync one-time transfer"
     answerIndex: 2
-    explanation: "AWS Elastic Disaster Recovery provides continuous block-level replication and orchestrated recovery of servers to AWS with minimal changes. Option C is incorrect because Snowball is for bulk offline data transfer and does not provide continuous replication or rapid failover of compute."
+    explanation: "AWS Elastic Disaster Recovery provides continuous block-level replication and orchestrated recovery of servers to AWS with minimal changes. Option A is incorrect because Snowball is for bulk offline data transfer and does not provide continuous replication or rapid failover of compute."
     refs:
       - "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
     author: "ThanhNguyxn"
@@ -662,7 +662,7 @@ questions:
       - "C. Use AWS Config advanced queries"
       - "D. Enable the AWS Cost and Usage Report (CUR) to Amazon S3 and query it with Amazon Athena"
     answerIndex: 3
-    explanation: "CUR provides the most granular cost and usage line items, and storing it in S3 allows flexible analysis with Athena. Option A is incorrect because PDF invoices are not intended for detailed cost analytics and are difficult to automate reliably at scale."
+    explanation: "CUR provides the most granular cost and usage line items, and storing it in S3 allows flexible analysis with Athena. Option B is incorrect because PDF invoices are not intended for detailed cost analytics and are difficult to automate reliably at scale."
     refs:
       - "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
       - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
@@ -693,7 +693,7 @@ questions:
       - "C. AWS Firewall Manager with AWS Organizations"
       - "D. Use AWS Budgets to alert when WAF costs increase"
     answerIndex: 2
-    explanation: "Firewall Manager centralizes security policy management for services like AWS WAF across an AWS Organization and can automatically apply policies to new resources. Option C is incorrect because manual per-account configuration does not scale and often results in inconsistent enforcement."
+    explanation: "Firewall Manager centralizes security policy management for services like AWS WAF across an AWS Organization and can automatically apply policies to new resources. Option A is incorrect because manual per-account configuration does not scale and often results in inconsistent enforcement."
     refs:
       - "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
     author: "ThanhNguyxn"
@@ -708,7 +708,7 @@ questions:
       - "C. IAM users with long-term access keys stored in a central vault"
       - "D. Rely on AWS Trusted Advisor checks"
     answerIndex: 0
-    explanation: "SCPs provide preventive guardrails that member account admins cannot override, making them a strong foundation for an organization-wide perimeter strategy. Option A is incorrect because alarms are detective controls and do not prevent exfiltration or unauthorized access in the moment."
+    explanation: "SCPs provide preventive guardrails that member account admins cannot override, making them a strong foundation for an organization-wide perimeter strategy. Option B is incorrect because alarms are detective controls and do not prevent exfiltration or unauthorized access in the moment."
     refs:
       - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
       - "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
@@ -803,7 +803,7 @@ questions:
       - "C. Attach an SCP to the production OU that denies all actions outside us-east-1 and eu-west-1 using aws:RequestedRegion condition"
       - "D. Use AWS Config rules to terminate resources in non-approved regions"
     answerIndex: 2
-    explanation: "SCPs at the OU level provide preventative guardrails that restrict all principals in child accounts to approved regions, without affecting development OUs. Option C is incorrect because applying the SCP at the root would restrict development OUs as well, violating the requirement for development to use any region."
+    explanation: "SCPs at the OU level provide preventative guardrails that restrict all principals in child accounts to approved regions, without affecting development OUs. Option A is incorrect because applying the SCP at the root would restrict development OUs as well, violating the requirement for development to use any region."
     refs:
       - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
     author: "ThanhNguyxn"
@@ -849,7 +849,7 @@ questions:
       - "C. Use AWS PrivateLink to expose the central VPC to application accounts"
       - "D. Use AWS Resource Access Manager to share subnets with participant accounts via AWS Organizations"
     answerIndex: 3
-    explanation: "RAM subnet sharing allows participant accounts to launch resources into centrally managed subnets while the owner account retains control over VPC-level resources like route tables and NACLs. Option D is incorrect because VPC peering still requires each application account to create and manage its own VPC."
+    explanation: "RAM subnet sharing allows participant accounts to launch resources into centrally managed subnets while the owner account retains control over VPC-level resources like route tables and NACLs. Option A is incorrect because VPC peering still requires each application account to create and manage its own VPC."
     refs:
       - "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
       - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html"
@@ -865,7 +865,7 @@ questions:
       - "C. AWS Application Discovery Service for inventory and dependency mapping, AWS Migration Hub for tracking, and the 7 Rs framework to classify each application's migration strategy"
       - "D. Use AWS Snowball to ship all application servers to AWS"
     answerIndex: 2
-    explanation: "Application Discovery Service maps dependencies, Migration Hub centralizes tracking, and applying the 7 Rs (Retire, Retain, Rehost, Relocate, Repurchase, Replatform, Refactor) ensures each application gets the appropriate strategy. Option C is incorrect because a blanket lift-and-shift ignores applications that should be retired, repurchased, or refactored for optimal outcomes."
+    explanation: "Application Discovery Service maps dependencies, Migration Hub centralizes tracking, and applying the 7 Rs (Retire, Retain, Rehost, Relocate, Repurchase, Replatform, Refactor) ensures each application gets the appropriate strategy. Option A is incorrect because a blanket lift-and-shift ignores applications that should be retired, repurchased, or refactored for optimal outcomes."
     refs:
       - "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html"
       - "https://docs.aws.amazon.com/migrationhub/latest/ug/what-is-mhub.html"
@@ -881,7 +881,7 @@ questions:
       - "C. Use AWS DataSync to replicate Oracle data files to EBS and attach to a Redshift cluster"
       - "D. Create an Oracle RDS instance as an intermediate step before migrating to Redshift"
     answerIndex: 1
-    explanation: "SCT converts Oracle-specific SQL constructs to Redshift equivalents, and DMS with CDC continuously replicates changes during migration, minimizing the cutover window to only the final sync. Option B is incorrect because CSV export requires a full outage during export and does not handle schema conversion or ongoing changes during the migration period."
+    explanation: "SCT converts Oracle-specific SQL constructs to Redshift equivalents, and DMS with CDC continuously replicates changes during migration, minimizing the cutover window to only the final sync. Option A is incorrect because CSV export requires a full outage during export and does not handle schema conversion or ongoing changes during the migration period."
     refs:
       - "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
       - "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html"
@@ -912,7 +912,7 @@ questions:
       - "C. Amazon SQS queues in each account with cross-account SendMessage permissions"
       - "D. Amazon Kinesis Data Streams shared across accounts using RAM"
     answerIndex: 1
-    explanation: "A central EventBridge bus with resource policies enables cross-account event routing, content-based filtering, and the Schema Registry provides automatic schema discovery and versioning. Option B is incorrect because SNS topic-per-account creates a complex mesh of cross-account subscriptions without content-based filtering or schema management."
+    explanation: "A central EventBridge bus with resource policies enables cross-account event routing, content-based filtering, and the Schema Registry provides automatic schema discovery and versioning. Option A is incorrect because SNS topic-per-account creates a complex mesh of cross-account subscriptions without content-based filtering or schema management."
     refs:
       - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html"
       - "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-schema.html"
@@ -958,7 +958,7 @@ questions:
       - "C. Amazon SQS queues between services with manual retry logic"
       - "D. Saga pattern implemented with AWS Step Functions, where each step has a corresponding compensation Lambda that is invoked via Catch blocks on failure"
     answerIndex: 3
-    explanation: "The saga pattern with Step Functions provides orchestrated compensating transactions with built-in error handling and visual workflow monitoring, ideal for distributed transactions. Option A is incorrect because a single Lambda risks timeout on long-running bookings, provides no durable state between steps, and has limited error recovery capabilities."
+    explanation: "The saga pattern with Step Functions provides orchestrated compensating transactions with built-in error handling and visual workflow monitoring, ideal for distributed transactions. Option B is incorrect because a single Lambda risks timeout on long-running bookings, provides no durable state between steps, and has limited error recovery capabilities."
     refs:
       - "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
     author: "ThanhNguyxn"
@@ -973,7 +973,7 @@ questions:
       - "C. Spot Instances for all workloads"
       - "D. Compute Savings Plans"
     answerIndex: 3
-    explanation: "Compute Savings Plans provide discounts across EC2, Fargate, and Lambda regardless of instance family, size, OS, tenancy, or region, offering maximum flexibility. Option D is incorrect because EC2 Instance Savings Plans are locked to a specific instance family in a specific region and do not cover Fargate or Lambda."
+    explanation: "Compute Savings Plans provide discounts across EC2, Fargate, and Lambda regardless of instance family, size, OS, tenancy, or region, offering maximum flexibility. Option A is incorrect because EC2 Instance Savings Plans are locked to a specific instance family in a specific region and do not cover Fargate or Lambda."
     refs:
       - "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
     author: "ThanhNguyxn"
@@ -1003,7 +1003,7 @@ questions:
       - "C. Lambda@Edge to manually check origin health and redirect"
       - "D. CloudFront origin failover with an origin group containing primary and secondary origins"
     answerIndex: 3
-    explanation: "CloudFront origin groups support automatic failover from a primary to a secondary origin based on HTTP status codes, with no additional infrastructure or custom code. Option A is incorrect because cache invalidation removes cached objects but does not redirect requests to a different origin."
+    explanation: "CloudFront origin groups support automatic failover from a primary to a secondary origin based on HTTP status codes, with no additional infrastructure or custom code. Option B is incorrect because cache invalidation removes cached objects but does not redirect requests to a different origin."
     refs:
       - "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html"
     author: "ThanhNguyxn"
@@ -1034,7 +1034,7 @@ questions:
       - "C. IAM roles with SAML federation configured individually in each of the 80 accounts"
       - "D. AWS IAM Identity Center integrated with Okta via SAML 2.0 or SCIM, with permission sets mapped to user groups"
     answerIndex: 3
-    explanation: "IAM Identity Center provides centralized SSO and permission set management across all organization accounts with Okta federation via SAML or SCIM for automatic user provisioning. Option B is incorrect because configuring SAML federation individually in 80 accounts creates significant management overhead and lacks centralized permission management."
+    explanation: "IAM Identity Center provides centralized SSO and permission set management across all organization accounts with Okta federation via SAML or SCIM for automatic user provisioning. Option C is incorrect because configuring SAML federation individually in 80 accounts creates significant management overhead and lacks centralized permission management."
     refs:
       - "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
     author: "ThanhNguyxn"
@@ -1049,7 +1049,7 @@ questions:
       - "C. Deploy AWS App Mesh or Istio service mesh across all EKS clusters with cross-cluster service discovery"
       - "D. Use Amazon SQS for all inter-service communication"
     answerIndex: 2
-    explanation: "A service mesh provides mTLS, traffic management, and distributed tracing across clusters transparently through sidecar proxies without application code changes. Option A is incorrect because ClusterIP services are internal to a single cluster and cannot be accessed from other clusters, even with VPC peering."
+    explanation: "A service mesh provides mTLS, traffic management, and distributed tracing across clusters transparently through sidecar proxies without application code changes. Option B is incorrect because ClusterIP services are internal to a single cluster and cannot be accessed from other clusters, even with VPC peering."
     refs:
       - "https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html"
     author: "ThanhNguyxn"
@@ -1064,7 +1064,7 @@ questions:
       - "C. AWS Personal Health Dashboard"
       - "D. AWS Support Center"
     answerIndex: 1
-    explanation: "The Well-Architected Framework provides structured guidance across all pillars and the Well-Architected Tool helps conduct formal workload reviews with prioritized improvements. Option B is incorrect because Trusted Advisor provides automated checks for a subset of best practices but not a comprehensive architectural review framework."
+    explanation: "The Well-Architected Framework provides structured guidance across all pillars and the Well-Architected Tool helps conduct formal workload reviews with prioritized improvements. Option A is incorrect because Trusted Advisor provides automated checks for a subset of best practices but not a comprehensive architectural review framework."
     refs:
       - "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
     author: "ThanhNguyxn"
@@ -1079,7 +1079,7 @@ questions:
       - "C. Amazon GuardDuty with PCI-DSS threat detection"
       - "D. AWS Config conformance packs with PCI-DSS template deployed via organization-level rules, with automatic remediation actions using SSM Automation"
     answerIndex: 3
-    explanation: "Config conformance packs deploy pre-built compliance rule sets across the organization with automated remediation via SSM, providing continuous evaluation and a centralized view. Option A is incorrect because CloudTrail logs API activity but does not evaluate resource configurations against compliance standards."
+    explanation: "Config conformance packs deploy pre-built compliance rule sets across the organization with automated remediation via SSM, providing continuous evaluation and a centralized view. Option B is incorrect because CloudTrail logs API activity but does not evaluate resource configurations against compliance standards."
     refs:
       - "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
     author: "ThanhNguyxn"
@@ -1125,7 +1125,7 @@ questions:
       - "C. Move the API to ECS Fargate with always-on tasks"
       - "D. Lambda provisioned concurrency with Application Auto Scaling scheduled to ramp up before market open and scale to zero after market close"
     answerIndex: 3
-    explanation: "Provisioned concurrency with scheduled auto-scaling eliminates cold starts during market hours while scaling to zero overnight to minimize costs. Option D is incorrect because keep-warm invocations only maintain a single warm execution environment and cannot prevent cold starts under concurrent traffic."
+    explanation: "Provisioned concurrency with scheduled auto-scaling eliminates cold starts during market hours while scaling to zero overnight to minimize costs. Option A is incorrect because keep-warm invocations only maintain a single warm execution environment and cannot prevent cold starts under concurrent traffic."
     refs:
       - "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
     author: "ThanhNguyxn"
@@ -1170,7 +1170,7 @@ questions:
       - "C. AWS Backup with organization-wide backup policies and cross-account backup vault in a dedicated account"
       - "D. Third-party backup software on EC2 instances"
     answerIndex: 2
-    explanation: "AWS Backup supports organization-wide policies that automatically protect resources across all accounts with cross-account vault copies for isolation. Option A is incorrect because managing backups individually in 50 accounts creates operational overhead and lacks centralized governance and reporting."
+    explanation: "AWS Backup supports organization-wide policies that automatically protect resources across all accounts with cross-account vault copies for isolation. Option B is incorrect because managing backups individually in 50 accounts creates operational overhead and lacks centralized governance and reporting."
     refs:
       - "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
     author: "ThanhNguyxn"
@@ -1200,7 +1200,7 @@ questions:
       - "C. Route 53 Resolver with inbound and outbound endpoints in the VPC"
       - "D. AWS Directory Service Simple AD for DNS resolution"
     answerIndex: 2
-    explanation: "Route 53 Resolver inbound endpoints allow on-premises servers to resolve AWS private zones, and outbound endpoints forward queries to on-premises DNS servers. Option A is incorrect because public hosted zones resolve to public IP addresses and do not provide resolution of private DNS names."
+    explanation: "Route 53 Resolver inbound endpoints allow on-premises servers to resolve AWS private zones, and outbound endpoints forward queries to on-premises DNS servers. Option B is incorrect because public hosted zones resolve to public IP addresses and do not provide resolution of private DNS names."
     refs:
       - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html"
     author: "ThanhNguyxn"
@@ -1215,7 +1215,7 @@ questions:
       - "C. Amazon Detective"
       - "D. AWS Trusted Advisor"
     answerIndex: 3
-    explanation: "Trusted Advisor provides automated best-practice checks across cost optimization, performance, security, fault tolerance, and service limits. Option D is incorrect because Inspector focuses on vulnerability assessment of EC2 instances and container images, not general AWS account best practices."
+    explanation: "Trusted Advisor provides automated best-practice checks across cost optimization, performance, security, fault tolerance, and service limits. Option A is incorrect because Inspector focuses on vulnerability assessment of EC2 instances and container images, not general AWS account best practices."
     refs:
       - "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
     author: "ThanhNguyxn"
@@ -1230,7 +1230,7 @@ questions:
       - "C. Creating a new ECS service for each deployment and updating Route 53"
       - "D. AWS CodeDeploy with ECS blue/green deployment, a linear traffic shifting configuration, and a test listener on the ALB for pre-production validation"
     answerIndex: 3
-    explanation: "CodeDeploy ECS blue/green deployment supports configurable traffic shifting, automatic rollback on health check failure, and a test listener for pre-production validation of the new task set. Option D is incorrect because rolling updates replace tasks incrementally without the ability to run integration tests against the new version or perform gradual traffic shifting."
+    explanation: "CodeDeploy ECS blue/green deployment supports configurable traffic shifting, automatic rollback on health check failure, and a test listener for pre-production validation of the new task set. Option A is incorrect because rolling updates replace tasks incrementally without the ability to run integration tests against the new version or perform gradual traffic shifting."
     refs:
       - "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html"
       - "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-bluegreen.html"
@@ -1246,7 +1246,7 @@ questions:
       - "C. Amazon Detective for security investigation"
       - "D. AWS Security Hub with organization-wide enablement and CIS Foundations security standard"
     answerIndex: 3
-    explanation: "Security Hub aggregates findings from multiple AWS security services and third-party tools across accounts, with built-in compliance standards including CIS. Option B is incorrect because Detective is an investigation tool for analyzing security findings, not an aggregation or compliance dashboard."
+    explanation: "Security Hub aggregates findings from multiple AWS security services and third-party tools across accounts, with built-in compliance standards including CIS. Option C is incorrect because Detective is an investigation tool for analyzing security findings, not an aggregation or compliance dashboard."
     refs:
       - "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
     author: "ThanhNguyxn"
@@ -1261,7 +1261,7 @@ questions:
       - "C. Use S3 Transfer Acceleration over the internet"
       - "D. Compress all data and use AWS CLI S3 sync"
     answerIndex: 1
-    explanation: "500 TB over 1 Gbps would take approximately 50 days at full utilization, cutting it close on 6 weeks with no margin. Snowball Edge devices transfer data physically in days, and DataSync handles the delta sync for changes made during shipping. Option B is incorrect because even at full 1 Gbps utilization, 500 TB would take approximately 50 days, leaving no margin for retransmits or bandwidth competition."
+    explanation: "500 TB over 1 Gbps would take approximately 50 days at full utilization, cutting it close on 6 weeks with no margin. Snowball Edge devices transfer data physically in days, and DataSync handles the delta sync for changes made during shipping. Option A is incorrect because even at full 1 Gbps utilization, 500 TB would take approximately 50 days, leaving no margin for retransmits or bandwidth competition."
     refs:
       - "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
       - "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
@@ -1292,7 +1292,7 @@ questions:
       - "C. CloudFormation stack policies"
       - "D. CloudFormation rollback triggers"
     answerIndex: 1
-    explanation: "Drift detection compares the actual resource configuration with the template-defined configuration and reports any differences caused by manual changes. Option B is incorrect because change sets preview the impact of template updates but do not detect out-of-band manual modifications."
+    explanation: "Drift detection compares the actual resource configuration with the template-defined configuration and reports any differences caused by manual changes. Option A is incorrect because change sets preview the impact of template updates but do not detect out-of-band manual modifications."
     refs:
       - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html"
     author: "ThanhNguyxn"
@@ -1307,7 +1307,7 @@ questions:
       - "C. Use a single IAM role in Account A with policies for resources in all three accounts"
       - "D. Create IAM roles in Account B and Account C with specific resource policies, and configure the application's role in Account A with permission to assume those roles"
     answerIndex: 3
-    explanation: "Cross-account IAM role assumption provides temporary credentials scoped to specific resources in each target account, following least privilege. Option B is incorrect because IAM policies in Account A cannot directly grant access to resources in other accounts — the target accounts must explicitly trust the source account through role trust policies."
+    explanation: "Cross-account IAM role assumption provides temporary credentials scoped to specific resources in each target account, following least privilege. Option C is incorrect because IAM policies in Account A cannot directly grant access to resources in other accounts — the target accounts must explicitly trust the source account through role trust policies."
     refs:
       - "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html"
     author: "ThanhNguyxn"
@@ -1322,7 +1322,7 @@ questions:
       - "C. Amazon SQS with long polling from the mobile app"
       - "D. AWS AppSync with GraphQL subscriptions and offline data synchronization"
     answerIndex: 3
-    explanation: "AppSync provides managed GraphQL with real-time subscriptions for live updates, built-in offline support with conflict resolution for mobile clients. Option A is incorrect because SNS push notifications are one-way and do not provide data synchronization, conflict resolution, or the structured query/mutation model needed for collaborative editing."
+    explanation: "AppSync provides managed GraphQL with real-time subscriptions for live updates, built-in offline support with conflict resolution for mobile clients. Option B is incorrect because SNS push notifications are one-way and do not provide data synchronization, conflict resolution, or the structured query/mutation model needed for collaborative editing."
     refs:
       - "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html"
     author: "ThanhNguyxn"
@@ -1337,7 +1337,7 @@ questions:
       - "C. Use SCPs to restrict the management account to only security services"
       - "D. Register a dedicated security account as the delegated administrator for each security service"
     answerIndex: 3
-    explanation: "Delegated administrator accounts can manage organization-wide security services without needing access to the management account, maintaining separation of duties. Option D is incorrect because granting management account access to the security team violates the principle of limiting access to the management account."
+    explanation: "Delegated administrator accounts can manage organization-wide security services without needing access to the management account, maintaining separation of duties. Option A is incorrect because granting management account access to the security team violates the principle of limiting access to the management account."
     refs:
       - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services_list.html"
     author: "ThanhNguyxn"
@@ -1352,7 +1352,7 @@ questions:
       - "C. Amazon Lightsail for simple web hosting"
       - "D. AWS Elastic Beanstalk with a Tomcat platform"
     answerIndex: 3
-    explanation: "Elastic Beanstalk provides a managed platform for Java/Tomcat applications with automatic scaling, load balancing, and the ability to customize EC2 instances through .ebextensions. Option A is incorrect because Lambda has a 15-minute timeout, limited deployment package size, and does not support traditional Tomcat web applications."
+    explanation: "Elastic Beanstalk provides a managed platform for Java/Tomcat applications with automatic scaling, load balancing, and the ability to customize EC2 instances through .ebextensions. Option B is incorrect because Lambda has a 15-minute timeout, limited deployment package size, and does not support traditional Tomcat web applications."
     refs:
       - "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
     author: "ThanhNguyxn"
@@ -1367,7 +1367,7 @@ questions:
       - "C. Transit Gateway shared with customer accounts"
       - "D. Public API Gateway with IAM authentication"
     answerIndex: 1
-    explanation: "PrivateLink allows the vendor to expose their NLB-backed service to customers via interface endpoints, keeping traffic on the AWS network without requiring public IP addresses. Option B is incorrect because VPC peering creates bidirectional network access and exposes the vendor's entire VPC network, which is a security concern for a multi-tenant SaaS."
+    explanation: "PrivateLink allows the vendor to expose their NLB-backed service to customers via interface endpoints, keeping traffic on the AWS network without requiring public IP addresses. Option A is incorrect because VPC peering creates bidirectional network access and exposes the vendor's entire VPC network, which is a security concern for a multi-tenant SaaS."
     refs:
       - "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
     author: "ThanhNguyxn"
@@ -1382,7 +1382,7 @@ questions:
       - "C. AWS Systems Manager Patch Manager with maintenance windows"
       - "D. AWS CodeDeploy for patch deployment"
     answerIndex: 2
-    explanation: "Systems Manager Patch Manager provides automated patching with configurable baselines, scheduled maintenance windows, and compliance reporting across accounts. Option A is incorrect because Inspector identifies vulnerabilities but does not apply patches."
+    explanation: "Systems Manager Patch Manager provides automated patching with configurable baselines, scheduled maintenance windows, and compliance reporting across accounts. Option B is incorrect because Inspector identifies vulnerabilities but does not apply patches."
     refs:
       - "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-patch.html"
     author: "ThanhNguyxn"
@@ -1397,7 +1397,7 @@ questions:
       - "C. S3 Cross-Region Replication with static website hosting"
       - "D. DynamoDB Global Tables for multi-region active-active data, Route 53 latency-based routing with health checks, and regional API Gateway deployments"
     answerIndex: 3
-    explanation: "DynamoDB Global Tables support multi-region, multi-active writes with last-writer-wins conflict resolution, and Route 53 latency routing directs users to the nearest region. Option D is incorrect because Aurora Global Database forwards writes to the primary region, not providing active-active writes."
+    explanation: "DynamoDB Global Tables support multi-region, multi-active writes with last-writer-wins conflict resolution, and Route 53 latency routing directs users to the nearest region. Option A is incorrect because Aurora Global Database forwards writes to the primary region, not providing active-active writes."
     refs:
       - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
       - "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
@@ -1428,7 +1428,7 @@ questions:
       - "C. AWS Local Zone in the nearest metro area"
       - "D. AWS IoT Greengrass on the factory floor with cloud-based inference"
     answerIndex: 1
-    explanation: "Outposts extends AWS infrastructure and services to the customer's on-premises facility, providing native AWS APIs with ultra-low latency to local devices. Option B is incorrect because Wavelength Zones are located at carrier data centers for mobile network edge computing, not customer premises."
+    explanation: "Outposts extends AWS infrastructure and services to the customer's on-premises facility, providing native AWS APIs with ultra-low latency to local devices. Option A is incorrect because Wavelength Zones are located at carrier data centers for mobile network edge computing, not customer premises."
     refs:
       - "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
     author: "ThanhNguyxn"
@@ -1443,7 +1443,7 @@ questions:
       - "C. AWS Fault Injection Service (FIS) with experiment templates and stop conditions"
       - "D. Amazon CloudWatch alarms triggering Auto Scaling actions"
     answerIndex: 2
-    explanation: "FIS provides managed chaos engineering experiments with pre-built actions for common fault types, safety stop conditions, and integration with AWS services for controlled fault injection. Option C is incorrect because manual termination lacks the controlled experiment framework, safety stops, and comprehensive logging that FIS provides."
+    explanation: "FIS provides managed chaos engineering experiments with pre-built actions for common fault types, safety stop conditions, and integration with AWS services for controlled fault injection. Option A is incorrect because manual termination lacks the controlled experiment framework, safety stops, and comprehensive logging that FIS provides."
     refs:
       - "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html"
     author: "ThanhNguyxn"
@@ -1473,7 +1473,7 @@ questions:
       - "C. AWS Config timeline for resource changes"
       - "D. Amazon Macie to scan for data exfiltration"
     answerIndex: 1
-    explanation: "Detective automatically correlates GuardDuty findings with CloudTrail logs, VPC Flow Logs, and EKS audit logs to visualize the scope and timeline of security incidents. Option B is incorrect because manual CloudTrail log searching is time-consuming and lacks the automatic correlation and visualization that Detective provides."
+    explanation: "Detective automatically correlates GuardDuty findings with CloudTrail logs, VPC Flow Logs, and EKS audit logs to visualize the scope and timeline of security incidents. Option A is incorrect because manual CloudTrail log searching is time-consuming and lacks the automatic correlation and visualization that Detective provides."
     refs:
       - "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
     author: "ThanhNguyxn"
@@ -1503,7 +1503,7 @@ questions:
       - "C. AWS Cloud WAN with network segments and automated route management"
       - "D. AWS Direct Connect from each office individually"
     answerIndex: 2
-    explanation: "Cloud WAN provides a centralized dashboard for building and managing a global network with automated segment policies, routing, and connectivity across regions and on-premises sites. Option C is incorrect because Transit Gateway peering requires manual configuration in each region without centralized policy management or automated global routing."
+    explanation: "Cloud WAN provides a centralized dashboard for building and managing a global network with automated segment policies, routing, and connectivity across regions and on-premises sites. Option A is incorrect because Transit Gateway peering requires manual configuration in each region without centralized policy management or automated global routing."
     refs:
       - "https://docs.aws.amazon.com/vpc/latest/cloudwan/what-is-cloudwan.html"
     author: "ThanhNguyxn"
@@ -1518,7 +1518,7 @@ questions:
       - "C. Amazon EMR with Hive tables"
       - "D. AWS Glue Crawler for schema discovery and Amazon Athena for serverless SQL queries"
     answerIndex: 3
-    explanation: "Glue Crawlers automatically discover and catalog JSON schemas, and Athena provides serverless, pay-per-query SQL directly against S3 data. Option D is incorrect because Redshift requires data loading and provisioned capacity, adding cost and complexity for an ad-hoc query use case."
+    explanation: "Glue Crawlers automatically discover and catalog JSON schemas, and Athena provides serverless, pay-per-query SQL directly against S3 data. Option A is incorrect because Redshift requires data loading and provisioned capacity, adding cost and complexity for an ad-hoc query use case."
     refs:
       - "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
       - "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
@@ -1534,7 +1534,7 @@ questions:
       - "C. AWS Trusted Advisor"
       - "D. AWS Health Dashboard (formerly Personal Health Dashboard)"
     answerIndex: 3
-    explanation: "AWS Health provides personalized alerts specific to the customer's resources and accounts, including scheduled maintenance and service issues. Option D is incorrect because the public Service Health Dashboard shows broad service status but does not provide personalized alerts for specific resources."
+    explanation: "AWS Health provides personalized alerts specific to the customer's resources and accounts, including scheduled maintenance and service issues. Option A is incorrect because the public Service Health Dashboard shows broad service status but does not provide personalized alerts for specific resources."
     refs:
       - "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
     author: "ThanhNguyxn"
@@ -1549,7 +1549,7 @@ questions:
       - "C. Amazon Athena for all queries with recent data cached in ElastiCache"
       - "D. Amazon EMR with Spark SQL for all queries"
     answerIndex: 1
-    explanation: "Redshift stores hot data locally for fastest performance while Spectrum extends queries to cold data in S3 without loading it, enabling seamless joins across both tiers. Option B is incorrect because loading 55 TB entirely into Redshift significantly increases cluster storage costs for data that is rarely accessed."
+    explanation: "Redshift stores hot data locally for fastest performance while Spectrum extends queries to cold data in S3 without loading it, enabling seamless joins across both tiers. Option A is incorrect because loading 55 TB entirely into Redshift significantly increases cluster storage costs for data that is rarely accessed."
     refs:
       - "https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html"
     author: "ThanhNguyxn"
@@ -1564,7 +1564,7 @@ questions:
       - "C. Accelerated Site-to-Site VPN using AWS Global Accelerator"
       - "D. Enabling VPN logging in CloudWatch"
     answerIndex: 2
-    explanation: "Accelerated VPN routes traffic from the on-premises VPN endpoint to the nearest AWS edge location via the AWS global network, reducing internet traversal and improving latency consistency. Option A is incorrect because a second tunnel provides redundancy but both tunnels still traverse the public internet with the same variable latency."
+    explanation: "Accelerated VPN routes traffic from the on-premises VPN endpoint to the nearest AWS edge location via the AWS global network, reducing internet traversal and improving latency consistency. Option B is incorrect because a second tunnel provides redundancy but both tunnels still traverse the public internet with the same variable latency."
     refs:
       - "https://docs.aws.amazon.com/vpn/latest/s2svpn/accelerated-vpn.html"
     author: "ThanhNguyxn"
@@ -1579,7 +1579,7 @@ questions:
       - "C. Use IAM database authentication and distribute IAM roles to each account"
       - "D. Store credentials in Secrets Manager in the central account with automatic rotation, and use resource policies to grant cross-account access to roles in each consuming account"
     answerIndex: 3
-    explanation: "Centralized Secrets Manager with auto-rotation provides a single source of truth for credentials with cross-account resource policies enabling secure access without distributing secrets. Option D is incorrect because storing credentials in 20 separate Parameter Stores creates synchronization challenges during rotation and does not provide centralized management."
+    explanation: "Centralized Secrets Manager with auto-rotation provides a single source of truth for credentials with cross-account resource policies enabling secure access without distributing secrets. Option A is incorrect because storing credentials in 20 separate Parameter Stores creates synchronization challenges during rotation and does not provide centralized management."
     refs:
       - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html"
     author: "ThanhNguyxn"
@@ -1624,7 +1624,7 @@ questions:
       - "C. Amazon RDS Proxy in front of the Aurora cluster"
       - "D. Use Aurora Serverless v2 to handle more connections"
     answerIndex: 2
-    explanation: "RDS Proxy provides managed connection pooling, transparent failover handling, and native IAM authentication integration, specifically designed for serverless workloads. Option A is incorrect because increasing max_connections may degrade database performance and does not solve the fundamental issue of Lambda creating new connections per invocation."
+    explanation: "RDS Proxy provides managed connection pooling, transparent failover handling, and native IAM authentication integration, specifically designed for serverless workloads. Option B is incorrect because increasing max_connections may degrade database performance and does not solve the fundamental issue of Lambda creating new connections per invocation."
     refs:
       - "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy.html"
     author: "ThanhNguyxn"
@@ -1699,7 +1699,7 @@ questions:
       - "C. Lambda function with S3 event triggers processing each object individually"
       - "D. AWS Batch with a job array of 10 million jobs"
     answerIndex: 1
-    explanation: "The Distributed Map state is designed for large-scale parallel processing of S3 objects with up to 10,000 concurrent executions, per-item error handling, and completion reports. Option B is incorrect because a standard Map state has a limit of 40 concurrent iterations and cannot handle 10 million items efficiently."
+    explanation: "The Distributed Map state is designed for large-scale parallel processing of S3 objects with up to 10,000 concurrent executions, per-item error handling, and completion reports. Option A is incorrect because a standard Map state has a limit of 40 concurrent iterations and cannot handle 10 million items efficiently."
     refs:
       - "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-asl-use-map-state-distributed.html"
     author: "ThanhNguyxn"
@@ -1729,7 +1729,7 @@ questions:
       - "C. AWS Config rules checking for overlapping CIDRs"
       - "D. Transit Gateway route tables for CIDR management"
     answerIndex: 1
-    explanation: "IPAM provides centralized IP address planning, automated CIDR allocation from defined pools, and organization-wide visibility into IP utilization with delegation to specific accounts. Option B is incorrect because manual spreadsheet tracking is error-prone, does not prevent conflicts at creation time, and does not scale to hundreds of VPCs."
+    explanation: "IPAM provides centralized IP address planning, automated CIDR allocation from defined pools, and organization-wide visibility into IP utilization with delegation to specific accounts. Option A is incorrect because manual spreadsheet tracking is error-prone, does not prevent conflicts at creation time, and does not scale to hundreds of VPCs."
     refs:
       - "https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html"
     author: "ThanhNguyxn"
@@ -1819,7 +1819,7 @@ questions:
       - "C. S3 Cross-Region Replication with re-encryption"
       - "D. KMS multi-Region keys that replicate key material across regions"
     answerIndex: 3
-    explanation: "Multi-Region keys maintain the same key material and key ID across regions, allowing ciphertext encrypted in one region to be decrypted in another without re-encryption. Option D is incorrect because imported key material requires manual management and does not provide the automatic synchronization of multi-Region keys."
+    explanation: "Multi-Region keys maintain the same key material and key ID across regions, allowing ciphertext encrypted in one region to be decrypted in another without re-encryption. Option A is incorrect because imported key material requires manual management and does not provide the automatic synchronization of multi-Region keys."
     refs:
       - "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html"
     author: "ThanhNguyxn"
@@ -1834,7 +1834,7 @@ questions:
       - "C. Developer Support"
       - "D. Basic Support"
     answerIndex: 1
-    explanation: "Enterprise Support includes a designated TAM, Infrastructure Event Management, and programmatic Trusted Advisor API access. Option B is incorrect because Business Support provides 24/7 phone access and Trusted Advisor but does not include a dedicated TAM."
+    explanation: "Enterprise Support includes a designated TAM, Infrastructure Event Management, and programmatic Trusted Advisor API access. Option A is incorrect because Business Support provides 24/7 phone access and Trusted Advisor but does not include a dedicated TAM."
     refs:
       - "https://aws.amazon.com/premiumsupport/plans/"
     author: "ThanhNguyxn"
@@ -1849,7 +1849,7 @@ questions:
       - "C. AWS Outposts deployed at the carrier's data center"
       - "D. Amazon CloudFront edge locations"
     answerIndex: 1
-    explanation: "Wavelength zones are embedded within carrier 5G networks, providing ultra-low latency compute for mobile users without traffic leaving the carrier network. Option B is incorrect because Local Zones are in metro areas but not within the carrier network, so traffic still traverses from the 5G network to the Local Zone."
+    explanation: "Wavelength zones are embedded within carrier 5G networks, providing ultra-low latency compute for mobile users without traffic leaving the carrier network. Option A is incorrect because Local Zones are in metro areas but not within the carrier network, so traffic still traverses from the 5G network to the Local Zone."
     refs:
       - "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
     author: "ThanhNguyxn"
