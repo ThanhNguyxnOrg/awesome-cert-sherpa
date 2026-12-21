@@ -9,7 +9,7 @@
 [![Deploy to GitHub Pages](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/deploy.yml/badge.svg)](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/deploy.yml)
 [![CI](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/ci.yml/badge.svg)](https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Questions](https://img.shields.io/badge/Questions-1%2C632%2B-0e5a8a)](https://thanhnguyxnorg.github.io/awesome-cert-sherpa/practice)
+[![Questions](https://img.shields.io/badge/Questions-1%2C647%2B-0e5a8a)](https://thanhnguyxnorg.github.io/awesome-cert-sherpa/practice)
 [![Certifications](https://img.shields.io/badge/Certifications-16-2b6e5a)](https://thanhnguyxnorg.github.io/awesome-cert-sherpa/practice)
 [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant-e07a2f)](CODE_OF_CONDUCT.md)
 
@@ -19,8 +19,8 @@ CertSherpa is the field journal for climbing IT certifications — a hand-curate
 
 ## ✨ Highlights
 
-- **1,632+ original practice questions** across 16 certifications
-- **460+ curated resources** across 7 categories
+- **1,647 original practice questions** across 16 certifications
+- **467 curated resources** across 7 categories
 - **Strict anti-dump policy** — no leaked or NDA-violating material, ever
 - **Vendor-neutral coverage** — AWS, Azure, GCP, CompTIA, Cisco, Kubernetes, Linux, HashiCorp, ISC2, PMI
 - **Topographic field-journal UI** — paper, ink, and altimeter chips instead of generic SaaS gradients
@@ -30,15 +30,17 @@ CertSherpa is the field journal for climbing IT certifications — a hand-curate
 
 | Domain | Certifications | Bank size |
 |---|---|---|
-| Cloud | AWS SAA · AWS SAP · AZ-900 · AZ-104 · GCP ACE | 590 |
+| Cloud | AWS SAA · AWS SAP-C03 · AZ-900 · AZ-104 · GCP ACE | 590 |
 | Security | CompTIA Security+ (SY0-701) · CISSP | 220 |
 | Networking | CCNA · Network+ | 230 |
 | DevOps | CKA · Terraform Associate (004) | 265 |
 | Linux | LPIC-1 | 100 |
-| Data & AI | AWS AI Practitioner (AIF-C01) · Oracle Agentic AI Foundations · AWS MLS-C01 (legacy) | 130 |
+| Data & AI | AWS AI Practitioner (AIF-C01) · Oracle Agentic AI Foundations · AWS MLS-C01 (legacy) | 127 |
 | PM & ITSM | PMP | 100 |
 
-> **Retired exam bank:** AWS Certified Machine Learning – Specialty (MLS-C01) ended on March 31, 2026. Its 100 original questions remain as historical study material; it is not a current certification path.
+> **Retired exam banks:** AWS Certified Machine Learning – Specialty (MLS-C01) ended on March 31, 2026, and AWS Solutions Architect – Professional (SAP-C02) ended on November 16, 2026. Their original questions remain historical study material; SAP-C03 is the current AWS professional-architect bank.
+>
+> **Exam transitions:** PMP's 2026 blueprint is live; CCNA 200-301 v2.0 begins February 3, 2027; the revised CISSP outline begins April 15, 2027. Bank metadata records current/upcoming versions and verification dates. See [the content refresh playbook](docs/CONTENT_REFRESH_PLAYBOOK.md).
 
 ## ⚡ Quickstart
 
