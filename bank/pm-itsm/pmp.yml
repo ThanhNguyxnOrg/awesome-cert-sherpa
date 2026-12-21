@@ -17,6 +17,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "team", "leadership", "team-charter", "hybrid"]
     question: "You are leading a newly formed cross-functional team in a hybrid project. Team members are unclear about decision-making and escalation paths, and early meetings are drifting without outcomes. What should you do first?"
+    choices:
       - "A. Ask functional managers to assign clear responsibilities to each team member"
       - "B. Facilitate creating team working agreements and a team charter with roles and escalation paths"
       - "C. Publish a detailed project schedule so everyone can align their work"
@@ -31,6 +32,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "conflict-management", "leadership", "collaboration", "predictive"]
     question: "On a predictive project, two senior engineers are in open conflict about the technical approach and the argument is delaying design approval. You need a durable resolution that protects relationships. What conflict resolution approach is best?"
+    choices:
       - "A. Collaborating, to explore options and agree on a solution together"
       - "B. Smoothing, to emphasize areas of agreement and move on"
       - "C. Forcing, to choose a solution quickly and end the debate"
@@ -45,6 +47,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "stakeholders", "engagement", "process", "predictive"]
     question: "Midway through execution, you learn that a compliance officer has high influence over acceptance but was not listed in the stakeholder register. What should you do next?"
+    choices:
       - "A. Proceed as planned because the officer can be engaged during final acceptance"
       - "B. Escalate to the sponsor and request that the sponsor manages the officer"
       - "C. Add extra contingency to the schedule to account for possible delays"
@@ -59,6 +62,7 @@ questions:
     difficulty: "easy"
     tags: ["process", "scope", "change-control", "integration", "predictive"]
     question: "A customer asks you to add a small feature that was not in the approved scope baseline. The feature will require additional effort and budget. What is your best next action?"
+    choices:
       - "A. Add the feature and absorb the effort to keep the customer satisfied"
       - "B. Update the scope baseline immediately and inform the team"
       - "C. Ask the team to work overtime so the schedule does not change"
@@ -73,6 +77,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "schedule", "critical-path", "predictive", "compression"]
     question: "Your predictive project is two weeks behind due to late vendor deliverables. The sponsor insists the final milestone date cannot move. What should you analyze first to select an appropriate schedule compression approach?"
+    choices:
       - "A. The organizational chart to find additional resources"
       - "B. The critical path activities and their dependencies"
       - "C. The communications plan to increase status reporting frequency"
@@ -87,6 +92,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "cost", "evm", "monitoring", "predictive"]
     question: "On a predictive project, the earned value (EV) is 200,000, actual cost (AC) is 250,000, and planned value (PV) is 220,000. What does this indicate?"
+    choices:
       - "A. The project is over budget and behind schedule"
       - "B. The project is under budget and ahead of schedule"
       - "C. The project is under budget and behind schedule"
@@ -101,6 +107,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "quality", "manage-quality", "continuous-improvement", "hybrid"]
     question: "In a hybrid project, defects are increasing even though final inspection is thorough. You suspect the team is not following agreed engineering practices during development. Which action best addresses the root cause?"
+    choices:
       - "A. Perform quality assurance activities such as process audits and coaching during the work"
       - "B. Increase final testing time and add more inspectors"
       - "C. Reduce scope so fewer components need testing"
@@ -115,6 +122,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "procurement", "contracts", "risk", "predictive"]
     question: "You are procuring a well-defined component with stable requirements and want to minimize the buyer's cost risk. Which contract type is most appropriate?"
+    choices:
       - "A. Time and materials (T&M)"
       - "B. Cost reimbursable"
       - "C. Fixed fee plus award"
@@ -129,6 +137,7 @@ questions:
     difficulty: "easy"
     tags: ["process", "integration", "change-control", "governance", "predictive"]
     question: "During execution, a team lead asks to implement an unapproved change because it will be 'quick' and 'obvious.' What is the best response as the project manager?"
+    choices:
       - "A. Approve it verbally and document it later"
       - "B. Ask for a change request so it can be evaluated through integrated change control"
       - "C. Reject it immediately and tell the team to stop suggesting improvements"
@@ -143,6 +152,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "risk", "responses", "planning", "predictive"]
     question: "A key supplier has a history of late shipments, which could delay your project. You decide to add a second supplier as a backup so the impact is reduced if the primary supplier fails. Which risk response strategy is this?"
+    choices:
       - "A. Mitigate"
       - "B. Avoid"
       - "C. Transfer"
@@ -157,6 +167,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "agile", "scrum", "definition-of-done", "quality"]
     question: "Your Scrum team is delivering increments, but stakeholders complain that 'done' items still require significant rework after the sprint. What should you do to improve shared understanding of completion?"
+    choices:
       - "A. Clarify and enforce a Definition of Done and align it with acceptance criteria"
       - "B. Extend sprint length so the team has more time"
       - "C. Ask the product owner to reduce the amount of work planned"
@@ -171,6 +182,7 @@ questions:
     difficulty: "easy"
     tags: ["agile", "stakeholders", "feedback", "product", "scrum"]
     question: "During a sprint review, a key stakeholder says the delivered increment meets the sprint goal but is not the direction they expected for the product. What is the best next step?"
+    choices:
       - "A. Reopen the sprint and redo the work to match the stakeholder's preference"
       - "B. Escalate to the sponsor to decide which direction is correct"
       - "C. Ignore the feedback because the sprint goal was met"
@@ -186,6 +198,7 @@ questions:
     difficulty: "hard"
     tags: ["hybrid", "integration", "change-control", "agile", "governance"]
     question: "You are managing a hybrid project: core platform work is delivered in Scrum sprints, while regulatory documentation follows a predictive phase-gate process. A regulator issues a new documentation requirement effective in 30 days. What should you do first?"
+    choices:
       - "A. Submit a change request to assess impacts across both delivery approaches and update plans and backlog through the appropriate governance"
       - "B. Immediately add the documentation work to the current sprint and interrupt existing commitments"
       - "C. Tell the regulator the requirement will be handled after release because development is already in progress"
@@ -201,6 +214,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "benefits", "value", "governance", "alignment"]
     question: "Your project is delivering outputs as planned, but the business owner is unsure how the organization will realize the intended benefits after handover. What should you recommend?"
+    choices:
       - "A. Increase scope to include additional features that stakeholders want"
       - "B. Create a benefits management plan with measures, owners, and a sustainment timeline"
       - "C. Close the project early because benefits are not the project manager's responsibility"
@@ -216,6 +230,7 @@ questions:
     difficulty: "hard"
     tags: ["business", "compliance", "risk", "ethics", "governance"]
     question: "A senior stakeholder asks you to bypass a required security review to meet a public launch date, saying they will 'take responsibility' if anything goes wrong. What should you do?"
+    choices:
       - "A. Bypass the review since the stakeholder is accountable and the date is fixed"
       - "B. Document the request, explain the compliance obligation and risks, and escalate through appropriate governance channels"
       - "C. Quietly proceed with the review but report that it was completed on time"
@@ -231,6 +246,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "strategy", "integration", "charter", "alignment"]
     question: "A project has been proposed with strong executive enthusiasm, but the objectives are vague and do not clearly map to organizational strategy. Before significant funding is committed, what is the best action?"
+    choices:
       - "A. Start execution and refine objectives later based on what the team learns"
       - "B. Ask the team to estimate the schedule first to prove the project is feasible"
       - "C. Create a detailed WBS to uncover the real requirements"
@@ -246,6 +262,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "organizational-change", "transition", "stakeholders", "readiness"]
     question: "Your project will change how customer support works, but supervisors report that the organization is not ready to adopt the new process. What should you do to increase adoption probability?"
+    choices:
       - "A. Increase the number of features to make the solution more attractive"
       - "B. Delay stakeholder engagement until the solution is fully built"
       - "C. Replace resistant supervisors to remove blockers"
@@ -260,6 +277,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "servant-leadership", "agile", "impediments", "team"]
     question: "In an agile project, developers report that environment provisioning delays are blocking work every sprint. As the project manager using servant leadership, what is your best action?"
+    choices:
       - "A. Tell the team to work on other tasks and stop raising the issue"
       - "B. Assign the issue to the fastest developer so it is resolved quickly"
       - "C. Remove the impediment by coordinating with operations to streamline provisioning and make the constraint visible"
@@ -274,6 +292,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "emotional-intelligence", "communication", "leadership", "conflict"]
     question: "A team member becomes defensive when you provide feedback about missed commitments. You want to keep the conversation productive and maintain trust. What is the best next step?"
+    choices:
       - "A. Repeat the feedback more firmly so the message is clear"
       - "B. Escalate the issue to the team member's functional manager"
       - "C. Pause, acknowledge emotions, ask open questions, and listen to understand contributing factors"
@@ -288,6 +307,7 @@ questions:
     difficulty: "hard"
     tags: ["people", "communications", "stakeholders", "agile", "transparency"]
     question: "In an agile program with multiple teams, executives complain they cannot tell whether value is being delivered, while teams complain that reporting requests are consuming too much time. What is the best approach to balance transparency with flow?"
+    choices:
       - "A. Require each team to write a detailed weekly narrative report covering all activities"
       - "B. Stop providing executive visibility until delivery is complete"
       - "C. Implement lightweight, automated dashboards and information radiators focused on outcomes and key flow/value metrics"
@@ -303,6 +323,7 @@ questions:
     difficulty: "hard"
     tags: ["process", "risk", "quantitative", "analysis", "predictive"]
     question: "A complex predictive project has high uncertainty and management wants to understand the probability of meeting a target completion date. Which technique best supports this request?"
+    choices:
       - "A. Qualitative risk analysis using probability and impact matrix"
       - "B. Monte Carlo simulation using the schedule network and risk distributions"
       - "C. Risk breakdown structure (RBS) creation"
@@ -317,6 +338,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "schedule", "fast-tracking", "crashing", "predictive"]
     question: "You need to recover schedule on a predictive project. The sponsor asks whether you can overlap design and build activities to save time. What schedule compression technique is this, and what is a primary risk?"
+    choices:
       - "A. Fast tracking; primary risk is increased rework due to overlapping"
       - "B. Crashing; primary risk is increased rework due to overlapping"
       - "C. Resource leveling; primary risk is increased cost due to overtime"
@@ -331,6 +353,7 @@ questions:
     difficulty: "hard"
     tags: ["process", "scope", "validation", "stakeholders", "acceptance"]
     question: "Near the end of a predictive project, the customer rejects several deliverables, claiming they do not meet expectations. The requirements documentation is clear, but the customer says the deliverables are not what they envisioned. What should you have done earlier to reduce this risk?"
+    choices:
       - "A. Conduct regular validation activities with stakeholders and use prototypes or demonstrations to confirm expectations"
       - "B. Delay stakeholder reviews until all deliverables are complete to avoid confusion"
       - "C. Increase the number of internal quality inspections"
@@ -346,6 +369,7 @@ questions:
     difficulty: "hard"
     tags: ["process", "quality", "cost-of-quality", "prevention", "business"]
     question: "Your team proposes investing in automated tests and peer reviews, which increases upfront effort. A manager argues this will slow delivery and should be avoided. What is the best response based on cost of quality concepts?"
+    choices:
       - "A. Agree, because prevention costs are always higher than failure costs"
       - "B. Remove quality activities and rely on customer feedback after release"
       - "C. Increase defect tolerance so the team can move faster"
@@ -360,6 +384,7 @@ questions:
     difficulty: "hard"
     tags: ["process", "procurement", "claims", "contracts", "governance"]
     question: "A seller submits a claim stating your team caused delays by changing technical clarifications frequently, and they request additional payment. What should you do first?"
+    choices:
       - "A. Reject the claim immediately to protect budget"
       - "B. Pay the claim to maintain a good relationship"
       - "C. Terminate the contract for non-performance"
@@ -375,6 +400,7 @@ questions:
     difficulty: "easy"
     tags: ["process", "integration", "lessons-learned", "continuous-improvement", "agile"]
     question: "In an agile project, several recurring impediments keep resurfacing across sprints. You want to ensure learning is captured and applied immediately. What is the best action?"
+    choices:
       - "A. Wait until project closing to document all lessons learned"
       - "B. Ask the sponsor to attend daily standups to remove impediments"
       - "C. Focus only on velocity, because learning will happen naturally"
@@ -389,6 +415,7 @@ questions:
     difficulty: "medium"
     tags: ["agile", "kanban", "flow", "wip-limits", "process"]
     question: "A Kanban team shows high work-in-progress and long cycle times. Stakeholders want faster delivery of valuable items. What change is most likely to improve flow?"
+    choices:
       - "A. Remove WIP limits so more work can start"
       - "B. Introduce or tighten WIP limits and focus on finishing work before starting new items"
       - "C. Increase batch size so stakeholders see larger releases"
@@ -403,6 +430,7 @@ questions:
     difficulty: "hard"
     tags: ["people", "team", "virtual-teams", "leadership", "conflict-management"]
     question: "You manage a globally distributed team with strong technical skills but low trust. Misunderstandings in chat escalate into conflict, and work handoffs frequently fail. What is the best first step to improve team performance?"
+    choices:
       - "A. Replace synchronous meetings with more detailed written instructions"
       - "B. Escalate the conflicts to HR to enforce collaboration"
       - "C. Assign all integration work to a single site to avoid handoffs"
@@ -417,6 +445,7 @@ questions:
     difficulty: "hard"
     tags: ["people", "stakeholders", "engagement", "analysis", "business"]
     question: "A stakeholder with high power and high interest is supportive in meetings but repeatedly blocks decisions offline. Your engagement assessment shows their current engagement level is resistant. What is the best next action?"
+    choices:
       - "A. Publicly challenge the stakeholder during the next steering committee meeting"
       - "B. Meet privately to understand underlying concerns and update the engagement strategy with targeted actions and sponsor support"
       - "C. Remove the stakeholder from distribution lists to reduce interference"
@@ -432,6 +461,7 @@ questions:
     difficulty: "hard"
     tags: ["business", "benefits", "governance", "value", "strategy"]
     question: "Your project is on track for scope, schedule, and cost, but new market data shows the expected benefits are no longer achievable. Continuing would consume significant budget with limited value. What should you do?"
+    choices:
       - "A. Continue delivery because the project is meeting its baselines"
       - "B. Propose a benefits review and recommend pivoting scope or terminating the project based on updated business case"
       - "C. Add more features to increase perceived value without changing objectives"
@@ -447,6 +477,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "leadership", "team"]
     question: "A project manager notices a new team member is hesitant to speak up during meetings. What should the PM do first?"
+    choices:
       - "A. Ignore the behavior since some people are naturally quiet"
       - "B. Create a safe environment by asking the team member for input directly and one-on-one"
       - "C. Assign the team member to present at the next stakeholder meeting"
@@ -461,6 +492,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "motivation", "team"]
     question: "According to motivational theory, which factor is most likely to improve a team member's long-term engagement on a project?"
+    choices:
       - "A. Increasing their salary by 5%"
       - "B. Assigning them to a private office"
       - "C. Reducing their work hours"
@@ -475,6 +507,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "conflict", "team"]
     question: "Two team members disagree about a technical approach. The PM recognizes this is a healthy technical debate. What conflict resolution technique should the PM encourage?"
+    choices:
       - "A. Collaborate/Problem Solve — work together to find the best solution"
       - "B. Force/Direct — the PM decides for them"
       - "C. Withdraw/Avoid — let them figure it out on their own"
@@ -489,6 +522,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "communication"]
     question: "A project has 6 team members. How many communication channels exist?"
+    choices:
       - "A. 15"
       - "B. 12"
       - "C. 30"
@@ -503,6 +537,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "stakeholder", "engagement"]
     question: "A key stakeholder has not been attending project status meetings. What should the PM do?"
+    choices:
       - "A. Escalate to the sponsor immediately"
       - "B. Reach out to understand their preferred communication method and adjust engagement approach"
       - "C. Remove them from the stakeholder register"
@@ -517,6 +552,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "team-development"]
     question: "A newly formed project team is polite but cautious, avoiding conflict. According to Tuckman's model, which stage is the team in?"
+    choices:
       - "A. Storming"
       - "B. Norming"
       - "C. Forming"
@@ -531,6 +567,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "emotional-intelligence"]
     question: "A PM realizes they are frustrated with a vendor's repeated delays and feels like responding harshly in an email. What emotional intelligence skill should the PM apply?"
+    choices:
       - "A. Self-awareness — recognize the emotion but send the email anyway"
       - "B. Social awareness — forward the email to the team for feedback"
       - "C. Motivation — channel frustration into working overtime"
@@ -545,6 +582,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "servant-leadership"]
     question: "As a servant leader, which behavior should a PM prioritize?"
+    choices:
       - "A. Removing impediments so the team can focus on delivering value"
       - "B. Making all technical decisions for the team"
       - "C. Reporting status to management before helping the team"
@@ -559,6 +597,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "virtual-team"]
     question: "A PM manages a distributed team across 4 time zones. What is the most effective way to maintain team cohesion?"
+    choices:
       - "A. Require all team members to work the PM's time zone hours"
       - "B. Communicate only via email to avoid scheduling conflicts"
       - "C. Reduce status meetings to once per month"
@@ -573,6 +612,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "negotiation"]
     question: "During resource negotiation with a functional manager, the PM learns the requested specialist is only available part-time. What should the PM do?"
+    choices:
       - "A. Negotiate the critical periods when the specialist is needed most and adjust the schedule accordingly"
       - "B. Reject the offer and demand full-time allocation"
       - "C. Accept the constraint without adjusting the plan"
@@ -587,6 +627,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "schedule", "critical-path"]
     question: "A project's critical path has a duration of 120 days. Activity F is on the critical path with a duration of 10 days. If Activity F takes 15 days instead, what happens to the project?"
+    choices:
       - "A. The project end date is unchanged because other paths absorb the delay"
       - "B. The project end date is delayed by 5 days"
       - "C. Only Activity F's milestone shifts; the project finishes on time"
@@ -601,6 +642,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "risk", "qualitative"]
     question: "During qualitative risk analysis, a risk is assessed as high probability and high impact. What should the PM do next?"
+    choices:
       - "A. Accept the risk since qualitative analysis is just an estimate"
       - "B. Remove the risk from the risk register"
       - "C. Wait until the risk materializes to respond"
@@ -615,6 +657,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "earned-value", "cost"]
     question: "A project has PV = $100,000, EV = $80,000, and AC = $90,000. What is the Cost Performance Index (CPI) and what does it indicate?"
+    choices:
       - "A. CPI = 1.13, indicating the project is under budget"
       - "B. CPI = 0.80, indicating the project is behind schedule"
       - "C. CPI = 1.25, indicating the project is ahead of schedule"
@@ -629,6 +672,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "change-control"]
     question: "A stakeholder requests a significant scope change midway through execution. The PM believes it adds value. What is the correct next step?"
+    choices:
       - "A. Implement the change immediately since it adds value"
       - "B. Reject the change because execution has already started"
       - "C. Submit a change request through the integrated change control process for CCB review"
@@ -643,6 +687,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "quality", "testing"]
     question: "A PM reviews the project's defect rate and finds it increasing during recent sprints. Root cause analysis reveals unclear acceptance criteria. Which process should be improved?"
+    choices:
       - "A. Close Project — document lessons learned"
       - "B. Plan Quality Management — ensure acceptance criteria are defined clearly in the quality management plan"
       - "C. Manage Communications — send more status reports"
@@ -657,6 +702,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "procurement"]
     question: "A project requires specialized hardware from an external vendor. The PM needs the vendor to deliver to exact specifications with minimal flexibility. Which contract type is most appropriate?"
+    choices:
       - "A. Firm Fixed Price (FFP)"
       - "B. Cost Plus Incentive Fee (CPIF)"
       - "C. Time and Materials (T&M)"
@@ -671,6 +717,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "wbs"]
     question: "A PM creates a WBS and the lowest level contains work packages. What characteristic defines a good work package?"
+    choices:
       - "A. It represents an entire phase of the project"
       - "B. It cannot be decomposed further under any circumstances"
       - "C. It can be estimated, scheduled, monitored, and assigned to a single responsible owner"
@@ -685,6 +732,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "risk", "response"]
     question: "A project faces a risk of a key vendor going bankrupt. The PM decides to identify a backup vendor and include switching costs in the budget. Which risk response strategy is being used?"
+    choices:
       - "A. Avoid"
       - "B. Transfer"
       - "C. Mitigate"
@@ -699,6 +747,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "schedule", "estimation"]
     question: "A PM uses three-point estimation for a task: Optimistic = 4 days, Most Likely = 7 days, Pessimistic = 16 days. Using the PERT formula, what is the expected duration?"
+    choices:
       - "A. 8 days"
       - "B. 7 days"
       - "C. 9 days"
@@ -713,6 +762,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "integration", "lessons-learned"]
     question: "During a sprint retrospective, the team identifies that their estimation accuracy has improved but deployment automation is still causing delays. What should the PM prioritize?"
+    choices:
       - "A. Only celebrate the estimation improvement"
       - "B. Delay addressing deployment until the next project"
       - "C. Document both findings in the lessons learned register and create action items for deployment automation improvement"
@@ -727,6 +777,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "benefits", "value"]
     question: "A project sponsor asks the PM to calculate the project's Return on Investment (ROI). The project costs $500,000 and is expected to generate $750,000 in benefits. What is the ROI?"
+    choices:
       - "A. 33%"
       - "B. 50%"
       - "C. 150%"
@@ -741,6 +792,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "compliance", "governance"]
     question: "During execution, the PM discovers that a regulatory requirement was missed during planning. The requirement could delay the project by 3 weeks if implemented now. What should the PM do?"
+    choices:
       - "A. Ignore it if no one has noticed"
       - "B. Add it to the lessons learned for the next project"
       - "C. Cut other scope to fit the regulatory requirement without informing stakeholders"
@@ -755,6 +807,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "strategy", "alignment"]
     question: "A portfolio manager is selecting projects for the next fiscal year. Which criterion should be weighted most heavily?"
+    choices:
       - "A. Strategic alignment with organizational objectives"
       - "B. The project manager's availability"
       - "C. The size of the project team"
@@ -769,6 +822,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "stakeholder", "power"]
     question: "A stakeholder has high interest but low power in the project. According to the power/interest grid, what is the recommended engagement strategy?"
+    choices:
       - "A. Manage closely"
       - "B. Monitor with minimum effort"
       - "C. Keep satisfied"
@@ -783,6 +837,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "business-case"]
     question: "At which point should a project's business case be reviewed to determine if the project should continue?"
+    choices:
       - "A. Only at project initiation"
       - "B. Only at project closure"
       - "C. The business case is never revisited once approved"
@@ -797,6 +852,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "scope", "requirements"]
     question: "A PM is collecting requirements for a new system. Multiple stakeholders have conflicting needs. What technique is most effective for resolving these conflicts?"
+    choices:
       - "A. Accept all requirements and extend the timeline"
       - "B. Facilitated workshops with key stakeholders to negotiate and prioritize requirements"
       - "C. Let the sponsor decide all requirements unilaterally"
@@ -811,6 +867,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "earned-value", "schedule"]
     question: "A project shows SPI = 0.85 and CPI = 1.10. What does this indicate?"
+    choices:
       - "A. The project is ahead of schedule and over budget"
       - "B. The project is behind schedule but under budget"
       - "C. The project is behind schedule and over budget"
@@ -825,6 +882,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "resource", "matrix"]
     question: "A project team member reports to both a functional manager and the PM. The PM has limited authority over the team member's performance reviews. What type of organizational structure is this?"
+    choices:
       - "A. Strong matrix"
       - "B. Projectized"
       - "C. Functional"
@@ -839,6 +897,7 @@ questions:
     difficulty: "hard"
     tags: ["predictive", "schedule", "crashing"]
     question: "A project is 3 weeks behind schedule. The PM considers crashing the schedule by adding resources to critical path activities. What is a key risk of this approach?"
+    choices:
       - "A. The project will automatically finish early"
       - "B. Crashing always reduces quality"
       - "C. New resources will immediately be as productive as existing ones"
@@ -853,6 +912,7 @@ questions:
     difficulty: "hard"
     tags: ["predictive", "scope", "gold-plating"]
     question: "A developer adds an extra feature to the deliverable that was not in the approved scope, believing it will delight the customer. What is this practice called and why is it problematic?"
+    choices:
       - "A. Value engineering — it improves the product"
       - "B. Scope creep — the customer requested it informally"
       - "C. Progressive elaboration — it refines the scope"
@@ -867,6 +927,7 @@ questions:
     difficulty: "hard"
     tags: ["predictive", "risk", "quantitative"]
     question: "A PM uses Monte Carlo simulation to analyze project schedule risk. What does the simulation output provide?"
+    choices:
       - "A. A probability distribution of possible project completion dates"
       - "B. A single deterministic end date"
       - "C. A list of all risks in the risk register"
@@ -881,6 +942,7 @@ questions:
     difficulty: "hard"
     tags: ["predictive", "cost", "eac"]
     question: "A project has BAC = $200,000, EV = $80,000, AC = $100,000, and the PM expects remaining work to be performed at the current CPI. What is the Estimate at Completion (EAC)?"
+    choices:
       - "A. $220,000"
       - "B. $200,000"
       - "C. $250,000"
@@ -895,6 +957,7 @@ questions:
     difficulty: "hard"
     tags: ["agile", "scrum", "sprint"]
     question: "During a sprint, a stakeholder requests an urgent change to a user story already in progress. What should the Scrum team do?"
+    choices:
       - "A. The developer immediately implements the change"
       - "B. The Product Owner evaluates the request and may add it to the backlog for the next sprint, or negotiate removing equivalent work from the current sprint"
       - "C. The Scrum Master cancels the current sprint"
@@ -909,6 +972,7 @@ questions:
     difficulty: "hard"
     tags: ["agile", "kanban", "flow"]
     question: "A Kanban team notices that work items frequently get stuck in the 'Code Review' column, causing a bottleneck. What should the team do?"
+    choices:
       - "A. Remove the Code Review column from the board"
       - "B. Increase the WIP limit for Code Review to allow more items"
       - "C. Skip code reviews for low-priority items"
@@ -923,6 +987,7 @@ questions:
     difficulty: "hard"
     tags: ["agile", "user-story", "estimation"]
     question: "An agile team uses story points for estimation. What do story points measure?"
+    choices:
       - "A. The exact number of hours to complete the story"
       - "B. Relative effort considering complexity, uncertainty, and volume of work"
       - "C. The number of team members required"
@@ -937,6 +1002,7 @@ questions:
     difficulty: "hard"
     tags: ["agile", "velocity"]
     question: "An agile team's velocity for the last four sprints was 20, 24, 18, and 22 story points. A stakeholder asks when 120 remaining story points will be completed. What is the best estimate?"
+    choices:
       - "A. Approximately 5-6 sprints based on an average velocity of 21 story points per sprint"
       - "B. Exactly 5 sprints"
       - "C. 4 sprints because the team is improving"
@@ -951,6 +1017,7 @@ questions:
     difficulty: "hard"
     tags: ["people", "ethics", "pmi-code"]
     question: "A PM discovers that a team member has been inflating progress reports to make the project look on track. What should the PM do?"
+    choices:
       - "A. Address the issue privately with the team member, correct the reports, and report accurate status to stakeholders"
       - "B. Ignore it since the project will eventually catch up"
       - "C. Cover it up and gradually correct the reports over time"
@@ -965,6 +1032,7 @@ questions:
     difficulty: "hard"
     tags: ["process", "integration", "close"]
     question: "During project closure, which activity ensures organizational learning and process improvement?"
+    choices:
       - "A. Archiving all project documents without review"
       - "B. Disbanding the team immediately"
       - "C. Conducting a comprehensive lessons learned session and updating the organizational process assets"
@@ -979,6 +1047,7 @@ questions:
     difficulty: "hard"
     tags: ["business", "npv", "selection"]
     question: "A company must choose between two projects. Project A has an NPV of $200,000 and Project B has an NPV of $150,000. All other factors are equal. Which project should be selected and why?"
+    choices:
       - "A. Project A because higher NPV indicates greater expected value in today's dollars"
       - "B. Project B because lower NPV means less risk"
       - "C. The project with the shorter duration"
@@ -993,6 +1062,7 @@ questions:
     difficulty: "hard"
     tags: ["agile", "scaling", "safe"]
     question: "An organization has 12 agile teams working on a single product. What is the primary challenge of scaling agile?"
+    choices:
       - "A. Finding enough Scrum Masters"
       - "B. Coordinating dependencies and maintaining alignment across teams"
       - "C. Choosing between Kanban and Scrum"
@@ -1007,6 +1077,7 @@ questions:
     difficulty: "medium"
     tags: ["people", "delegation"]
     question: "A PM has a highly experienced team. Which leadership style is most appropriate according to situational leadership theory?"
+    choices:
       - "A. Directing — give detailed instructions for every task"
       - "B. Coaching — closely supervise while providing support"
       - "C. Delegating — provide autonomy and trust the team's expertise"
@@ -1021,6 +1092,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "quality", "control-chart"]
     question: "A control chart for a manufacturing process shows seven consecutive data points above the mean. No points are outside the control limits. What should the PM conclude?"
+    choices:
       - "A. The process is performing perfectly"
       - "B. The control limits need to be widened"
       - "C. The process is out of control due to the Rule of Seven, indicating a non-random pattern"
@@ -1035,6 +1107,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "risk", "register"]
     question: "What information should a risk register contain for each identified risk?"
+    choices:
       - "A. Only the risk description and probability"
       - "B. Risk description and the name of who reported it"
       - "C. Risk category and a generic response plan"
@@ -1049,6 +1122,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "stakeholder", "analysis"]
     question: "During stakeholder analysis, the PM identifies that the CFO is resistant to the project but has high influence. What approach should the PM take?"
+    choices:
       - "A. Develop a targeted engagement plan to address the CFO's specific concerns and demonstrate financial value"
       - "B. Avoid the CFO and work around their resistance"
       - "C. Escalate to the CEO to override the CFO"
@@ -1063,6 +1137,7 @@ questions:
     difficulty: "medium"
     tags: ["agile", "retrospective"]
     question: "After several sprints, the team's retrospectives have become routine and unproductive. Team members repeat the same comments. What should the Scrum Master do?"
+    choices:
       - "A. Cancel retrospectives since they're not adding value"
       - "B. Introduce new retrospective formats and focus on actionable outcomes from previous retros"
       - "C. Let the team run the retro without facilitation"
@@ -1077,6 +1152,7 @@ questions:
     difficulty: "easy"
     tags: ["process", "charter"]
     question: "What is the primary purpose of a project charter?"
+    choices:
       - "A. To list all project tasks and their durations"
       - "B. To define the detailed project budget"
       - "C. To formally authorize the project and give the PM authority to apply organizational resources"
@@ -1091,6 +1167,7 @@ questions:
     difficulty: "easy"
     tags: ["process", "scope", "deliverable"]
     question: "What is the difference between a project scope statement and a product scope statement?"
+    choices:
       - "A. They are the same thing"
       - "B. Project scope is for agile; product scope is for predictive"
       - "C. Product scope defines the work; project scope defines the features"
@@ -1105,6 +1182,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "raci"]
     question: "In a RACI matrix, what does the 'A' stand for?"
+    choices:
       - "A. Accountable — the person ultimately answerable for the deliverable"
       - "B. Approver — the person who approves the budget"
       - "C. Active — the person actively working on the task"
@@ -1119,6 +1197,7 @@ questions:
     difficulty: "easy"
     tags: ["process", "dependencies"]
     question: "In a project schedule, Task B cannot start until Task A is completed. What type of dependency is this?"
+    choices:
       - "A. Start-to-Start (SS)"
       - "B. Finish-to-Finish (FF)"
       - "C. Finish-to-Start (FS)"
@@ -1133,6 +1212,7 @@ questions:
     difficulty: "easy"
     tags: ["business", "project-vs-operations"]
     question: "What is the key characteristic that distinguishes a project from ongoing operations?"
+    choices:
       - "A. Projects always cost more than operations"
       - "B. Operations are always managed by a PM"
       - "C. Projects never involve routine activities"
@@ -1147,6 +1227,7 @@ questions:
     difficulty: "hard"
     tags: ["predictive", "fast-tracking"]
     question: "A PM decides to fast-track the schedule by overlapping activities that were originally planned sequentially. What is the primary risk?"
+    choices:
       - "A. Rework — overlapped activities may need to be redone if the predecessor's output changes"
       - "B. Reduced team morale"
       - "C. The project will exceed its budget by exactly 50%"
@@ -1161,6 +1242,7 @@ questions:
     difficulty: "hard"
     tags: ["process", "integration", "knowledge"]
     question: "A project transitions from one PM to another mid-execution. Critical project knowledge resides only in the departing PM's head. What should have been done to prevent this?"
+    choices:
       - "A. Assigned two PMs from the start"
       - "B. Required the PM to work until the project ended"
       - "C. Maintained a comprehensive knowledge management system with documented decisions, assumptions, and rationale"
@@ -1175,6 +1257,7 @@ questions:
     difficulty: "hard"
     tags: ["agile", "definition-of-done"]
     question: "An agile team frequently has stories marked as 'done' that later require additional work. What is the root cause?"
+    choices:
       - "A. The Definition of Done (DoD) is unclear, incomplete, or not consistently applied"
       - "B. The Product Owner is too demanding"
       - "C. The sprint is too short"
@@ -1189,6 +1272,7 @@ questions:
     difficulty: "hard"
     tags: ["business", "benefits", "realization"]
     question: "A project successfully delivers all scope items on time and within budget. Six months later, the expected benefits have not materialized. Whose responsibility is benefits realization?"
+    choices:
       - "A. The PM who delivered the project"
       - "B. The QA team"
       - "C. The project sponsor or a dedicated benefits owner, not the PM"
@@ -1203,6 +1287,7 @@ questions:
     difficulty: "hard"
     tags: ["process", "risk", "contingency"]
     question: "A PM sets aside $50,000 in contingency reserves for identified risks and $20,000 in management reserves for unknown unknowns. Who has authority to use the management reserve?"
+    choices:
       - "A. The PM can use it at their discretion"
       - "B. Management/sponsor — the PM must request authorization to use management reserves"
       - "C. The Scrum Master allocates it during sprints"
@@ -1217,6 +1302,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "communication", "plan"]
     question: "A PM needs to determine the frequency, format, and distribution of project status reports. In which document should this be defined?"
+    choices:
       - "A. Risk register"
       - "B. Project charter"
       - "C. Communications management plan"
@@ -1231,6 +1317,7 @@ questions:
     difficulty: "medium"
     tags: ["agile", "product-backlog"]
     question: "Who is responsible for ordering and prioritizing the product backlog in Scrum?"
+    choices:
       - "A. The Product Owner"
       - "B. The Scrum Master"
       - "C. The development team"
@@ -1245,6 +1332,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "quality", "pareto"]
     question: "A PM uses a Pareto chart to analyze project defects. The chart shows that 3 of 15 defect categories account for 78% of all defects. What action should the PM take?"
+    choices:
       - "A. Address all 15 categories equally"
       - "B. Ignore the data since some defects are inevitable"
       - "C. Focus improvement efforts on the top 3 defect categories for maximum impact"
@@ -1259,6 +1347,7 @@ questions:
     difficulty: "hard"
     tags: ["people", "cultural", "diversity"]
     question: "A PM leads a global team with members from 5 countries. During a meeting, some team members rarely speak while others dominate. What should the PM do?"
+    choices:
       - "A. Force equal speaking time for all members"
       - "B. Remove quiet members from the team"
       - "C. Adapt facilitation techniques to account for cultural communication styles and create inclusive participation mechanisms"
@@ -1273,6 +1362,7 @@ questions:
     difficulty: "hard"
     tags: ["agile", "hybrid"]
     question: "An organization uses a hybrid approach: predictive planning for hardware procurement and agile iterations for software development. What is critical for success?"
+    choices:
       - "A. Running both approaches completely independently"
       - "B. Clear integration points between the predictive and agile work streams with synchronized milestones"
       - "C. Forcing all work into sprints regardless of nature"
@@ -1287,6 +1377,7 @@ questions:
     difficulty: "easy"
     tags: ["people", "power"]
     question: "A PM influences the team by sharing their deep technical expertise. What type of power is the PM using?"
+    choices:
       - "A. Legitimate (formal) power"
       - "B. Expert power"
       - "C. Reward power"
@@ -1301,6 +1392,7 @@ questions:
     difficulty: "easy"
     tags: ["process", "milestone"]
     question: "In a project schedule, a milestone has what duration?"
+    choices:
       - "A. One day"
       - "B. The same duration as the preceding activity"
       - "C. Zero duration — it represents a significant point or event"
@@ -1315,6 +1407,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "risk", "positive"]
     question: "The PM identifies a risk that a new technology could be released early, reducing development effort by 30%. What type of risk response should be planned?"
+    choices:
       - "A. Mitigate — reduce the probability of the technology releasing early"
       - "B. Avoid — change the plan to eliminate exposure to the technology"
       - "C. Accept — do nothing about the opportunity"
@@ -1329,6 +1422,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "resource", "leveling"]
     question: "A project schedule has two critical activities requiring the same resource at the same time. What technique should the PM apply?"
+    choices:
       - "A. Resource leveling — adjust the schedule to resolve the over-allocation, which may extend the project"
       - "B. Resource smoothing — adjust within float only"
       - "C. Fast-tracking — overlap the activities further"
@@ -1343,6 +1437,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "okr", "alignment"]
     question: "A PM is asked to align project deliverables with the organization's OKRs (Objectives and Key Results). What does this ensure?"
+    choices:
       - "A. The project budget is reduced"
       - "B. The team works fewer hours"
       - "C. The project outcomes directly contribute to measurable organizational goals"
@@ -1357,6 +1452,7 @@ questions:
     difficulty: "hard"
     tags: ["predictive", "earned-value", "tcpi"]
     question: "A project has BAC = $300,000, EV = $150,000, AC = $180,000. The To-Complete Performance Index (TCPI) based on BAC is 1.25. What does this mean?"
+    choices:
       - "A. The project is 25% ahead of schedule"
       - "B. The remaining work will cost 25% less than planned"
       - "C. For every dollar spent on remaining work, $1.25 of value must be earned to finish on budget"
@@ -1371,6 +1467,7 @@ questions:
     difficulty: "hard"
     tags: ["agile", "technical-debt"]
     question: "During sprint planning, the team wants to allocate 20% of their capacity to addressing technical debt. The Product Owner pushes back, wanting all capacity for new features. What should happen?"
+    choices:
       - "A. The PO's decision is final — deliver only new features"
       - "B. The team should explain the long-term cost of ignoring technical debt and negotiate a sustainable balance"
       - "C. The team ignores the PO and works on technical debt secretly"
@@ -1385,6 +1482,7 @@ questions:
     difficulty: "hard"
     tags: ["process", "procurement", "sow"]
     question: "A vendor delivers a system that meets all requirements in the Statement of Work but performs poorly under production load. The SOW did not specify performance benchmarks. Who is responsible?"
+    choices:
       - "A. The vendor — they should have anticipated performance needs"
       - "B. The PM — they should have tested it before signing the SOW"
       - "C. The buying organization — the SOW should have included specific performance requirements and acceptance criteria"
@@ -1399,6 +1497,7 @@ questions:
     difficulty: "medium"
     tags: ["agile", "daily-standup"]
     question: "During a daily standup, a team member consistently goes into lengthy technical details. What should the Scrum Master do?"
+    choices:
       - "A. Remind the team of the standup's purpose and suggest taking detailed discussions offline"
       - "B. Let them finish to avoid conflict"
       - "C. Cancel the daily standup"
@@ -1413,6 +1512,7 @@ questions:
     difficulty: "hard"
     tags: ["business", "complexity", "adaptive"]
     question: "A project operates in a highly uncertain environment where requirements change weekly based on market feedback. Which project management approach is most appropriate?"
+    choices:
       - "A. A fully predictive approach with detailed upfront planning"
       - "B. No formal approach — let the team self-organize without any framework"
       - "C. An adaptive (agile) approach with short iterations and frequent stakeholder feedback loops"
@@ -1427,6 +1527,7 @@ questions:
     difficulty: "medium"
     tags: ["people", "stakeholders", "engagement", "2026-blueprint"]
     question: "A project has a new regulator who can delay acceptance, while an existing executive sponsor is becoming less engaged. What should the project manager do first?"
+    choices:
       - "A. Reassess stakeholder influence, needs, and engagement, then adapt the engagement approach and communication cadence."
       - "B. Keep the original stakeholder register unchanged to preserve baseline stability."
       - "C. Ask the project team to contact the regulator independently without coordination."
@@ -1442,6 +1543,7 @@ questions:
     difficulty: "medium"
     tags: ["people", "team", "conflict-management", "hybrid", "2026-blueprint"]
     question: "A hybrid team has members in several time zones. A disagreement is escalating because remote contributors are excluded from informal decisions made in the office. What is the best response?"
+    choices:
       - "A. Require remote members to accept decisions made in the office to reduce delay."
       - "B. Establish inclusive decision and collaboration agreements, make decisions transparent, and choose communication methods accessible to all team members."
       - "C. Move all decisions to email and prohibit live discussion."
@@ -1457,6 +1559,7 @@ questions:
     difficulty: "medium"
     tags: ["people", "leadership", "change", "2026-blueprint"]
     question: "A team is adopting an AI-assisted planning tool. Several experienced members distrust its recommendations, while less experienced members accept every output without question. What should the project manager do?"
+    choices:
       - "A. Require everyone to follow AI-generated plans without review for consistency."
       - "B. Facilitate training and team agreements that require validation of AI outputs, preserve professional judgment, and create a safe process for raising concerns."
       - "C. Ban all discussion of the tool and let each person use it privately."
@@ -1472,6 +1575,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "hybrid", "delivery-approach", "2026-blueprint"]
     question: "A project has a stable regulatory approval phase but uncertain user-interface requirements that evolve through customer feedback. Which delivery strategy best fits?"
+    choices:
       - "A. Force every work package into a single predictive sequence."
       - "B. Use an entirely adaptive approach and remove all compliance milestones."
       - "C. Use a hybrid approach: plan the regulatory phase predictively while delivering the interface iteratively with frequent feedback."
@@ -1487,6 +1591,7 @@ questions:
     difficulty: "hard"
     tags: ["process", "ai", "planning", "risk", "2026-blueprint"]
     question: "An AI tool forecasts a project delay based on schedule and team data. The forecast conflicts with the project manager's latest supplier information. What should the project manager do?"
+    choices:
       - "A. Accept the forecast because the tool processed more data than a human can."
       - "B. Validate the data, assumptions, and model limitations, reconcile the supplier evidence, and update the forecast with documented judgment."
       - "C. Ignore the forecast and delete the source data."
@@ -1502,6 +1607,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "benefits-realization", "outcomes", "2026-blueprint"]
     question: "A project is delivering its agreed features on schedule, but the expected reduction in customer processing time is not occurring. What should the project manager recommend?"
+    choices:
       - "A. Reassess whether the delivered outputs are producing the intended outcomes, engage the benefit owner, and identify corrective actions."
       - "B. Declare success because scope and schedule baselines were met."
       - "C. Add more features without checking the business case."
@@ -1517,6 +1623,7 @@ questions:
     difficulty: "medium"
     tags: ["process", "sustainability", "procurement", "2026-blueprint"]
     question: "A procurement decision compares two suppliers with similar price and delivery time. One supplier has materially lower lifecycle emissions and stronger evidence of responsible sourcing. How should the project manager proceed?"
+    choices:
       - "A. Select the lowest initial price and ignore lifecycle impact."
       - "B. Evaluate sustainability and responsible-sourcing criteria alongside cost, quality, risk, and requirements using the approved procurement decision process."
       - "C. Choose the supplier with the best marketing claim without validating evidence."
@@ -1532,6 +1639,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "business-environment", "value", "strategy", "2026-blueprint"]
     question: "A project remains technically feasible, but a market change has reduced its expected strategic value and a new initiative now better supports the organization's priorities. What should the project manager do?"
+    choices:
       - "A. Continue unchanged because the charter cannot be reconsidered after approval."
       - "B. Hide the market change until the next phase gate."
       - "C. Present updated business, risk, and benefit information to the governance body so it can reassess continued alignment and investment."
@@ -1547,6 +1655,7 @@ questions:
     difficulty: "hard"
     tags: ["business", "compliance", "governance", "2026-blueprint"]
     question: "A new privacy regulation takes effect before a product launch. The change affects data retention, vendor contracts, and customer communications. What is the most appropriate response?"
+    choices:
       - "A. Treat the regulation as an operational issue unrelated to the project."
       - "B. Ask the vendor to decide whether the organization must comply."
       - "C. Delay communicating the change until after release."
@@ -1562,6 +1671,7 @@ questions:
     difficulty: "medium"
     tags: ["business", "sustainability", "business-case", "2026-blueprint"]
     question: "An approved business case assumed that a facility would operate for ten years. New energy and environmental requirements materially change operating costs and expected benefits. What should happen next?"
+    choices:
       - "A. Keep the old business case because approval has already been granted."
       - "B. Remove sustainability costs from the forecast to preserve the original return."
       - "C. Revalidate the business case and benefit assumptions using updated lifecycle costs and sustainability requirements, then seek a governance decision if the change is material."
