@@ -808,7 +808,7 @@ resources:
     url: https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf
     vendor: CompTIA
     certs: [Security+]
-    tags: [official, exam-objectives, sy0-801, v8, 2026]
+    tags: ["official", "exam-objectives", "sy0-801", "v8", "2026"]
     difficulty: intermediate
     language: [en]
     notes: "Official SY0-801 V8 objective PDF. Domain weights: General Security Concepts 16%, Threats, Vulnerabilities, and Attacks 24%, Security Architecture 19%, Security Operations 27%, Security Program Management and Oversight 14%. SY0-801 launched 2026-11-17."
@@ -819,7 +819,7 @@ resources:
     url: https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf
     vendor: ISC2
     certs: [CISSP]
-    tags: [official, exam-outline, 2027, transition, eight-domains]
+    tags: ["official", "exam-outline", "2027", "transition", "eight-domains"]
     difficulty: advanced
     language: [en]
     notes: "Official revised CISSP exam outline effective 2027-04-15. It retains eight domains but updates task statements and weights; candidates testing before 2027-04-15 should continue using the existing outline."
