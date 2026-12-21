@@ -3,9 +3,9 @@ meta:
   cert: "AWS-ML-Engineer"
   vendor: "AWS"
   version: 1
-  examCode: "MLA-C02"
+  examCode: "ME1-C02"
   examStatus: "transition"
-  examVersion: "MLA-C02 beta (AWS certification page also labels the update ME1-C02)"
+  examVersion: "ME1-C02 (updated beta; AWS guide pages use MLA-C02 in the title)"
   blueprintVersion: "Updated 2026 beta outline"
   effectiveDate: "2026-09-29"
   lastVerified: "2026-12-21"
