@@ -51,7 +51,7 @@ questions:
       - "C. Terraform reports no changes needed"
       - "D. Terraform recreates resources on every run by design"
     answerIndex: 2
-    explanation: "Terraform is designed for idempotent workflows, so unchanged desired state should produce no-op results. B, C, and D contradict Terraform's normal reconciliation model and would indicate misconfiguration or explicit replacement commands."
+    explanation: "Terraform is designed for idempotent workflows, so unchanged desired state should produce no-op results. A, B, and D contradict Terraform's normal reconciliation model and would indicate misconfiguration or explicit replacement commands."
     refs:
       - "https://developer.hashicorp.com/terraform/intro"
     author: "ThanhNguyxn"
@@ -203,7 +203,7 @@ questions:
       - "C. A local value with placeholder text"
       - "D. A data source such as data \"aws_vpc\""
     answerIndex: 3
-    explanation: "Data sources are for reading existing infrastructure information managed outside the current configuration. B would imply lifecycle management, while C and D do not query provider APIs for real infrastructure metadata."
+    explanation: "Data sources are for reading existing infrastructure information managed outside the current configuration. B would imply lifecycle management, while B and C do not query provider APIs for real infrastructure metadata."
     refs:
       - "https://developer.hashicorp.com/terraform/language/data-sources"
       - "https://developer.hashicorp.com/terraform/language/resources"
@@ -279,7 +279,7 @@ questions:
       - "C. Define an output in the child module and reference module.<name>.<output> from a root output"
       - "D. Use terraform console manually after each deployment"
     answerIndex: 2
-    explanation: "Child module outputs are the supported interface boundary for exposing values to the parent module. B breaks encapsulation and is not supported, while C and D do not provide durable module-to-module contracts."
+    explanation: "Child module outputs are the supported interface boundary for exposing values to the parent module. B breaks encapsulation and is not supported, while B and D do not provide durable module-to-module contracts."
     refs:
       - "https://developer.hashicorp.com/terraform/language/values/outputs"
       - "https://developer.hashicorp.com/terraform/language/modules"
@@ -388,7 +388,7 @@ questions:
       - "C. Workspaces share one state file but different plans"
       - "D. Workspaces remove the need for backends"
     answerIndex: 1
-    explanation: "Workspaces are a state-partitioning feature for the same configuration, typically used for environment variants. B and C misrepresent workspace behavior, and D is incorrect because backend configuration still governs where state is stored."
+    explanation: "Workspaces are a state-partitioning feature for the same configuration, typically used for environment variants. A and C misrepresent workspace behavior, and D is incorrect because backend configuration still governs where state is stored."
     refs:
       - "https://developer.hashicorp.com/terraform/language/state/workspaces"
       - "https://developer.hashicorp.com/terraform/cli/commands/workspace"
@@ -435,7 +435,7 @@ questions:
       - "C. Add a provisioner to every resource to keep parity"
       - "D. Prefer cloud-init or image baking first, and use provisioners only as a last resort"
     answerIndex: 3
-    explanation: "Provisioners are intentionally a last resort because they are less predictable and harder to manage than declarative alternatives. B, C, and D overuse imperative steps and conflict with Terraform's infrastructure lifecycle focus."
+    explanation: "Provisioners are intentionally a last resort because they are less predictable and harder to manage than declarative alternatives. A, B, and D overuse imperative steps and conflict with Terraform's infrastructure lifecycle focus."
     refs:
       - "https://developer.hashicorp.com/terraform/language/resources/provisioners/syntax"
     author: "ThanhNguyxn"
