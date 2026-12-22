@@ -200,7 +200,7 @@ function normalizePrompt(value: string): string {
   return value
     .normalize("NFKC")
     .toLocaleLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
 }
