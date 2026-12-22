@@ -15,8 +15,8 @@ resources:
     tags: [exam-topics, syllabus, official]
     difficulty: beginner
     language: [en]
-    notes: "Official Cisco exam blueprint covering all topics tested on CCNA 200-301 v1.1"
-    last_verified: "2026-02-14"
+    notes: "Official CCNA 200-301 v1.1 blueprint. Cisco states v1.1 is available through 2027-02-02; v2.0 first testing begins 2027-02-03. Use the separate v2.0 resource and question bank for later exam appointments."
+    last_verified: "2026-12-21"
 
   - title: "Cisco Networking Academy"
     type: learning-platform
@@ -167,8 +167,8 @@ resources:
     tags: [exam-topics, syllabus, official]
     difficulty: beginner-intermediate
     language: [en]
-    notes: "Official CompTIA exam objectives for Network+ N10-009 version 4.0. Essential for exam preparation."
-    last_verified: "2026-02-14"
+    notes: "Official CompTIA N10-009 exam objectives. N10-009 remains the current Network+ version in the vendor information checked on 2026-12-21; do not move the bank to a draft or proposed successor before final objectives and an effective date are published."
+    last_verified: "2026-12-21"
 
   - title: "CompTIA Network+ Certification Page"
     type: official-doc
@@ -178,8 +178,8 @@ resources:
     tags: [official, certification, resources]
     difficulty: beginner-intermediate
     language: [en]
-    notes: "Official CompTIA Network+ certification page with exam objectives summary and career paths."
-    last_verified: "2026-02-14"
+    notes: "Official CompTIA resource for the current Network+ N10-009 exam. This remains the active blueprint checked on 2026-12-21; continue using the published N10-009 objectives unless CompTIA publishes a final replacement exam guide and effective date."
+    last_verified: "2026-12-21"
 
   # ──────────────────────────────────────────────
   # COMPTIA NETWORK+ (N10-009) — Study Resources
@@ -452,8 +452,8 @@ resources:
     tags: [acronyms, reference, official, pdf]
     difficulty: beginner
     language: [en]
-    notes: "Official CompTIA acronym list for Network+ N10-009. Must-know abbreviations for exam day."
-    last_verified: "2026-02-14"
+    notes: "Official CompTIA resource for the current Network+ N10-009 exam. This remains the active blueprint checked on 2026-12-21; continue using the published N10-009 objectives unless CompTIA publishes a final replacement exam guide and effective date."
+    last_verified: "2026-12-21"
 
   - title: "r/CompTIA - Reddit CompTIA Community"
     type: community
@@ -631,3 +631,25 @@ resources:
     language: [en]
     notes: "Community-written 50-question Network+ N10-009 practice test with explanations and timed mode; question bank is mapped to published exam domains. Independent resource, not CompTIA content."
     last_verified: "2026-11-09"
+
+  - title: "Cisco CCNA 200-301 Exam Topics and Version Transition"
+    type: exam-guide
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics?ccid=ccna&dtid=blog&oid=blog-ccna-in-the-age-of-ai
+    vendor: Cisco
+    certs: [CCNA-200-301]
+    tags: [official, exam-topics, version-transition, v1.1, v2.0]
+    difficulty: intermediate
+    language: [en]
+    notes: "Cisco's official transition reference. v1.1 last test date is 2027-02-02; v2.0 first test date is 2027-02-03. The v2.0 blueprint adds AI and network operations and management as a 10% domain; full weights are 25/25/20/20/10."
+    last_verified: "2026-12-21"
+
+  - title: "Cisco CCNA 200-301 v2.0 Exam Topics"
+    type: exam-guide
+    url: https://learningnetwork.cisco.com/s/ccna-v2-exam-topics
+    vendor: Cisco
+    certs: [CCNA-200-301]
+    tags: ["official", "exam-topics", "v2.0", "ai-network-operations", "2027"]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official CCNA 200-301 v2.0 blueprint, first available for testing 2027-02-03. Domain weights: Network Infrastructure and Connectivity 25%, Switching and Network Access 25%, IP Routing 20%, Network Services and Security 20%, AI and Network Operations and Management 10%. Includes generative AI/agentic AI concepts and network automation/operations themes."
+    last_verified: "2026-12-21"

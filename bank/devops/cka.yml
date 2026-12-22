@@ -3,6 +3,11 @@ meta:
   cert: "CKA"
   vendor: "CNCF"
   version: 1
+  examCode: "CKA"
+  examStatus: "current"
+  platformVersion: "Kubernetes 1.37"
+  domainWeights: {"Storage":10,"Troubleshooting":30,"Workloads & Scheduling":15,"Cluster Architecture, Installation & Configuration":25,"Services & Networking":20}
+  lastVerified: "2026-12-21"
   description: "Original practice questions for Certified Kubernetes Administrator (CKA)"
 questions:
   - id: "cka-v1-d1-001"
@@ -10,12 +15,12 @@ questions:
     tags: ["rbac", "authorization", "namespace"]
     question: "A platform team wants developers in namespace team-a to view Pods and Pod logs but not modify any resources. What is the safest configuration?"
     choices:
-      - "A. Create a Role in team-a with get/list/watch on pods and pods/log, then bind it with a RoleBinding."
-      - "B. Create a ClusterRoleBinding that grants cluster-admin to the developer group."
-      - "C. Add developers to the system:masters group for temporary access."
-      - "D. Disable RBAC and rely on namespace naming conventions."
-    answerIndex: 0
-    explanation: "A namespaced Role plus RoleBinding provides least-privilege access scoped to team-a. It gives read-only access to pods and logs without cluster-wide permissions. Options B and C are over-privileged, and D removes an essential security control."
+      - "A. Create a ClusterRoleBinding that grants cluster-admin to the developer group."
+      - "B. Add developers to the system:masters group for temporary access."
+      - "C. Disable RBAC and rely on namespace naming conventions."
+      - "D. Create a Role in team-a with get/list/watch on pods and pods/log, then bind it with a RoleBinding."
+    answerIndex: 3
+    explanation: "A namespaced Role plus RoleBinding provides least-privilege access scoped to team-a. It gives read-only access to pods and logs without cluster-wide permissions. Options A and B are over-privileged. Option C disables RBAC entirely, removing the security control instead of granting scoped access."
     refs:
       - "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
     author: "ThanhNguyxn"
@@ -40,11 +45,11 @@ questions:
     tags: ["kubeadm", "ha", "control-plane"]
     question: "In a kubeadm HA cluster, kubelets still point to one control-plane node IP. When that node fails, node-to-API communication breaks. What should be fixed?"
     choices:
-      - "A. Configure a stable controlPlaneEndpoint backed by a load balancer and ensure kubeconfigs use that endpoint."
-      - "B. Expose kube-apiserver as NodePort on each control-plane node."
+      - "A. Expose kube-apiserver as NodePort on each control-plane node."
+      - "B. Configure a stable controlPlaneEndpoint backed by a load balancer and ensure kubeconfigs use that endpoint."
       - "C. Run kubectl proxy on every worker and target localhost."
       - "D. Increase etcd election timeout and leave kubelet configs unchanged."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "HA control planes require one stable API endpoint, typically a load balancer DNS name. kubelets and admins should target that endpoint so single-node failure does not break control-plane access. NodePort and ad-hoc proxies are not a correct HA design for the Kubernetes API."
     refs:
       - "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/"
@@ -56,10 +61,10 @@ questions:
     question: "Your team deploys a third-party Helm chart but must inject a consistent production security patch without forking upstream templates. Which approach is most maintainable?"
     choices:
       - "A. Fork the chart repository and edit chart templates directly for each release."
-      - "B. Keep Helm for chart upgrades and apply a Kustomize overlay as a post-render step for environment patches."
-      - "C. Use kubectl edit on live resources after every helm install."
+      - "B. Use kubectl edit on live resources after every helm install."
+      - "C. Keep Helm for chart upgrades and apply a Kustomize overlay as a post-render step for environment patches."
       - "D. Render manifests once and stop upgrading the chart."
-    answerIndex: 1
+    answerIndex: 2
     explanation: "Using Helm for packaging plus Kustomize overlays keeps upgrade flow clean while applying controlled environment-specific changes. This reduces drift from upstream chart updates. Forking templates or manual live edits increases long-term maintenance risk."
     refs:
       - "https://kubernetes.io/docs/concepts/cluster-administration/manage-deployment/"
@@ -70,11 +75,11 @@ questions:
     tags: ["csi", "storageclass", "dynamic-provisioning"]
     question: "A PVC using StorageClass fast-ssd stays Pending with event 'waiting for a volume to be created, either by external provisioner or manually created by system administrator'. What is the best action?"
     choices:
-      - "A. Verify the CSI provisioner/controller for that StorageClass is installed and running, and that the provisioner name matches."
-      - "B. Restart kube-scheduler to rebind the PVC."
+      - "A. Restart kube-scheduler to rebind the PVC."
+      - "B. Verify the CSI provisioner/controller for that StorageClass is installed and running, and that the provisioner name matches."
       - "C. Change the application Service from ClusterIP to NodePort."
       - "D. Cordon all worker nodes and recreate the Deployment."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "That event usually indicates the external volume provisioner is missing, misconfigured, or not matching the StorageClass provisioner field. Checking CSI controller and node components is the correct path. Scheduler and Service settings do not create persistent volumes."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/storage-classes/"
@@ -85,11 +90,11 @@ questions:
     tags: ["cni", "network-plugin", "node-troubleshooting"]
     question: "After adding a new worker node, every Pod scheduled there remains in ContainerCreating with network plugin initialization errors. What should you do first?"
     choices:
-      - "A. Confirm the CNI plugin is installed correctly on that node and its DaemonSet is Running cluster-wide."
-      - "B. Delete CoreDNS Pods to force DNS regeneration."
-      - "C. Change kube-proxy mode from iptables to userspace."
-      - "D. Restart kube-controller-manager on all control-plane nodes."
-    answerIndex: 0
+      - "A. Delete CoreDNS Pods to force DNS regeneration."
+      - "B. Change kube-proxy mode from iptables to userspace."
+      - "C. Restart kube-controller-manager on all control-plane nodes."
+      - "D. Confirm the CNI plugin is installed correctly on that node and its DaemonSet is Running cluster-wide."
+    answerIndex: 3
     explanation: "Pod sandbox networking is initialized by the CNI plugin on each node. If binaries, config, or CNI DaemonSet state is broken, pods cannot start networking and stay in ContainerCreating. DNS or controller-manager restarts do not resolve node-local CNI initialization."
     refs:
       - "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/"
@@ -100,11 +105,11 @@ questions:
     tags: ["cri", "containerd", "kubelet"]
     question: "A node migrated from Docker to containerd becomes NotReady, and kubelet logs show runtime service connection failures. What is the likely fix?"
     choices:
-      - "A. Point kubelet to the containerd CRI socket and restart kubelet."
-      - "B. Re-enable dockershim and leave containerd unchanged."
+      - "A. Re-enable dockershim and leave containerd unchanged."
+      - "B. Point kubelet to the containerd CRI socket and restart kubelet."
       - "C. Change cluster DNS domain from cluster.local to local.cluster."
       - "D. Remove imagePullSecrets from all namespaces."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "kubelet communicates with the runtime through CRI, so the runtime endpoint must match containerd after migration. Restarting kubelet applies the corrected endpoint configuration. Dockershim is deprecated and not the right recovery path."
     refs:
       - "https://kubernetes.io/docs/concepts/architecture/cri/"
@@ -115,11 +120,11 @@ questions:
     tags: ["crd", "operator", "controllers"]
     question: "Database backup requests are repeatedly handled by manual scripts. The platform team wants a Kubernetes-native, declarative workflow for this operation. What should they implement?"
     choices:
-      - "A. Define a Backup custom resource with a CRD and run an Operator/controller that reconciles Backup objects into real backup jobs."
-      - "B. Store backup commands in a ConfigMap and ask admins to run them manually."
-      - "C. Add backup aliases to every engineer's shell profile."
-      - "D. Patch the API server binary whenever backup logic changes."
-    answerIndex: 0
+      - "A. Store backup commands in a ConfigMap and ask admins to run them manually."
+      - "B. Add backup aliases to every engineer's shell profile."
+      - "C. Patch the API server binary whenever backup logic changes."
+      - "D. Define a Backup custom resource with a CRD and run an Operator/controller that reconciles Backup objects into real backup jobs."
+    answerIndex: 3
     explanation: "CRDs extend the API, and operators implement reconciliation logic to continuously enforce desired state. This pattern is reliable, repeatable, and auditable for operational workflows like backups. Manual scripts and workstation conventions are not robust cluster automation."
     refs:
       - "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/"
@@ -130,11 +135,11 @@ questions:
     tags: ["deployment", "rollout", "rollback"]
     question: "A Deployment rollout in production introduces 500 errors right after an image update. What is the fastest safe rollback action?"
     choices:
-      - "A. Run kubectl rollout undo on the Deployment in the affected namespace."
-      - "B. Delete the newest ReplicaSet and manually scale older pods."
-      - "C. Restart all worker node kubelets to clear cached images."
+      - "A. Delete the newest ReplicaSet and manually scale older pods."
+      - "B. Restart all worker node kubelets to clear cached images."
+      - "C. Run kubectl rollout undo on the Deployment in the affected namespace."
       - "D. Delete the namespace and redeploy from scratch."
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Deployment rollout history enables immediate rollback to the previous stable ReplicaSet. kubectl rollout undo is the intended and safest command for this scenario. Deleting resources manually can cause unnecessary downtime and inconsistency."
     refs:
       - "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
@@ -145,11 +150,11 @@ questions:
     tags: ["configmap", "secret", "pod-lifecycle"]
     question: "An app reads DB_PASSWORD from a Secret via environment variables. After rotating the Secret, the running Pods still use the old password. What should the admin do?"
     choices:
-      - "A. Update the Secret and restart the Pods (or rollout restart the Deployment) so containers read the new env value."
-      - "B. Wait; kubelet automatically rewrites running process environment variables from Secrets."
+      - "A. Wait; kubelet automatically rewrites running process environment variables from Secrets."
+      - "B. Update the Secret and restart the Pods (or rollout restart the Deployment) so containers read the new env value."
       - "C. Convert the Secret to a ConfigMap for instant hot reload."
       - "D. Recreate the Service to force Secret refresh."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Environment variables sourced from Secrets are set at container startup and are not live-updated in running processes. Restarting Pods is required for env-based secret consumption. Secret volumes can update files, but this specific pattern still needs a restart."
     refs:
       - "https://kubernetes.io/docs/concepts/configuration/secret/"
@@ -205,11 +210,11 @@ questions:
     tags: ["dns", "coredns", "service-discovery"]
     question: "A Pod cannot resolve kubernetes.default.svc.cluster.local, while the API server is reachable by IP. What should be checked first?"
     choices:
-      - "A. CoreDNS Pod health and the kube-dns Service/endpoints in kube-system."
-      - "B. Change the app Service type from ClusterIP to LoadBalancer."
+      - "A. Change the app Service type from ClusterIP to LoadBalancer."
+      - "B. CoreDNS Pod health and the kube-dns Service/endpoints in kube-system."
       - "C. Restart etcd to rebuild DNS records."
       - "D. Add static DNS entries to each worker node /etc/hosts."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Cluster DNS resolution depends on CoreDNS and the kube-dns service endpoints. Verifying those components quickly identifies most name-resolution failures. Service type changes and host file hacks do not address root DNS component issues."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/"
@@ -220,11 +225,11 @@ questions:
     tags: ["networkpolicy", "ingress", "namespace-isolation"]
     question: "A backend namespace has a default-deny ingress policy. You must allow traffic only from frontend Pods labeled app=web to backend Pods on TCP 8080. What is correct?"
     choices:
-      - "A. Create a NetworkPolicy selecting backend Pods with an ingress rule from namespace/pod selectors and port 8080."
-      - "B. Change backend Service to NodePort so frontend can reach it."
-      - "C. Enable hostNetwork on backend Pods to bypass policy evaluation."
-      - "D. Delete kube-proxy to force direct Pod routing."
-    answerIndex: 0
+      - "A. Change backend Service to NodePort so frontend can reach it."
+      - "B. Enable hostNetwork on backend Pods to bypass policy evaluation."
+      - "C. Delete kube-proxy to force direct Pod routing."
+      - "D. Create a NetworkPolicy selecting backend Pods with an ingress rule from namespace/pod selectors and port 8080."
+    answerIndex: 3
     explanation: "With default deny in place, explicit allow rules are required. A NetworkPolicy with proper pod and namespace selectors on port 8080 provides minimal, targeted access. Service type and hostNetwork changes do not replace policy-based segmentation."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
@@ -235,11 +240,11 @@ questions:
     tags: ["kubeadm", "upgrade", "control-plane"]
     question: "You need to upgrade a kubeadm cluster from v1.29 to v1.30. Which component on the control-plane node must be upgraded first before any other cluster component?"
     choices:
-      - "A. kubeadm itself must be upgraded first, then used to plan and apply the control-plane upgrade."
-      - "B. Upgrade kubelet on all worker nodes before touching the control plane."
-      - "C. Upgrade CoreDNS manually before running any kubeadm commands."
-      - "D. Replace the etcd binary directly and restart the systemd unit."
-    answerIndex: 0
+      - "A. Upgrade kubelet on all worker nodes before touching the control plane."
+      - "B. Upgrade CoreDNS manually before running any kubeadm commands."
+      - "C. Replace the etcd binary directly and restart the systemd unit."
+      - "D. kubeadm itself must be upgraded first, then used to plan and apply the control-plane upgrade."
+    answerIndex: 3
     explanation: "The documented upgrade sequence requires upgrading the kubeadm binary first, then running kubeadm upgrade plan and apply. This ensures the tool itself understands the target version before modifying control-plane static pod manifests. Worker kubelet upgrades come after the control plane is upgraded."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/"
@@ -250,11 +255,11 @@ questions:
     tags: ["resources", "limits", "oom", "qos"]
     question: "A Java application Pod is repeatedly OOMKilled despite the JVM heap being set to 512Mi. The container memory limit is 512Mi. What is the root cause and fix?"
     choices:
-      - "A. The JVM uses memory beyond heap (metaspace, thread stacks, native buffers). Increase the container memory limit above the JVM heap size."
-      - "B. Reduce the JVM heap to 128Mi so the container limit is sufficient."
-      - "C. Remove the memory limit entirely so the JVM can use unlimited node memory."
-      - "D. Switch the container runtime from containerd to CRI-O to fix memory accounting."
-    answerIndex: 0
+      - "A. Reduce the JVM heap to 128Mi so the container limit is sufficient."
+      - "B. Remove the memory limit entirely so the JVM can use unlimited node memory."
+      - "C. Switch the container runtime from containerd to CRI-O to fix memory accounting."
+      - "D. The JVM uses memory beyond heap (metaspace, thread stacks, native buffers). Increase the container memory limit above the JVM heap size."
+    answerIndex: 3
     explanation: "JVM total memory consumption includes heap, metaspace, thread stacks, direct buffers, and GC overhead. A container limit equal to the heap alone leaves no room for non-heap allocations, causing the kernel OOM killer to terminate the process. The limit should account for total JVM memory footprint."
     refs:
       - "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
@@ -265,11 +270,11 @@ questions:
     tags: ["etcd", "encryption", "secrets", "security"]
     question: "A security audit requires all Secret data to be encrypted at rest in etcd. After creating an EncryptionConfiguration with aescbc provider, existing Secrets in etcd remain unencrypted. How do you remediate this?"
     choices:
-      - "A. Read and rewrite all existing Secrets using kubectl get secrets --all-namespaces -o json | kubectl replace -f - to force re-encryption."
-      - "B. Restart etcd; it automatically re-encrypts all existing data on startup."
-      - "C. Delete and recreate all Secrets manually from source."
+      - "A. Restart etcd; it automatically re-encrypts all existing data on startup."
+      - "B. Delete and recreate all Secrets manually from source."
+      - "C. Read and rewrite all existing Secrets using kubectl get secrets --all-namespaces -o json | kubectl replace -f - to force re-encryption."
       - "D. Change the encryption provider from aescbc to identity and restart kube-apiserver."
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Encryption configuration only applies to new writes through the API server. Existing etcd data must be rewritten through the API to trigger encryption. A bulk read-and-replace forces each Secret through the API server write path with the new encryption provider. Simply restarting etcd does not re-encrypt stored data."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/"
@@ -280,11 +285,11 @@ questions:
     tags: ["dns", "pod-dns-policy", "networking"]
     question: "A Pod with dnsPolicy set to Default resolves external domains but cannot resolve cluster services like my-svc.my-ns.svc.cluster.local. What change fixes in-cluster DNS resolution?"
     choices:
-      - "A. Change dnsPolicy to ClusterFirst so the Pod uses CoreDNS for cluster-internal names."
-      - "B. Add a hostAlias for every cluster service the Pod needs."
-      - "C. Restart CoreDNS Pods to register the service."
+      - "A. Add a hostAlias for every cluster service the Pod needs."
+      - "B. Restart CoreDNS Pods to register the service."
+      - "C. Change dnsPolicy to ClusterFirst so the Pod uses CoreDNS for cluster-internal names."
       - "D. Set the Pod's dnsPolicy to None and leave dnsConfig empty."
-    answerIndex: 0
+    answerIndex: 2
     explanation: "dnsPolicy Default inherits the node's resolv.conf, which typically does not include the cluster DNS search domain. ClusterFirst directs queries to CoreDNS first, enabling resolution of cluster service names. Policy None without dnsConfig removes all DNS resolution capability."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
@@ -295,11 +300,11 @@ questions:
     tags: ["certificates", "kubeadm", "troubleshooting", "tls"]
     question: "After exactly one year without maintenance, kubectl commands fail with x509 certificate has expired. The cluster was bootstrapped with kubeadm. What is the correct recovery procedure?"
     choices:
-      - "A. Run kubeadm certs renew all on the control-plane node, then restart control-plane static pods and regenerate kubeconfig files."
-      - "B. Reinstall the cluster from scratch since expired certificates cannot be renewed."
+      - "A. Reinstall the cluster from scratch since expired certificates cannot be renewed."
+      - "B. Run kubeadm certs renew all on the control-plane node, then restart control-plane static pods and regenerate kubeconfig files."
       - "C. Set the system clock back one year to make certificates valid again."
       - "D. Delete the /etc/kubernetes/pki directory and let kubelet regenerate all certificates automatically."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "kubeadm issues certificates with a one-year validity by default. The kubeadm certs renew command regenerates them using the existing CA. After renewal, static pods must be restarted to load new certificates, and admin kubeconfigs need regeneration. Clock manipulation is not a valid solution and deleting PKI would break the trust chain."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/"
@@ -310,11 +315,11 @@ questions:
     tags: ["static-pods", "kubelet", "manifests"]
     question: "You need to run a critical monitoring agent as a static Pod on a specific node. Where should the Pod manifest be placed?"
     choices:
-      - "A. In the directory configured by kubelet's staticPodPath (default /etc/kubernetes/manifests/) on that node."
-      - "B. Applied via kubectl apply -f to the API server like any other Pod."
-      - "C. Added as a container in the kube-scheduler static pod manifest."
+      - "A. Applied via kubectl apply -f to the API server like any other Pod."
+      - "B. Added as a container in the kube-scheduler static pod manifest."
+      - "C. In the directory configured by kubelet's staticPodPath (default /etc/kubernetes/manifests/) on that node."
       - "D. Stored in a ConfigMap in kube-system namespace."
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Static Pods are managed directly by the kubelet on a specific node. Placing a manifest in the staticPodPath directory causes kubelet to create and manage the Pod independently of the API server. kubectl-applied Pods are not static pods and can be rescheduled to other nodes."
     refs:
       - "https://kubernetes.io/docs/tasks/configure-pod-container/static-pod/"
@@ -325,11 +330,11 @@ questions:
     tags: ["storage", "volume-snapshot", "csi", "backup"]
     question: "A database team needs point-in-time snapshots of a PVC before schema migrations. The CSI driver supports snapshots. What resources must be created to take a snapshot?"
     choices:
-      - "A. A VolumeSnapshotClass referencing the CSI driver, and a VolumeSnapshot referencing the source PVC."
-      - "B. A StorageClass with snapshot: true and a new PVC with the same name."
-      - "C. A CronJob that runs dd to copy the block device."
-      - "D. A ConfigMap containing the snapshot schedule and a matching DaemonSet."
-    answerIndex: 0
+      - "A. A StorageClass with snapshot: true and a new PVC with the same name."
+      - "B. A CronJob that runs dd to copy the block device."
+      - "C. A ConfigMap containing the snapshot schedule and a matching DaemonSet."
+      - "D. A VolumeSnapshotClass referencing the CSI driver, and a VolumeSnapshot referencing the source PVC."
+    answerIndex: 3
     explanation: "Kubernetes volume snapshots require a VolumeSnapshotClass (analogous to StorageClass) that identifies the CSI snapshot driver, and a VolumeSnapshot object referencing the source PVC. The CSI external-snapshotter controller handles the actual snapshot creation. Manual dd or CronJob approaches bypass CSI and lack proper lifecycle management."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/volume-snapshots/"
@@ -340,11 +345,11 @@ questions:
     tags: ["rbac", "clusterrole", "aggregation", "authorization"]
     question: "You want all custom CRD resources with label rbac.example.com/aggregate-to-view: true to automatically appear in the built-in view ClusterRole. How should this be configured?"
     choices:
-      - "A. Create a ClusterRole granting access to the CRD resources with label rbac.authorization.k8s.io/aggregate-to-view: true; the aggregation controller merges it into view."
-      - "B. Edit the view ClusterRole directly and add rules for each CRD resource."
-      - "C. Create a ClusterRoleBinding that binds the CRD resources to the view ClusterRole."
+      - "A. Edit the view ClusterRole directly and add rules for each CRD resource."
+      - "B. Create a ClusterRoleBinding that binds the CRD resources to the view ClusterRole."
+      - "C. Create a ClusterRole granting access to the CRD resources with label rbac.authorization.k8s.io/aggregate-to-view: true; the aggregation controller merges it into view."
       - "D. Patch kube-apiserver with a flag to auto-aggregate all CRDs."
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Built-in ClusterRoles like view, edit, and admin use aggregation rules that match labels on other ClusterRoles. Creating a new ClusterRole with the appropriate aggregation label causes the controller to merge its rules into the aggregate role automatically. Direct edits to built-in roles are overwritten during upgrades."
     refs:
       - "https://kubernetes.io/docs/reference/access-authn-authz/rbac/#aggregated-clusterroles"
@@ -355,11 +360,11 @@ questions:
     tags: ["coredns", "dns", "configmap", "forwarding"]
     question: "Applications in the cluster must resolve names in a private corporate domain corp.internal using internal DNS servers at 10.0.0.53. How should CoreDNS be configured?"
     choices:
-      - "A. Add a forward block for corp.internal to 10.0.0.53 in the CoreDNS ConfigMap Corefile."
-      - "B. Replace the default forward . /etc/resolv.conf with forward . 10.0.0.53 for all queries."
-      - "C. Create a NetworkPolicy allowing DNS traffic only to 10.0.0.53."
-      - "D. Add corp.internal to the cluster's clusterDomain kubelet configuration."
-    answerIndex: 0
+      - "A. Replace the default forward . /etc/resolv.conf with forward . 10.0.0.53 for all queries."
+      - "B. Create a NetworkPolicy allowing DNS traffic only to 10.0.0.53."
+      - "C. Add corp.internal to the cluster's clusterDomain kubelet configuration."
+      - "D. Add a forward block for corp.internal to 10.0.0.53 in the CoreDNS ConfigMap Corefile."
+    answerIndex: 3
     explanation: "CoreDNS Corefile supports conditional forwarding by adding a server block for the specific domain pointing to the corporate DNS server. This preserves default resolution for all other domains while routing corp.internal queries correctly. Replacing the default forwarder would break resolution of public domains."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/"
@@ -400,11 +405,11 @@ questions:
     tags: ["kubeadm", "upgrade", "etcd", "control-plane"]
     question: "During a kubeadm upgrade apply, the process fails partway through leaving the API server on the new version but etcd on the old version. What is the safest recovery approach?"
     choices:
-      - "A. Re-run kubeadm upgrade apply for the target version to resume the upgrade, as kubeadm is designed to be idempotent."
-      - "B. Manually downgrade kube-apiserver by editing its static pod manifest to match the old etcd version."
-      - "C. Delete the etcd data directory and restore from the last backup taken before the upgrade."
-      - "D. Remove the node from the cluster and add a fresh control-plane node."
-    answerIndex: 0
+      - "A. Manually downgrade kube-apiserver by editing its static pod manifest to match the old etcd version."
+      - "B. Delete the etcd data directory and restore from the last backup taken before the upgrade."
+      - "C. Remove the node from the cluster and add a fresh control-plane node."
+      - "D. Re-run kubeadm upgrade apply for the target version to resume the upgrade, as kubeadm is designed to be idempotent."
+    answerIndex: 3
     explanation: "kubeadm upgrade apply is designed to be idempotent and can be safely re-run if it fails partway. It will detect the current state of each component and continue the upgrade from where it left off. Manual manifest edits during a partial upgrade risk version skew issues."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/"
@@ -415,11 +420,11 @@ questions:
     tags: ["volumes", "emptydir", "storage", "pod-lifecycle"]
     question: "A sidecar container needs to share temporary log files with the main application container within the same Pod. Which volume type is most appropriate?"
     choices:
-      - "A. emptyDir, which provides a shared temporary directory that exists for the lifetime of the Pod."
-      - "B. persistentVolumeClaim, which requires a StorageClass and provisioner."
+      - "A. persistentVolumeClaim, which requires a StorageClass and provisioner."
+      - "B. emptyDir, which provides a shared temporary directory that exists for the lifetime of the Pod."
       - "C. hostPath pointing to /tmp on the node."
       - "D. configMap with binary data."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "emptyDir is the simplest volume for sharing ephemeral data between containers in the same Pod. It is created when the Pod starts and deleted when the Pod is removed. PVCs add unnecessary complexity for temporary data, and hostPath introduces security and portability concerns."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/volumes/#emptydir"
@@ -430,11 +435,11 @@ questions:
     tags: ["endpointslice", "service", "networking", "scalability"]
     question: "After scaling a Deployment to 500 replicas, you notice the corresponding Endpoints object has become very large and updates are slow. What Kubernetes feature addresses this scalability concern?"
     choices:
-      - "A. EndpointSlices, which split endpoint information across multiple smaller objects for better performance."
-      - "B. Increasing the kube-proxy sync period to reduce update frequency."
-      - "C. Switching the Service to ExternalName type to avoid endpoint tracking."
+      - "A. Increasing the kube-proxy sync period to reduce update frequency."
+      - "B. Switching the Service to ExternalName type to avoid endpoint tracking."
+      - "C. EndpointSlices, which split endpoint information across multiple smaller objects for better performance."
       - "D. Disabling endpoint reconciliation in kube-controller-manager."
-    answerIndex: 0
+    answerIndex: 2
     explanation: "EndpointSlices partition endpoint data into smaller, more manageable objects (default 100 endpoints per slice). This reduces the size of individual API objects and the volume of data transferred during updates, significantly improving performance for large Services. Increasing sync periods masks the problem without solving it."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/"
@@ -445,11 +450,11 @@ questions:
     tags: ["troubleshooting", "control-plane", "scheduler", "leader-election"]
     question: "In an HA cluster with three control-plane nodes, newly created Pods remain Pending indefinitely. The kube-scheduler Pods are Running on all three nodes, but scheduler logs show repeated leader election failures. What should you investigate?"
     choices:
-      - "A. Check network connectivity between control-plane nodes and verify the kube-scheduler lease object in kube-system for stale holder identity."
-      - "B. Delete all Pending Pods and recreate the Deployments."
+      - "A. Delete all Pending Pods and recreate the Deployments."
+      - "B. Check network connectivity between control-plane nodes and verify the kube-scheduler lease object in kube-system for stale holder identity."
       - "C. Increase the replica count of the affected Deployments to overcome the scheduling issue."
       - "D. Disable leader election by setting --leader-elect=false on all scheduler instances."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Leader election failures prevent any scheduler instance from becoming the active leader, halting all scheduling decisions. Network partitions between control-plane nodes or stale lease objects are common causes. Disabling leader election would cause multiple schedulers to make conflicting decisions, creating race conditions."
     refs:
       - "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-scheduler/"
@@ -460,11 +465,11 @@ questions:
     tags: ["init-containers", "pod-lifecycle", "dependencies"]
     question: "An application Pod must wait for a database migration Job to complete before starting. The migration creates a specific database table. What is the Kubernetes-native approach to enforce this ordering?"
     choices:
-      - "A. Add an init container that polls the database or checks for the migration completion signal before the main container starts."
-      - "B. Set a higher priorityClassName on the application Pod."
-      - "C. Use a preStop lifecycle hook on the migration Job."
-      - "D. Add a finalizer to the application Pod that references the Job."
-    answerIndex: 0
+      - "A. Set a higher priorityClassName on the application Pod."
+      - "B. Use a preStop lifecycle hook on the migration Job."
+      - "C. Add a finalizer to the application Pod that references the Job."
+      - "D. Add an init container that polls the database or checks for the migration completion signal before the main container starts."
+    answerIndex: 3
     explanation: "Init containers run sequentially before main containers start and can implement readiness gates such as polling a database for schema completion. This provides a clean ordering guarantee. Pod priority affects scheduling order, not startup sequencing between independent workloads."
     refs:
       - "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
@@ -475,11 +480,11 @@ questions:
     tags: ["serviceaccount", "token", "security", "projected-volume"]
     question: "A security policy requires that ServiceAccount tokens be audience-bound, time-limited, and automatically rotated. The cluster currently uses legacy auto-mounted tokens stored as Secrets. What should be configured?"
     choices:
-      - "A. Use projected ServiceAccount token volumes with specified audience and expirationSeconds, and set automountServiceAccountToken: false on the default ServiceAccount."
-      - "B. Create a CronJob that deletes and recreates ServiceAccount token Secrets every hour."
-      - "C. Configure kube-apiserver with --service-account-extend-token-expiration=false and take no other action."
-      - "D. Mount the ServiceAccount token from a ConfigMap instead of a Secret."
-    answerIndex: 0
+      - "A. Create a CronJob that deletes and recreates ServiceAccount token Secrets every hour."
+      - "B. Configure kube-apiserver with --service-account-extend-token-expiration=false and take no other action."
+      - "C. Mount the ServiceAccount token from a ConfigMap instead of a Secret."
+      - "D. Use projected ServiceAccount token volumes with specified audience and expirationSeconds, and set automountServiceAccountToken: false on the default ServiceAccount."
+    answerIndex: 3
     explanation: "Projected ServiceAccount token volumes use the TokenRequest API to issue time-limited, audience-bound tokens that kubelet automatically rotates before expiration. This is the modern replacement for legacy non-expiring Secret-based tokens. Disabling automount on the default SA prevents legacy token creation."
     refs:
       - "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/"
@@ -490,11 +495,11 @@ questions:
     tags: ["troubleshooting", "image", "imagepullbackoff"]
     question: "A newly deployed Pod shows status ImagePullBackOff. The image name in the spec is myregistry.internal:5000/app:v2. What should you check first?"
     choices:
-      - "A. Verify the image name and tag exist in the registry, and that imagePullSecrets with valid credentials are configured for the Pod's ServiceAccount."
-      - "B. Increase the Pod's CPU request to allow faster image downloads."
-      - "C. Change the Service type to LoadBalancer to improve registry connectivity."
-      - "D. Delete the node's kubelet cache directory and reboot."
-    answerIndex: 0
+      - "A. Increase the Pod's CPU request to allow faster image downloads."
+      - "B. Change the Service type to LoadBalancer to improve registry connectivity."
+      - "C. Delete the node's kubelet cache directory and reboot."
+      - "D. Verify the image name and tag exist in the registry, and that imagePullSecrets with valid credentials are configured for the Pod's ServiceAccount."
+    answerIndex: 3
     explanation: "ImagePullBackOff indicates the container runtime failed to pull the specified image. Common causes are wrong image name/tag, missing or expired registry credentials in imagePullSecrets, or network connectivity to the registry. CPU requests and Service types do not affect image pulling."
     refs:
       - "https://kubernetes.io/docs/concepts/containers/images/"
@@ -505,11 +510,11 @@ questions:
     tags: ["job", "completions", "parallelism", "workloads"]
     question: "A batch workload must process exactly 10 items with at most 3 workers running concurrently. If any single item fails, the Job should retry that item up to 4 times before marking the Job as failed. How should the Job be configured?"
     choices:
-      - "A. Set completions: 10, parallelism: 3, and backoffLimit: 4 in the Job spec."
-      - "B. Create 10 separate Jobs each with parallelism: 1 and manage them with a CronJob."
-      - "C. Use a Deployment with replicas: 3 and add a completions label."
+      - "A. Create 10 separate Jobs each with parallelism: 1 and manage them with a CronJob."
+      - "B. Use a Deployment with replicas: 3 and add a completions label."
+      - "C. Set completions: 10, parallelism: 3, and backoffLimit: 4 in the Job spec."
       - "D. Set completions: 10 and parallelism: 10, and use a PodDisruptionBudget to limit concurrency."
-    answerIndex: 0
+    answerIndex: 2
     explanation: "The Job controller uses completions to track how many successful Pod completions are needed, parallelism to cap concurrent Pods, and backoffLimit to control retries before failure. This combination provides exact control over work distribution, concurrency, and failure tolerance in a single Job resource."
     refs:
       - "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
@@ -520,11 +525,11 @@ questions:
     tags: ["kube-proxy", "ipvs", "networking", "performance"]
     question: "A cluster with over 5,000 Services experiences high latency in Service routing. kube-proxy is running in iptables mode. Network engineers recommend switching to IPVS mode. What must be verified before and during the transition?"
     choices:
-      - "A. Ensure IPVS kernel modules (ip_vs, ip_vs_rr, ip_vs_wrr, ip_vs_sh, nf_conntrack) are loaded on all nodes, update the kube-proxy ConfigMap to mode ipvs, and restart kube-proxy Pods."
-      - "B. Simply change the kube-proxy mode flag; IPVS modules are always available in Linux kernels."
+      - "A. Simply change the kube-proxy mode flag; IPVS modules are always available in Linux kernels."
+      - "B. Ensure IPVS kernel modules (ip_vs, ip_vs_rr, ip_vs_wrr, ip_vs_sh, nf_conntrack) are loaded on all nodes, update the kube-proxy ConfigMap to mode ipvs, and restart kube-proxy Pods."
       - "C. Install a new CNI plugin, as IPVS mode requires Calico specifically."
       - "D. Drain all nodes, switch the mode, and re-add them to the cluster one by one."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "IPVS mode uses kernel-level load balancing with O(1) connection processing, but requires specific kernel modules to be loaded. The transition involves verifying module availability, updating the kube-proxy configuration, and rolling restart of kube-proxy. IPVS is CNI-agnostic and does not require full node drain."
     refs:
       - "https://kubernetes.io/docs/reference/networking/virtual-ips/"
@@ -534,11 +539,11 @@ questions:
     tags: ["service", "nodeport", "exposure"]
     question: "In an on-prem cluster without a cloud load balancer, you need temporary external access to an internal web app. Which Service type is appropriate?"
     choices:
-      - "A. ClusterIP"
-      - "B. NodePort"
+      - "A. NodePort"
+      - "B. ClusterIP"
       - "C. ExternalName"
       - "D. Headless Service"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "NodePort exposes the service on a static port across all nodes, which works without cloud-provider integration. ClusterIP is internal only, and ExternalName only maps DNS names. Headless services do not provide node-level external exposure by themselves."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/service/"
@@ -549,11 +554,11 @@ questions:
     tags: ["ingress", "ingressclass", "controller"]
     question: "An NGINX Ingress controller is installed with class nginx, but a newly created Ingress never gets configured. What is the likely fix?"
     choices:
-      - "A. Set spec.ingressClassName: nginx on the Ingress resource."
-      - "B. Change the backing Service selector to app=nginx-ingress."
-      - "C. Restart kubectl on the admin workstation."
-      - "D. Enable hostPID in the backend Deployment."
-    answerIndex: 0
+      - "A. Change the backing Service selector to app=nginx-ingress."
+      - "B. Restart kubectl on the admin workstation."
+      - "C. Enable hostPID in the backend Deployment."
+      - "D. Set spec.ingressClassName: nginx on the Ingress resource."
+    answerIndex: 3
     explanation: "Ingress controllers watch only resources matching their configured class. Setting ingressClassName ensures the NGINX controller picks up and programs routes. Service selector changes are unrelated to controller selection."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/ingress/"
@@ -579,11 +584,11 @@ questions:
     tags: ["service", "endpoints", "selector"]
     question: "A Service exists, but client requests time out. Pods are Running, yet the Service has no endpoints. What is the most likely issue?"
     choices:
-      - "A. Service selector labels do not match Pod labels, so endpoints are never populated."
-      - "B. CoreDNS cache is stale and requires manual flush."
+      - "A. CoreDNS cache is stale and requires manual flush."
+      - "B. Service selector labels do not match Pod labels, so endpoints are never populated."
       - "C. The container image was built on a different Linux distro."
       - "D. The Service should be changed to type LoadBalancer immediately."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Endpoint objects are generated when Service selectors match running Pod labels. Empty endpoints with healthy pods strongly suggests selector mismatch. DNS cache or Service type changes cannot fix incorrect label selection."
     refs:
       - "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/"
@@ -594,11 +599,11 @@ questions:
     tags: ["storageclass", "pvc", "dynamic-provisioning"]
     question: "A PVC remains Pending in a cluster where no default StorageClass is configured. What is the correct remediation?"
     choices:
-      - "A. Specify a valid storageClassName on the PVC or mark an existing StorageClass as default."
-      - "B. Convert the PVC manifest into a ConfigMap and mount it."
+      - "A. Convert the PVC manifest into a ConfigMap and mount it."
+      - "B. Specify a valid storageClassName on the PVC or mark an existing StorageClass as default."
       - "C. Set accessMode to ReadWriteMany regardless of backend capability."
       - "D. Restart kube-controller-manager and wait for automatic class creation."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Dynamic provisioning depends on a StorageClass and matching provisioner. Without a default class, PVCs need an explicit storageClassName or a defined default class. Access mode changes alone do not trigger provisioning."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/storage-classes/"
@@ -610,10 +615,10 @@ questions:
     question: "A content service needs the same writable data mounted by multiple Pods across different nodes. Which storage approach is appropriate?"
     choices:
       - "A. hostPath volume with ReadWriteOnce"
-      - "B. NFS or CSI-backed storage that supports ReadWriteMany, requested via a PVC"
-      - "C. emptyDir volume with medium: Memory"
-      - "D. local PersistentVolume tied to a single node"
-    answerIndex: 1
+      - "B. emptyDir volume with medium: Memory"
+      - "C. local PersistentVolume tied to a single node"
+      - "D. NFS or CSI-backed storage that supports ReadWriteMany, requested via a PVC"
+    answerIndex: 3
     explanation: "Multi-node shared writes require a backend supporting ReadWriteMany. NFS or compatible CSI drivers are typical solutions for this access pattern. hostPath, emptyDir, and local node-bound volumes do not satisfy durable multi-node RWX requirements."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
@@ -624,11 +629,11 @@ questions:
     tags: ["pv", "pvc", "reclaim-policy"]
     question: "Before deleting a claim, an administrator must ensure underlying data is preserved for forensic analysis. Which PV setting is required?"
     choices:
-      - "A. Set persistentVolumeReclaimPolicy to Retain on the PV."
-      - "B. Set persistentVolumeReclaimPolicy to Delete to avoid stale data."
-      - "C. Change access mode to ReadOnlyMany."
+      - "A. Set persistentVolumeReclaimPolicy to Delete to avoid stale data."
+      - "B. Change access mode to ReadOnlyMany."
+      - "C. Set persistentVolumeReclaimPolicy to Retain on the PV."
       - "D. Remove all finalizers from the namespace."
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Retain prevents automatic backend deletion when the PVC is removed, preserving data for manual recovery. Delete would remove the volume and violate the requirement. Access modes do not control reclaim lifecycle."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaiming"
@@ -639,11 +644,11 @@ questions:
     tags: ["troubleshooting", "nodes", "kubelet"]
     question: "A worker node shows NotReady after a reboot, and workloads stop scheduling there. What should you inspect first?"
     choices:
-      - "A. Node conditions/events and kubelet logs on that node to identify runtime, CNI, or cert errors."
-      - "B. Delete all Pods from healthy nodes to rebalance the cluster."
+      - "A. Delete all Pods from healthy nodes to rebalance the cluster."
+      - "B. Node conditions/events and kubelet logs on that node to identify runtime, CNI, or cert errors."
       - "C. Rotate the entire cluster CA immediately."
       - "D. Remove the node from etcd membership manually."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Node status and kubelet logs are the fastest path to root cause for NotReady conditions. They reveal runtime connectivity, networking, and certificate issues directly. Broad destructive actions should come only after targeted diagnosis."
     refs:
       - "https://kubernetes.io/docs/tasks/debug/debug-cluster/"
@@ -669,11 +674,11 @@ questions:
     tags: ["monitoring", "resource-usage", "kubectl-top"]
     question: "During an incident, you need a quick view of top CPU consumers across namespaces. Which command is most appropriate?"
     choices:
-      - "A. kubectl top pod -A"
-      - "B. kubectl get pod -A -o wide"
+      - "A. kubectl get pod -A -o wide"
+      - "B. kubectl top pod -A"
       - "C. kubectl describe node | grep Image"
       - "D. kubectl api-resources"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "kubectl top provides live CPU and memory usage from the metrics pipeline for fast triage. It is the standard built-in command for utilization checks. Basic get/describe outputs do not show current runtime consumption."
     refs:
       - "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/"
@@ -699,11 +704,11 @@ questions:
     tags: ["scheduling", "failedscheduling", "resources"]
     question: "A Pod is stuck Pending with event '0/5 nodes are available: 5 Insufficient cpu'. What is the best next step?"
     choices:
-      - "A. Describe the Pod to confirm scheduling details, then reduce CPU requests or add node capacity."
-      - "B. Delete the kube-scheduler Pod and let kubelet reschedule workloads directly."
+      - "A. Delete the kube-scheduler Pod and let kubelet reschedule workloads directly."
+      - "B. Describe the Pod to confirm scheduling details, then reduce CPU requests or add node capacity."
       - "C. Change the Service type to ClusterIP."
       - "D. Set imagePullPolicy to Never for the Pod."
-    answerIndex: 0
+    answerIndex: 1
     explanation: "FailedScheduling events already indicate a resource-fit problem. You should validate details and either adjust workload requests or provide more cluster capacity. Service settings and image pull behavior do not affect scheduler CPU fit checks."
     refs:
       - "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/"
@@ -714,11 +719,11 @@ questions:
     tags: ["service", "nodeport", "kube-proxy"]
     question: "A NodePort service works through two nodes but times out on one specific node. What should you verify first on the failing node?"
     choices:
-      - "A. kube-proxy health and host firewall/iptables rules affecting NodePort traffic"
-      - "B. CoreDNS deployment replica count"
-      - "C. Whether the Service has an ExternalName"
-      - "D. TLS certificates for the kube-apiserver"
-    answerIndex: 0
+      - "A. CoreDNS deployment replica count"
+      - "B. Whether the Service has an ExternalName"
+      - "C. TLS certificates for the kube-apiserver"
+      - "D. kube-proxy health and host firewall/iptables rules affecting NodePort traffic"
+    answerIndex: 3
     explanation: "NodePort traffic depends on per-node packet handling configured by kube-proxy and host networking rules. A single-node failure pattern strongly points to node-local kube-proxy or firewall issues. DNS and API server certificates are unrelated to this datapath symptom."
     refs:
       - "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/"
@@ -729,11 +734,11 @@ questions:
     tags: ["etcd", "backup", "restore"]
     question: "After disk corruption on a control-plane node, etcd reports unhealthy and API requests intermittently fail. Which recovery path is most appropriate?"
     choices:
-      - "A. Restore etcd from a recent snapshot and restart control-plane static pods with the restored data directory."
-      - "B. Delete all namespaces to reduce etcd object count."
-      - "C. Disable RBAC to simplify API operations during incident response."
+      - "A. Delete all namespaces to reduce etcd object count."
+      - "B. Disable RBAC to simplify API operations during incident response."
+      - "C. Restore etcd from a recent snapshot and restart control-plane static pods with the restored data directory."
       - "D. Reinstall kubelet on all worker nodes first."
-    answerIndex: 0
+    answerIndex: 2
     explanation: "When etcd state is corrupted, snapshot restore is the reliable recovery mechanism. In kubeadm environments, etcd and apiserver static pod configuration must reference restored data correctly. Namespace deletion and RBAC changes do not repair datastore integrity."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/"
@@ -744,11 +749,11 @@ questions:
     tags: ["networkpolicy", "dns", "egress", "troubleshooting"]
     question: "Only Pods in namespace payments fail DNS lookups to external domains after a new egress policy rollout. What is the most likely fix?"
     choices:
-      - "A. Update NetworkPolicy to allow egress DNS traffic (UDP/TCP 53) to CoreDNS and required external destinations."
-      - "B. Change the CoreDNS Service type to NodePort for all namespaces."
-      - "C. Enable hostPID on payments Pods so DNS bypasses policy."
-      - "D. Remove readiness probes from the affected Deployments."
-    answerIndex: 0
+      - "A. Change the CoreDNS Service type to NodePort for all namespaces."
+      - "B. Enable hostPID on payments Pods so DNS bypasses policy."
+      - "C. Remove readiness probes from the affected Deployments."
+      - "D. Update NetworkPolicy to allow egress DNS traffic (UDP/TCP 53) to CoreDNS and required external destinations."
+    answerIndex: 3
     explanation: "Restrictive egress policies commonly break DNS if traffic to CoreDNS is not explicitly allowed. Allowing UDP/TCP 53 plus required destinations restores name resolution and outbound connectivity. Pod process namespace settings and probes do not fix network policy blocks."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
@@ -759,11 +764,11 @@ questions:
     tags: ["rbac", "rolebinding", "scope"]
     question: "A user should have read-only access to Pods only in the namespace dev. Which binding best matches this least-privilege requirement?"
     choices:
-      - "A. RoleBinding in namespace dev that binds a Role to the user"
-      - "B. ClusterRoleBinding that binds cluster-admin to the user"
-      - "C. RoleBinding in kube-system that binds a ClusterRole to the user"
-      - "D. Disable RBAC and rely on namespace naming"
-    answerIndex: 0
+      - "A. ClusterRoleBinding that binds cluster-admin to the user"
+      - "B. RoleBinding in kube-system that binds a ClusterRole to the user"
+      - "C. Disable RBAC and rely on namespace naming"
+      - "D. RoleBinding in namespace dev that binds a Role to the user"
+    answerIndex: 3
     explanation: "A Role and RoleBinding scoped to the dev namespace limits permissions to that namespace only. ClusterRoleBinding grants cluster-wide privileges, which violates least privilege and can expose unrelated namespaces."
     refs:
       - "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
@@ -789,11 +794,11 @@ questions:
     tags: ["ingress", "controllers", "troubleshooting"]
     question: "You create an Ingress resource, but traffic never reaches the backend Service. The cluster has no Ingress controller installed. What is the most accurate explanation?"
     choices:
-      - "A. Ingress is only a resource definition; it requires an Ingress controller to implement routing"
-      - "B. Ingress works automatically as soon as kube-proxy is running"
-      - "C. Ingress is a replacement for Services, so the Service should be deleted"
-      - "D. Ingress only works if Pods use hostNetwork"
-    answerIndex: 0
+      - "A. Ingress works automatically as soon as kube-proxy is running"
+      - "B. Ingress is a replacement for Services, so the Service should be deleted"
+      - "C. Ingress only works if Pods use hostNetwork"
+      - "D. Ingress is only a resource definition; it requires an Ingress controller to implement routing"
+    answerIndex: 3
     explanation: "Kubernetes Ingress objects describe desired HTTP(S) routing but do not perform routing themselves. Without an Ingress controller, no component programs the data plane, so requests will not be forwarded to backends."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/ingress/"
@@ -804,11 +809,11 @@ questions:
     tags: ["scheduling", "affinity", "node-affinity"]
     question: "A Pod must run only on nodes labeled disktype=ssd. Which scheduling feature enforces this requirement?"
     choices:
-      - "A. requiredDuringSchedulingIgnoredDuringExecution nodeAffinity"
-      - "B. preferredDuringSchedulingIgnoredDuringExecution podAffinity"
+      - "A. preferredDuringSchedulingIgnoredDuringExecution podAffinity"
+      - "B. requiredDuringSchedulingIgnoredDuringExecution nodeAffinity"
       - "C. A PodDisruptionBudget"
       - "D. A Service selector"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Required node affinity enforces hard placement constraints so the Pod will not schedule unless a node matches. A Service selector matches Pods for traffic routing and does not influence the scheduler."
     refs:
       - "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
@@ -819,11 +824,11 @@ questions:
     tags: ["storage", "pvc", "pv"]
     question: "A Pod mounts a PersistentVolumeClaim, but the PVC is still Pending and no PV is bound. In a cluster without dynamic provisioning, what must exist for the PVC to bind?"
     choices:
-      - "A. A matching PersistentVolume that satisfies capacity, access modes, and storageClassName"
-      - "B. A Deployment with the same name as the PVC"
+      - "A. A Deployment with the same name as the PVC"
+      - "B. A matching PersistentVolume that satisfies capacity, access modes, and storageClassName"
       - "C. A ConfigMap containing the PV YAML"
       - "D. A Service of type LoadBalancer"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Without dynamic provisioning, Kubernetes can only bind a PVC to an existing PV that matches requested attributes. Services and ConfigMaps do not create or satisfy PV objects for storage binding."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
@@ -834,11 +839,11 @@ questions:
     tags: ["resource-quotas", "policy", "namespaces"]
     question: "A namespace should be limited to a maximum of 10 Pods and 4 CPU total requests across all workloads. Which Kubernetes object enforces this?"
     choices:
-      - "A. ResourceQuota"
-      - "B. Ingress"
+      - "A. Ingress"
+      - "B. ResourceQuota"
       - "C. PriorityClass"
       - "D. DaemonSet"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "ResourceQuota enforces aggregate limits within a namespace, such as counts of objects and total requested/limited CPU and memory. PriorityClass affects scheduling priority, but it does not enforce per-namespace resource ceilings."
     refs:
       - "https://kubernetes.io/docs/concepts/policy/resource-quotas/"
@@ -849,11 +854,11 @@ questions:
     tags: ["helm", "package-management", "basics"]
     question: "A team wants to install a chart and be able to upgrade or roll back it later using a named release. Which tool is designed for this workflow?"
     choices:
-      - "A. Helm"
-      - "B. kubeadm"
+      - "A. kubeadm"
+      - "B. Helm"
       - "C. etcdctl"
       - "D. crictl"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Helm manages application packaging as charts and tracks installations as releases with history for upgrades and rollbacks. kubeadm bootstraps clusters, and etcdctl/crictl are troubleshooting/admin tools rather than application release managers."
     refs:
       - "https://helm.sh/docs/intro/using_helm/"
@@ -879,11 +884,11 @@ questions:
     tags: ["scheduling", "pod-anti-affinity", "availability"]
     question: "A Deployment has 3 replicas and must avoid placing more than one replica on the same node to reduce single-node failure impact. Which setting is most direct?"
     choices:
-      - "A. required podAntiAffinity on the app label with topologyKey kubernetes.io/hostname"
-      - "B. A Service of type ClusterIP"
-      - "C. A Secret mounted as a volume"
+      - "A. A Service of type ClusterIP"
+      - "B. A Secret mounted as a volume"
+      - "C. required podAntiAffinity on the app label with topologyKey kubernetes.io/hostname"
       - "D. A ConfigMap with replica count"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Pod anti-affinity can enforce replica separation by hostname so replicas do not co-locate on the same node. Services and configuration objects do not control where the scheduler places replicas."
     refs:
       - "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
@@ -894,11 +899,11 @@ questions:
     tags: ["networkpolicy", "egress", "dns"]
     question: "A namespace has default-deny egress NetworkPolicies. Pods now fail name resolution because they cannot reach CoreDNS. What is the best fix?"
     choices:
-      - "A. Add an egress rule allowing UDP/TCP 53 to the kube-dns Service/Pods"
-      - "B. Change every application image to include a /etc/hosts file"
-      - "C. Run Pods with hostNetwork to bypass policy"
-      - "D. Disable the CNI plugin on affected nodes"
-    answerIndex: 0
+      - "A. Change every application image to include a /etc/hosts file"
+      - "B. Run Pods with hostNetwork to bypass policy"
+      - "C. Disable the CNI plugin on affected nodes"
+      - "D. Add an egress rule allowing UDP/TCP 53 to the kube-dns Service/Pods"
+    answerIndex: 3
     explanation: "With default-deny egress, DNS traffic must be explicitly allowed to CoreDNS to restore resolution. hostNetwork and disabling CNI are broad changes that increase risk and are not appropriate for a targeted DNS break caused by policy."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
@@ -909,11 +914,11 @@ questions:
     tags: ["ingress", "exposure", "bare-metal"]
     question: "In a bare-metal cluster without a cloud load balancer, an NGINX Ingress controller is deployed. What is a common way to expose the controller externally?"
     choices:
-      - "A. Expose the Ingress controller Service as NodePort (or via MetalLB)"
-      - "B. Change all backend Services to ExternalName"
+      - "A. Change all backend Services to ExternalName"
+      - "B. Expose the Ingress controller Service as NodePort (or via MetalLB)"
       - "C. Disable kube-proxy to force direct routing"
       - "D. Convert all Deployments to hostNetwork"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Without a cloud LoadBalancer, NodePort is a common exposure method, and projects like MetalLB can provide LoadBalancer semantics on-prem. Changing backend service types or disabling kube-proxy does not correctly expose the Ingress controller entry point."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport"
@@ -939,11 +944,11 @@ questions:
     tags: ["etcd", "backup", "snapshot"]
     question: "You need to back up the Kubernetes datastore in a kubeadm cluster. Which action best represents an etcd backup?"
     choices:
-      - "A. Take an etcd snapshot using etcdctl snapshot save with the correct endpoint and certificates"
-      - "B. Export all Deployments with kubectl get deploy -o yaml"
+      - "A. Export all Deployments with kubectl get deploy -o yaml"
+      - "B. Take an etcd snapshot using etcdctl snapshot save with the correct endpoint and certificates"
       - "C. Copy /var/log/containers to external storage"
       - "D. Backup only the kubelet config files from worker nodes"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "The authoritative cluster state is stored in etcd, and a snapshot is the canonical backup artifact for restore operations. Exporting workload YAML or copying logs does not capture the full datastore state required to recover the control plane."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/"
@@ -969,11 +974,11 @@ questions:
     tags: ["rbac", "nonresourceurls", "security"]
     question: "A monitoring team needs to GET the Kubernetes API non-resource endpoint /metrics but must not access any namespaced resources. Which RBAC rule is required?"
     choices:
-      - "A. A ClusterRole with nonResourceURLs: ['/metrics'] and verbs: ['get'] bound via ClusterRoleBinding"
-      - "B. A Role in kube-system with resources: ['pods'] and verbs: ['list']"
-      - "C. A RoleBinding that grants edit to the monitoring ServiceAccount"
+      - "A. A Role in kube-system with resources: ['pods'] and verbs: ['list']"
+      - "B. A RoleBinding that grants edit to the monitoring ServiceAccount"
+      - "C. A ClusterRole with nonResourceURLs: ['/metrics'] and verbs: ['get'] bound via ClusterRoleBinding"
       - "D. A NetworkPolicy that allows traffic to the API server"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Non-resource URLs are authorized with ClusterRoles using nonResourceURLs rather than resource rules, so this must be expressed at cluster scope. NetworkPolicy controls network reachability, but it does not grant authorization to access API endpoints."
     refs:
       - "https://kubernetes.io/docs/reference/access-authn-authz/rbac/#referring-to-resources"
@@ -984,11 +989,11 @@ questions:
     tags: ["networkpolicy", "namespace-selector", "segmentation"]
     question: "Namespace backend has a default-deny ingress policy. You must allow ingress only from Pods labeled app=web in namespace frontend to TCP 8080 on backend Pods. What is required?"
     choices:
-      - "A. A NetworkPolicy selecting backend Pods with an ingress from a namespaceSelector for frontend and a podSelector for app=web, plus port 8080"
-      - "B. Change the backend Service type to NodePort"
-      - "C. Enable hostNetwork on backend Pods"
+      - "A. Change the backend Service type to NodePort"
+      - "B. Enable hostNetwork on backend Pods"
+      - "C. A NetworkPolicy selecting backend Pods with an ingress from a namespaceSelector for frontend and a podSelector for app=web, plus port 8080"
       - "D. Add an Ingress resource to the frontend namespace"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "NetworkPolicies can combine namespaceSelector and podSelector to precisely scope allowed sources, which is the least-privilege approach for cross-namespace access. Service type and hostNetwork changes bypass or ignore the segmentation intent rather than implementing it."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
@@ -999,11 +1004,11 @@ questions:
     tags: ["crd", "versioning", "apiextensions"]
     question: "You add a new CRD version v2 while keeping v1 for backward compatibility. You want clients to read/write both versions, but etcd should store only one canonical version. Which CRD configuration supports this?"
     choices:
-      - "A. Mark both versions as served: true, and set exactly one version as storage: true"
-      - "B. Set storage: true on all versions so etcd stores multiple copies"
-      - "C. Disable the OpenAPI schema so any version is accepted"
+      - "A. Set storage: true on all versions so etcd stores multiple copies"
+      - "B. Disable the OpenAPI schema so any version is accepted"
+      - "C. Mark both versions as served: true, and set exactly one version as storage: true"
       - "D. Use a ConfigMap instead of a CRD for versioning"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "CRD versioning supports multiple served versions while requiring exactly one storage version for etcd persistence. Marking multiple storage versions is invalid and can lead to inconsistent storage behavior."
     refs:
       - "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning/"
@@ -1014,11 +1019,11 @@ questions:
     tags: ["etcd", "restore", "control-plane"]
     question: "After restoring an etcd snapshot on a kubeadm control-plane node, the API server still fails because it points to the old data directory. What is the most direct fix?"
     choices:
-      - "A. Update the etcd static Pod manifest to use the restored data-dir path, then let kubelet restart the static Pod"
-      - "B. Reinstall kubectl on all admin workstations"
+      - "A. Reinstall kubectl on all admin workstations"
+      - "B. Update the etcd static Pod manifest to use the restored data-dir path, then let kubelet restart the static Pod"
       - "C. Delete all worker nodes and rejoin them"
       - "D. Change CoreDNS to NodePort"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "In kubeadm, etcd commonly runs as a static pod, and the manifest controls the data directory location. If the manifest points to the wrong data-dir, etcd cannot start with the restored snapshot data."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/"
@@ -1029,11 +1034,11 @@ questions:
     tags: ["storage", "volume-expansion", "pvc"]
     question: "A PVC needs to be expanded from 10Gi to 20Gi with minimal disruption. The underlying CSI driver supports expansion. What must be true for Kubernetes to allow this change?"
     choices:
-      - "A. The StorageClass must set allowVolumeExpansion: true and the PVC spec.resources.requests.storage must be increased"
-      - "B. The PV reclaim policy must be Retain"
+      - "A. The PV reclaim policy must be Retain"
+      - "B. The StorageClass must set allowVolumeExpansion: true and the PVC spec.resources.requests.storage must be increased"
       - "C. The Service type must be LoadBalancer"
       - "D. The Pod must use hostPath volumes instead of PVCs"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "PVC expansion requires StorageClass allowVolumeExpansion and a supported driver, after which increasing the requested storage triggers resize. Reclaim policies and Service types are unrelated to volume expansion behavior."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/persistent-volumes/#expanding-persistent-volumes-claims"
@@ -1059,11 +1064,11 @@ questions:
     tags: ["cluster-architecture", "control-plane", "components"]
     question: "Which control-plane component is responsible for persisting all cluster state in a Kubernetes cluster?"
     choices:
-      - "A. etcd"
-      - "B. kube-scheduler"
-      - "C. kube-controller-manager"
-      - "D. cloud-controller-manager"
-    answerIndex: 0
+      - "A. kube-scheduler"
+      - "B. kube-controller-manager"
+      - "C. cloud-controller-manager"
+      - "D. etcd"
+    answerIndex: 3
     explanation: "etcd is the consistent and highly available key-value store used as Kubernetes' backing store for all cluster data. The scheduler assigns Pods to nodes but does not persist state."
     refs:
       - "https://kubernetes.io/docs/concepts/overview/components/#etcd"
@@ -1074,11 +1079,11 @@ questions:
     tags: ["cluster-architecture", "kubelet", "node"]
     question: "What is the primary role of the kubelet on a worker node?"
     choices:
-      - "A. Ensuring containers described in PodSpecs are running and healthy"
-      - "B. Assigning IP addresses to Pods via DHCP"
-      - "C. Scheduling Pods to appropriate nodes"
+      - "A. Assigning IP addresses to Pods via DHCP"
+      - "B. Scheduling Pods to appropriate nodes"
+      - "C. Ensuring containers described in PodSpecs are running and healthy"
       - "D. Storing cluster state in etcd"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "The kubelet is an agent running on each node that takes PodSpecs and ensures the described containers are running and healthy. Scheduling is handled by kube-scheduler, not the kubelet."
     refs:
       - "https://kubernetes.io/docs/concepts/overview/components/#kubelet"
@@ -1089,11 +1094,11 @@ questions:
     tags: ["cluster-architecture", "kube-proxy", "networking"]
     question: "Which component maintains network rules on nodes to implement Kubernetes Service abstractions?"
     choices:
-      - "A. kube-proxy"
-      - "B. CoreDNS"
+      - "A. CoreDNS"
+      - "B. kube-proxy"
       - "C. kubelet"
       - "D. kube-scheduler"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "kube-proxy maintains network rules on nodes that allow network communication to Pods from inside or outside the cluster. CoreDNS provides DNS-based service discovery but does not manage iptables or IPVS rules."
     refs:
       - "https://kubernetes.io/docs/concepts/overview/components/#kube-proxy"
@@ -1104,11 +1109,11 @@ questions:
     tags: ["cluster-architecture", "api-server", "control-plane"]
     question: "Which component serves as the front-end for the Kubernetes control plane, exposing the Kubernetes API?"
     choices:
-      - "A. kube-apiserver"
-      - "B. kube-controller-manager"
-      - "C. kube-scheduler"
+      - "A. kube-controller-manager"
+      - "B. kube-scheduler"
+      - "C. kube-apiserver"
       - "D. etcd"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "kube-apiserver is the front-end for the Kubernetes control plane. It validates and processes RESTful requests, serving as the single point of interaction for all cluster management operations."
     refs:
       - "https://kubernetes.io/docs/concepts/overview/components/#kube-apiserver"
@@ -1119,11 +1124,11 @@ questions:
     tags: ["cluster-architecture", "container-runtime", "node"]
     question: "Which interface must a container runtime implement to be compatible with Kubernetes since v1.24?"
     choices:
-      - "A. Container Runtime Interface (CRI)"
-      - "B. Container Network Interface (CNI)"
+      - "A. Container Network Interface (CNI)"
+      - "B. Container Runtime Interface (CRI)"
       - "C. Container Storage Interface (CSI)"
       - "D. Open Container Initiative (OCI) only"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Since Kubernetes v1.24 removed dockershim, all container runtimes must implement the Container Runtime Interface (CRI). CNI is for networking plugins and CSI is for storage plugins."
     refs:
       - "https://kubernetes.io/docs/concepts/architecture/cri/"
@@ -1149,11 +1154,11 @@ questions:
     tags: ["cluster-architecture", "rbac", "authorization"]
     question: "A ClusterRole grants get and list permissions on Pods. A RoleBinding in namespace 'dev' binds this ClusterRole to user Alice. What can Alice do?"
     choices:
-      - "A. Get and list Pods only in the dev namespace"
-      - "B. Get and list Pods in all namespaces"
-      - "C. Get, list, and delete Pods in the dev namespace"
-      - "D. Nothing — ClusterRoles cannot be referenced by RoleBindings"
-    answerIndex: 0
+      - "A. Get and list Pods in all namespaces"
+      - "B. Get, list, and delete Pods in the dev namespace"
+      - "C. Nothing — ClusterRoles cannot be referenced by RoleBindings"
+      - "D. Get and list Pods only in the dev namespace"
+    answerIndex: 3
     explanation: "A RoleBinding can reference a ClusterRole but scopes the permissions to the binding's namespace. Alice can only get and list Pods in the dev namespace. A ClusterRoleBinding would be needed for cluster-wide access."
     refs:
       - "https://kubernetes.io/docs/reference/access-authn-authz/rbac/#rolebinding-and-clusterrolebinding"
@@ -1179,11 +1184,11 @@ questions:
     tags: ["cluster-architecture", "etcd", "restore"]
     question: "After restoring etcd from a snapshot to a new data directory, which additional step is required before the cluster resumes normal operation?"
     choices:
-      - "A. Update the etcd manifest to point --data-dir to the new directory and restart etcd"
-      - "B. Restart only kube-apiserver; etcd detects the new directory automatically"
-      - "C. Run kubeadm init to re-bootstrap the control plane"
-      - "D. Delete all existing Pods so they are rescheduled"
-    answerIndex: 0
+      - "A. Restart only kube-apiserver; etcd detects the new directory automatically"
+      - "B. Run kubeadm init to re-bootstrap the control plane"
+      - "C. Delete all existing Pods so they are rescheduled"
+      - "D. Update the etcd manifest to point --data-dir to the new directory and restart etcd"
+    answerIndex: 3
     explanation: "After restoring a snapshot with etcdctl snapshot restore, the etcd static pod manifest must be updated to point --data-dir to the restored directory. etcd does not auto-detect new data directories."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster"
@@ -1209,11 +1214,11 @@ questions:
     tags: ["workloads", "deployment", "replicas"]
     question: "Which kubectl command scales a Deployment named 'web' to 5 replicas?"
     choices:
-      - "A. kubectl scale deployment web --replicas=5"
-      - "B. kubectl resize deployment web --count=5"
-      - "C. kubectl set replicas deployment web 5"
+      - "A. kubectl resize deployment web --count=5"
+      - "B. kubectl set replicas deployment web 5"
+      - "C. kubectl scale deployment web --replicas=5"
       - "D. kubectl update deployment web --replicas=5"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "kubectl scale is the standard command to change the replica count of a workload resource. The resize, set replicas, and update commands with these flags do not exist in kubectl."
     refs:
       - "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_scale/"
@@ -1224,11 +1229,11 @@ questions:
     tags: ["workloads", "pod", "lifecycle"]
     question: "What happens when all containers in a Pod exit with exit code 0 and the Pod's restartPolicy is set to Never?"
     choices:
-      - "A. The Pod enters the Succeeded phase"
-      - "B. The Pod restarts all containers"
+      - "A. The Pod restarts all containers"
+      - "B. The Pod enters the Succeeded phase"
       - "C. The Pod enters the Failed phase"
       - "D. The Pod is automatically deleted"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "When all containers terminate successfully (exit code 0) and restartPolicy is Never, the Pod transitions to the Succeeded phase. It is not deleted automatically and remains visible until garbage collected."
     refs:
       - "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-phase"
@@ -1239,11 +1244,11 @@ questions:
     tags: ["workloads", "deployment", "rollout"]
     question: "Which command shows the rollout history of a Deployment named 'api-server'?"
     choices:
-      - "A. kubectl rollout history deployment/api-server"
-      - "B. kubectl describe deployment api-server --history"
-      - "C. kubectl get deployment api-server --revisions"
+      - "A. kubectl describe deployment api-server --history"
+      - "B. kubectl get deployment api-server --revisions"
+      - "C. kubectl rollout history deployment/api-server"
       - "D. kubectl logs deployment/api-server --rollout"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "kubectl rollout history deployment/api-server displays the revision history of the Deployment. The other commands use flags or subcommands that do not exist in kubectl."
     refs:
       - "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history/"
@@ -1269,11 +1274,11 @@ questions:
     tags: ["workloads", "daemonset", "scheduling"]
     question: "A DaemonSet should run on all nodes except those with the label 'gpu=true'. Which field in the DaemonSet spec achieves this?"
     choices:
-      - "A. spec.template.spec.affinity with a node anti-affinity rule"
-      - "B. spec.template.spec.tolerations"
+      - "A. spec.template.spec.tolerations"
+      - "B. spec.template.spec.affinity with a node anti-affinity rule"
       - "C. spec.selector.matchLabels"
       - "D. spec.template.spec.priorityClassName"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "Node anti-affinity rules in the Pod spec can exclude nodes with specific labels. Tolerations allow scheduling on tainted nodes but do not exclude labeled nodes. The selector field matches Pods, not node labels."
     refs:
       - "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#node-affinity"
@@ -1299,11 +1304,11 @@ questions:
     tags: ["workloads", "cronjob", "schedule"]
     question: "A CronJob is configured with schedule '*/5 * * * *' and concurrencyPolicy: Forbid. If a job takes 7 minutes, what happens at the next scheduled time?"
     choices:
-      - "A. The new job is skipped because the previous one is still running"
-      - "B. The new job runs in parallel with the existing one"
+      - "A. The new job runs in parallel with the existing one"
+      - "B. The new job is skipped because the previous one is still running"
       - "C. The previous job is terminated and the new one starts"
       - "D. Both jobs are queued and run sequentially"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "With concurrencyPolicy: Forbid, if the previous Job is still running when the next schedule triggers, the new Job is skipped entirely. The Allow policy would run them concurrently, and Replace would terminate the old one."
     refs:
       - "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#concurrency-policy"
@@ -1314,11 +1319,11 @@ questions:
     tags: ["workloads", "statefulset", "ordering"]
     question: "A StatefulSet has 3 replicas (web-0, web-1, web-2) with podManagementPolicy: OrderedReady. If web-1 is in a CrashLoopBackOff, what happens when you scale from 3 to 5?"
     choices:
-      - "A. Scaling is blocked because web-1 is not Ready"
-      - "B. web-3 and web-4 are created regardless of web-1's state"
+      - "A. web-3 and web-4 are created regardless of web-1's state"
+      - "B. Scaling is blocked because web-1 is not Ready"
       - "C. web-2 is terminated first and then web-3 is attempted"
       - "D. All existing Pods are restarted before scaling up"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "With OrderedReady policy, the StatefulSet controller requires all Pods at lower ordinals to be Running and Ready before creating the next Pod. Since web-1 is not Ready, web-3 cannot be created."
     refs:
       - "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#deployment-and-scaling-guarantees"
@@ -1329,11 +1334,11 @@ questions:
     tags: ["workloads", "init-containers", "pod"]
     question: "A Pod has two init containers. The first init container exits successfully, but the second fails repeatedly. What is the Pod's status?"
     choices:
-      - "A. Init:1/2 — the Pod stays in initialization and the second init container is retried"
-      - "B. Running — the main containers start while init containers retry"
-      - "C. Failed — the Pod terminates after the first init container failure"
+      - "A. Running — the main containers start while init containers retry"
+      - "B. Failed — the Pod terminates after the first init container failure"
+      - "C. Init:1/2 — the Pod stays in initialization and the second init container is retried"
       - "D. Init:CrashLoopBackOff — all init containers are restarted from the beginning"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Init containers run sequentially. If the second init container fails, it is retried per the Pod's restartPolicy, and the Pod remains in the Init phase showing Init:1/2. Main containers do not start until all init containers succeed."
     refs:
       - "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/#understanding-init-containers"
@@ -1344,11 +1349,11 @@ questions:
     tags: ["workloads", "configmap", "configuration"]
     question: "Which kubectl command creates a ConfigMap named 'app-config' from a file called 'config.properties'?"
     choices:
-      - "A. kubectl create configmap app-config --from-file=config.properties"
-      - "B. kubectl apply configmap app-config --file=config.properties"
-      - "C. kubectl generate configmap app-config --source=config.properties"
+      - "A. kubectl apply configmap app-config --file=config.properties"
+      - "B. kubectl generate configmap app-config --source=config.properties"
+      - "C. kubectl create configmap app-config --from-file=config.properties"
       - "D. kubectl new configmap app-config --data-file=config.properties"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "kubectl create configmap with --from-file creates a ConfigMap with the file name as the key and file contents as the value. The other command variations do not exist in kubectl."
     refs:
       - "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#create-configmaps-from-files"
@@ -1359,11 +1364,11 @@ questions:
     tags: ["networking", "service", "clusterip"]
     question: "What is the default Service type in Kubernetes if no type is specified?"
     choices:
-      - "A. ClusterIP"
-      - "B. NodePort"
-      - "C. LoadBalancer"
-      - "D. ExternalName"
-    answerIndex: 0
+      - "A. NodePort"
+      - "B. LoadBalancer"
+      - "C. ExternalName"
+      - "D. ClusterIP"
+    answerIndex: 3
     explanation: "When no Service type is specified, Kubernetes defaults to ClusterIP, which exposes the Service on an internal IP within the cluster. NodePort and LoadBalancer must be explicitly configured."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/service/#type-clusterip"
@@ -1389,11 +1394,11 @@ questions:
     tags: ["networking", "dns", "service-discovery"]
     question: "What is the DNS name format for a Service named 'my-svc' in namespace 'prod' within a default cluster domain?"
     choices:
-      - "A. my-svc.prod.svc.cluster.local"
-      - "B. my-svc.prod.cluster.local"
-      - "C. prod.my-svc.svc.cluster.local"
+      - "A. my-svc.prod.cluster.local"
+      - "B. prod.my-svc.svc.cluster.local"
+      - "C. my-svc.prod.svc.cluster.local"
       - "D. my-svc.svc.prod.cluster.local"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Kubernetes DNS follows the pattern <service-name>.<namespace>.svc.<cluster-domain>. With the default cluster domain of cluster.local, the full DNS name is my-svc.prod.svc.cluster.local."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#services"
@@ -1404,11 +1409,11 @@ questions:
     tags: ["networking", "ingress", "routing"]
     question: "An Ingress resource defines two rules: host 'api.example.com' routing to service 'api-svc' and host 'web.example.com' routing to service 'web-svc'. A request arrives for 'unknown.example.com'. What happens?"
     choices:
-      - "A. The request is handled by the defaultBackend if configured, or returns 404"
-      - "B. The request is round-robined between api-svc and web-svc"
-      - "C. The Ingress controller drops the connection silently"
+      - "A. The request is round-robined between api-svc and web-svc"
+      - "B. The Ingress controller drops the connection silently"
+      - "C. The request is handled by the defaultBackend if configured, or returns 404"
       - "D. The request is forwarded to the first rule's backend"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "When no host rule matches, the Ingress controller uses the defaultBackend specified in the Ingress resource. If no defaultBackend is configured, the controller typically returns a 404 response."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/ingress/#default-backend"
@@ -1419,11 +1424,11 @@ questions:
     tags: ["networking", "network-policy", "security"]
     question: "A NetworkPolicy selects Pods with label 'app=db' and allows ingress only from Pods with label 'app=api'. If no other NetworkPolicies exist, can Pods with label 'app=web' reach the 'app=db' Pods?"
     choices:
-      - "A. No — the NetworkPolicy restricts ingress to only Pods matching app=api"
-      - "B. Yes — NetworkPolicies are additive and do not deny traffic"
-      - "C. Yes — egress from app=web is not restricted"
-      - "D. No — all traffic in the namespace is blocked by default"
-    answerIndex: 0
+      - "A. Yes — NetworkPolicies are additive and do not deny traffic"
+      - "B. Yes — egress from app=web is not restricted"
+      - "C. No — all traffic in the namespace is blocked by default"
+      - "D. No — the NetworkPolicy restricts ingress to only Pods matching app=api"
+    answerIndex: 3
     explanation: "Once a NetworkPolicy selects a Pod, only explicitly allowed traffic is permitted. Since the policy only allows ingress from app=api, Pods with app=web are blocked. However, egress from app=db is unaffected since no egress rule is defined."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/network-policies/#the-networkpolicy-resource"
@@ -1434,11 +1439,11 @@ questions:
     tags: ["networking", "network-policy", "egress"]
     question: "A NetworkPolicy with an egress rule allows traffic to CIDR 10.0.0.0/16 on port 443. What happens to DNS resolution (port 53) from the selected Pods?"
     choices:
-      - "A. DNS is blocked because egress to port 53 is not explicitly allowed"
-      - "B. DNS works because kube-dns is always exempt from NetworkPolicies"
-      - "C. DNS works because port 53 is in the well-known ports range"
+      - "A. DNS works because kube-dns is always exempt from NetworkPolicies"
+      - "B. DNS works because port 53 is in the well-known ports range"
+      - "C. DNS is blocked because egress to port 53 is not explicitly allowed"
       - "D. DNS is blocked only if CoreDNS runs outside the 10.0.0.0/16 range"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "NetworkPolicies are strict — if an egress policy is applied and DNS port 53 is not explicitly allowed, DNS resolution fails. There is no automatic exemption for kube-dns. A separate egress rule for UDP/TCP port 53 must be added."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/network-policies/#default-deny-all-egress-traffic"
@@ -1449,11 +1454,11 @@ questions:
     tags: ["networking", "service", "endpoints"]
     question: "A Service of type ClusterIP has no matching Pods. What does the Endpoints object for this Service contain?"
     choices:
-      - "A. An empty subsets list with no IP addresses"
-      - "B. The Service's own ClusterIP address"
-      - "C. The node IP addresses of the cluster"
-      - "D. The Endpoints object is not created until Pods match"
-    answerIndex: 0
+      - "A. The Service's own ClusterIP address"
+      - "B. The node IP addresses of the cluster"
+      - "C. The Endpoints object is not created until Pods match"
+      - "D. An empty subsets list with no IP addresses"
+    answerIndex: 3
     explanation: "Kubernetes creates an Endpoints object for every Service, but if no Pods match the selector, the subsets list is empty. The Endpoints object still exists — it just has no addresses to route traffic to."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/service/#services-without-selectors"
@@ -1479,11 +1484,11 @@ questions:
     tags: ["networking", "ingress", "tls"]
     question: "An Ingress resource references a TLS Secret for host 'app.example.com'. The Secret contains tls.crt and tls.key. The certificate is issued for '*.example.com'. Which hosts does this TLS configuration cover?"
     choices:
-      - "A. Any single-level subdomain of example.com including app.example.com"
-      - "B. Only app.example.com exactly"
-      - "C. All subdomains at any depth under example.com"
+      - "A. Only app.example.com exactly"
+      - "B. All subdomains at any depth under example.com"
+      - "C. Any single-level subdomain of example.com including app.example.com"
       - "D. Only example.com without any subdomains"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "A wildcard certificate *.example.com covers any single-level subdomain like app.example.com, api.example.com, etc. It does not cover multi-level subdomains like sub.app.example.com or the bare domain example.com."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/ingress/#tls"
@@ -1494,11 +1499,11 @@ questions:
     tags: ["networking", "coredns", "troubleshooting"]
     question: "Pods in a cluster cannot resolve internal Service names. The CoreDNS Pods are running. Which kubectl command helps diagnose if the CoreDNS Service is correctly receiving traffic?"
     choices:
-      - "A. kubectl get endpoints -n kube-system kube-dns"
-      - "B. kubectl logs -n kube-system deployment/coredns"
-      - "C. kubectl describe configmap -n kube-system coredns"
-      - "D. kubectl get networkpolicies -n kube-system"
-    answerIndex: 0
+      - "A. kubectl logs -n kube-system deployment/coredns"
+      - "B. kubectl describe configmap -n kube-system coredns"
+      - "C. kubectl get networkpolicies -n kube-system"
+      - "D. kubectl get endpoints -n kube-system kube-dns"
+    answerIndex: 3
     explanation: "Checking the endpoints for the kube-dns Service verifies that CoreDNS Pod IPs are registered as backends. If the endpoints list is empty, traffic cannot reach CoreDNS even though the Pods are running."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/"
@@ -1524,11 +1529,11 @@ questions:
     tags: ["storage", "pvc", "persistent-volume-claim"]
     question: "A PVC requests 5Gi of storage but the smallest available PV is 10Gi with a matching StorageClass. What happens?"
     choices:
-      - "A. The PVC binds to the 10Gi PV"
-      - "B. The PVC remains Pending until a 5Gi PV is created"
-      - "C. The PVC is rejected because sizes must match exactly"
+      - "A. The PVC remains Pending until a 5Gi PV is created"
+      - "B. The PVC is rejected because sizes must match exactly"
+      - "C. The PVC binds to the 10Gi PV"
       - "D. The PV is automatically resized to 5Gi"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Kubernetes PVC binding matches based on minimum capacity, access modes, and StorageClass. A PVC requesting 5Gi will bind to a 10Gi PV if it is the smallest match available. The extra capacity is not reclaimed."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/persistent-volumes/#binding"
@@ -1539,11 +1544,11 @@ questions:
     tags: ["storage", "storageclass", "provisioning"]
     question: "A StorageClass has reclaimPolicy set to Delete. What happens to the underlying storage when the PVC bound to a dynamically provisioned PV is deleted?"
     choices:
-      - "A. The PV and its underlying storage are both deleted"
-      - "B. The PV is released but the storage is retained"
-      - "C. The PV is deleted but the storage is retained for manual cleanup"
+      - "A. The PV is released but the storage is retained"
+      - "B. The PV is deleted but the storage is retained for manual cleanup"
+      - "C. The PV and its underlying storage are both deleted"
       - "D. The PVC deletion is blocked until the PV is manually released"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "With reclaimPolicy: Delete, deleting the PVC causes the PV and the underlying storage asset (e.g., AWS EBS volume, GCE PD) to be deleted. The Retain policy would keep the storage for manual reclamation."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/storage-classes/#reclaim-policy"
@@ -1569,11 +1574,11 @@ questions:
     tags: ["storage", "pv", "reclaim-policy"]
     question: "A PersistentVolume with reclaimPolicy: Retain is released after its PVC is deleted. What is the PV's status?"
     choices:
-      - "A. Released — it cannot be bound to a new PVC without manual intervention"
-      - "B. Available — it is immediately available for new PVC claims"
-      - "C. Bound — it remains bound to the deleted PVC"
-      - "D. Deleted — the PV object is removed from the cluster"
-    answerIndex: 0
+      - "A. Available — it is immediately available for new PVC claims"
+      - "B. Bound — it remains bound to the deleted PVC"
+      - "C. Deleted — the PV object is removed from the cluster"
+      - "D. Released — it cannot be bound to a new PVC without manual intervention"
+    answerIndex: 3
     explanation: "With reclaimPolicy: Retain, the PV transitions to Released status after the PVC is deleted. An administrator must manually clean up the data and either delete the PV or remove the claimRef to make it Available again."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/persistent-volumes/#retain"
@@ -1584,11 +1589,11 @@ questions:
     tags: ["storage", "csi", "volume-snapshot"]
     question: "An administrator wants to create a point-in-time copy of a PVC's data using CSI. Which custom resource must be created?"
     choices:
-      - "A. VolumeSnapshot"
-      - "B. VolumeClone"
-      - "C. PersistentVolumeBackup"
+      - "A. VolumeClone"
+      - "B. PersistentVolumeBackup"
+      - "C. VolumeSnapshot"
       - "D. StorageSnapshot"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "VolumeSnapshot is the Kubernetes custom resource for requesting a point-in-time copy of a PVC's data through the CSI driver. It works with VolumeSnapshotClass and VolumeSnapshotContent resources."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/volume-snapshots/"
@@ -1599,11 +1604,11 @@ questions:
     tags: ["troubleshooting", "pod", "status"]
     question: "A Pod shows status ImagePullBackOff. What is the most likely cause?"
     choices:
-      - "A. The container image name is incorrect or the registry requires authentication"
-      - "B. The node has insufficient CPU resources"
-      - "C. The Pod's readiness probe is failing"
+      - "A. The node has insufficient CPU resources"
+      - "B. The Pod's readiness probe is failing"
+      - "C. The container image name is incorrect or the registry requires authentication"
       - "D. The PersistentVolumeClaim is not bound"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "ImagePullBackOff indicates Kubernetes cannot pull the specified container image. Common causes include typos in the image name, a private registry requiring imagePullSecrets, or the image tag not existing."
     refs:
       - "https://kubernetes.io/docs/concepts/containers/images/#imagepullbackoff"
@@ -1629,11 +1634,11 @@ questions:
     tags: ["troubleshooting", "node", "not-ready"]
     question: "A worker node shows status NotReady. Which is the first component to investigate on that node?"
     choices:
-      - "A. kubelet — check if the kubelet service is running and its logs"
-      - "B. kube-proxy — check the iptables rules"
+      - "A. kube-proxy — check the iptables rules"
+      - "B. kubelet — check if the kubelet service is running and its logs"
       - "C. CoreDNS — check DNS resolution on the node"
       - "D. etcd — check if the data store is accessible from the node"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "The kubelet is responsible for reporting node status to the API server. If a node is NotReady, the kubelet is likely not running or unable to communicate with the API server. kube-proxy and CoreDNS issues do not cause NotReady status."
     refs:
       - "https://kubernetes.io/docs/tasks/debug/debug-cluster/#worker-nodes"
@@ -1644,11 +1649,11 @@ questions:
     tags: ["troubleshooting", "service", "connectivity"]
     question: "A Service exists and has Endpoints, but clients receive connection timeouts. The Pods are running and healthy. Which area should you investigate next?"
     choices:
-      - "A. NetworkPolicies that may be blocking ingress to the Pod's port"
-      - "B. The container image version"
+      - "A. The container image version"
+      - "B. NetworkPolicies that may be blocking ingress to the Pod's port"
       - "C. The PersistentVolume reclaim policy"
       - "D. The Deployment's update strategy"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "If Pods are healthy and Endpoints exist but connections time out, a NetworkPolicy may be blocking traffic on the required port. Image version and PV reclaim policy do not affect network connectivity."
     refs:
       - "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/"
@@ -1659,11 +1664,11 @@ questions:
     tags: ["troubleshooting", "pod", "crashloopbackoff"]
     question: "A Pod is in CrashLoopBackOff. The container starts, runs for 2 seconds, then exits. Which command provides the most useful diagnostic information?"
     choices:
-      - "A. kubectl logs <pod-name> --previous"
-      - "B. kubectl get pod <pod-name> -o wide"
+      - "A. kubectl get pod <pod-name> -o wide"
+      - "B. kubectl logs <pod-name> --previous"
       - "C. kubectl describe node <node-name>"
       - "D. kubectl get events --sort-by=.metadata.creationTimestamp"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "kubectl logs --previous shows logs from the previous container instance, which is crucial for diagnosing why a container crashed. Without --previous, the logs may be empty if the new container hasn't produced output yet."
     refs:
       - "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/#examining-pod-logs"
@@ -1689,11 +1694,11 @@ questions:
     tags: ["troubleshooting", "dns", "networking"]
     question: "A Pod can reach external services by IP address but not by hostname. Internal Service DNS resolution also fails. Which action most likely resolves this?"
     choices:
-      - "A. Verify the CoreDNS Pods are running and the kube-dns Service has valid Endpoints"
-      - "B. Restart the kube-proxy DaemonSet"
-      - "C. Reconfigure the CNI plugin"
-      - "D. Delete and recreate the Pod's Service account"
-    answerIndex: 0
+      - "A. Restart the kube-proxy DaemonSet"
+      - "B. Reconfigure the CNI plugin"
+      - "C. Delete and recreate the Pod's Service account"
+      - "D. Verify the CoreDNS Pods are running and the kube-dns Service has valid Endpoints"
+    answerIndex: 3
     explanation: "If IP connectivity works but DNS fails for both internal and external names, the DNS service (CoreDNS) is likely down or unreachable. Checking CoreDNS Pods and the kube-dns Service Endpoints is the first step."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/"
@@ -1704,11 +1709,11 @@ questions:
     tags: ["networking", "service", "headless"]
     question: "A StatefulSet requires stable DNS names for each Pod. Which Service configuration provides this?"
     choices:
-      - "A. A headless Service with clusterIP set to None"
-      - "B. A LoadBalancer Service with sessionAffinity enabled"
-      - "C. A NodePort Service with externalTrafficPolicy: Local"
+      - "A. A LoadBalancer Service with sessionAffinity enabled"
+      - "B. A NodePort Service with externalTrafficPolicy: Local"
+      - "C. A headless Service with clusterIP set to None"
       - "D. A ClusterIP Service with publishNotReadyAddresses: true"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "A headless Service (clusterIP: None) creates DNS A records for each Pod in the StatefulSet with the pattern <pod-name>.<service-name>.<namespace>.svc.cluster.local, providing stable, unique DNS identities."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/service/#headless-services"
@@ -1719,11 +1724,11 @@ questions:
     tags: ["workloads", "probes", "health"]
     question: "A container's readiness probe fails. What effect does this have on the Pod?"
     choices:
-      - "A. The Pod's IP is removed from the Service's Endpoints, stopping traffic routing"
-      - "B. The container is restarted by the kubelet"
-      - "C. The Pod is evicted from the node"
-      - "D. The Pod is deleted and a new one is created by the controller"
-    answerIndex: 0
+      - "A. The container is restarted by the kubelet"
+      - "B. The Pod is evicted from the node"
+      - "C. The Pod is deleted and a new one is created by the controller"
+      - "D. The Pod's IP is removed from the Service's Endpoints, stopping traffic routing"
+    answerIndex: 3
     explanation: "A failed readiness probe removes the Pod from the Service's Endpoints, so no new traffic is routed to it. Unlike liveness probe failure, the container is NOT restarted. The Pod continues running."
     refs:
       - "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-readiness-probes"
@@ -1749,11 +1754,11 @@ questions:
     tags: ["cluster-architecture", "namespace", "basics"]
     question: "Which kubectl command lists all namespaces in the cluster?"
     choices:
-      - "A. kubectl get namespaces"
-      - "B. kubectl list ns"
-      - "C. kubectl show namespaces"
-      - "D. kubectl describe cluster --namespaces"
-    answerIndex: 0
+      - "A. kubectl list ns"
+      - "B. kubectl show namespaces"
+      - "C. kubectl describe cluster --namespaces"
+      - "D. kubectl get namespaces"
+    answerIndex: 3
     explanation: "kubectl get namespaces (or kubectl get ns) lists all namespaces in the cluster with their status and age. The list, show, and describe cluster commands are not valid kubectl commands for this purpose."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/namespaces/#listing-namespaces"
@@ -1794,11 +1799,11 @@ questions:
     tags: ["networking", "ingress", "path-matching"]
     question: "An Ingress defines pathType: Exact with path '/api'. Which requests match this rule?"
     choices:
-      - "A. Only requests with path exactly '/api'"
-      - "B. Requests with paths '/api', '/api/', and '/api/v1'"
-      - "C. Requests with paths starting with '/api'"
-      - "D. Requests with path '/api' case-insensitively"
-    answerIndex: 0
+      - "A. Requests with paths '/api', '/api/', and '/api/v1'"
+      - "B. Requests with paths starting with '/api'"
+      - "C. Requests with path '/api' case-insensitively"
+      - "D. Only requests with path exactly '/api'"
+    answerIndex: 3
     explanation: "pathType: Exact matches the URL path exactly and is case-sensitive. Only '/api' matches — not '/api/', '/api/v1', or '/API'. Use pathType: Prefix for prefix-based matching."
     refs:
       - "https://kubernetes.io/docs/concepts/services-networking/ingress/#path-types"
@@ -1824,11 +1829,11 @@ questions:
     tags: ["cluster-architecture", "scheduling", "affinity"]
     question: "A Pod spec has requiredDuringSchedulingIgnoredDuringExecution node affinity for label 'zone=us-east-1a'. No nodes have this label. What happens?"
     choices:
-      - "A. The Pod remains Pending indefinitely until a matching node is available"
-      - "B. The Pod is scheduled to a random node and the affinity is ignored"
-      - "C. The Pod fails with a validation error"
+      - "A. The Pod is scheduled to a random node and the affinity is ignored"
+      - "B. The Pod fails with a validation error"
+      - "C. The Pod remains Pending indefinitely until a matching node is available"
       - "D. The scheduler removes the affinity rule and schedules normally"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "requiredDuringSchedulingIgnoredDuringExecution is a hard requirement. The scheduler will not place the Pod on any node that does not match, so it stays Pending. preferredDuringScheduling would allow fallback."
     refs:
       - "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#node-affinity"
@@ -1854,11 +1859,11 @@ questions:
     tags: ["troubleshooting", "node", "drain"]
     question: "You need to perform maintenance on a node. Which command safely evicts all Pods and marks the node unschedulable?"
     choices:
-      - "A. kubectl drain <node> --ignore-daemonsets --delete-emptydir-data"
-      - "B. kubectl cordon <node>"
+      - "A. kubectl cordon <node>"
+      - "B. kubectl drain <node> --ignore-daemonsets --delete-emptydir-data"
       - "C. kubectl delete node <node>"
       - "D. kubectl taint node <node> maintenance=true:NoExecute"
-    answerIndex: 0
+    answerIndex: 1
     explanation: "kubectl drain evicts all Pods (respecting PDBs), cordons the node, and marks it unschedulable. --ignore-daemonsets is needed because DaemonSet Pods cannot be evicted. kubectl cordon only prevents new Pods without evicting existing ones."
     refs:
       - "https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/"
@@ -1869,11 +1874,11 @@ questions:
     tags: ["cluster-architecture", "pdb", "availability"]
     question: "A Deployment has 3 replicas and a PodDisruptionBudget with minAvailable: 2. You attempt to drain a node running 2 of these Pods. What happens?"
     choices:
-      - "A. Only one Pod is evicted; the second eviction is blocked until the first Pod is rescheduled and Ready"
-      - "B. Both Pods are evicted simultaneously"
-      - "C. The drain command fails immediately without evicting any Pods"
-      - "D. Both Pods are evicted and the PDB is violated"
-    answerIndex: 0
+      - "A. Both Pods are evicted simultaneously"
+      - "B. The drain command fails immediately without evicting any Pods"
+      - "C. Both Pods are evicted and the PDB is violated"
+      - "D. Only one Pod is evicted; the second eviction is blocked until the first Pod is rescheduled and Ready"
+    answerIndex: 3
     explanation: "The PDB ensures at least 2 Pods remain available. With 3 total replicas and 2 on the drained node, only 1 can be evicted initially. The drain blocks on the second Pod until the first is rescheduled and Ready, maintaining the PDB constraint."
     refs:
       - "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-budgets"
@@ -1884,11 +1889,11 @@ questions:
     tags: ["workloads", "horizontal-pod-autoscaler", "scaling"]
     question: "An HPA targets 50% average CPU utilization for a Deployment with current average utilization at 80%. What does the HPA do?"
     choices:
-      - "A. Increases the replica count to bring the average CPU utilization closer to 50%"
-      - "B. Decreases the replica count to save resources"
-      - "C. Sends an alert but takes no scaling action"
+      - "A. Decreases the replica count to save resources"
+      - "B. Sends an alert but takes no scaling action"
+      - "C. Increases the replica count to bring the average CPU utilization closer to 50%"
       - "D. Vertically scales the Pods by increasing CPU limits"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "When current utilization (80%) exceeds the target (50%), the HPA calculates the desired replicas using the formula: desiredReplicas = ceil(currentReplicas * (currentUtilization / targetUtilization)) and scales up."
     refs:
       - "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#algorithm-details"
@@ -1929,11 +1934,11 @@ questions:
     tags: ["storage", "pvc", "volume-expansion"]
     question: "A StorageClass has allowVolumeExpansion: true. After increasing a PVC's requested storage from 10Gi to 20Gi, the PV size increases but the filesystem inside the Pod still shows 10Gi. What is needed?"
     choices:
-      - "A. The Pod must be restarted to trigger filesystem resize for some storage drivers"
-      - "B. Run resize2fs manually inside the container"
-      - "C. Delete and recreate the PV with the larger size"
+      - "A. Run resize2fs manually inside the container"
+      - "B. Delete and recreate the PV with the larger size"
+      - "C. The Pod must be restarted to trigger filesystem resize for some storage drivers"
       - "D. Nothing — the filesystem will resize automatically within seconds"
-    answerIndex: 0
+    answerIndex: 2
     explanation: "Some CSI drivers require the Pod to be restarted (or the volume to be re-attached) to trigger filesystem expansion. The PV size increases immediately but the filesystem resize may require a Pod restart depending on the driver."
     refs:
       - "https://kubernetes.io/docs/concepts/storage/persistent-volumes/#expanding-persistent-volumes-claims"

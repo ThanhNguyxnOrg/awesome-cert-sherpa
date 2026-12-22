@@ -15,8 +15,8 @@ resources:
     tags: [exam-objectives, official, waterfall, agile, hybrid]
     difficulty: advanced
     language: [en]
-    notes: "Official PMI exam blueprint — People (42%), Process (50%), Business Environment (8%)."
-    last_verified: "2026-02-14"
+    notes: "Official 2026 PMP exam blueprint, live since 2026-07-09: People 33%, Process 41%, Business Environment 26%. Adds AI, sustainability and stakeholder-engagement scenarios, with more emphasis on outcomes, value and business impact."
+    last_verified: "2026-12-21"
 
   - title: "CAPM Exam Content Outline"
     type: exam-guide
@@ -550,3 +550,14 @@ resources:
     language: [en]
     notes: "Project management articles, templates, and guides — accessible PM knowledge."
     last_verified: "2026-02-14"
+
+  - title: "PMI – 2026 PMP Exam and Training Requirement Updates"
+    type: official-doc
+    url: https://www.pmi.org/certifications/project-management-pmp/new-exam
+    vendor: PMI
+    certs: [PMP]
+    tags: [official, exam-changes, 2026-blueprint, training-requirements]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official explanation of the July 2026 PMP exam update and the 2026 blueprint. From 2026-12-01, live instructor-led training hours count only when delivered by an eligible PMI ATP, China REP, or accredited academic program; self-paced courses remain open to any provider."
+    last_verified: "2026-12-21"

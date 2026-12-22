@@ -1,0 +1,216 @@
+meta:
+  category: "cloud"
+  cert: "AWS-CloudOps"
+  vendor: "AWS"
+  version: 1
+  examCode: "SOA-C03"
+  examStatus: "current"
+  examVersion: "SOA-C03 / guide 1.2"
+  blueprintVersion: "SOA-C03 exam guide 1.2 (2026-10-29)"
+  lastVerified: "2026-12-21"
+  domainWeights: {"Monitoring, Logging, Analysis, Remediation, and Performance Optimization":22,"Reliability and Business Continuity":22,"Deployment, Provisioning, and Automation":22,"Security and Compliance":16,"Networking and Content Delivery":18}
+  alignmentNote: "Current CloudOps Engineer Associate exam. Questions are original and mapped to the five official SOA-C03 domains. The resource refresh includes guide revision 1.2 (2026-10-29)."
+questions:
+  - id: "soa-c03-d1-001"
+    difficulty: "medium"
+    tags: ["domain-1","cloudwatch","alarms"]
+    objectiveIds: ["SOA-C03-D1"]
+    question: "A production EC2 fleet must alert the operations team when average CPU utilization stays above a threshold for several evaluation periods. Which service should create and evaluate the metric alarm?"
+    choices:
+      - "A. Create a CloudWatch alarm on the relevant EC2 metric with the required threshold and evaluation periods."
+      - "B. Create a Route 53 health check that evaluates CPU utilization on EC2 instances."
+      - "C. Create an S3 lifecycle rule that monitors instance health."
+      - "D. Use an IAM access analyzer finding as the CPU alert."
+    answerIndex: 0
+    explanation: "CloudWatch alarms evaluate metrics over configured periods and can notify or invoke supported actions. Route 53 health checks, S3 lifecycle rules, and IAM Access Analyzer do not evaluate EC2 CPU metrics."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d1-002"
+    difficulty: "medium"
+    tags: ["domain-1","cloudwatch-agent","logs"]
+    objectiveIds: ["SOA-C03-D1"]
+    question: "A CloudWatch dashboard must show memory and disk utilization from Linux EC2 instances. These metrics are not available from the default EC2 metric set. What should the engineer deploy?"
+    choices:
+      - "A. Enable detailed monitoring only; it automatically collects all guest operating-system metrics."
+      - "B. Install and configure the CloudWatch agent to collect operating-system metrics and logs."
+      - "C. Create a VPC endpoint for CloudWatch Logs without installing an agent."
+      - "D. Enable S3 server access logging for the EC2 instance volume."
+    answerIndex: 1
+    explanation: "The CloudWatch agent collects guest OS metrics such as memory and disk utilization, plus logs when configured. Detailed EC2 monitoring does not replace the agent for these OS-level metrics."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d1-003"
+    difficulty: "hard"
+    tags: ["domain-1","eventbridge","incident-remediation"]
+    objectiveIds: ["SOA-C03-D1"]
+    question: "An alarm enters ALARM state and the operations team wants an automated remediation workflow that routes the event to a runbook based on the affected resource. Which integration is appropriate?"
+    choices:
+      - "A. Put the alarm description in an S3 object and wait for a lifecycle event."
+      - "B. Change the EC2 instance security group manually on every alarm."
+      - "C. Use an alarm action or EventBridge rule to invoke an approved automation workflow such as Systems Manager Automation."
+      - "D. Create an IAM user for each alarm and have it poll CloudWatch."
+    answerIndex: 2
+    explanation: "CloudWatch alarm events can drive automation through supported alarm actions or EventBridge integration. Systems Manager Automation can execute governed runbooks; manually polling or using storage lifecycle events is not an operational automation design."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d2-001"
+    difficulty: "medium"
+    tags: ["domain-2","disaster-recovery","rto-rpo"]
+    objectiveIds: ["SOA-C03-D2"]
+    question: "A business-critical service has a short recovery time objective but cannot justify the cost of running a fully active duplicate environment. Which disaster recovery pattern is the most suitable compromise?"
+    choices:
+      - "A. Backup and restore only, with no pre-provisioned recovery infrastructure."
+      - "B. A pilot light that keeps only core data and no running application services."
+      - "C. An active/active design in two Regions with all traffic served continuously."
+      - "D. A warm standby environment with a scaled-down but functional copy that can be expanded during recovery."
+    answerIndex: 3
+    explanation: "Warm standby maintains a functional, reduced-capacity environment that can be scaled up quickly. Backup-and-restore and pilot light generally take longer to restore service, while active/active is usually more expensive."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d2-002"
+    difficulty: "easy"
+    tags: ["domain-2","backup","restore"]
+    objectiveIds: ["SOA-C03-D2"]
+    question: "An application stores critical data in an Amazon RDS database. The recovery plan requires point-in-time restoration after accidental writes. Which capability should the operator verify?"
+    choices:
+      - "A. Only enable enhanced monitoring because it stores a restorable copy of database contents."
+      - "B. Automated backups and point-in-time recovery are enabled and retained for the required recovery window."
+      - "C. Export CloudWatch metrics to an S3 bucket and use them to reconstruct the database."
+      - "D. Create a Route 53 failover record; DNS records contain database snapshots."
+    answerIndex: 1
+    explanation: "RDS automated backups support point-in-time recovery within the configured retention period. Monitoring metrics and DNS routing do not provide database restore points."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d2-003"
+    difficulty: "hard"
+    tags: ["domain-2","multi-az","high-availability"]
+    objectiveIds: ["SOA-C03-D2"]
+    question: "A relational workload must tolerate an Availability Zone failure with minimal operator intervention. Which RDS configuration best meets the availability requirement?"
+    choices:
+      - "A. Place the database in a single subnet and increase its instance class."
+      - "B. Create read replicas in the same Availability Zone and treat them as automatic Multi-AZ failover."
+      - "C. Deploy the database as a Multi-AZ DB instance or Multi-AZ DB cluster appropriate to the engine and workload."
+      - "D. Enable S3 versioning on the database subnet."
+    answerIndex: 2
+    explanation: "RDS Multi-AZ deployments provide synchronous standby or cluster-based availability and managed failover, depending on the deployment type. Read replicas and S3 versioning do not substitute for Multi-AZ failover."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d3-001"
+    difficulty: "medium"
+    tags: ["domain-3","cloudformation","stacksets"]
+    objectiveIds: ["SOA-C03-D3"]
+    question: "An operations team must deploy the same baseline resources to many AWS accounts and Regions from a centrally managed template. Which capability is designed for this rollout?"
+    choices:
+      - "A. An EC2 user-data script copied manually to every account."
+      - "B. A single CloudFormation stack created in one account with no cross-account deployment configuration."
+      - "C. A CloudWatch dashboard shared with all accounts."
+      - "D. AWS CloudFormation StackSets with the required account and Region targets."
+    answerIndex: 3
+    explanation: "CloudFormation StackSets deploy stacks across multiple target accounts and Regions from a common template. A single stack or dashboard cannot provision the fleet-wide baseline."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d3-002"
+    difficulty: "medium"
+    tags: ["domain-3","systems-manager","automation"]
+    objectiveIds: ["SOA-C03-D3"]
+    question: "A team needs to patch a group of managed EC2 instances on a defined maintenance schedule and record the compliance status. Which service family should it use?"
+    choices:
+      - "A. AWS Systems Manager Patch Manager with maintenance windows and patch compliance reporting."
+      - "B. AWS WAF managed rules attached to each instance."
+      - "C. Amazon Route 53 health checks with a recurring schedule."
+      - "D. Amazon S3 object replication to copy operating-system packages."
+    answerIndex: 0
+    explanation: "Systems Manager Patch Manager coordinates patch baselines, managed-node patching, maintenance windows, and compliance visibility. WAF, DNS checks, and S3 replication do not manage host patching."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d3-003"
+    difficulty: "hard"
+    tags: ["domain-3","event-driven","lambda"]
+    objectiveIds: ["SOA-C03-D3"]
+    question: "A new object uploaded to an S3 bucket must trigger a workflow that validates metadata and starts downstream processing. Which event-driven design is appropriate?"
+    choices:
+      - "A. Poll the bucket with a human-operated console session every hour."
+      - "B. Use a CloudWatch billing alarm as the object-created event source."
+      - "C. Publish the S3 object-created event to EventBridge or configure an S3 notification to invoke the processing target with appropriate permissions."
+      - "D. Add an IAM password policy to the bucket."
+    answerIndex: 2
+    explanation: "S3 event notifications and EventBridge integrations can trigger processing when an object is created. Manual polling and unrelated account controls are not event-driven designs."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d4-001"
+    difficulty: "medium"
+    tags: ["domain-4","organizations","scp","compliance"]
+    objectiveIds: ["SOA-C03-D4"]
+    question: "A regulated company must prevent member accounts from launching resources in Regions that are not approved. Which control provides an organization-wide permission guardrail?"
+    choices:
+      - "A. A CloudWatch alarm that notifies the team after any resource is launched."
+      - "B. A security group rule that blocks traffic to the unapproved Regions."
+      - "C. An S3 bucket policy applied to the central logging bucket."
+      - "D. An AWS Organizations service control policy that denies actions in disallowed Regions, with carefully scoped exceptions."
+    answerIndex: 3
+    explanation: "Service control policies define maximum available permissions for accounts in an organization and can restrict services or Regions. Alerts and network controls do not prevent resource creation through the AWS control plane."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d4-002"
+    difficulty: "hard"
+    tags: ["domain-4","config","conformance-packs"]
+    objectiveIds: ["SOA-C03-D4"]
+    question: "A security team needs continuous evaluation of whether accounts meet a predefined set of AWS configuration requirements and wants compliance findings for remediation. Which service is the best fit?"
+    choices:
+      - "A. AWS Config rules and conformance packs, with remediation actions where appropriate."
+      - "B. AWS CloudTrail alone, because event history automatically determines configuration compliance."
+      - "C. Amazon Route 53 Resolver, because DNS queries prove all resource settings are compliant."
+      - "D. Amazon S3 Inventory, because object listings evaluate every AWS resource configuration."
+    answerIndex: 0
+    explanation: "AWS Config evaluates resource configuration against rules and conformance packs and can support remediation. CloudTrail records API activity but does not by itself evaluate configuration state."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "soa-c03-d5-001"
+    difficulty: "medium"
+    tags: ["domain-5","route53","routing-policy"]
+    objectiveIds: ["SOA-C03-D5"]
+    question: "A public application is deployed in two Regions. DNS should direct users to the healthy Region and fail over when the primary endpoint becomes unhealthy. Which Route 53 design is appropriate?"
+    choices:
+      - "A. Use weighted routing with equal weights and no health checks."
+      - "B. Configure health checks and a failover routing policy with primary and secondary records."
+      - "C. Create a private hosted zone and make it authoritative for public clients."
+      - "D. Use a security group as the DNS failover mechanism."
+    answerIndex: 1
+    explanation: "Route 53 failover routing uses primary and secondary records and health checks to direct DNS answers based on endpoint health. Weighted routing without health checks does not implement health-based failover."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+
+    author: "CertSherpa maintainers"

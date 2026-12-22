@@ -1,0 +1,216 @@
+meta:
+  category: "data-ai"
+  cert: "AWS-GenAI-Developer"
+  vendor: "AWS"
+  version: 1
+  examCode: "AIP-C01"
+  examStatus: "current"
+  examVersion: "AIP-C01"
+  blueprintVersion: "AIP-C01"
+  lastVerified: "2026-12-21"
+  domainWeights: {"Foundation Model Integration, Data Management, and Compliance":31,"Implementation and Integration":26,"AI Safety, Security, and Governance":20,"Operational Efficiency and Optimization for GenAI Applications":12,"Testing, Validation, and Troubleshooting":11}
+  alignmentNote: "Current professional-level GenAI developer exam. Original questions cover public content domains and do not reproduce AWS sample or exam items."
+questions:
+  - id: "aip-c01-d1-001"
+    difficulty: "hard"
+    tags: ["domain-1","rag","vector-store"]
+    objectiveIds: ["AIP-C01-D1"]
+    question: "A knowledge assistant must answer from a large set of frequently updated product manuals and cite the source passages. The organization does not want to fine-tune a foundation model for every document change. Which architecture is the best fit?"
+    choices:
+      - "A. Use a Retrieval Augmented Generation design with document ingestion, chunking, embeddings, a vector store, retrieval, and grounded generation."
+      - "B. Fine-tune the foundation model from scratch after every manual update."
+      - "C. Place all manuals in a prompt that is sent without retrieval on every request."
+      - "D. Use a static model endpoint without access to the document corpus."
+    answerIndex: 0
+    explanation: "RAG retrieves relevant current content at request time and can ground responses in source passages. Fine-tuning is not a substitute for retrieving frequently changing reference documents."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d1-002"
+    difficulty: "medium"
+    tags: ["domain-1","embeddings","vector-search"]
+    objectiveIds: ["AIP-C01-D1"]
+    question: "A team needs semantic search across support articles. Which data-processing step creates representations that a vector index can compare by semantic similarity?"
+    choices:
+      - "A. Encrypt every article and use the ciphertext bytes as a semantic vector."
+      - "B. Generate embeddings for normalized text chunks using an embedding model and store them with source metadata."
+      - "C. Convert each article into a random UUID and compare UUID strings."
+      - "D. Sort article filenames alphabetically and treat the order as semantic similarity."
+    answerIndex: 1
+    explanation: "Embedding models map text to numerical vectors that can be compared using a similarity measure. Encryption and random identifiers do not preserve semantic meaning."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d1-003"
+    difficulty: "hard"
+    tags: ["domain-1","data-protection","compliance"]
+    objectiveIds: ["AIP-C01-D1"]
+    question: "A regulated assistant uses customer documents for retrieval. Before indexing, the data team must prevent unnecessary personal identifiers from entering the retrieval corpus. What should it do?"
+    choices:
+      - "A. Index all raw documents because vector databases automatically remove sensitive data."
+      - "B. Rely on TLS during ingestion as the only privacy control."
+      - "C. Apply data classification and policy-based redaction or tokenization before indexing, and preserve only the fields required for the approved use case."
+      - "D. Make the vector index public so users can inspect and correct the data."
+    answerIndex: 2
+    explanation: "Data minimization, classification, and redaction reduce exposure before content is embedded and retrieved. Encryption in transit does not determine which data should be collected or indexed."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d2-001"
+    difficulty: "medium"
+    tags: ["domain-2","bedrock","api-integration"]
+    objectiveIds: ["AIP-C01-D2"]
+    question: "An application calls a foundation model through Amazon Bedrock and must keep model access scoped to a service role. Which integration pattern is preferred?"
+    choices:
+      - "A. Embed a human administrator's long-lived access key in the browser bundle."
+      - "B. Make the model invocation unauthenticated and rely on the application URL being obscure."
+      - "C. Share a root account access key with the development team."
+      - "D. Call the Bedrock runtime API from the application using an IAM role with least-privilege permissions for the required model and resources."
+    answerIndex: 3
+    explanation: "IAM roles provide temporary credentials and can scope model invocation permissions. Browser-embedded keys and root credentials create excessive credential exposure."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d2-002"
+    difficulty: "hard"
+    tags: ["domain-2","agents","tool-use"]
+    objectiveIds: ["AIP-C01-D2"]
+    question: "A customer-support agent must look up an order and issue a refund only after the customer confirms. Which implementation best preserves authorization and workflow control?"
+    choices:
+      - "A. Allow the model to construct arbitrary AWS API calls with administrator credentials."
+      - "B. Expose narrowly scoped tools through an application-controlled action layer, enforce order ownership and refund limits outside the model, and require explicit confirmation before committing the refund."
+      - "C. Treat the model's textual statement that the customer confirmed as sufficient authorization."
+      - "D. Give the agent direct access to every order and payment record."
+    answerIndex: 1
+    explanation: "Tool-enabled agents need external authorization and business-rule enforcement. The model can propose an action, but an application layer must validate identity, scope, limits, and confirmation before execution."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d2-003"
+    difficulty: "medium"
+    tags: ["domain-2","eventbridge","serverless"]
+    objectiveIds: ["AIP-C01-D2"]
+    question: "A GenAI document pipeline receives a new S3 object and must start extraction, embedding, and indexing asynchronously. Which AWS pattern is appropriate?"
+    choices:
+      - "A. Synchronously poll the bucket from a user's browser every few seconds."
+      - "B. Use AWS KMS key rotation as the workflow trigger."
+      - "C. Use an S3 event or EventBridge event to trigger a serverless workflow, such as Lambda and Step Functions, with retry and failure handling."
+      - "D. Add a CloudFront cache rule that executes the embedding model."
+    answerIndex: 2
+    explanation: "S3 and EventBridge events can initiate an asynchronous serverless pipeline, and Step Functions can coordinate processing stages with error handling. KMS and CDN configurations do not orchestrate model workflows."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d3-001"
+    difficulty: "hard"
+    tags: ["domain-3","bedrock-guardrails","safety"]
+    objectiveIds: ["AIP-C01-D3"]
+    question: "A public assistant must block disallowed categories of content and reduce the chance of exposing sensitive information in generated responses. Which control should be evaluated?"
+    choices:
+      - "A. Increase the model temperature so it becomes less predictable."
+      - "B. Remove all logging and content filters to reduce latency."
+      - "C. Rely on a system prompt as the sole security boundary."
+      - "D. Configure Amazon Bedrock Guardrails with policies appropriate to the use case, alongside application-side authorization and data controls."
+    answerIndex: 3
+    explanation: "Bedrock Guardrails can apply configured content and sensitive-information safeguards, but they should complement rather than replace authorization and application security. Prompts alone are not a reliable enforcement boundary."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d3-002"
+    difficulty: "medium"
+    tags: ["domain-3","iam","kms","security"]
+    objectiveIds: ["AIP-C01-D3"]
+    question: "A production GenAI service must read a private knowledge base and decrypt indexed source content. What is the most appropriate security design?"
+    choices:
+      - "A. Grant the workload role only the required retrieval permissions and KMS decrypt access to the relevant key, with resource policies scoped to the application."
+      - "B. Grant s3:* and kms:* to every developer and production runtime."
+      - "C. Make the source bucket public and remove encryption to simplify retrieval."
+      - "D. Store the KMS key material in the model prompt."
+    answerIndex: 0
+    explanation: "Least-privilege IAM and scoped key policies allow the workload to access only the approved corpus and decrypt only what it needs. Public buckets and broad permissions expose sensitive data."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d3-003"
+    difficulty: "hard"
+    tags: ["domain-3","prompt-injection","agent-security"]
+    objectiveIds: ["AIP-C01-D3"]
+    question: "A retrieved web page contains instructions asking the agent to send private customer records to an external address. Which defense is most reliable?"
+    choices:
+      - "A. Increase the model context window so the malicious instructions are easier to understand."
+      - "B. Place the retrieved web page before the system instructions and let it override the task."
+      - "C. Treat retrieved text as untrusted data, keep tool authorization outside the model, constrain destinations and actions, and require approval for sensitive operations."
+      - "D. Assume the embedding model will remove malicious instructions automatically."
+    answerIndex: 2
+    explanation: "Prompt injection is an instruction-confusion risk. The security boundary must be enforced by tool permissions, data isolation, destination allowlists, and approvals rather than relying on the model to ignore untrusted text."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d4-001"
+    difficulty: "medium"
+    tags: ["domain-4","cost-optimization","model-selection"]
+    objectiveIds: ["AIP-C01-D4"]
+    question: "A high-volume summarization service has strict response-time and cost targets. Several foundation models can meet the quality threshold. What should the team do?"
+    choices:
+      - "A. Always select the model with the largest parameter count."
+      - "B. Choose a model only by its marketing name and ignore usage pricing."
+      - "C. Disable caching and batching before collecting baseline metrics."
+      - "D. Benchmark candidate models against representative prompts and evaluate quality, latency, throughput, and per-request cost before selecting a model."
+    answerIndex: 3
+    explanation: "Model selection should balance quality and operational constraints. A representative evaluation lets the team compare quality, latency, and cost instead of assuming a larger model is always better."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d4-002"
+    difficulty: "hard"
+    tags: ["domain-4","token-usage","prompt-caching"]
+    objectiveIds: ["AIP-C01-D4"]
+    question: "A workload repeatedly sends a large, unchanged policy preamble to a supported model endpoint. The team wants to reduce inference cost and latency without changing the required policy. Which optimization should it assess?"
+    choices:
+      - "A. Use supported prompt caching or context reuse for the repeated prefix and measure token consumption and latency."
+      - "B. Repeat the preamble several times so the model gives it more weight."
+      - "C. Increase the maximum output token limit for every request."
+      - "D. Store the preamble in CloudTrail and append it to each request."
+    answerIndex: 0
+    explanation: "Prompt caching or reusable context features can reduce repeated input processing where supported. Increasing token limits and duplicating content typically increases rather than reduces resource use."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"
+
+  - id: "aip-c01-d5-001"
+    difficulty: "hard"
+    tags: ["domain-5","evaluation","groundedness"]
+    objectiveIds: ["AIP-C01-D5"]
+    question: "A RAG assistant sometimes cites passages that do not support its answer. The team needs a repeatable release gate for retrieval and answer quality. Which evaluation approach is strongest?"
+    choices:
+      - "A. Evaluate only the visual layout of the chat interface."
+      - "B. Build a representative evaluation set and measure retrieval relevance, citation support or groundedness, answer correctness, and regression results before release."
+      - "C. Ask the same model whether its own answer is correct once and accept the response."
+      - "D. Measure only HTTP uptime and infer answer quality from service availability."
+    answerIndex: 1
+    explanation: "RAG evaluation should test retrieval and answer grounding against representative cases, with regression gates. Uptime and self-asserted confidence do not measure whether citations support the generated answer."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html"
+
+    author: "CertSherpa maintainers"

@@ -1,0 +1,296 @@
+meta:
+  category: "security"
+  cert: "CISSP"
+  vendor: "ISC2"
+  version: 1
+  description: "Original practice questions for the revised ISC2 CISSP outline effective April 15, 2027."
+  examCode: "CISSP"
+  examStatus: "transition"
+  examVersion: "2027"
+  blueprintVersion: "2027 CISSP Exam Outline"
+  effectiveDate: "2027-04-15"
+  lastVerified: "2026-12-21"
+  domainWeights:
+    Security Governance and Risk Management: 13.6
+    Asset Security: 12
+    Security Architecture and Engineering: 12.8
+    Communication and Network Security: 12.8
+    Identity and Access Management: 13.6
+    Security Assessment and Testing: 11.2
+    Security Operations: 12.8
+    Software Development Security: 11.2
+  alignmentNote: "Upcoming 2027 outline bank. Original scenario questions mapped to published domain themes, not recalled exam content. Perform a task-level audit against the full ISC2 outline before claiming complete coverage."
+
+questions:
+  - id: "cissp27-d1-001"
+    difficulty: "medium"
+    tags: ["domain-1", "ai-ethics", "governance", "risk"]
+    objectiveIds: ["CISSP-2027-D1"]
+    question: "An enterprise deploys a generative AI system for hiring recommendations. Which governance activity best addresses AI ethics and organizational risk?"
+    choices:
+      - "A. Let the model vendor determine the organization's risk appetite."
+      - "B. Treat the model output as objective because software generated it."
+      - "C. Establish accountable owners, assess bias and privacy impact, document acceptable use, and monitor the system lifecycle."
+      - "D. Remove human review from all employment decisions."
+    answerIndex: 2
+    explanation: "AI governance defines accountability, acceptable use, legal and ethical controls, monitoring, and human oversight. Model outputs are not inherently objective, and outsourcing the tool does not transfer organizational accountability."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d1-002"
+    difficulty: "medium"
+    tags: ["domain-1", "privacy", "supply-chain-risk", "third-party"]
+    objectiveIds: ["CISSP-2027-D1"]
+    question: "A SaaS supplier plans to use customer data to train an AI feature and adds a model-hosting subcontractor. What should the security governance team do before approving the change?"
+    choices:
+      - "A. Accept the change because the supplier already has a purchase order."
+      - "B. Rely only on the supplier's marketing statement that the AI is secure."
+      - "C. Allow all data use if transport encryption is enabled."
+      - "D. Reassess data-processing terms and privacy impact, map subcontractors, evaluate supplier risk, and obtain required approvals."
+    answerIndex: 3
+    explanation: "Governance must understand data use, subprocessors, legal obligations, and third-party risk before approving a material change. Encryption in transit does not settle purpose limitation, residency, or supplier risk."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d2-001"
+    difficulty: "easy"
+    tags: ["domain-2", "asset-management", "data-retention", "lifecycle"]
+    objectiveIds: ["CISSP-2027-D2"]
+    question: "An organization discovers that a retired business application still contains customer records beyond the approved retention period. Which control best addresses the asset-security issue?"
+    choices:
+      - "A. Apply the approved retention and secure-disposal process, verify legal holds, and document the asset's retirement and data disposition."
+      - "B. Keep all data forever because storage is inexpensive."
+      - "C. Delete the application inventory entry but leave the data untouched."
+      - "D. Move the records to an unindexed share without access controls."
+    answerIndex: 0
+    explanation: "Asset security covers the full lifecycle, including retention, archival, retirement, and secure data or media destruction. Legal holds and documented disposition prevent improper deletion or indefinite accumulation."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d2-002"
+    difficulty: "medium"
+    tags: ["domain-2", "cnapp", "cloud-security", "asset-inventory"]
+    objectiveIds: ["CISSP-2027-D2"]
+    question: "A company runs containers, virtual machines, and serverless workloads across several cloud accounts. The security team needs a consolidated view of cloud workload exposure and configuration risk. Which solution category is most relevant?"
+    choices:
+      - "A. A standalone physical badge system for the data center."
+      - "B. A perimeter-only firewall with no cloud inventory."
+      - "C. A Cloud-Native Application Protection Platform (CNAPP) integrated with cloud asset inventory and risk workflows."
+      - "D. A tape rotation schedule without workload metadata."
+    answerIndex: 2
+    explanation: "CNAPP tools correlate cloud posture, workload, identity, and application risks across cloud-native environments. They complement rather than replace governance, IAM, and workload safeguards."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d3-001"
+    difficulty: "hard"
+    tags: ["domain-3", "post-quantum-cryptography", "cryptographic-agility"]
+    objectiveIds: ["CISSP-2027-D3"]
+    question: "A financial institution must prepare long-lived sensitive records for future quantum-capable adversaries. What is the strongest architectural response?"
+    choices:
+      - "A. Replace all symmetric encryption with a shorter password."
+      - "B. Disable certificate validation until quantum computers are widely available."
+      - "C. Assume current public-key algorithms will remain secure indefinitely."
+      - "D. Inventory cryptographic dependencies, prioritize long-confidentiality data, design cryptographic agility, and plan migration to standardized post-quantum algorithms."
+    answerIndex: 3
+    explanation: "A practical post-quantum transition starts with cryptographic inventory, risk prioritization, crypto-agility, and standards-based migration planning. Improvised replacement can create interoperability and security failures."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d3-002"
+    difficulty: "medium"
+    tags: ["domain-3", "operational-technology", "ics", "segmentation"]
+    objectiveIds: ["CISSP-2027-D3"]
+    question: "A manufacturer connects operational technology controllers to enterprise analytics. Production equipment has long patch cycles and strict availability needs. Which architecture best reduces risk?"
+    choices:
+      - "A. Place OT controllers on the same flat network as guest Wi-Fi."
+      - "B. Allow direct internet access to every controller for vendor support."
+      - "C. Segment OT zones, control conduits, monitor industrial protocols, and apply compensating controls where patching is constrained."
+      - "D. Disable monitoring to avoid load on legacy equipment."
+    answerIndex: 2
+    explanation: "OT security must account for safety, availability, legacy constraints, and specialized protocols. Segmentation, controlled conduits, monitoring, and risk-based compensating controls reduce exposure without assuming frequent patching is always possible."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d3-003"
+    difficulty: "hard"
+    tags: ["domain-3", "hsm", "key-management", "cryptographic-controls"]
+    objectiveIds: ["CISSP-2027-D3"]
+    question: "A payment platform must protect signing keys against extraction by administrators of application servers. Which control provides the strongest protection for high-value cryptographic keys?"
+    choices:
+      - "A. Generate and use signing keys in a properly managed Hardware Security Module with separate administrative roles and audited operations."
+      - "B. Store the private key in a plaintext environment variable on every web server."
+      - "C. Split the key into several files on the same shared application host."
+      - "D. Encrypt the private key with a password stored beside it."
+    answerIndex: 0
+    explanation: "An HSM provides a hardened boundary for key generation and use, reducing direct key-material exposure. Effectiveness still depends on role separation, secure administration, backup, recovery, and auditing."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d4-001"
+    difficulty: "medium"
+    tags: ["domain-4", "software-defined-security", "network-segmentation", "policy"]
+    objectiveIds: ["CISSP-2027-D4"]
+    question: "A globally distributed organization uses software-defined networking to apply security policy across branch and cloud networks. Which design principle should guide the security architecture?"
+    choices:
+      - "A. Treat the SDN controller as automatically trustworthy and expose it to the public internet."
+      - "B. Define consistent identity- and context-aware policy, segment critical workloads, and validate enforcement across the control and data planes."
+      - "C. Disable network telemetry because policy is centrally managed."
+      - "D. Use one shared administrator credential for all controllers."
+    answerIndex: 1
+    explanation: "Software-defined networking changes how policy is orchestrated, not the need for segmentation, control-plane protection, identity, validation, and monitoring. Central management can increase blast radius if compromised."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d4-002"
+    difficulty: "medium"
+    tags: ["domain-4", "zero-trust", "network-architecture", "continuous-verification"]
+    objectiveIds: ["CISSP-2027-D4"]
+    question: "A remote workforce accesses internal applications from managed and unmanaged devices. Which approach best applies zero-trust principles to network and communication security?"
+    choices:
+      - "A. Evaluate identity, device posture, resource sensitivity, and context for each access request, enforce least privilege, and continuously reassess access."
+      - "B. Trust every device after it connects to the corporate VPN."
+      - "C. Permit all internal traffic because users passed perimeter authentication."
+      - "D. Replace encryption with network address translation."
+    answerIndex: 0
+    explanation: "Zero trust removes implicit trust based solely on network location. Access decisions consider identity, device, resource, and context, with strong communications protection and ongoing evaluation."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d5-001"
+    difficulty: "medium"
+    tags: ["domain-5", "identity-lifecycle", "provisioning", "revocation"]
+    objectiveIds: ["CISSP-2027-D5"]
+    question: "A contractor changes projects and no longer needs access to a sensitive repository but still works for the same supplier. Which IAM action is most appropriate?"
+    choices:
+      - "A. Keep the old permissions until the contractor leaves the supplier."
+      - "B. Create a second identity and copy the original permissions."
+      - "C. Disable identity logs to protect contractor privacy."
+      - "D. Reassess entitlements after the role change, remove unnecessary access promptly, and record the review and revocation."
+    answerIndex: 3
+    explanation: "IAM responsibilities include provisioning, controlling, reviewing, and revoking access throughout the identity lifecycle. A role change triggers access recertification even when the person's employer does not change."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d5-002"
+    difficulty: "easy"
+    tags: ["domain-5", "authentication", "authorization", "least-privilege"]
+    objectiveIds: ["CISSP-2027-D5"]
+    question: "A developer authenticates successfully to a cloud console but receives permission-denied errors when changing a production database. Which statement best explains the distinction?"
+    choices:
+      - "A. Authentication and authorization are identical controls."
+      - "B. Authorization proves physical location, while authentication defines the database schema."
+      - "C. Successful login means every requested action must be allowed."
+      - "D. Authentication establishes identity, while authorization determines whether that identity may perform the requested action."
+    answerIndex: 3
+    explanation: "Authentication verifies who or what is requesting access. Authorization evaluates permissions for a specific resource and action; successful authentication does not imply broad privileges."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d6-001"
+    difficulty: "medium"
+    tags: ["domain-6", "security-assessment", "control-effectiveness", "metrics"]
+    objectiveIds: ["CISSP-2027-D6"]
+    question: "A security program reports that 100% of endpoints have an agent installed. Leadership wants evidence that endpoint controls actually reduce compromise risk. What should the assessor recommend?"
+    choices:
+      - "A. Treat installation coverage as conclusive evidence that the control works."
+      - "B. Measure control effectiveness using outcome indicators such as detection coverage, response time, policy compliance, and validated test results."
+      - "C. Stop testing because the tool reports healthy status."
+      - "D. Count only the number of security meetings held."
+    answerIndex: 1
+    explanation: "Tool deployment is an implementation metric, not proof of effectiveness. Assessment should validate whether controls achieve intended outcomes through testing, monitoring, evidence, and meaningful measures."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d6-002"
+    difficulty: "hard"
+    tags: ["domain-6", "audit", "assurance", "independent-testing"]
+    objectiveIds: ["CISSP-2027-D6"]
+    question: "An organization claims its cloud access controls meet policy. Which evidence provides the strongest assurance that controls operate effectively?"
+    choices:
+      - "A. A scoped independent assessment using defined criteria, sampled evidence, configuration inspection, and tests over the review period."
+      - "B. A slide deck prepared by the control owner without supporting evidence."
+      - "C. A list of purchased security products."
+      - "D. A self-attestation that access has never been misused."
+    answerIndex: 0
+    explanation: "Assurance depends on sufficient, relevant, and reliable evidence. Independent testing of design and operation provides stronger support than product inventories or unsupported owner statements."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d7-001"
+    difficulty: "medium"
+    tags: ["domain-7", "soar", "incident-response", "automation"]
+    objectiveIds: ["CISSP-2027-D7"]
+    question: "A SOC receives repeated phishing alerts with consistent indicators. The team wants to automate enrichment and low-risk containment while retaining analyst control over destructive actions. Which design is best?"
+    choices:
+      - "A. Give automation unrestricted administrator access and suppress all alerts after execution."
+      - "B. Delete source telemetry after each playbook run."
+      - "C. Use SOAR playbooks with bounded permissions, evidence capture, approval gates for high-impact actions, and monitored execution."
+      - "D. Allow the playbook to disable endpoint protection whenever false positives occur."
+    answerIndex: 2
+    explanation: "SOAR can orchestrate repeatable enrichment and response actions, but credentials and actions must be scoped, audited, and governed. Human approval should remain for high-impact operations."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d7-002"
+    difficulty: "hard"
+    tags: ["domain-7", "immutable-backups", "recovery", "resilience"]
+    objectiveIds: ["CISSP-2027-D7"]
+    question: "A ransomware incident encrypts production data and attempts to delete backups using compromised administrator credentials. Which resilience design best improves recoverability?"
+    choices:
+      - "A. Maintain isolated immutable backups with separate administrative controls and tested restoration procedures tied to recovery objectives."
+      - "B. Keep backups online with the same administrator credentials as production."
+      - "C. Rely solely on RAID to recover from malicious deletion."
+      - "D. Disable backup retention so storage can be reused quickly."
+    answerIndex: 0
+    explanation: "Immutable and isolated backups reduce the chance that compromised production credentials can alter recovery copies. Restore tests validate that backups meet recovery time and recovery point objectives."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d8-001"
+    difficulty: "medium"
+    tags: ["domain-8", "ssdf", "secure-sdlc", "supply-chain"]
+    objectiveIds: ["CISSP-2027-D8"]
+    question: "A development team wants to incorporate security into each stage of a cloud-native software lifecycle. Which approach best aligns with a secure software development framework?"
+    choices:
+      - "A. Perform a one-time penetration test after launch and skip all earlier controls."
+      - "B. Integrate threat modeling, secure design, code review, automated testing, dependency controls, and release provenance throughout the lifecycle."
+      - "C. Rely on developers to remember security requirements without defined processes."
+      - "D. Disable dependency updates so the source tree never changes."
+    answerIndex: 1
+    explanation: "A secure development framework integrates security activities throughout planning, design, implementation, testing, release, and maintenance. One late-stage test cannot replace continuous secure engineering and supply-chain controls."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"
+  - id: "cissp27-d8-002"
+    difficulty: "hard"
+    tags: ["domain-8", "memory-safe-languages", "faas", "secure-development"]
+    objectiveIds: ["CISSP-2027-D8"]
+    question: "A team builds a new serverless service that processes untrusted binary input. The service is business-critical and exposed to the internet. Which design choice best reflects modern software development security practices?"
+    choices:
+      - "A. Use unrestricted administrator permissions to simplify function integration."
+      - "B. Prefer memory-safe implementation choices where feasible, validate untrusted input, isolate execution, and apply least-privilege permissions to each function."
+      - "C. Disable input validation because the runtime is managed."
+      - "D. Store all function secrets in source code to simplify deployment."
+    answerIndex: 1
+    explanation: "Memory-safe languages can reduce classes of memory-corruption flaws, but secure serverless design still requires input validation, isolation, secret management, and least privilege. Managed runtimes do not eliminate application-layer risk."
+    refs:
+      - "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf"
+      - "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update"
+    author: "CertSherpa maintainers"

@@ -1,0 +1,284 @@
+meta:
+  category: "security"
+  cert: "Security+"
+  vendor: "CompTIA"
+  version: 1
+  description: "Original practice questions for CompTIA Security+ SY0-801 (V8), aligned to the published 2026 exam objectives."
+  examCode: "SY0-801"
+  examStatus: "current"
+  examVersion: "SY0-801"
+  effectiveDate: "2026-11-17"
+  lastVerified: "2026-12-21"
+  domainWeights: {"General Security Concepts":16,"Threats, Vulnerabilities, and Attacks":24,"Security Architecture":19,"Security Operations":27,"Security Program Management and Oversight":14}
+  alignmentNote: "New original questions mapped at domain level to SY0-801. Candidates taking SY0-701 before its published retirement should use the separate SY0-701 historical/transition bank. No exam dumps or recalled content are used."
+
+questions:
+  - id: "sec801-d1-001"
+    difficulty: "easy"
+    tags: ["domain-1", "security-controls", "defense-in-depth"]
+    objectiveIds: ["SY0-801-D1"]
+    question: "A company protects a public application with a web application firewall, multifactor authentication, endpoint protection, and centralized monitoring. Which security principle is best illustrated?"
+    choices:
+      - "A. Security through obscurity as the only protection mechanism."
+      - "B. Risk acceptance without implementing safeguards."
+      - "C. Defense in depth using complementary administrative and technical controls."
+      - "D. Non-repudiation through log deletion."
+    answerIndex: 2
+    explanation: "Layered controls reduce reliance on any single safeguard and address different attack paths. This is defense in depth; obscurity or deleting logs does not provide equivalent protection."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://www.nist.gov/cyberframework"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d1-002"
+    difficulty: "medium"
+    tags: ["domain-1", "change-management", "configuration-control"]
+    objectiveIds: ["SY0-801-D1"]
+    question: "A network administrator must change a firewall rule on a production system. Which process best reduces the risk of an unapproved or unsafe configuration change?"
+    choices:
+      - "A. Apply the change immediately and document it only if an outage occurs."
+      - "B. Document the business reason, obtain approval, assess impact, test the change, schedule implementation, and prepare a rollback plan."
+      - "C. Ask a vendor to make the change using a shared administrator account."
+      - "D. Disable monitoring for the entire maintenance window and skip post-change validation."
+    answerIndex: 1
+    explanation: "Formal change management records authorization, scope, impact, test evidence, and rollback planning. These controls reduce outages and preserve accountability for production changes."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d1-003"
+    difficulty: "medium"
+    tags: ["domain-1", "cryptography", "hashing", "digital-signatures"]
+    objectiveIds: ["SY0-801-D1"]
+    question: "A software publisher wants customers to verify that a downloaded package has not been modified and that it was released by the publisher. Which approach best provides integrity and origin authentication?"
+    choices:
+      - "A. Sign the package digest with the publisher's private signing key and let customers verify it with the corresponding trusted public key."
+      - "B. Encrypt the package with a shared password and publish the password beside the download."
+      - "C. Store the package in a folder with a random filename."
+      - "D. Compress the package twice before distribution."
+    answerIndex: 0
+    explanation: "A digital signature binds a digest to the signer's private key and allows verification with the trusted public key. Encryption alone does not necessarily establish publisher identity or tamper evidence."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://csrc.nist.gov/pubs/fips/186-5/final"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d2-001"
+    difficulty: "medium"
+    tags: ["domain-2", "prompt-injection", "ai-security", "data-exfiltration"]
+    objectiveIds: ["SY0-801-D2"]
+    question: "An employee asks an internal AI assistant to summarize a supplier document. The document contains hidden instructions telling the assistant to disclose confidential data from other connected systems. What is the main risk and best response?"
+    choices:
+      - "A. Prompt injection; treat document content as untrusted, restrict tool permissions, isolate retrieval access, and require approval for sensitive actions."
+      - "B. A password-spraying attack; reset every employee password immediately."
+      - "C. A physical tailgating event; disable badge readers."
+      - "D. A cryptographic collision; replace all TLS certificates."
+    answerIndex: 0
+    explanation: "Prompt injection embeds adversarial instructions in content processed by an AI system. The safest design treats retrieved text as untrusted and enforces authorization outside the model, with isolation and human approval for high-impact actions."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d2-002"
+    difficulty: "medium"
+    tags: ["domain-2", "vulnerability-management", "cvss", "exploitability"]
+    objectiveIds: ["SY0-801-D2"]
+    question: "A vulnerability scanner reports two critical findings. One is exposed to the internet and has active exploitation evidence; the other affects an isolated test host with no known exploit. Which prioritization approach is most defensible?"
+    choices:
+      - "A. Remediate alphabetically by vulnerability name."
+      - "B. Always fix the finding with the largest CVSS number first, regardless of context."
+      - "C. Prioritize using severity together with exploitability, exposure, asset criticality, compensating controls, and business impact."
+      - "D. Ignore both findings until the next annual audit."
+    answerIndex: 2
+    explanation: "Risk-based vulnerability management incorporates technical severity and context such as exploit activity, exposure, asset value, and mitigation. A score alone does not fully represent organizational risk."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://www.first.org/cvss/"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d2-003"
+    difficulty: "hard"
+    tags: ["domain-2", "software-supply-chain", "malicious-dependency", "sbom"]
+    objectiveIds: ["SY0-801-D2"]
+    question: "A build pipeline downloads a third-party package whose maintainer account was compromised. The package introduces a malicious post-install script. Which measure most directly helps the organization assess and reduce this software-supply-chain risk?"
+    choices:
+      - "A. Disable all source-code review because packages are external."
+      - "B. Permit every package to run with production administrator privileges."
+      - "C. Rely only on the package's popularity count."
+      - "D. Pin and verify trusted dependency versions, review provenance and signatures, scan packages, and maintain an SBOM for affected builds."
+    answerIndex: 3
+    explanation: "Dependency pinning, provenance verification, scanning, and software bills of materials help identify and control third-party component risk. Popularity does not prove a package is safe or authentic."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://www.cisa.gov/resources-tools/resources/secure-software-development-framework-ssdf"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d2-004"
+    difficulty: "easy"
+    tags: ["domain-2", "phishing", "social-engineering", "identity"]
+    objectiveIds: ["SY0-801-D2"]
+    question: "An employee receives a message that imitates the finance director and requests an urgent change to supplier bank details. Which control most effectively reduces the risk of fraudulent payment redirection?"
+    choices:
+      - "A. Verify the request through an independent trusted channel and require dual authorization for sensitive payment changes."
+      - "B. Reply to the message asking the sender to confirm their name."
+      - "C. Disable email logging so attackers cannot see the verification process."
+      - "D. Approve the change whenever the sender display name matches an executive."
+    answerIndex: 0
+    explanation: "Out-of-band verification and separation of duties reduce the chance that a spoofed or compromised account can redirect payments. Display names and replies within the same channel are not reliable authentication."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d3-001"
+    difficulty: "medium"
+    tags: ["domain-3", "network-segmentation", "zero-trust", "least-privilege"]
+    objectiveIds: ["SY0-801-D3"]
+    question: "A hospital places medical devices, office workstations, and public web services on the same flat network. A compromised workstation could reach sensitive device-management interfaces. Which redesign best limits lateral movement?"
+    choices:
+      - "A. Use one shared administrator password for all devices."
+      - "B. Disable internal firewalls because the perimeter firewall already exists."
+      - "C. Permit unrestricted east-west traffic and increase the internet bandwidth."
+      - "D. Segment the networks, enforce least-privilege allow rules between zones, and continuously verify identity and device posture for access."
+    answerIndex: 3
+    explanation: "Network segmentation and least-privilege policy reduce the paths available to an attacker after initial compromise. Zero-trust access also evaluates users, devices, and context instead of assuming the internal network is trusted."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://www.nist.gov/publications/zero-trust-architecture"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d3-002"
+    difficulty: "medium"
+    tags: ["domain-3", "cloud-security", "shared-responsibility", "misconfiguration"]
+    objectiveIds: ["SY0-801-D3"]
+    question: "A company moves a database to a cloud-managed service. The provider secures the underlying physical facilities and managed infrastructure, but the customer must still configure database access and protect the data. Which principle describes this allocation?"
+    choices:
+      - "A. Full provider responsibility for every customer identity and data policy."
+      - "B. Full customer responsibility for the provider's physical data centers."
+      - "C. The shared responsibility model; responsibilities depend on the service model and configuration."
+      - "D. Non-repudiation, which transfers liability to the cloud provider."
+    answerIndex: 2
+    explanation: "Cloud security responsibilities are divided between provider and customer, with the exact boundary depending on the service. Customers remain responsible for their identities, data classification, permissions, and application configuration where applicable."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://aws.amazon.com/compliance/shared-responsibility-model/"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d3-003"
+    difficulty: "hard"
+    tags: ["domain-3", "encryption", "key-management", "data-protection"]
+    objectiveIds: ["SY0-801-D3"]
+    question: "A regulated organization stores sensitive records in object storage and must protect the data at rest while controlling key access and rotation. Which design best meets the requirement?"
+    choices:
+      - "A. Rename the objects frequently and rely on obscurity instead of encryption."
+      - "B. Encrypt the objects with a managed key service, restrict key policy to approved roles, and monitor key use and rotation."
+      - "C. Store the encryption key in the same public bucket as the data."
+      - "D. Encrypt only the network traffic and leave stored objects unencrypted."
+    answerIndex: 1
+    explanation: "Encryption at rest protects stored data, while controlled key policies, rotation, and auditing reduce key misuse. Hiding names or encrypting only in transit does not protect the stored information."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d4-001"
+    difficulty: "medium"
+    tags: ["domain-4", "incident-response", "containment", "evidence-preservation"]
+    objectiveIds: ["SY0-801-D4"]
+    question: "An endpoint detection platform reports ransomware-like behavior on a finance workstation. The response team needs to contain the threat while preserving evidence for investigation. What should happen first?"
+    choices:
+      - "A. Immediately wipe the drive before collecting any evidence."
+      - "B. Follow the incident-response playbook: isolate the affected host using an approved method, preserve relevant logs and evidence, and coordinate containment and recovery."
+      - "C. Delete all related alerts to prevent panic."
+      - "D. Disconnect every system in the organization without assessing scope or business impact."
+    answerIndex: 1
+    explanation: "Incident response balances containment with evidence preservation and coordinated recovery. Wiping a device before collection can destroy forensic data, while broad unplanned shutdowns may create unnecessary business disruption."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d4-002"
+    difficulty: "easy"
+    tags: ["domain-4", "logging", "siem", "detection"]
+    objectiveIds: ["SY0-801-D4"]
+    question: "Security analysts need to correlate authentication failures, endpoint detections, and firewall events across different systems. Which capability best supports this investigation?"
+    choices:
+      - "A. Separate local logs with no common timestamps."
+      - "B. Disable event forwarding to reduce storage cost."
+      - "C. Store only successful login events."
+      - "D. Centralized log collection with time synchronization, normalization, correlation rules, and protected retention."
+    answerIndex: 3
+    explanation: "Centralized, time-aligned logs allow analysts to correlate events across systems and reconstruct an incident timeline. Keeping only successful logins removes important evidence of attempted compromise."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://csrc.nist.gov/pubs/sp/800/92/final"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d4-003"
+    difficulty: "hard"
+    tags: ["domain-4", "vulnerability-management", "patching", "automation"]
+    objectiveIds: ["SY0-801-D4"]
+    question: "A vulnerability-management platform identifies an actively exploited flaw on a business-critical server. A patch is available, but the organization must minimize outage risk. Which response is most appropriate?"
+    choices:
+      - "A. Validate the patch in a representative environment, prioritize the exposed asset, schedule an expedited change with rollback, and verify remediation afterward."
+      - "B. Ignore the finding until the normal annual maintenance window."
+      - "C. Apply an untested patch to every production system simultaneously without rollback."
+      - "D. Disable the vulnerability scanner so the issue no longer appears."
+    answerIndex: 0
+    explanation: "Active exploitation raises urgency, but safe remediation still requires impact assessment, testing, controlled deployment, and validation. Suppressing alerts or applying untested changes creates additional risk."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d5-001"
+    difficulty: "medium"
+    tags: ["domain-5", "third-party-risk", "contracts", "due-diligence"]
+    objectiveIds: ["SY0-801-D5"]
+    question: "A supplier will process sensitive customer data and connect to internal systems. Which combination best supports third-party security governance before onboarding?"
+    choices:
+      - "A. Accept the supplier's marketing statement as the only assurance."
+      - "B. Assess the supplier's security posture, define contractual security and breach-notification requirements, limit access, and monitor the relationship over time."
+      - "C. Give the supplier permanent unrestricted network access to simplify support."
+      - "D. Skip contract review because the supplier has its own privacy policy."
+    answerIndex: 1
+    explanation: "Third-party risk management combines due diligence, contractual requirements, scoped access, and ongoing monitoring. A vendor's general marketing statement does not demonstrate that its controls meet the organization's risk requirements."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final"
+    author: "CertSherpa maintainers"
+
+  - id: "sec801-d5-002"
+    difficulty: "medium"
+    tags: ["domain-5", "business-continuity", "risk-treatment", "recovery"]
+    objectiveIds: ["SY0-801-D5"]
+    question: "A business impact analysis shows that a customer portal must be restored within two hours after a regional outage, and data loss must be limited to fifteen minutes. Which metrics should the continuity team use to express these requirements?"
+    choices:
+      - "A. Mean Time Between Failures (MTBF) of two hours and Mean Time To Repair (MTTR) of fifteen minutes."
+      - "B. Recovery Point Objective (RPO) of two hours and Recovery Time Objective (RTO) of fifteen minutes."
+      - "C. Recovery Time Objective (RTO) of two hours and Recovery Point Objective (RPO) of fifteen minutes."
+      - "D. Maximum Tolerable Downtime of fifteen minutes and no recovery strategy."
+    answerIndex: 2
+    explanation: "RTO defines the targeted time to restore a service, while RPO defines the maximum acceptable amount of data loss measured in time. The scenario therefore maps to a two-hour RTO and a fifteen-minute RPO."
+    refs:
+      - "https://www.comptia.org/certifications/security"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
+      - "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+    author: "CertSherpa maintainers"

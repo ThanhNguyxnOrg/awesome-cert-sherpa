@@ -24,6 +24,11 @@ console.log(`\n🔍 Validating ${files.length} resource file(s)...\n`);
 
 let totalErrors = 0;
 let totalResources = 0;
+let staleResources = 0;
+const staleSamples: string[] = [];
+const maxAgeDays = 180;
+const today = new Date();
+today.setUTCHours(0, 0, 0, 0);
 
 for (const file of files) {
   const rel = relative(process.cwd(), file);
@@ -43,6 +48,19 @@ for (const file of files) {
     rel,
   );
   totalResources += resources.length;
+  for (const resource of resources) {
+    const verified = typeof resource.last_verified === "string" ? new Date(`${resource.last_verified}T00:00:00Z`) : null;
+    if (verified && !Number.isNaN(verified.getTime())) {
+      const ageDays = Math.floor((today.getTime() - verified.getTime()) / 86_400_000);
+      if (ageDays > maxAgeDays) {
+        staleResources += 1;
+        if (staleSamples.length < 12) {
+          const title = typeof resource.title === "string" ? resource.title : "untitled resource";
+          staleSamples.push(`${title} (${resource.last_verified}, ${ageDays} days old)`);
+        }
+      }
+    }
+  }
 
   if (errors.length === 0) {
     console.log(`  ✅ ${rel}`);
@@ -57,6 +75,13 @@ for (const file of files) {
 console.log(
   `\n📊 Summary: ${files.length} file(s), ${totalResources} resource(s), ${totalErrors} error(s)\n`,
 );
+
+console.log(`🕒 Freshness audit: ${staleResources}/${totalResources} resources have last_verified older than ${maxAgeDays} days.`);
+if (staleResources > 0) {
+  console.log("⚠️ Stale resources are warnings, not validation failures. Re-verify the publisher page before changing last_verified.");
+  for (const sample of staleSamples) console.log(`   • ${sample}`);
+  if (staleResources > staleSamples.length) console.log(`   • …and ${staleResources - staleSamples.length} more`);
+}
 
 if (totalErrors > 0) {
   console.log("❌ Validation FAILED\n");

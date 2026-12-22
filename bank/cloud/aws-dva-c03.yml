@@ -1,0 +1,291 @@
+meta:
+  category: "cloud"
+  cert: "AWS-DVA"
+  vendor: "AWS"
+  version: 1
+  description: "Original practice questions for AWS Certified Developer – Associate (DVA-C03), mapped to the published four-domain exam guide."
+  examCode: "DVA-C03"
+  examStatus: "current"
+  examVersion: "DVA-C03"
+  effectiveDate: "2026-12-01"
+  lastVerified: "2026-12-21"
+  domainWeights: {"Development with AWS Services":30,"Security":26,"Testing and Deployment":22,"Troubleshooting and Optimization":22}
+  alignmentNote: "Original scenario-based questions mapped to the published DVA-C03 domains and task themes, including AI-assisted development and AI-service integration security. No recalled or leaked exam content is used."
+
+questions:
+  - id: "dva-c03-d1-001"
+    difficulty: "medium"
+    tags: ["domain-1", "lambda", "idempotency", "event-driven"]
+    objectiveIds: ["DVA-C03-D1"]
+    question: "An order-processing Lambda function is invoked by an at-least-once event source. A retry can deliver the same order event more than once. The application must create at most one order record for each event identifier. Which implementation is the best fit?"
+    choices:
+      - "A. Increase the Lambda timeout so duplicate deliveries have more time to finish."
+      - "B. Disable all retries and rely on the event source to deliver each event exactly once."
+      - "C. Write the order with a deterministic idempotency key and a conditional DynamoDB put; return success when the key already exists."
+      - "D. Store the event identifier only in a Lambda environment variable."
+    answerIndex: 2
+    explanation: "At-least-once delivery requires idempotent processing rather than assuming exactly-once invocation. A conditional write keyed by a stable event or order identifier makes duplicate attempts safe while still allowing retries for transient failures."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html"
+      - "https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d1-002"
+    difficulty: "medium"
+    tags: ["domain-1", "dynamodb", "partition-key", "scalability"]
+    objectiveIds: ["DVA-C03-D1"]
+    question: "A DynamoDB table receives millions of writes per hour. Most items currently use the same tenant identifier as the partition key, creating a hot partition for the largest tenant. Which change best improves write distribution while retaining efficient tenant-level access?"
+    choices:
+      - "A. Replace the partition key with a constant value so every item is stored together."
+      - "B. Increase the Lambda memory setting without changing the table key design."
+      - "C. Use a higher-cardinality partition key such as tenant ID combined with a well-distributed shard or entity key, and design queries around that access pattern."
+      - "D. Scan the whole table for every tenant request."
+    answerIndex: 2
+    explanation: "A low-cardinality partition key concentrates traffic and can create hot partitions. A key design with better cardinality and deliberate sharding spreads load while preserving queryable tenant access patterns; scans do not solve the write hotspot."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d1-003"
+    difficulty: "easy"
+    tags: ["domain-1", "sqs", "fifo", "message-ordering"]
+    objectiveIds: ["DVA-C03-D1"]
+    question: "A payment workflow processes related messages for each customer. Messages for the same customer must be processed in order, while different customers should be processed concurrently. Which SQS design meets this requirement?"
+    choices:
+      - "A. Use an SQS FIFO queue and set MessageGroupId to the customer identifier."
+      - "B. Use a standard queue and sort messages by arrival timestamp after processing."
+      - "C. Use one FIFO queue per message and omit message group identifiers."
+      - "D. Use an SQS dead-letter queue as the primary ordered queue."
+    answerIndex: 0
+    explanation: "FIFO message groups preserve order within a group while allowing separate groups to be processed concurrently. A standard queue does not guarantee ordering, and a dead-letter queue is intended for messages that could not be processed successfully."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d1-004"
+    difficulty: "medium"
+    tags: ["domain-1", "api-gateway", "lambda", "request-validation"]
+    objectiveIds: ["DVA-C03-D1"]
+    question: "A public API backed by Lambda receives malformed JSON and invalid enum values. The team wants to reject invalid requests before invoking application code and keep the validation contract consistent for clients. What should the developer configure?"
+    choices:
+      - "A. A larger Lambda memory allocation so parsing is faster."
+      - "B. CloudWatch alarms that notify the team after malformed requests reach Lambda."
+      - "C. A longer API Gateway integration timeout."
+      - "D. API Gateway request validation and a request model/schema for the applicable method."
+    answerIndex: 3
+    explanation: "API Gateway request validation can validate required parameters and request bodies against a model before the integration is invoked. Monitoring and runtime changes do not prevent invalid requests from consuming application execution."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d1-005"
+    difficulty: "hard"
+    tags: ["domain-1", "step-functions", "eventbridge", "workflow-orchestration"]
+    objectiveIds: ["DVA-C03-D1"]
+    question: "An application coordinates a workflow with several service calls, conditional branches, retries, and compensation when one step fails. Developers want execution history and visual state transitions without maintaining a custom orchestration loop. Which service is the best fit?"
+    choices:
+      - "A. Amazon S3 event notifications as the entire workflow engine."
+      - "B. A single Lambda function that sleeps between each service call."
+      - "C. AWS Step Functions state machines."
+      - "D. CloudWatch Logs Insights queries."
+    answerIndex: 2
+    explanation: "Step Functions provides state-machine orchestration with branching, retries, error handling, and execution history. S3 notifications and log queries are not general-purpose workflow orchestration systems, while sleeping inside Lambda wastes runtime and complicates recovery."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d2-001"
+    difficulty: "hard"
+    tags: ["domain-2", "ai-security", "bedrock", "prompt-injection", "tool-authorization"]
+    objectiveIds: ["DVA-C03-D2", "DVA-C03-T2.3"]
+    question: "An application lets an AI assistant call internal tools to modify customer records. The assistant must not execute a high-impact change solely because an untrusted document instructs it to do so. Which control is the strongest?"
+    choices:
+      - "A. Put the instruction 'ignore malicious prompts' in the system prompt and remove all application authorization checks."
+      - "B. Allow every model-generated tool call to run as an administrator to avoid permission errors."
+      - "C. Hide tool names from the user interface but leave the backend tool endpoint unauthenticated."
+      - "D. Enforce tool authorization in the application, isolate sessions, and require human approval for sensitive actions; treat retrieved content as untrusted input."
+    answerIndex: 3
+    explanation: "Prompt-injection defenses must be paired with server-side authorization and least privilege. Session isolation and human approval reduce the impact of untrusted content; a prompt instruction or obscured UI is not an authorization boundary."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html"
+      - "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d2-002"
+    difficulty: "medium"
+    tags: ["domain-2", "ai-security", "vpc-endpoints", "data-privacy"]
+    objectiveIds: ["DVA-C03-D2", "DVA-C03-T2.3"]
+    question: "A developer sends confidential application data to a managed AI service. The security design requires private network connectivity and controls that prevent sensitive content from being exposed in transit or through application logs. Which combination is most appropriate?"
+    choices:
+      - "A. Use supported private service connectivity, restrict access with IAM, and redact sensitive data before logging prompts and responses."
+      - "B. Send prompts through a public endpoint and store all prompts in an unprotected log group for debugging."
+      - "C. Put a password in the prompt so the AI service can authenticate the application."
+      - "D. Disable TLS certificate validation to avoid connectivity failures."
+    answerIndex: 0
+    explanation: "Private connectivity and least-privilege access reduce network exposure, while log redaction prevents sensitive inputs and outputs from becoming a secondary data leak. Credentials should not be embedded in prompts, and TLS validation must remain enabled."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html"
+      - "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      - "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d2-003"
+    difficulty: "easy"
+    tags: ["domain-2", "s3", "presigned-url", "temporary-access"]
+    objectiveIds: ["DVA-C03-D2"]
+    question: "A web application must let a customer download one private S3 object for a short period without making the bucket public or distributing long-term AWS credentials. What should the developer use?"
+    choices:
+      - "A. A public-read bucket ACL and an unpredictable object key."
+      - "B. A permanent IAM access key embedded in browser JavaScript."
+      - "C. A bucket policy that grants anonymous read access to all objects."
+      - "D. A short-lived presigned URL for the specific object, generated by an authorized application role."
+    answerIndex: 3
+    explanation: "A presigned URL grants time-limited access to a specific S3 operation using the permissions of the signing principal. Public access and credentials in browser code expose data or long-lived secrets."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d2-004"
+    difficulty: "medium"
+    tags: ["domain-2", "secrets-manager", "kms", "credential-rotation"]
+    objectiveIds: ["DVA-C03-D2"]
+    question: "A Lambda function connects to a production database. Credentials must rotate automatically, and developers must not package database passwords in deployment artifacts. Which design is best?"
+    choices:
+      - "A. Store the credentials in AWS Secrets Manager, grant the function role permission to retrieve the specific secret, and configure supported rotation."
+      - "B. Commit the password to the source repository and rotate it manually every quarter."
+      - "C. Store the password in a public S3 object with a random name."
+      - "D. Add the database password to the function code as an encrypted string and never rotate it."
+    answerIndex: 0
+    explanation: "Secrets Manager is designed for secret storage and supports rotation for supported services. The Lambda execution role should receive only the required secret access; embedding credentials in code or artifacts makes rotation and exposure control harder."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-secrets.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d3-001"
+    difficulty: "medium"
+    tags: ["domain-3", "codebuild", "unit-testing", "ci"]
+    objectiveIds: ["DVA-C03-D3"]
+    question: "A team wants every pull request to run unit tests and fail the build when test results exceed an agreed failure threshold. The same workflow should produce a build artifact for later deployment. Which service configuration best matches this need?"
+    choices:
+      - "A. Use CloudWatch alarms as the test runner and store source code in S3 only."
+      - "B. Use AWS CodeBuild with a buildspec that runs the tests and reports test results, then publish the artifact to the pipeline."
+      - "C. Use an SQS queue to execute shell commands on developer laptops."
+      - "D. Deploy to production first and run unit tests after users report defects."
+    answerIndex: 1
+    explanation: "CodeBuild runs build and test commands in a managed environment and can report test results and export artifacts. Testing after production deployment increases risk and does not provide a repeatable pull-request gate."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d3-002"
+    difficulty: "easy"
+    tags: ["domain-3", "ecr", "ecs", "container-deployment"]
+    objectiveIds: ["DVA-C03-D3"]
+    question: "A service is packaged as a Docker image and deployed to Amazon ECS. The team needs a managed private image repository and immutable image tags for release traceability. Which service should host the images?"
+    choices:
+      - "A. Amazon CloudWatch Logs, because it stores application output."
+      - "B. AWS Secrets Manager, because it encrypts container images."
+      - "C. Amazon Route 53, because it resolves container image names."
+      - "D. Amazon Elastic Container Registry (ECR), using immutable image tags or digests in the deployment process."
+    answerIndex: 3
+    explanation: "Amazon ECR is the managed container image registry for storing and distributing images to ECS and other container platforms. CloudWatch Logs, Secrets Manager, and Route 53 provide different capabilities and are not container registries."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d3-003"
+    difficulty: "medium"
+    tags: ["domain-3", "codepipeline", "deployment-approval", "release-control"]
+    objectiveIds: ["DVA-C03-D3"]
+    question: "A production deployment requires a manual approval after a staging test succeeds but before the production action begins. The team wants the approval recorded in the release workflow. What should the pipeline use?"
+    choices:
+      - "A. A CloudWatch dashboard with no gate in the deployment pipeline."
+      - "B. An approval action in AWS CodePipeline between the staging and production stages."
+      - "C. A longer build timeout so a manager has time to reply by email."
+      - "D. A Lambda function that deploys to production immediately and asks for approval afterward."
+    answerIndex: 1
+    explanation: "CodePipeline supports manual approval actions that pause execution and record approval status before a later stage. Notifications alone do not prevent the production action from running."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d3-004"
+    difficulty: "hard"
+    tags: ["domain-3", "cloudformation", "change-sets", "infrastructure-as-code"]
+    objectiveIds: ["DVA-C03-D3"]
+    question: "Before updating a production CloudFormation stack, a developer needs to review the proposed resource additions, replacements, and deletions without applying the changes. Which feature should be used?"
+    choices:
+      - "A. Delete the stack and recreate it from the template without a preview."
+      - "B. Enable CloudTrail after the update to reconstruct the intended change."
+      - "C. Create and review a CloudFormation change set before executing it."
+      - "D. Run drift detection and assume it previews every future template change."
+    answerIndex: 2
+    explanation: "A change set previews the impact of a proposed stack update before execution. Drift detection compares deployed resources with the current template; it does not replace a change-set review of a planned update."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d4-001"
+    difficulty: "medium"
+    tags: ["domain-4", "xray", "distributed-tracing", "observability"]
+    objectiveIds: ["DVA-C03-D4"]
+    question: "A request passes through API Gateway, Lambda, and DynamoDB. Logs show that requests are slow, but engineers cannot identify which downstream call contributes most to the latency. Which capability should they add?"
+    choices:
+      - "A. Increase the API Gateway cache TTL without measuring the request path."
+      - "B. Distributed tracing with AWS X-Ray instrumentation and trace propagation across the request path."
+      - "C. Disable request identifiers so log volume is reduced."
+      - "D. Store all application logs in an S3 bucket and search manually after every incident."
+    answerIndex: 1
+    explanation: "Distributed tracing correlates spans across service boundaries and helps isolate latency in downstream dependencies. Caching can be useful after identifying the bottleneck, but it does not replace request-path observability."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d4-002"
+    difficulty: "medium"
+    tags: ["domain-4", "lambda", "throttling", "reserved-concurrency"]
+    objectiveIds: ["DVA-C03-D4"]
+    question: "A Lambda function experiences throttling during a sudden burst from an event source. The function shares the account concurrency pool with other critical workloads. The team wants a predictable concurrency allocation for this function and protection for the other workloads. Which setting is most appropriate?"
+    choices:
+      - "A. Configure reserved concurrency for the function based on its required capacity and the account-level concurrency budget."
+      - "B. Set the function timeout to the maximum value and leave concurrency unlimited."
+      - "C. Disable CloudWatch metrics to reduce service overhead."
+      - "D. Add more environment variables to increase available concurrency."
+    answerIndex: 0
+    explanation: "Reserved concurrency both reserves capacity for a function and caps its maximum concurrent executions, helping isolate account capacity. Timeout and environment variables do not control concurrency allocation."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+    author: "CertSherpa maintainers"
+
+  - id: "dva-c03-d4-003"
+    difficulty: "hard"
+    tags: ["domain-4", "dynamodb", "adaptive-capacity", "throttling", "hot-partition"]
+    objectiveIds: ["DVA-C03-D4"]
+    question: "A DynamoDB workload is throttled even though the table's aggregate capacity appears sufficient. Metrics show that most requests target a single partition-key value. Which action should the developer take first?"
+    choices:
+      - "A. Increase the client retry count indefinitely without changing the access pattern."
+      - "B. Revisit the access pattern and partition-key distribution, then use a sharded or otherwise higher-cardinality key design where appropriate."
+      - "C. Replace all Query operations with Scan operations."
+      - "D. Reduce item size by removing the partition key."
+    answerIndex: 1
+    explanation: "A skewed key distribution can create hot partitions even when aggregate capacity is available. Fixing the access pattern and distributing traffic is more effective than endless retries or full-table scans."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
+    author: "CertSherpa maintainers"

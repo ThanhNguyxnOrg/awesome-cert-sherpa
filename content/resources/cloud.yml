@@ -26,8 +26,8 @@ resources:
     tags: [exam-guide, foundational]
     difficulty: beginner
     language: [en]
-    notes: "Official exam page with objectives, sample questions, and recommended training."
-    last_verified: "2026-02-14"
+    notes: "Official CLF-C02 exam page. The exam-guide revision history lists version 1.3 published 2026-10-29; AWS says published guide changes are reflected on the exam approximately one month later."
+    last_verified: "2026-12-21"
 
   - title: "AWS Certified Solutions Architect – Associate (SAA-C03) Exam Guide"
     type: exam-guide
@@ -37,30 +37,30 @@ resources:
     tags: [exam-guide, associate, architecture]
     difficulty: intermediate
     language: [en]
-    notes: "Official exam page covering SAA-C03 domains, sample questions, and study path."
-    last_verified: "2026-02-14"
+    notes: "Official SAA-C03 exam page. The published guide revision history lists version 1.1 dated 2026-10-29; verify service scope against the current guide before using older notes."
+    last_verified: "2026-12-21"
 
-  - title: "AWS Certified Developer – Associate (DVA-C02) Exam Guide"
+  - title: "AWS Certified Developer – Associate (DVA-C02) Exam Guide (Retired)"
     type: exam-guide
     url: https://aws.amazon.com/certification/certified-developer-associate/
     vendor: AWS
     certs: [AWS-DVA]
-    tags: [exam-guide, associate, developer]
+    tags: [exam-guide, associate, developer, historical, retired]
     difficulty: intermediate
     language: [en]
-    notes: "Official DVA-C02 exam page with objectives and recommended training resources."
-    last_verified: "2026-02-14"
+    notes: "Historical DVA-C02 guide. The last day to take DVA-C02 was 2026-11-30; DVA-C03 became the current exam on 2026-12-01. Use the separate DVA-C03 guide and bank for current preparation."
+    last_verified: "2026-12-21"
 
-  - title: "AWS Certified Solutions Architect – Professional (SAP-C02) Exam Guide"
+  - title: "AWS Certified Solutions Architect – Professional (SAP-C02) Exam Guide (Retired)"
     type: exam-guide
-    url: https://aws.amazon.com/certification/certified-solutions-architect-professional/
+    url: https://d1.awsstatic.com/training-and-certification/docs-sa-pro/AWS-Certified-Solutions-Architect-Professional_Exam-Guide.pdf
     vendor: AWS
     certs: [AWS-SAP]
-    tags: [exam-guide, professional, architecture]
+    tags: [exam-guide, professional, architecture, retired, historical]
     difficulty: advanced
     language: [en]
-    notes: "Official SAP-C02 exam page for the most advanced AWS architecture certification."
-    last_verified: "2026-02-14"
+    notes: "Historical SAP-C02 guide. The last SAP-C02 exam date was 2026-11-16; SAP-C03 became available 2026-11-17. Use the separate SAP-C03 guide for current preparation."
+    last_verified: "2026-12-21"
 
   - title: "AWS SAA-C03 Exam Guide (PDF)"
     type: exam-guide
@@ -70,8 +70,8 @@ resources:
     tags: [exam-guide, associate, architecture, pdf]
     difficulty: intermediate
     language: [en]
-    notes: "Direct PDF download of the SAA-C03 exam guide with domain breakdowns and weightings."
-    last_verified: "2026-02-14"
+    notes: "Official direct PDF for SAA-C03. The current guide revision history lists version 1.1 published 2026-10-29; AWS states published guide changes are reflected on the exam approximately one month later."
+    last_verified: "2026-12-21"
 
   - title: "AWS SAA-C03 Exam Guide (HTML)"
     type: exam-guide
@@ -81,8 +81,8 @@ resources:
     tags: [exam-guide, associate, architecture]
     difficulty: intermediate
     language: [en]
-    notes: "HTML version of the SAA-C03 exam guide with detailed domain objectives."
-    last_verified: "2026-02-14"
+    notes: "Official HTML SAA-C03 guide. Pair it with the revision history, which lists version 1.1 published 2026-10-29; check in-scope services and changes before using older notes."
+    last_verified: "2026-12-21"
 
   # ──────────────────────────────────────────────
   # AWS — Free Training & Study
@@ -214,8 +214,8 @@ resources:
     tags: [exam-guide, foundational]
     difficulty: beginner
     language: [en]
-    notes: "Official AZ-900 cert page with study guide, learning paths, and practice assessment."
-    last_verified: "2026-02-14"
+    notes: "Official AZ-900 certification page. The current skills-measured blueprint is dated 2026-07-20; Microsoft now points candidates to the upgraded AI Skills Navigator practice assessment."
+    last_verified: "2026-12-21"
 
   - title: "AZ-900 Study Guide (Skills Measured)"
     type: study-guide
@@ -225,8 +225,8 @@ resources:
     tags: [study-guide, foundational, skills-measured]
     difficulty: beginner
     language: [en]
-    notes: "Detailed skills-measured breakdown for AZ-900 with links to relevant learning modules."
-    last_verified: "2026-02-14"
+    notes: "Official AZ-900 skills-measured guide as of 2026-07-20. Microsoft now recommends the AI Skills Navigator practice assessment; the legacy Learn practice assessment is no longer updated."
+    last_verified: "2026-12-21"
 
   - title: "AZ-900 Instructor-Led Course (AZ-900T00)"
     type: study-guide
@@ -236,8 +236,8 @@ resources:
     tags: [training, foundational, official, free-modules]
     difficulty: beginner
     language: [en]
-    notes: "Official AZ-900 course outline with free self-paced learning modules."
-    last_verified: "2026-02-14"
+    notes: "Official AZ-900 course page. Use the skills-measured study guide dated 2026-07-20 as the exam blueprint; the legacy Learn practice assessment is no longer the recommended assessment experience."
+    last_verified: "2026-12-21"
 
   - title: "AZ-104: Azure Administrator – Study Guide"
     type: exam-guide
@@ -247,8 +247,8 @@ resources:
     tags: [exam-guide, associate, administration]
     difficulty: intermediate
     language: [en]
-    notes: "Official AZ-104 cert page with exam skills outline and free learning paths."
-    last_verified: "2026-02-14"
+    notes: "Official AZ-104 certification page. The current skills-measured blueprint is dated 2026-04-17; Microsoft now points candidates to the upgraded AI Skills Navigator practice assessment."
+    last_verified: "2026-12-21"
 
   - title: "AZ-204: Azure Developer – Study Guide"
     type: exam-guide
@@ -377,8 +377,8 @@ resources:
     tags: [exam-guide, associate]
     difficulty: intermediate
     language: [en]
-    notes: "Official ACE exam page with topics, sample questions, and study resources."
-    last_verified: "2026-02-14"
+    notes: "Official Google Cloud ACE certification page. The current English standard-exam guide for exams on or after 2026-06-30 uses four weighted sections (approximately 20%, 30%, 30%, and 20%); use the revised guide listed below. The earlier five-section guide is historical for English exams before that date."
+    last_verified: "2026-12-21"
 
   - title: "Associate Cloud Engineer Exam Guide (PDF)"
     type: exam-guide
@@ -388,8 +388,8 @@ resources:
     tags: [exam-guide, associate, pdf]
     difficulty: intermediate
     language: [en]
-    notes: "Direct PDF download of the ACE exam guide with domain objectives and weightings."
-    last_verified: "2026-02-14"
+    notes: "Historical five-section English ACE guide for exams before 2026-06-30. For English standard exams on or after 2026-06-30, use the revised four-section official guide: https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf."
+    last_verified: "2026-12-21"
 
   - title: "Professional Cloud Architect Certification"
     type: exam-guide
@@ -960,3 +960,103 @@ resources:
     language: [en]
     notes: "Independent MIT-licensed question bank with 1,050+ CLF-C02 practice questions, explanations, timed mocks, and domain practice. Community resource, not an AWS publication."
     last_verified: "2026-11-09"
+
+  - title: "AWS Certified Solutions Architect – Professional (SAP-C03) Exam Guide"
+    type: exam-guide
+    url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+    vendor: AWS
+    certs: [AWS-SAP]
+    tags: [official, exam-guide, sap-c03, cloud-native, agentic-ai]
+    difficulty: advanced
+    language: [en]
+    notes: "Current official SAP-C03 guide. The new exam is effective from 2026-11-17 and has five domains: cloud-native architecture; security, compliance and governance; cost optimization; resilience, migration and continuity; operational excellence and automation."
+    last_verified: "2026-12-21"
+
+  - title: "AWS SAP-C02 to SAP-C03 Exam Comparison"
+    type: exam-guide
+    url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html
+    vendor: AWS
+    certs: [AWS-SAP]
+    tags: [official, exam-comparison, transition, sap-c02, sap-c03]
+    difficulty: advanced
+    language: [en]
+    notes: "Official side-by-side comparison of SAP-C02 and SAP-C03 domain weights, added topics, and service-scope changes. Use it when migrating study plans from the retired exam."
+    last_verified: "2026-12-21"
+
+  - title: "AWS SAA-C03 Exam Guide Revision History"
+    type: official-doc
+    url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-revisions.html
+    vendor: AWS
+    certs: [AWS-SAA]
+    tags: [official, exam-guide, revision-history, saa-c03]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official revision history for the SAA-C03 guide. Version 1.1 was published 2026-10-29; AWS notes guide updates may be reflected on the exam about one month later."
+    last_verified: "2026-12-21"
+
+  - title: "AWS Certified Developer – Associate (DVA-C03) Exam Guide"
+    type: exam-guide
+    url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html
+    vendor: AWS
+    certs: [AWS-DVA]
+    tags: [official, exam-guide, dva-c03, ai-assisted-development, ai-security]
+    difficulty: intermediate
+    language: [en]
+    notes: "Current official DVA-C03 guide, effective 2026-12-01. Domain weights: Development with AWS Services 30%, Security 26%, Testing and Deployment 22%, Troubleshooting and Optimization 22%. Includes AI-assisted development and a dedicated task on security risks when using AI services."
+    last_verified: "2026-12-21"
+
+  - title: "AWS DVA-C02 to DVA-C03 Exam Comparison"
+    type: exam-guide
+    url: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html
+    vendor: AWS
+    certs: [AWS-DVA]
+    tags: [official, exam-comparison, transition, dva-c02, dva-c03]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official side-by-side comparison. DVA-C02 ended 2026-11-30 and DVA-C03 began 2026-12-01; the new guide adds AI-assisted development and explicit AI-service security skills."
+    last_verified: "2026-12-21"
+
+  - title: "AWS CLF-C02 Exam Guide Revision History"
+    type: official-doc
+    url: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-revisions.html
+    vendor: AWS
+    certs: [AWS-CLF]
+    tags: [official, exam-guide, revision-history, clf-c02]
+    difficulty: beginner
+    language: [en]
+    notes: "Official revision history. CLF-C02 guide version 1.3 was published 2026-10-29; changes to the guide can be reflected on the exam approximately one month later."
+    last_verified: "2026-12-21"
+
+
+  - title: "Google Associate Cloud Engineer Exam Guide (June 30, 2026 — English)"
+    type: exam-guide
+    url: https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf
+    vendor: Google Cloud
+    certs: [GCP-ACE]
+    tags: [exam-guide, associate, updated-2026, ai-tooling, official, pdf]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official English standard-exam guide for exams on or after June 30, 2026. It replaces the older five-section guide for English candidates and uses four sections weighted approximately 20%, 30%, 30%, and 20%; it adds current scope such as Agent Runtime, Gemini Enterprise Agent Platform Workbench, Cloud NGFW, Database Center, Cloud Hub, GPUs/TPUs, and AI-assisted operations."
+    last_verified: "2026-12-21"
+
+  - title: "AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Guide"
+    type: exam-guide
+    url: https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html
+    vendor: AWS
+    certs: [AWS-CloudOps]
+    tags: [exam-guide, associate, cloudops, official]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official SOA-C03 exam guide for CloudOps Engineer – Associate. Current content covers monitoring, reliability, deployment/automation, security/compliance, and networking/content delivery."
+    last_verified: "2026-12-21"
+
+  - title: "AWS CloudOps Engineer Associate SOA-C03 Exam Guide Revision History"
+    type: official-doc
+    url: https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/soa-03-revisions.html
+    vendor: AWS
+    certs: [AWS-CloudOps]
+    tags: [exam-guide, revision-history, associate, official]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official revision history. Version 1.2 was published October 29, 2026 and adds or updates scope including Bedrock, AWS DevOps Agent, Kiro, AWS Security Agent, CloudFormation/CDK, event-driven automation, AWS Config conformance packs, and disaster-recovery patterns."
+    last_verified: "2026-12-21"

@@ -1,0 +1,269 @@
+meta:
+  category: "networking"
+  cert: "CCNA"
+  vendor: "Cisco"
+  version: 1
+  description: "Original practice questions for Cisco 200-301 CCNA v2.0, including AI and modern network operations objectives."
+  examCode: "200-301"
+  examStatus: "transition"
+  examVersion: "v2.0"
+  effectiveDate: "2027-02-03"
+  lastVerified: "2026-12-21"
+  domainWeights: {"Network Infrastructure and Connectivity":25,"Switching and Network Access":25,"IP Routing":20,"Network Services and Security":20,"AI and Network Operations and Management":10}
+  alignmentNote: "Upcoming separate v2.0 set. First test date is 2027-02-03; questions are original and mapped to the official v2.0 domain themes. Use the v1.1 bank for exams taken before the transition."
+
+questions:
+  - id: "ccna-v2-d1-001"
+    difficulty: "easy"
+    tags: ["domain-1", "physical-layer", "cabling", "troubleshooting"]
+    objectiveIds: ["CCNA-200-301-V2-D1"]
+    question: "A copper Ethernet link negotiates at 100 Mb/s even though both devices support 1 Gb/s. The switch reports increasing CRC errors, and the cable run includes a damaged pair. What should the technician check first?"
+    choices:
+      - "A. Verify the cable category, pinout, termination, length, and physical pair condition before changing interface settings."
+      - "B. Change the default gateway on both devices."
+      - "C. Configure a static IPv6 route to the switch."
+      - "D. Disable spanning tree on every switch."
+    answerIndex: 0
+    explanation: "Physical-layer faults and mismatched cable characteristics can cause negotiation problems and frame errors. Validate the medium and terminations before changing unrelated routing or switching configuration."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d1-002"
+    difficulty: "medium"
+    tags: ["domain-1", "ipv6", "addressing", "prefix"]
+    objectiveIds: ["CCNA-200-301-V2-D1"]
+    question: "A host has IPv6 address 2001:db8:12:34::25/64 and needs to communicate with another host at 2001:db8:12:35::10. Which statement is correct?"
+    choices:
+      - "A. Both addresses are in the same /64 because the first three hextets match."
+      - "B. IPv6 addresses do not use prefixes, so no routing decision is needed."
+      - "C. The hosts are in different /64 prefixes, so communication requires a router or another Layer 3 path."
+      - "D. The second address is a multicast address."
+    answerIndex: 2
+    explanation: "For a /64 prefix, the first four hextets identify the network portion. The addresses use different fourth hextets (0034 and 0035), so they are not in the same /64 subnet."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.rfc-editor.org/rfc/rfc4291"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d1-003"
+    difficulty: "medium"
+    tags: ["domain-1", "wireless", "rf", "interference"]
+    objectiveIds: ["CCNA-200-301-V2-D1"]
+    question: "Users in a conference room report unstable Wi-Fi when a neighboring wireless network becomes busy. The access point is configured on a crowded channel with overlapping adjacent-channel interference. Which action is the best first step?"
+    choices:
+      - "A. Change the IPv4 default route on all wireless clients."
+      - "B. Disable WPA security to increase throughput."
+      - "C. Perform a site survey and select a suitable non-overlapping channel and band based on local RF conditions."
+      - "D. Increase DHCP lease time to remove radio interference."
+    answerIndex: 2
+    explanation: "A site survey identifies RF utilization and interference so the WLAN can use appropriate channels and band planning. Routing, DHCP lease time, and disabling security do not resolve channel contention."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/solutions/enterprise-networks/what-is-wi-fi.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d1-004"
+    difficulty: "easy"
+    tags: ["domain-1", "dhcp", "dhcp-relay", "ip-connectivity"]
+    objectiveIds: ["CCNA-200-301-V2-D1"]
+    question: "A DHCP server is located in a central data center. Clients in a remote VLAN cannot obtain addresses because broadcast DHCP discovery messages do not cross the router. What should be configured on the client VLAN gateway?"
+    choices:
+      - "A. A static ARP entry for every possible client address."
+      - "B. A DNS MX record pointing to the DHCP server."
+      - "C. A default route on the DHCP server toward each individual client."
+      - "D. A DHCP relay function that forwards client requests to the central DHCP server."
+    answerIndex: 3
+    explanation: "DHCP relay forwards DHCP messages from a client subnet to a server on another subnet. Routers do not forward local broadcast discovery messages by default."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/ip/dynamic-address-allocation-resolution/26742-100.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d2-001"
+    difficulty: "easy"
+    tags: ["domain-2", "vlans", "trunking", "802.1q"]
+    objectiveIds: ["CCNA-200-301-V2-D2"]
+    question: "Two switches must carry VLAN 10 and VLAN 20 traffic across a single inter-switch link. End devices on each VLAN must remain in separate broadcast domains. Which configuration is appropriate?"
+    choices:
+      - "A. Configure the link as an access port in VLAN 1 only."
+      - "B. Configure an 802.1Q trunk on the inter-switch link and ensure both VLANs are permitted on the trunk."
+      - "C. Disable VLAN tagging and place all devices in one subnet."
+      - "D. Configure a separate default gateway on every switch port."
+    answerIndex: 1
+    explanation: "An 802.1Q trunk carries multiple VLANs over one physical link using VLAN tags. An access port belongs to one VLAN and would not carry the two VLANs as required."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/17056-741-4.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d2-002"
+    difficulty: "medium"
+    tags: ["domain-2", "etherchannel", "lacp", "switching"]
+    objectiveIds: ["CCNA-200-301-V2-D2"]
+    question: "A pair of switches needs additional bandwidth and link redundancy between them. The team wants a standards-based method to bundle multiple compatible Ethernet links into one logical channel. Which protocol should be used?"
+    choices:
+      - "A. HSRP to aggregate physical switch links."
+      - "B. Link Aggregation Control Protocol (LACP) to negotiate an EtherChannel."
+      - "C. DHCP snooping to bundle interfaces."
+      - "D. OSPF to combine Layer 2 ports."
+    answerIndex: 1
+    explanation: "LACP negotiates link aggregation and allows multiple compatible Ethernet links to operate as one logical channel. HSRP provides first-hop gateway redundancy, while DHCP snooping and OSPF serve different functions."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/lan-switching/etherchannel/12023-4.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d2-003"
+    difficulty: "medium"
+    tags: ["domain-2", "rapid-pvst", "spanning-tree", "root-bridge"]
+    objectiveIds: ["CCNA-200-301-V2-D2"]
+    question: "A campus network has several Layer 2 switches. The network engineer wants a predictable root bridge for a user VLAN rather than allowing an arbitrary switch to become root. What is the appropriate action?"
+    choices:
+      - "A. Increase every switch's bridge priority to the maximum value."
+      - "B. Disable BPDU processing on all access ports."
+      - "C. Set the intended distribution switch to the lowest spanning-tree bridge priority for that VLAN."
+      - "D. Set the default gateway address to the distribution switch's MAC address."
+    answerIndex: 2
+    explanation: "Spanning Tree selects the root bridge based on the lowest bridge ID, which is influenced by bridge priority and MAC address. Explicitly configuring a low priority on the intended root provides predictable topology control."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol-stp/10556-16.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d2-004"
+    difficulty: "hard"
+    tags: ["domain-2", "port-security", "dhcp-snooping", "layer-2-security"]
+    objectiveIds: ["CCNA-200-301-V2-D2"]
+    question: "A user-facing switch port should learn no more than two secure MAC addresses. If a third, unauthorized MAC sends a frame, the switch must drop frames from that MAC, log the violation, and keep the port operational. Which feature and violation mode meet this requirement?"
+    choices:
+      - "A. OSPF authentication with a shorter dead interval."
+      - "B. Port security with a maximum of two secure MAC addresses and violation mode restrict."
+      - "C. NAT overload on the access switch."
+      - "D. A DNS CNAME record for the switch hostname."
+    answerIndex: 1
+    explanation: "Port security limits the number of secure MAC addresses on an interface and supports violation actions such as restrict or shutdown. The other features do not enforce endpoint MAC limits at Layer 2."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/lan-switching/port-security/12013-port-security.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d3-001"
+    difficulty: "medium"
+    tags: ["domain-3", "routing-table", "longest-prefix-match", "ip-routing"]
+    objectiveIds: ["CCNA-200-301-V2-D3"]
+    question: "A router has two routes that match a destination: 10.20.0.0/16 and 10.20.30.0/24. A packet is destined for 10.20.30.45. Which route is selected?"
+    choices:
+      - "A. The 10.20.30.0/24 route because longest-prefix match selects the most specific matching prefix."
+      - "B. The 10.20.0.0/16 route because it contains fewer bits."
+      - "C. Both routes are selected in every case, regardless of metrics."
+      - "D. The router drops the packet because overlapping routes are invalid."
+    answerIndex: 0
+    explanation: "Routers select the most specific matching route using longest-prefix match. The /24 route is more specific than the /16 and therefore wins for this destination."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13715-5.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d3-002"
+    difficulty: "medium"
+    tags: ["domain-3", "static-routing", "floating-static", "route-preference"]
+    objectiveIds: ["CCNA-200-301-V2-D3"]
+    question: "A branch router uses a primary static route through its preferred WAN circuit and should use a secondary circuit only if the primary route disappears. What is the usual way to configure the backup static route?"
+    choices:
+      - "A. Configure the backup route with a lower administrative distance than the primary route."
+      - "B. Remove the next-hop address from both static routes."
+      - "C. Configure a floating static route with a higher administrative distance than the primary route."
+      - "D. Configure the backup as a directly connected route without an interface."
+    answerIndex: 2
+    explanation: "A floating static route is configured with a higher administrative distance so it remains less preferred while the primary route is present. It becomes eligible when the preferred route is removed from the routing table."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/ip/static-routing/118263-technote-nexthop-00.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d3-003"
+    difficulty: "hard"
+    tags: ["domain-3", "ospf", "adjacency", "fhrp"]
+    objectiveIds: ["CCNA-200-301-V2-D3"]
+    question: "Two routers on the same Ethernet segment fail to form an OSPFv2 neighbor relationship. Their IP addresses are in the same subnet, but their OSPF area IDs differ. What should the engineer do?"
+    choices:
+      - "A. Change the DNS MX record for the routers."
+      - "B. Configure matching OSPF area IDs on the shared link and verify other adjacency parameters."
+      - "C. Disable IP routing on both routers."
+      - "D. Configure different hello and dead timers to force the adjacency."
+    answerIndex: 1
+    explanation: "OSPF neighbors on a common link must agree on key parameters, including area ID and timers. A mismatch in area prevents adjacency; unrelated DNS records do not affect OSPF neighbor formation."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13685-12.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d4-001"
+    difficulty: "medium"
+    tags: ["domain-4", "aaa", "tacacs", "radius", "device-management"]
+    objectiveIds: ["CCNA-200-301-V2-D4"]
+    question: "An organization wants centralized device administrator authentication and command authorization. Network operators also need accounting records for administrative activity. Which approach best meets these requirements?"
+    choices:
+      - "A. Configure AAA with a centralized TACACS+ server for device administration and accounting."
+      - "B. Use DNS A records as the only authentication control."
+      - "C. Allow all administrators to share the local enable password and disable logs."
+      - "D. Configure NAT to authenticate privileged commands."
+    answerIndex: 0
+    explanation: "AAA centralizes authentication, authorization, and accounting. TACACS+ is commonly used for network-device administration and can support granular command authorization and accounting."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/security-vpn/remote-authentication-dial-user-service-radius/13838-10.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d4-002"
+    difficulty: "medium"
+    tags: ["domain-4", "acl", "vpn", "network-security"]
+    objectiveIds: ["CCNA-200-301-V2-D4"]
+    question: "A router must permit HTTPS from a trusted subnet to an internal web server and deny other inbound traffic to that server subnet. The organization also uses IPsec site-to-site VPN for branch connectivity. Which control is used to filter the routed traffic?"
+    choices:
+      - "A. A DNS PTR record that matches the user's hostname."
+      - "B. An SNMP community string on the web server."
+      - "C. A VLAN name configured on the access switch."
+      - "D. An IPv4 extended access control list that matches the relevant source, destination, and protocol/port."
+    answerIndex: 3
+    explanation: "An extended ACL can filter traffic using source, destination, and protocol or port information. DNS records and SNMP settings do not provide packet filtering for the routed path."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d5-001"
+    difficulty: "medium"
+    tags: ["domain-5", "agentic-ai", "network-operations", "prompt-engineering"]
+    objectiveIds: ["CCNA-200-301-V2-D5"]
+    question: "A network engineer uses an agentic AI assistant to analyze interface errors and propose a remediation plan. The network contains production routers, and the assistant can generate configuration commands. What is the safest operational approach?"
+    choices:
+      - "A. Give the agent unrestricted credentials and let it apply changes immediately to every router."
+      - "B. Remove all device and user context so the AI can infer the network topology."
+      - "C. Ask the AI to disable logging and monitoring before troubleshooting."
+      - "D. Provide classified and relevant telemetry, request a constrained diagnosis and proposed diff, then review and approve the change through the normal change process before execution."
+    answerIndex: 3
+    explanation: "AI can assist with analysis and recommendation, but device configuration changes still need authorization, review, and controlled deployment. Limiting the data and tool privileges also reduces data exposure and the impact of incorrect recommendations."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://www.cisco.com/c/en/us/solutions/artificial-intelligence/overview.html"
+    author: "CertSherpa maintainers"
+
+  - id: "ccna-v2-d5-002"
+    difficulty: "hard"
+    tags: ["domain-5", "ansible", "automation", "network-operations"]
+    objectiveIds: ["CCNA-200-301-V2-D5"]
+    question: "A team must apply a consistent interface description and VLAN configuration to dozens of switches while preserving an auditable execution record. Which approach is most appropriate?"
+    choices:
+      - "A. Use a version-controlled Ansible playbook with inventory, scoped variables, pre-checks, and post-change validation."
+      - "B. Manually paste commands into every switch with no saved record."
+      - "C. Use SNMP traps as a substitute for configuration management."
+      - "D. Replace all switch configurations with a single default configuration file."
+    answerIndex: 0
+    explanation: "A version-controlled automation playbook improves consistency and repeatability, while inventory scoping and pre/post checks reduce the risk of applying changes to the wrong devices. SNMP traps monitor events rather than manage configuration state."
+    refs:
+      - "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics"
+      - "https://docs.ansible.com/ansible/latest/network/getting_started/network_differences.html"
+    author: "CertSherpa maintainers"

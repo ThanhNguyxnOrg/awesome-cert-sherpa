@@ -1,6 +1,6 @@
 # Website
 
-This website uses [Docusaurus](https://docusaurus.io/) and is managed from the workspace root with `pnpm`.
+CertSherpa's website is a **React 19 + TypeScript + Vite 8** single-page application. It is managed from the repository root with the pnpm workspace.
 
 ## Local Development
 
@@ -11,7 +11,7 @@ pnpm install
 pnpm dev
 ```
 
-Site URL: `http://localhost:3000/awesome-cert-sherpa/`
+Vite serves the app at `http://localhost:5173/awesome-cert-sherpa/` by default.
 
 ## Build
 
@@ -19,7 +19,14 @@ Site URL: `http://localhost:3000/awesome-cert-sherpa/`
 pnpm build
 ```
 
-This runs bank build + static site build and outputs production assets to `website/build/`.
+The root build first generates the question-bank and resource JSON, then builds the website into `website/build/`.
+
+## Validation and typecheck
+
+```bash
+pnpm validate
+pnpm typecheck
+```
 
 ## Preview Production Build
 
@@ -29,4 +36,4 @@ pnpm serve
 
 ## Deployment
 
-Deployment is handled by GitHub Actions (`.github/workflows/deploy.yml`) on push to `main`.
+GitHub Actions deploys the Vite static build to GitHub Pages through `.github/workflows/deploy.yml` on pushes to `main`.

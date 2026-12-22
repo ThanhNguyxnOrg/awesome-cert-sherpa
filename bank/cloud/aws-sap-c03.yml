@@ -1,0 +1,289 @@
+meta:
+  category: "cloud"
+  cert: "AWS-SAP"
+  vendor: "AWS"
+  version: 1
+  description: "Original practice questions for AWS Certified Solutions Architect – Professional (SAP-C03), mapped to the five published exam domains."
+  examCode: "SAP-C03"
+  examStatus: "current"
+  examVersion: "SAP-C03"
+  effectiveDate: "2026-11-17"
+  lastVerified: "2026-12-21"
+  domainWeights:
+    Cloud-native architecture design and implementation: 25
+    Security, compliance, and governance: 25
+    Cost-optimized architecture design: 15
+    Resilience, migration, and business continuity: 15
+    Operational excellence and automation: 20
+  alignmentNote: "Original questions mapped at exam-domain level; verify against the full vendor task statements as the guide evolves. No recalled or leaked exam content is used."
+
+questions:
+  - id: "sap-c03-d1-001"
+    difficulty: "hard"
+    tags: ["domain-1", "multi-region", "global-accelerator", "dynamodb"]
+    objectiveIds: ["SAP-C03-D1"]
+    question: "A customer-facing API must serve two AWS Regions. Each Region must continue accepting writes during a regional impairment, and clients should be routed only to healthy regional endpoints. Which design best meets the requirement?"
+    choices:
+      - "A. Use one Application Load Balancer in the primary Region and replicate its access logs to the secondary Region."
+      - "B. Use Route 53 weighted records without health checks and a single-Region DynamoDB table."
+      - "C. Use AWS Global Accelerator with health-checked regional endpoints and DynamoDB global tables for multi-Region writes."
+      - "D. Place both Regions behind one NAT gateway and copy database snapshots every night."
+    answerIndex: 2
+    explanation: "Global Accelerator routes clients to healthy regional endpoints, while DynamoDB global tables provide multi-Region replication with local read/write capability. A single-Region database or scheduled snapshots cannot meet active-active write and regional-continuity requirements."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      - "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d1-002"
+    difficulty: "medium"
+    tags: ["domain-1", "generative-ai", "bedrock", "rag", "lake-formation"]
+    objectiveIds: ["SAP-C03-D1"]
+    question: "A regulated enterprise is building a retrieval-augmented generation service over a shared data lake. Teams must query only datasets they are authorized to use, including across accounts. Which foundation is the best fit?"
+    choices:
+      - "A. Copy every dataset into one public S3 bucket and rely on prompt instructions to separate teams."
+      - "B. Embed all documents in a single index with no tenant or dataset metadata."
+      - "C. Use Amazon Bedrock with a governed S3 data lake, AWS Glue Data Catalog, and AWS Lake Formation permissions for data access."
+      - "D. Give every application user administrator access to the data-lake account."
+    answerIndex: 2
+    explanation: "Lake Formation centralizes fine-grained permissions over the data lake and catalog, supporting governed retrieval patterns. Prompt instructions or an unsegmented index are not authorization controls and can expose information across teams."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"
+      - "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d1-003"
+    difficulty: "hard"
+    tags: ["domain-1", "lakehouse", "apache-iceberg", "analytics", "cross-account"]
+    objectiveIds: ["SAP-C03-D1"]
+    question: "Multiple business units need near-real-time analytics on a common lakehouse. They require ACID table semantics, schema evolution, and centrally governed access without maintaining separate copies. Which architecture best satisfies these needs?"
+    choices:
+      - "A. Use Amazon S3 with Apache Iceberg tables, AWS Glue Data Catalog, and AWS Lake Formation for catalog and permissions."
+      - "B. Store CSV exports in separate account-local EBS volumes and exchange them by email."
+      - "C. Put all events in CloudWatch Logs and query them as the enterprise warehouse."
+      - "D. Use one relational database per business unit and synchronize full snapshots weekly."
+    answerIndex: 0
+    explanation: "S3 with Apache Iceberg provides transactional table operations and schema evolution, while Glue and Lake Formation support cataloging and governed sharing. The alternatives duplicate data or lack the required lakehouse semantics."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-iceberg.html"
+      - "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d2-001"
+    difficulty: "hard"
+    tags: ["domain-2", "organizations", "scp", "s3-public-access", "governance"]
+    objectiveIds: ["SAP-C03-D2"]
+    question: "A company operates 80 AWS accounts. Security requires preventive guardrails against disabling central audit logging and making S3 buckets public, even when workload administrators have broad IAM permissions. Which approach is strongest?"
+    choices:
+      - "A. Send monthly emails reminding account owners to avoid public buckets."
+      - "B. Attach an IAM policy to one security team's role and assume it controls every account administrator."
+      - "C. Use an organization-wide CloudTrail trail, enforce S3 Block Public Access, and apply service control policies that deny prohibited configuration changes."
+      - "D. Run a weekly script that lists public buckets and opens tickets after exposure occurs."
+    answerIndex: 2
+    explanation: "An organization-wide trail centralizes audit coverage, S3 Block Public Access supplies a strong guardrail, and SCPs can prevent member-account principals from disabling required controls. Reminders and weekly detection are not preventive enforcement."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d2-002"
+    difficulty: "medium"
+    tags: ["domain-2", "bedrock-guardrails", "pii", "data-protection", "iam"]
+    objectiveIds: ["SAP-C03-D2"]
+    question: "An internal generative-AI assistant processes customer support records. The architecture must reduce the risk of returning personally identifiable information and restrict access to the underlying records to the application role. Which design is most appropriate?"
+    choices:
+      - "A. Rely only on a system prompt asking the model not to reveal personal information."
+      - "B. Apply Amazon Bedrock Guardrails for sensitive-information filtering and enforce least-privilege IAM and data-access permissions on retrieval."
+      - "C. Make the knowledge base public so the model can retrieve complete context."
+      - "D. Disable all audit logging because prompts may contain personal information."
+    answerIndex: 1
+    explanation: "Guardrails add a configurable filtering layer for sensitive information, but they do not replace access control. Least-privilege IAM and retrieval permissions limit which records the application can access; prompt text alone is not a security boundary."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      - "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d2-003"
+    difficulty: "hard"
+    tags: ["domain-2", "kms", "encryption", "multi-account", "key-governance"]
+    objectiveIds: ["SAP-C03-D2"]
+    question: "A financial group needs customer-managed encryption keys for data in several accounts. The security team must centrally control key policy, audit key use, and avoid distributing long-term key material to application teams. Which design is best?"
+    choices:
+      - "A. Store plaintext data-encryption keys in each application's environment variables."
+      - "B. Use one shared IAM user access key as the encryption key for every application."
+      - "C. Use AWS KMS customer managed keys with centrally governed key policies and CloudTrail auditing of KMS API activity."
+      - "D. Encrypt only database backups and leave primary data stores unencrypted."
+    answerIndex: 2
+    explanation: "KMS customer managed keys provide policy and lifecycle control while CloudTrail records relevant KMS API activity. Long-term credentials or application-managed plaintext keys increase exposure and do not provide the required governance model."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      - "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d3-001"
+    difficulty: "medium"
+    tags: ["domain-3", "savings-plans", "ec2", "spot", "autoscaling"]
+    objectiveIds: ["SAP-C03-D3"]
+    question: "A platform has a stable baseline of compute usage plus short, fault-tolerant batch bursts. Finance wants to reduce predictable compute spend without paying for peak capacity all month. Which strategy is most cost-effective?"
+    choices:
+      - "A. Purchase On-Demand capacity for the maximum peak and leave it running continuously."
+      - "B. Cover the stable baseline with an appropriate Savings Plan and use Spot capacity with interruption handling for flexible batch bursts."
+      - "C. Use Spot Instances for the entire workload, including the non-interruptible baseline, without checkpointing."
+      - "D. Buy Reserved Instances for the peak and disable autoscaling."
+    answerIndex: 1
+    explanation: "Savings Plans can reduce predictable usage cost, while interruption-tolerant bursts can use Spot capacity with checkpointing and retry logic. Buying for peak capacity or placing critical work entirely on unprotected Spot capacity increases cost or availability risk."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      - "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d3-002"
+    difficulty: "easy"
+    tags: ["domain-3", "s3", "intelligent-tiering", "storage-cost"]
+    objectiveIds: ["SAP-C03-D3"]
+    question: "An organization stores billions of objects whose access patterns are unpredictable. It wants automatic movement between access tiers without building per-prefix lifecycle rules, while keeping frequently accessed data immediately available. Which S3 option is the best starting point?"
+    choices:
+      - "A. Amazon S3 Intelligent-Tiering for eligible objects, with optional archive configurations selected for retrieval requirements."
+      - "B. S3 Glacier Deep Archive for every object, regardless of access frequency."
+      - "C. Store all objects on Amazon EBS volumes attached to one large instance."
+      - "D. Keep all objects in S3 Standard and run a weekly report without changing storage classes."
+    answerIndex: 0
+    explanation: "S3 Intelligent-Tiering is designed for data with changing or unknown access patterns and can automatically move objects between access tiers. Deep Archive has retrieval latency and is unsuitable as the only tier for data that may need immediate access."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
+      - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d3-003"
+    difficulty: "medium"
+    tags: ["domain-3", "vpc-endpoints", "s3", "nat-gateway", "data-transfer"]
+    objectiveIds: ["SAP-C03-D3"]
+    question: "Private EC2 workloads send large volumes of traffic to Amazon S3 through NAT gateways. NAT processing charges are significant, and workloads must remain private. What should the architect change first?"
+    choices:
+      - "A. Configure an S3 gateway VPC endpoint and route eligible S3 traffic through it."
+      - "B. Replace NAT gateways with internet gateways and assign public IP addresses to every instance."
+      - "C. Send S3 traffic through a third-party proxy in another Region."
+      - "D. Increase the NAT gateway count without changing the traffic path."
+    answerIndex: 0
+    explanation: "An S3 gateway endpoint provides private connectivity to S3 from a VPC without requiring NAT gateway processing for that traffic. Public IP addressing or remote proxies would not preserve the requested private design and can add cost or exposure."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+      - "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d4-001"
+    difficulty: "hard"
+    tags: ["domain-4", "migration", "application-migration-service", "dms", "cutover"]
+    objectiveIds: ["SAP-C03-D4"]
+    question: "A business is moving a large VMware estate and its transactional databases to AWS. It needs continuous block-level replication for servers and ongoing change-data capture for databases so cutover downtime is minimized. Which combination best fits?"
+    choices:
+      - "A. AWS Backup for servers and manual full database exports every month."
+      - "B. AWS Application Migration Service for server replication and AWS Database Migration Service for database replication and CDC."
+      - "C. Amazon CloudFront for server replication and Route 53 for database replication."
+      - "D. A one-time AMI export and a nightly database snapshot with no validation."
+    answerIndex: 1
+    explanation: "Application Migration Service supports continuous replication for server migrations, while DMS supports database migration with ongoing change data capture. Backup snapshots and periodic exports do not provide the required continuous replication and controlled cutover path."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
+      - "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d4-002"
+    difficulty: "hard"
+    tags: ["domain-4", "route53-arc", "recovery", "multi-region", "rto"]
+    objectiveIds: ["SAP-C03-D4"]
+    question: "A customer runs a warm-standby application in a secondary Region. During a regional failure, operators need a controlled, auditable way to shift traffic to the standby environment and verify that the recovery path is healthy. Which service is purpose-built for this control?"
+    choices:
+      - "A. AWS Route 53 Application Recovery Controller routing controls and recovery readiness checks."
+      - "B. Amazon S3 Transfer Acceleration."
+      - "C. AWS Budgets with a monthly cost threshold."
+      - "D. Amazon CloudFront signed URLs."
+    answerIndex: 0
+    explanation: "Application Recovery Controller provides routing controls and readiness capabilities for multi-Region recovery orchestration. The other services address transfer performance, cost notifications, or content authorization rather than controlled regional recovery."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/r53recovery/latest/dg/what-is-route53-recovery.html"
+      - "https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d4-003"
+    difficulty: "medium"
+    tags: ["domain-4", "database-migration", "dms", "cdc", "minimal-downtime"]
+    objectiveIds: ["SAP-C03-D4"]
+    question: "A 20-TB relational database must move to a managed AWS database with minimal downtime. The business can tolerate a brief final cutover but cannot freeze writes for the entire transfer. Which migration approach is most appropriate?"
+    choices:
+      - "A. Take one full export, stop writes, and transfer the file before restarting the application."
+      - "B. Copy only the database schema and ask users to recreate missing transactions."
+      - "C. Use an S3 lifecycle rule to move database files to Glacier."
+      - "D. Use AWS DMS for the full load and ongoing change data capture, validate replication, then perform a controlled cutover."
+    answerIndex: 3
+    explanation: "DMS can combine a full load with ongoing CDC so changes made during the initial transfer are replicated before cutover. A single offline export would require a long write outage and does not meet the downtime constraint."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      - "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Introduction.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d5-001"
+    difficulty: "medium"
+    tags: ["domain-5", "codedeploy", "canary", "cloudwatch", "rollback"]
+    objectiveIds: ["SAP-C03-D5"]
+    question: "A critical API is deployed to production several times per day. The team wants to expose a small percentage of traffic to each release, monitor service alarms, and automatically roll back when error rates exceed a threshold. Which approach best matches this requirement?"
+    choices:
+      - "A. Replace every production instance at once and inspect logs manually the next morning."
+      - "B. Deploy directly to all hosts and disable alarms during the release window."
+      - "C. Use a scheduled S3 lifecycle policy to switch application versions."
+      - "D. Use a CodeDeploy canary deployment with CloudWatch alarms and an automatic rollback configuration."
+    answerIndex: 3
+    explanation: "A canary deployment gradually shifts traffic and can use CloudWatch alarms to trigger automatic rollback. Replacing all instances at once increases blast radius, and disabling alarms removes the required release safety control."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html"
+      - "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d5-002"
+    difficulty: "hard"
+    tags: ["domain-5", "eventbridge", "step-functions", "systems-manager", "multi-account-automation"]
+    objectiveIds: ["SAP-C03-D5"]
+    question: "An operations team must execute standardized remediation across hundreds of AWS accounts. The workflow needs retries, branching, approval steps, and a durable execution history when individual accounts fail. Which orchestration pattern is most suitable?"
+    choices:
+      - "A. A single long-running shell session on an administrator's laptop."
+      - "B. A cron job that runs an untracked script and ignores failed account responses."
+      - "C. A static IAM policy with no event or workflow mechanism."
+      - "D. Amazon EventBridge to initiate a Step Functions workflow that coordinates Systems Manager Automation across the target accounts."
+    answerIndex: 3
+    explanation: "EventBridge can start the workflow, Step Functions provides durable orchestration with retries and branching, and Systems Manager Automation performs repeatable operational actions. An untracked script or static policy cannot provide the requested execution state, approvals, and recovery behavior."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+      - "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html"
+    author: "CertSherpa maintainers"
+
+  - id: "sap-c03-d5-003"
+    difficulty: "medium"
+    tags: ["domain-5", "observability", "opentelemetry", "xray", "cloudwatch"]
+    objectiveIds: ["SAP-C03-D5"]
+    question: "A distributed application spans Amazon EKS, ECS, and Lambda across several accounts. Engineers need end-to-end traces that correlate requests across services while preserving centralized operational visibility. Which approach is most appropriate?"
+    choices:
+      - "A. Collect only operating-system text files on one bastion host."
+      - "B. Instrument services with OpenTelemetry using AWS Distro for OpenTelemetry and export traces to supported AWS observability services such as AWS X-Ray."
+      - "C. Disable trace identifiers at service boundaries to avoid duplicate spans."
+      - "D. Use S3 object versioning as the tracing backend."
+    answerIndex: 1
+    explanation: "OpenTelemetry instrumentation and AWS Distro for OpenTelemetry enable consistent trace collection across heterogeneous services, with X-Ray providing AWS-native trace analysis. Host-only logs or object versioning do not create correlated distributed traces."
+    refs:
+      - "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+      - "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+      - "https://docs.aws.amazon.com/xray/latest/devguide/xray-instrumenting-your-app.html"
+    author: "CertSherpa maintainers"

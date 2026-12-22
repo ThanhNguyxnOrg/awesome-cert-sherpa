@@ -25,8 +25,8 @@ resources:
     tags: [kubernetes, reference, official]
     difficulty: intermediate
     language: [en]
-    notes: "The primary reference during CKA/CKAD/CKS exams — allowed in the exam."
-    last_verified: "2026-02-14"
+    notes: "Official Kubernetes documentation and command/API reference. CKA candidates should use the exam environment version currently specified by the Linux Foundation (Kubernetes 1.37 as verified 2026-12-21), rather than relying on version-pinned older API references."
+    last_verified: "2026-12-21"
 
   - title: "Kubernetes the Hard Way"
     type: tutorial
@@ -80,19 +80,19 @@ resources:
     tags: [kubernetes, certification, official]
     difficulty: intermediate
     language: [en]
-    notes: "Official Linux Foundation CKA exam page with pricing, domains, and candidate handbook."
-    last_verified: "2026-02-14"
+    notes: "Current official CKA exam reference. The exam is a 2-hour, online-proctored performance test based on Kubernetes v1.37; current domain weights are Troubleshooting 30%, Cluster Architecture 25%, Services & Networking 20%, Workloads & Scheduling 15%, and Storage 10%."
+    last_verified: "2026-12-21"
 
-  - title: "CKA Curriculum Path (PDF)"
+  - title: "CKA Curriculum Path (July 2023 PDF – Historical)"
     type: exam-guide
     url: https://training.linuxfoundation.org/wp-content/uploads/2023/07/CKA_CurriculumPath_Jul23.pdf
     vendor: Linux Foundation
     certs: [CKA]
-    tags: [kubernetes, curriculum, pdf, exam-objectives]
+    tags: [kubernetes, curriculum, pdf, historical, archive]
     difficulty: intermediate
     language: [en]
-    notes: "PDF breakdown of CKA exam domains with topic weightings and curriculum mapping."
-    last_verified: "2026-02-14"
+    notes: "Archived July 2023 curriculum PDF. Use the current Linux Foundation CKA certification page and live exam domains as the source of truth for current version and weighting."
+    last_verified: "2026-12-21"
 
   - title: "CNCF Cloud Native Landscape"
     type: reference
@@ -149,8 +149,8 @@ resources:
     tags: [terraform, exam-objectives, "004"]
     difficulty: intermediate
     language: [en]
-    notes: "Exam content checklist for the current 004 version of the Terraform Associate exam."
-    last_verified: "2026-02-14"
+    notes: "Official Terraform Associate 004 content review. HashiCorp currently states that the exam tests Terraform 1.12; confirm the official page before preparing against a later product version."
+    last_verified: "2026-12-21"
 
   - title: "Terraform Associate 004 – Study Path"
     type: study-guide
@@ -160,8 +160,8 @@ resources:
     tags: [terraform, study-path, "004", learning-path]
     difficulty: intermediate
     language: [en]
-    notes: "Official structured study path for the 004 exam with hands-on tutorials."
-    last_verified: "2026-02-14"
+    notes: "Official structured study path for Terraform Associate 004. Pair this with the official exam details, which currently identify Terraform 1.12 as the tested version."
+    last_verified: "2026-12-21"
 
   - title: "Terraform Registry"
     type: reference
@@ -664,14 +664,14 @@ resources:
 
   - title: "Kubernetes API Reference"
     type: reference
-    url: https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.31/
+    url: https://kubernetes.io/docs/reference/kubernetes-api/
     vendor: CNCF
     certs: [CKA, CKAD, CKS]
     tags: [kubernetes, api, reference, official]
     difficulty: intermediate
     language: [en]
-    notes: "Complete Kubernetes API reference — allowed during exams. Covers all resource types, fields, and operations."
-    last_verified: "2026-02-14"
+    notes: "Version-current Kubernetes API reference. The old v1.31-pinned URL was replaced with the version-current documentation path; use the CKA exam environment version (Kubernetes 1.37 as verified 2026-12-21) when practicing commands and API fields."
+    last_verified: "2026-12-21"
 
   - title: "Kubernetes by Example"
     type: tutorial

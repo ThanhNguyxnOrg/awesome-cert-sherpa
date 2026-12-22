@@ -880,8 +880,8 @@ resources:
     tags: [official, exam-guide, aif-c01, generative-ai]
     difficulty: beginner
     language: [en]
-    notes: "Official AIF-C01 exam guide with five scored domains, task statements, and in-scope AWS services."
-    last_verified: "2026-11-09"
+    notes: "Official AIF-C01 guide. Its revision history lists version 1.2 published 2026-10-29; AWS publishes guide updates about one month before they are reflected on the exam."
+    last_verified: "2026-12-21"
 
   - title: "AWS Skill Builder – Official Practice Question Sets"
     type: practice-tool
@@ -907,14 +907,14 @@ resources:
 
   - title: "Oracle Agentic AI Foundations Associate – Free Learning Path and Practice Exam"
     type: practice-tool
-    url: https://learn.oracle.com/ols/learning-path/become-an-oracle-agentic-ai-foundations-associate/146553/163239
+    url: https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate/163239
     vendor: Oracle
     certs: [Oracle-Agentic-AI-Foundations]
     tags: [official, free, practice-exam, agentic-ai, mcp]
     difficulty: intermediate
     language: [en]
-    notes: "Official Oracle learning path includes lessons, skill checks, exam preparation, a practice exam, and access to the free 1Z0-1157-26 certification exam."
-    last_verified: "2026-11-09"
+    notes: "Current Oracle MyLearn learning path for the free 1Z0-1157-26 Agentic AI Foundations Associate exam. Includes 12+ hours of training, skill checks, labs, exam preparation, and a practice exam; the path is continuously updated. Learners must complete at least 80% before accessing the certification exam."
+    last_verified: "2026-12-21"
 
   - title: "Google Cloud Generative AI Leader – Exam Guide and Sample Questions"
     type: practice-tool
@@ -959,3 +959,70 @@ resources:
     language: [en]
     notes: "Official NCA-GENM certification page covers foundational multimodal generative AI across text, image, and audio."
     last_verified: "2026-11-09"
+
+  - title: "AWS AIF-C01 Exam Guide Revision History"
+    type: official-doc
+    url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html
+    vendor: AWS
+    certs: [AWS-AIF]
+    tags: [official, exam-guide, revision-history, aif-c01]
+    difficulty: beginner
+    language: [en]
+    notes: "Official AIF-C01 exam-guide revision history. Version 1.2 was published 2026-10-29 and updated in-scope/out-of-scope service references."
+    last_verified: "2026-12-21"
+
+
+  - title: "AWS Certified Data Engineer – Associate (DEA-C01) Exam Guide"
+    type: exam-guide
+    url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html
+    vendor: AWS
+    certs: [AWS-Data-Engineer]
+    tags: [exam-guide, associate, data-engineering, official]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official DEA-C01 exam guide. The four scored domains are Data Ingestion and Transformation (34%), Data Store Management (26%), Data Operations and Support (22%), and Data Security and Governance (18%)."
+    last_verified: "2026-12-21"
+
+  - title: "AWS Data Engineer Associate DEA-C01 Exam Guide Revision History"
+    type: official-doc
+    url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/dea-01-revisions.html
+    vendor: AWS
+    certs: [AWS-Data-Engineer]
+    tags: [exam-guide, revision-history, associate, official]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official revision history for DEA-C01. Version 1.2 was published November 26, 2026; check the change log for changes to in-scope and out-of-scope services before studying older material."
+    last_verified: "2026-12-21"
+
+  - title: "AWS Certified Generative AI Developer – Professional (AIP-C01) Exam Guide"
+    type: exam-guide
+    url: https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html
+    vendor: AWS
+    certs: [AWS-GenAI-Developer]
+    tags: [exam-guide, professional, generative-ai, agentic-ai, official]
+    difficulty: advanced
+    language: [en]
+    notes: "Official AIP-C01 guide. Domains cover foundation-model integration/data/compliance (31%), implementation/integration (26%), AI safety/security/governance (20%), operational efficiency (12%), and testing/validation/troubleshooting (11%)."
+    last_verified: "2026-12-21"
+
+  - title: "AWS Certified Machine Learning Engineer – Associate Certification and Transition Information"
+    type: official-doc
+    url: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
+    vendor: AWS
+    certs: [AWS-ML-Engineer]
+    tags: [certification, exam-transition, associate, machine-learning, official]
+    difficulty: intermediate
+    language: [en]
+    notes: "Official certification page distinguishes current MLA-C01 from the updated beta whose exam overview code is ME1-C02. MLA-C01's last test day is January 13, 2027 in the remaining supported languages; the updated beta is English-only, with general-availability timing TBD."
+    last_verified: "2026-12-21"
+
+  - title: "AWS Machine Learning Engineer Associate Updated Beta (ME1-C02 / MLA-C02) Exam Guide"
+    type: exam-guide
+    url: https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html
+    vendor: AWS
+    certs: [AWS-ML-Engineer]
+    tags: [exam-guide, beta, associate, machine-learning, foundation-models, agentic-ai, official]
+    difficulty: advanced
+    language: [en]
+    notes: "Official updated beta guide. AWS's certification landing page lists the beta code as ME1-C02 while guide pages use MLA-C02 in their titles; the repository records the discrepancy explicitly. The four domains are Data Preparation for ML and AI (28%), ML Model and Foundation Model Development (24%), Deployment and Orchestration of ML and AI Workflows (24%), and Operating, Monitoring, and Securing ML and AI Solutions (24%)."
+    last_verified: "2026-12-21"
