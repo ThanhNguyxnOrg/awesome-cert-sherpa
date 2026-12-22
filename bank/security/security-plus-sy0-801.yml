@@ -27,7 +27,7 @@ questions:
     explanation: "Layered controls reduce reliance on any single safeguard and address different attack paths. This is defense in depth; obscurity or deleting logs does not provide equivalent protection."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://www.nist.gov/cyberframework"
     author: "CertSherpa maintainers"
 
@@ -45,7 +45,7 @@ questions:
     explanation: "Formal change management records authorization, scope, impact, test evidence, and rollback planning. These controls reduce outages and preserve accountability for production changes."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
     author: "CertSherpa maintainers"
 
@@ -63,7 +63,7 @@ questions:
     explanation: "A digital signature binds a digest to the signer's private key and allows verification with the trusted public key. Encryption alone does not necessarily establish publisher identity or tamper evidence."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://csrc.nist.gov/pubs/fips/186-5/final"
     author: "CertSherpa maintainers"
 
@@ -81,7 +81,7 @@ questions:
     explanation: "Prompt injection embeds adversarial instructions in content processed by an AI system. The safest design treats retrieved text as untrusted and enforces authorization outside the model, with isolation and human approval for high-impact actions."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
     author: "CertSherpa maintainers"
 
@@ -99,7 +99,7 @@ questions:
     explanation: "Risk-based vulnerability management incorporates technical severity and context such as exploit activity, exposure, asset value, and mitigation. A score alone does not fully represent organizational risk."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://www.first.org/cvss/"
     author: "CertSherpa maintainers"
 
@@ -117,7 +117,7 @@ questions:
     explanation: "Dependency pinning, provenance verification, scanning, and software bills of materials help identify and control third-party component risk. Popularity does not prove a package is safe or authentic."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://www.cisa.gov/resources-tools/resources/secure-software-development-framework-ssdf"
     author: "CertSherpa maintainers"
 
@@ -135,7 +135,7 @@ questions:
     explanation: "Out-of-band verification and separation of duties reduce the chance that a spoofed or compromised account can redirect payments. Display names and replies within the same channel are not reliable authentication."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
     author: "CertSherpa maintainers"
 
@@ -153,7 +153,7 @@ questions:
     explanation: "Network segmentation and least-privilege policy reduce the paths available to an attacker after initial compromise. Zero-trust access also evaluates users, devices, and context instead of assuming the internal network is trusted."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://www.nist.gov/publications/zero-trust-architecture"
     author: "CertSherpa maintainers"
 
@@ -171,7 +171,7 @@ questions:
     explanation: "Cloud security responsibilities are divided between provider and customer, with the exact boundary depending on the service. Customers remain responsible for their identities, data classification, permissions, and application configuration where applicable."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://aws.amazon.com/compliance/shared-responsibility-model/"
     author: "CertSherpa maintainers"
 
@@ -189,7 +189,7 @@ questions:
     explanation: "Encryption at rest protects stored data, while controlled key policies, rotation, and auditing reduce key misuse. Hiding names or encrypting only in transit does not protect the stored information."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
     author: "CertSherpa maintainers"
 
@@ -207,7 +207,7 @@ questions:
     explanation: "Incident response balances containment with evidence preservation and coordinated recovery. Wiping a device before collection can destroy forensic data, while broad unplanned shutdowns may create unnecessary business disruption."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
     author: "CertSherpa maintainers"
 
@@ -225,7 +225,7 @@ questions:
     explanation: "Centralized, time-aligned logs allow analysts to correlate events across systems and reconstruct an incident timeline. Keeping only successful logins removes important evidence of attempted compromise."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://csrc.nist.gov/pubs/sp/800/92/final"
     author: "CertSherpa maintainers"
 
@@ -243,7 +243,7 @@ questions:
     explanation: "Active exploitation raises urgency, but safe remediation still requires impact assessment, testing, controlled deployment, and validation. Suppressing alerts or applying untested changes creates additional risk."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     author: "CertSherpa maintainers"
 
@@ -261,7 +261,7 @@ questions:
     explanation: "Third-party risk management combines due diligence, contractual requirements, scoped access, and ongoing monitoring. A vendor's general marketing statement does not demonstrate that its controls meet the organization's risk requirements."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final"
     author: "CertSherpa maintainers"
 
@@ -279,6 +279,6 @@ questions:
     explanation: "RTO defines the targeted time to restore a service, while RPO defines the maximum acceptable amount of data loss measured in time. The scenario therefore maps to a two-hour RTO and a fifteen-minute RPO."
     refs:
       - "https://www.comptia.org/certifications/security"
-      - "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-801-exam-objectives-(2-0).pdf"
+      - "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/efe4d00ab0b7980a594b83edf67db802/CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf"
       - "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
     author: "CertSherpa maintainers"
