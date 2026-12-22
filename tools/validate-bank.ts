@@ -198,11 +198,12 @@ function normalizeChoice(value: string): string {
 
 function normalizePrompt(value: string): string {
   return value
-    .normalize("NFKC")
+    // Canonical normalization preserves semantic distinctions such as 2⁸ vs 28
+    // and chmod +x vs chmod -x; compatibility folding would collapse them.
+    .normalize("NFC")
     .toLocaleLowerCase()
     .replace(/\s+/g, " ")
-    .trim()
-    .replace(/\s+/g, " ");
+    .trim();
 }
 
 function printFileResult(
