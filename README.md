@@ -30,7 +30,7 @@ CertSherpa is the field journal for climbing IT certifications — a hand-curate
 
 | Domain | Certifications | Bank size |
 |---|---|---|
-| Cloud | AWS SAA · SAP-C03 · DVA-C03 · CloudOps SOA-C03 · AZ-900 · AZ-104 · GCP ACE | 645 |
+| Cloud | AWS SAA (120) · SAP-C03 (15) · SAP-C02 (retired, 120) · DVA-C03 (16) · CloudOps SOA-C03 (12) · AZ-900 (120) · AZ-104 (130) · GCP ACE (112) | 645 |
 | Security | CompTIA Security+ (SY0-701 / SY0-801) · CISSP (2024 / 2027) | 252 |
 | Networking | CCNA 200-301 (v1.1 / v2.0) · Network+ | 245 |
 | DevOps | CKA · Terraform Associate (004) | 265 |
@@ -44,7 +44,11 @@ CertSherpa is the field journal for climbing IT certifications — a hand-curate
 >
 > **Active version transitions:** AWS Developer Associate DVA-C03 and Security+ SY0-801 are current since December 1 and November 17, 2026. AWS CloudOps Associate, Data Engineer Associate, and Generative AI Developer Professional now have dedicated banks. Security+ SY0-701 remains available in English through June 11, 2027. Separate question banks are maintained for DVA-C03, SY0-801, CCNA v2.0, and CISSP 2027 so questions are not mixed across exam outlines.
 
-## Coverage and freshness note\n\nThe question bank is version-separated and domain-aligned, but a passing schema check does not prove complete task-level coverage of an issuer blueprint. Some legacy questions carry topic tags without explicit `objectiveIds`; the validator reports this gap rather than treating topic tags as full objective coverage. Resource timestamps are also monitored separately from a verified live-link check.\n\n## ⚡ Quickstart
+## Coverage and freshness note
+
+The question bank is version-separated and domain-aligned, but a passing schema check does not prove complete task-level coverage of an issuer blueprint. Some legacy questions carry topic tags without explicit `objectiveIds`; the validator reports this gap rather than treating topic tags as full objective coverage. Resource timestamps are also monitored separately from a verified live-link check.
+
+## ⚡ Quickstart
 
 ```bash
 git clone https://github.com/ThanhNguyxnOrg/awesome-cert-sherpa.git
