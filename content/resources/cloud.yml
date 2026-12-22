@@ -53,7 +53,7 @@ resources:
 
   - title: "AWS Certified Solutions Architect – Professional (SAP-C02) Exam Guide (Retired)"
     type: exam-guide
-    url: https://aws.amazon.com/certification/certified-solutions-architect-professional/
+    url: https://d1.awsstatic.com/training-and-certification/docs-sa-pro/AWS-Certified-Solutions-Architect-Professional_Exam-Guide.pdf
     vendor: AWS
     certs: [AWS-SAP]
     tags: [exam-guide, professional, architecture, retired, historical]
@@ -377,7 +377,7 @@ resources:
     tags: [exam-guide, associate]
     difficulty: intermediate
     language: [en]
-    notes: "Official Google Cloud ACE certification page. The current public exam guide describes five weighted sections: environment setup 20%, planning/configuration 17.5%, deployment/implementation 25%, operations 20%, and access/security 17.5%."
+    notes: "Official Google Cloud ACE certification page. The current English standard-exam guide for exams on or after 2026-06-30 uses four weighted sections (approximately 20%, 30%, 30%, and 20%); use the revised guide listed below. The earlier five-section guide is historical for English exams before that date."
     last_verified: "2026-12-21"
 
   - title: "Associate Cloud Engineer Exam Guide (PDF)"
@@ -388,7 +388,7 @@ resources:
     tags: [exam-guide, associate, pdf]
     difficulty: intermediate
     language: [en]
-    notes: "Official Google Cloud ACE exam guide PDF. The current online guide lists the five section weights 20%, 17.5%, 25%, 20%, and 17.5%; use the online guide when topic details change."
+    notes: "Historical five-section English ACE guide for exams before 2026-06-30. For English standard exams on or after 2026-06-30, use the revised four-section official guide: https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf."
     last_verified: "2026-12-21"
 
   - title: "Professional Cloud Architect Certification"
