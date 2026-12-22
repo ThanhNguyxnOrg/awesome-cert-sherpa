@@ -336,7 +336,7 @@ questions:
       - "C. SageMaker Automatic Model Tuning (hyperparameter tuning jobs)"
       - "D. Amazon Athena prepared statements"
     answerIndex: 2
-    explanation: "Automatic Model Tuning runs multiple training jobs with different hyperparameters and can use strategies such as Bayesian optimization to find better configurations based on a defined objective metric. Option A is incorrect because Batch Transform is an inference option Cnd does not perform hyperparameter search or manage training experiments."
+    explanation: "Automatic Model Tuning runs multiple training jobs with different hyperparameters and can use strategies such as Bayesian optimization to find better configurations based on a defined objective metric. Option A is incorrect because Batch Transform is an inference option and does not perform hyperparameter search or manage training experiments."
     refs:
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html"
       - "https://docs.aws.amazon.com/sagemaker/latest/dg/"
