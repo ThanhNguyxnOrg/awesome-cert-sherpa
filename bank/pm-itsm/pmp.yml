@@ -1203,7 +1203,7 @@ questions:
       - "C. Finish-to-Start (FS)"
       - "D. Start-to-Finish (SF)"
     answerIndex: 2
-    explanation: "Finish-to-Start is the most common dependency type: the successor (B) cannot start until the predecessor (A) finishes. SS means both start together. FF means both finish together. SF is rare — the successor finishes when the predecessor starts."
+    explanation: "Finish-to-Start is the most common dependency type: the successor (A) cannot start until the predecessor (C) finishes. SS means both start together. FF means both finish together. SF is rare — the successor finishes when the predecessor starts."
     refs:
       - "https://www.pmi.org/pmbok-guide-standards"
     author: "ThanhNguyxn"
