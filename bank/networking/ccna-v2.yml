@@ -136,10 +136,10 @@ questions:
     difficulty: "hard"
     tags: ["domain-2", "port-security", "dhcp-snooping", "layer-2-security"]
     objectiveIds: ["CCNA-200-301-V2-D2"]
-    question: "A user-facing switch port should learn no more than two endpoint MAC addresses. Any additional source MAC address should cause the port to stop forwarding and notify the administrator. Which feature meets this requirement?"
+    question: "A user-facing switch port should learn no more than two secure MAC addresses. If a third, unauthorized MAC sends a frame, the switch must drop frames from that MAC, log the violation, and keep the port operational. Which feature and violation mode meet this requirement?"
     choices:
       - "A. OSPF authentication with a shorter dead interval."
-      - "B. Port security with a maximum of two secure MAC addresses and a restrictive violation action."
+      - "B. Port security with a maximum of two secure MAC addresses and violation mode restrict."
       - "C. NAT overload on the access switch."
       - "D. A DNS CNAME record for the switch hostname."
     answerIndex: 1
