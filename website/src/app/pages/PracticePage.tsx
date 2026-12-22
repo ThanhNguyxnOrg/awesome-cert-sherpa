@@ -18,7 +18,7 @@ import {
   type ExamMode,
 } from "../exam/engine";
 
-type SetSummary = { setId: string; meta: { category: string; cert: string; vendor: string; version: number; description: string; examCode?: string; examStatus?: "current" | "transition" | "retired" | "historical"; examVersion?: string; blueprintVersion?: string }; questionCount: number; tags: string[] };
+type SetSummary = { setId: string; meta: { category: string; cert: string; vendor: string; version: number; description: string; examCode?: string; examStatus?: "current" | "transition" | "retired" | "historical"; examVersion?: string; blueprintVersion?: string; alignmentNote?: string }; questionCount: number; tags: string[] };
 type QuestionDifficulty = "easy" | "medium" | "hard";
 type Question = { id: string; difficulty: QuestionDifficulty; tags: string[]; objectiveIds?: string[]; question: string; choices: string[]; answerIndex: number; explanation: string; refs: string[]; author?: string };
 type QuestionSet = { setId: string; meta: SetSummary["meta"]; questions: Question[] };
@@ -249,8 +249,9 @@ export function PracticePage() {
                   <div className="absolute inset-x-0 top-0 h-px" style={{ background: "var(--primary)" }} />
                   <span className="font-mono-cs" style={{ fontSize: 11, letterSpacing: "0.08em", color: "var(--muted-foreground)" }}>{set.meta.vendor.toUpperCase()} · {set.meta.category.toUpperCase()}</span>
                   <h3 className="font-display mt-2" style={{ fontSize: 22, fontWeight: 600, lineHeight: 1.15 }}>{set.meta.examCode ?? set.meta.cert}</h3>
-                  {set.meta.examStatus && <span className="mt-2 inline-flex rounded-sm border border-[var(--ink)]/15 px-2 py-1 font-mono-cs" style={{ fontSize: 10, letterSpacing: "0.08em", color: "var(--muted-foreground)" }}>{set.meta.examStatus === "retired" || set.meta.examStatus === "historical" ? "HISTORICAL · RETIRED" : set.meta.examStatus === "transition" ? "VERSION TRANSITION" : `CURRENT · ${set.meta.examVersion ?? set.meta.blueprintVersion ?? ""}`}</span>}
+                  {set.meta.examStatus && <span className="mt-2 inline-flex rounded-sm border border-[var(--ink)]/15 px-2 py-1 font-mono-cs" style={{ fontSize: 10, letterSpacing: "0.08em", color: "var(--muted-foreground)" }}>{set.meta.examStatus === "retired" || set.meta.examStatus === "historical" ? "HISTORICAL · RETIRED" : set.meta.examStatus === "transition" ? `VERSION TRANSITION · ${set.meta.examVersion ?? set.meta.blueprintVersion ?? "VERSION NOT SPECIFIED"}` : `CURRENT · ${set.meta.examVersion ?? set.meta.blueprintVersion ?? ""}`}</span>}
                   <p className="mt-3" style={{ fontSize: 13.5, lineHeight: 1.55, color: "var(--muted-foreground)" }}>{set.meta.description}</p>
+                  {set.meta.alignmentNote && <p className="mt-2 rounded-sm border border-[var(--ink)]/10 bg-[var(--muted)]/30 px-2 py-2" style={{ fontSize: 12, lineHeight: 1.5, color: "var(--muted-foreground)" }}>{set.meta.alignmentNote}</p>}
                   <div className="mt-5 flex items-center gap-3 border-t border-[var(--ink)]/8 pt-4">
                     <span className="font-mono-cs" style={{ fontSize: 12 }}>▲ {set.questionCount} questions</span>
                     {stat ? <span className="font-mono-cs" style={{ fontSize: 12, color: "var(--accent)" }}>Best {stat.bestScore}% · {stat.attempts} attempts</span> : <span className="font-mono-cs" style={{ fontSize: 12, color: "var(--muted-foreground)" }}>Unclimbed</span>}
@@ -272,8 +273,9 @@ export function PracticePage() {
         <div className="rounded-lg border border-[var(--ink)]/12 bg-[var(--card)] p-8" style={{ boxShadow: "0 1px 0 rgba(15,27,45,0.06), 0 24px 50px -28px rgba(15,27,45,0.35)" }}>
           <span className="font-mono-cs" style={{ fontSize: 11, letterSpacing: "0.1em", color: "var(--muted-foreground)" }}>STAGE 02 · GEAR CHECK</span>
           <h2 className="font-display mt-2" style={{ fontSize: 36, fontStyle: "italic", fontWeight: 600, lineHeight: 1.1 }}>{pendingSet.meta.examCode ?? pendingSet.meta.cert}</h2>
-          {pendingSet.meta.examStatus && <span className="mt-2 inline-flex rounded-sm border border-[var(--ink)]/15 px-2 py-1 font-mono-cs" style={{ fontSize: 10, letterSpacing: "0.08em", color: "var(--muted-foreground)" }}>{pendingSet.meta.examStatus === "retired" || pendingSet.meta.examStatus === "historical" ? "HISTORICAL · RETIRED" : pendingSet.meta.examStatus === "transition" ? "VERSION TRANSITION" : `CURRENT · ${pendingSet.meta.examVersion ?? pendingSet.meta.blueprintVersion ?? ""}`}</span>}
+          {pendingSet.meta.examStatus && <span className="mt-2 inline-flex rounded-sm border border-[var(--ink)]/15 px-2 py-1 font-mono-cs" style={{ fontSize: 10, letterSpacing: "0.08em", color: "var(--muted-foreground)" }}>{pendingSet.meta.examStatus === "retired" || pendingSet.meta.examStatus === "historical" ? "HISTORICAL · RETIRED" : pendingSet.meta.examStatus === "transition" ? `VERSION TRANSITION · ${pendingSet.meta.examVersion ?? pendingSet.meta.blueprintVersion ?? "VERSION NOT SPECIFIED"}` : `CURRENT · ${pendingSet.meta.examVersion ?? pendingSet.meta.blueprintVersion ?? ""}`}</span>}
           <p className="mt-2" style={{ fontSize: 15, color: "var(--muted-foreground)" }}>{pendingSet.meta.description}</p>
+          {pendingSet.meta.alignmentNote && <p className="mt-3 rounded-sm border border-[var(--ink)]/10 bg-[var(--muted)]/30 px-3 py-2.5" style={{ fontSize: 13, lineHeight: 1.5, color: "var(--muted-foreground)" }}>{pendingSet.meta.alignmentNote}</p>}
 
           <div className="mt-8">
             <span className="font-mono-cs" style={{ fontSize: 11, letterSpacing: "0.1em", color: "var(--muted-foreground)" }}>MODE</span>
