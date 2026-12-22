@@ -68,7 +68,7 @@ questions:
       - "C. Attach a service account to the VM with appropriate IAM roles"
       - "D. Use an SSH key to authenticate to Cloud Storage"
     answerIndex: 2
-    explanation: "A service account attached to the VM provides an application identity and can obtain short-lived tokens for Google APIs. API keys (C) do not represent an IAM principal and are not appropriate for authorizing access to resources like Cloud Storage objects."
+    explanation: "A service account attached to the VM provides an application identity and can obtain short-lived tokens for Google APIs. API keys (B) do not represent an IAM principal and are not appropriate for authorizing access to resources like Cloud Storage objects."
     refs:
       - "https://cloud.google.com/iam/docs/service-accounts"
     author: "ThanhNguyxn"
@@ -113,7 +113,7 @@ questions:
       - "C. Google Kubernetes Engine (GKE)"
       - "D. Cloud Storage"
     answerIndex: 2
-    explanation: "GKE is Google Cloud's managed Kubernetes offering, providing a managed control plane and integrated cluster operations. Managed instance groups (B) can run VMs but do not provide Kubernetes primitives like pods, services, and deployments."
+    explanation: "GKE is Google Cloud's managed Kubernetes offering, providing a managed control plane and integrated cluster operations. Managed instance groups (A) can run VMs but do not provide Kubernetes primitives like pods, services, and deployments."
     refs:
       - "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview"
     author: "ThanhNguyxn"
@@ -143,7 +143,7 @@ questions:
       - "C. Cloud Armor"
       - "D. Cloud DNS"
     answerIndex: 1
-    explanation: "Cloud Logging collects and stores logs from many Google Cloud services, including Cloud Run. Cloud KMS (B) is for key management and does not provide log collection or viewing."
+    explanation: "Cloud Logging collects and stores logs from many Google Cloud services, including Cloud Run. Cloud KMS (A) is for key management and does not provide log collection or viewing."
     refs:
       - "https://cloud.google.com/logging/docs"
     author: "ThanhNguyxn"
@@ -158,7 +158,7 @@ questions:
       - "C. Cloud CDN"
       - "D. Cloud KMS"
     answerIndex: 3
-    explanation: "Cloud KMS is used to create and manage cryptographic keys for encrypting data in supported services. Cloud Logging (B) stores and queries logs; it is not a key management service."
+    explanation: "Cloud KMS is used to create and manage cryptographic keys for encrypting data in supported services. Cloud Logging (A) stores and queries logs; it is not a key management service."
     refs:
       - "https://cloud.google.com/kms/docs"
     author: "ThanhNguyxn"
@@ -173,7 +173,7 @@ questions:
       - "C. Grant Compute Admin"
       - "D. Use a service account key shared by the team"
     answerIndex: 0
-    explanation: "A custom IAM role lets you grant only the required permissions, aligning with least privilege for start/stop operations. Compute Admin (B) includes broader permissions like creating and deleting instances, which exceeds the stated requirement."
+    explanation: "A custom IAM role lets you grant only the required permissions, aligning with least privilege for start/stop operations. Compute Admin (C) includes broader permissions like creating and deleting instances, which exceeds the stated requirement."
     refs:
       - "https://cloud.google.com/iam/docs/creating-custom-roles"
     author: "ThanhNguyxn"
@@ -233,7 +233,7 @@ questions:
       - "C. Cloud Storage"
       - "D. Cloud DNS"
     answerIndex: 1
-    explanation: "Cloud Run runs stateless containers and supports request-driven autoscaling including scale-to-zero. Compute Engine (B) requires managing VM capacity and does not natively scale to zero based on HTTP request load without additional automation."
+    explanation: "Cloud Run runs stateless containers and supports request-driven autoscaling including scale-to-zero. Compute Engine (A) requires managing VM capacity and does not natively scale to zero based on HTTP request load without additional automation."
     refs:
       - "https://cloud.google.com/run/docs/overview/what-is-cloud-run"
     author: "ThanhNguyxn"
@@ -248,7 +248,7 @@ questions:
       - "C. Cloud Spanner"
       - "D. BigQuery"
     answerIndex: 1
-    explanation: "Cloud Functions is designed for event-driven execution, including triggers from Cloud Storage events. Compute Engine (B) can run any code, but you would need to build and maintain the event listener and VM lifecycle yourself."
+    explanation: "Cloud Functions is designed for event-driven execution, including triggers from Cloud Storage events. Compute Engine (A) can run any code, but you would need to build and maintain the event listener and VM lifecycle yourself."
     refs:
       - "https://cloud.google.com/functions/docs/calling/storage"
     author: "ThanhNguyxn"
@@ -263,7 +263,7 @@ questions:
       - "C. Cloud SQL"
       - "D. Cloud CDN"
     answerIndex: 2
-    explanation: "Cloud SQL provides managed relational databases like MySQL with maintenance features such as backups and patching. Cloud Storage (B) stores objects and does not provide SQL engines, transactions, or relational querying."
+    explanation: "Cloud SQL provides managed relational databases like MySQL with maintenance features such as backups and patching. Cloud Storage (A) stores objects and does not provide SQL engines, transactions, or relational querying."
     refs:
       - "https://cloud.google.com/sql/docs/introduction"
     author: "ThanhNguyxn"
@@ -278,7 +278,7 @@ questions:
       - "C. Cloud Pub/Sub"
       - "D. Cloud KMS"
     answerIndex: 2
-    explanation: "Cloud Pub/Sub provides durable messaging with subscription-based delivery and supports at-least-once semantics. Cloud Storage (B) can store files, but using it as a queue is a poor fit and does not provide built-in subscription delivery or acknowledgment handling."
+    explanation: "Cloud Pub/Sub provides durable messaging with subscription-based delivery and supports at-least-once semantics. Cloud Storage (A) can store files, but using it as a queue is a poor fit and does not provide built-in subscription delivery or acknowledgment handling."
     refs:
       - "https://cloud.google.com/pubsub/docs/overview"
     author: "ThanhNguyxn"
@@ -293,7 +293,7 @@ questions:
       - "C. A Cloud Monitoring alerting policy on request/error metrics"
       - "D. A new VPC subnet"
     answerIndex: 2
-    explanation: "Cloud Monitoring can create alerting policies on service metrics, including error rates and latency, and notify responders. A storage lifecycle policy (C) manages object retention and does not detect or alert on HTTP errors."
+    explanation: "Cloud Monitoring can create alerting policies on service metrics, including error rates and latency, and notify responders. A storage lifecycle policy (B) manages object retention and does not detect or alert on HTTP errors."
     refs:
       - "https://cloud.google.com/monitoring/docs/alerting"
     author: "ThanhNguyxn"
@@ -323,7 +323,7 @@ questions:
       - "C. Autoclass"
       - "D. Requester pays"
     answerIndex: 0
-    explanation: "Uniform bucket-level access disables object ACLs and enforces IAM-only permission checks at the bucket level, matching the audit requirement. Object versioning (A) helps with recovery from overwrites/deletes but does not change whether ACLs are used for access control."
+    explanation: "Uniform bucket-level access disables object ACLs and enforces IAM-only permission checks at the bucket level, matching the audit requirement. Object versioning (B) helps with recovery from overwrites/deletes but does not change whether ACLs are used for access control."
     refs:
       - "https://cloud.google.com/storage/docs/uniform-bucket-level-access"
     author: "ThanhNguyxn"
@@ -338,7 +338,7 @@ questions:
       - "C. Use Cloud Storage buckets as network boundaries"
       - "D. Use only external IP addresses for all services"
     answerIndex: 0
-    explanation: "Shared VPC allows a host project to own and administer networks while service projects attach resources to shared subnets, enabling centralized network control. Consolidating everything into one project (A) reduces separation of duties and makes IAM and billing segmentation harder across teams."
+    explanation: "Shared VPC allows a host project to own and administer networks while service projects attach resources to shared subnets, enabling centralized network control. Consolidating everything into one project (B) reduces separation of duties and makes IAM and billing segmentation harder across teams."
     refs:
       - "https://cloud.google.com/vpc/docs/shared-vpc"
     author: "ThanhNguyxn"
@@ -368,7 +368,7 @@ questions:
       - "C. Use an SSH key stored in the repo"
       - "D. Use a dedicated service account per pipeline and grant it roles in target projects"
     answerIndex: 3
-    explanation: "A dedicated service account provides a non-human identity and can be granted only the roles needed in each project, supporting least privilege and auditability. API keys (C) do not provide fine-grained IAM authorization for deployments and are not an identity for resource access."
+    explanation: "A dedicated service account provides a non-human identity and can be granted only the roles needed in each project, supporting least privilege and auditability. API keys (B) do not provide fine-grained IAM authorization for deployments and are not an identity for resource access."
     refs:
       - "https://cloud.google.com/iam/docs/service-accounts"
     author: "ThanhNguyxn"
@@ -413,7 +413,7 @@ questions:
       - "C. Cloud Storage"
       - "D. Memorystore"
     answerIndex: 0
-    explanation: "Cloud Spanner provides horizontal scaling and strong consistency with multi-region configurations for high availability. Cloud SQL (A) is managed but typically scales vertically and requires more careful design for multi-region strong consistency at global scale."
+    explanation: "Cloud Spanner provides horizontal scaling and strong consistency with multi-region configurations for high availability. Cloud SQL (B) is managed but typically scales vertically and requires more careful design for multi-region strong consistency at global scale."
     refs:
       - "https://cloud.google.com/spanner/docs/overview"
     author: "ThanhNguyxn"
@@ -428,7 +428,7 @@ questions:
       - "C. Require authentication and grant the Cloud Run Invoker role only to approved identities"
       - "D. Disable logging for the service"
     answerIndex: 2
-    explanation: "Cloud Run can require authenticated requests, and IAM can restrict invocations by granting the Invoker role only to specific principals. Making the image private (C) controls who can pull the image, but it does not control who can send HTTP requests to the running service."
+    explanation: "Cloud Run can require authenticated requests, and IAM can restrict invocations by granting the Invoker role only to specific principals. Making the image private (B) controls who can pull the image, but it does not control who can send HTTP requests to the running service."
     refs:
       - "https://cloud.google.com/run/docs/authenticating/service-to-service"
     author: "ThanhNguyxn"
