@@ -6,7 +6,7 @@ This is a timestamp audit of `content/resources/*.yml`, not a claim that every l
 
 - Total resources after the December 21 additions: **481**.
 - Entries older than 180 days: **420**.
-- Newly checked entries added in this refresh: **8**.
+- Newly checked entries added in this refresh: **21**.
 - Oldest common verification date in the stale set: **2026-02-14** (310 days old on December 21, 2026).
 
 | Category | Stale | Total | Oldest date |
