@@ -26,7 +26,7 @@ questions:
       - "D. Update the information security policy and supporting standards to address cloud data handling requirements"
     answerIndex: 3
     explanation: >-
-      Updating policy and standards establishes governance and defines acceptable behavior before broad adoption, which is management-aligned and scalable. It also enables consistent decisions for data classification, retention, and vendor controls across teams. A CASB can be helpful, but deploying tooling (B) without defined requirements and rules often results in inconsistent enforcement and gaps.
+      Updating policy and standards establishes governance and defines acceptable behavior before broad adoption, which is management-aligned and scalable. It also enables consistent decisions for data classification, retention, and vendor controls across teams. A CASB can be helpful, but deploying tooling (A) without defined requirements and rules often results in inconsistent enforcement and gaps.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/"
@@ -60,7 +60,7 @@ questions:
       - "D. Emphasize that similar companies use the control so it must be necessary"
     answerIndex: 1
     explanation: >-
-      Executives need a consistent view of current versus residual risk, including assumptions and uncertainty, to make investment decisions. Vulnerability lists (B) are operationally useful but do not translate directly into business impact or risk reduction without context. Peer comparison (D) can inform decisions but is not evidence of risk reduction for your environment.
+      Executives need a consistent view of current versus residual risk, including assumptions and uncertainty, to make investment decisions. Vulnerability lists (A) are operationally useful but do not translate directly into business impact or risk reduction without context. Peer comparison (D) can inform decisions but is not evidence of risk reduction for your environment.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.isc2.org/certifications/cissp"
@@ -77,7 +77,7 @@ questions:
       - "D. Refuse and escalate through appropriate channels because falsifying audit evidence violates ethics and governance"
     answerIndex: 3
     explanation: >-
-      Integrity of audit evidence is fundamental to governance and professional ethics, so refusing and escalating is the correct management action. Documenting a remediation plan is appropriate, but it does not justify altering evidence (B). Delaying or limiting evidence (C, D) undermines the audit and increases organizational risk.
+      Integrity of audit evidence is fundamental to governance and professional ethics, so refusing and escalating is the correct management action. Documenting a remediation plan is appropriate, but it does not justify altering evidence (A). Delaying or limiting evidence (B, C) undermines the audit and increases organizational risk.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/"
@@ -94,7 +94,7 @@ questions:
       - "D. Convert the spreadsheet to PDF to prevent copying"
     answerIndex: 1
     explanation: >-
-      Data classification drives consistent handling rules, including approved transmission methods and required protections for a given sensitivity level. An NDA (B) supports accountability but does not provide technical assurance or prevent disclosure. Blocking all attachments (C) is overly restrictive and may not align with business needs.
+      Data classification drives consistent handling rules, including approved transmission methods and required protections for a given sensitivity level. An NDA (A) supports accountability but does not provide technical assurance or prevent disclosure. Blocking all attachments (C) is overly restrictive and may not align with business needs.
     refs:
       - "https://www.iso.org/standard/27001"
       - "https://csrc.nist.gov/publications/"
@@ -111,7 +111,7 @@ questions:
       - "D. Require developers to document systems in project wikis"
     answerIndex: 2
     explanation: >-
-      An authoritative inventory with clear ownership enables accountability, risk decisions, and consistent onboarding/offboarding of assets. More scanning (B) helps detect issues on known assets but does not solve the root cause of unknown systems and unclear responsibility. Wikis (D) are useful but are not an enforceable, enterprise-wide source of truth.
+      An authoritative inventory with clear ownership enables accountability, risk decisions, and consistent onboarding/offboarding of assets. More scanning (A) helps detect issues on known assets but does not solve the root cause of unknown systems and unclear responsibility. Wikis (D) are useful but are not an enforceable, enterprise-wide source of truth.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.iso.org/standard/27001"
@@ -145,7 +145,7 @@ questions:
       - "D. Delay launch until all legacy applications are retired"
     answerIndex: 1
     explanation: >-
-      Defense-in-depth reduces single points of failure, and management-oriented security design expects multiple preventive and detective controls. A WAF can reduce some web attack risk, but it cannot compensate for weak authentication or insecure business logic, making (B) incorrect. Replacing one perimeter tool with another (C) still fails to address application and identity risks.
+      Defense-in-depth reduces single points of failure, and management-oriented security design expects multiple preventive and detective controls. A WAF can reduce some web attack risk, but it cannot compensate for weak authentication or insecure business logic, making (A) incorrect. Replacing one perimeter tool with another (C) still fails to address application and identity risks.
     refs:
       - "https://owasp.org/"
       - "https://csrc.nist.gov/publications/"
@@ -162,7 +162,7 @@ questions:
       - "D. Allow each developer to generate and store their own keys"
     answerIndex: 1
     explanation: >-
-      Centralized key management with separation of duties supports consistent policy enforcement, auditing, rotation, and reduced insider risk. Storing keys with code or configs (B) increases the chance of exposure through repositories, backups, or broader access than intended. Developer-managed keys (D) creates inconsistent practices and weak governance.
+      Centralized key management with separation of duties supports consistent policy enforcement, auditing, rotation, and reduced insider risk. Storing keys with code or configs (A) increases the chance of exposure through repositories, backups, or broader access than intended. Developer-managed keys (D) creates inconsistent practices and weak governance.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.isc2.org/certifications/cissp"
@@ -179,7 +179,7 @@ questions:
       - "D. Use centralized authentication but design for high availability and contingency access to avoid a single point of failure"
     answerIndex: 3
     explanation: >-
-      Centralization improves governance and access control consistency, but must be engineered for resilience (redundancy, failover, monitored dependencies) to meet availability needs. Keeping separate credentials (B) increases administrative burden and weakens centralized control, creating more risk. IP allowlists (D) do not provide identity assurance and fail in remote and cloud scenarios.
+      Centralization improves governance and access control consistency, but must be engineered for resilience (redundancy, failover, monitored dependencies) to meet availability needs. Keeping separate credentials (A) increases administrative burden and weakens centralized control, creating more risk. IP allowlists (C) do not provide identity assurance and fail in remote and cloud scenarios.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.iso.org/standard/27001"
@@ -196,7 +196,7 @@ questions:
       - "D. Threat modeling primarily helps select a coding language"
     answerIndex: 1
     explanation: >-
-      Threat modeling early helps shape requirements and architecture to address risks when changes are cheaper and more effective. It does not eliminate the need for security testing (B), because implementation flaws and configuration issues still occur. Limiting it to classified systems (C) misunderstands its value as a general risk management practice.
+      Threat modeling early helps shape requirements and architecture to address risks when changes are cheaper and more effective. It does not eliminate the need for security testing (A), because implementation flaws and configuration issues still occur. Limiting it to classified systems (C) misunderstands its value as a general risk management practice.
     refs:
       - "https://owasp.org/"
       - "https://csrc.nist.gov/publications/"
@@ -213,7 +213,7 @@ questions:
       - "D. Network segmentation with tightly controlled communications and monitoring for the device network"
     answerIndex: 3
     explanation: >-
-      Segmentation limits lateral movement and reduces exposure while allowing required operational communications. Disabling all access (B) is not realistic for clinical operations and may increase patient risk. Direct internet access (D) expands the attack surface and increases risk for hard-to-patch devices.
+      Segmentation limits lateral movement and reduces exposure while allowing required operational communications. Disabling all access (A) is not realistic for clinical operations and may increase patient risk. Direct internet access (C) expands the attack surface and increases risk for hard-to-patch devices.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.isc2.org/certifications/cissp"
@@ -230,7 +230,7 @@ questions:
       - "D. Block all remote access and mandate on-site work"
     answerIndex: 1
     explanation: >-
-      Encrypted tunnels and strong authentication provide confidentiality and integrity, while standards ensure consistent secure configurations and oversight. Limiting hours (B) may reduce exposure time but does not protect traffic from interception or tampering. Home routers (C) are inconsistent and not under enterprise control, so they do not meet assurance needs.
+      Encrypted tunnels and strong authentication provide confidentiality and integrity, while standards ensure consistent secure configurations and oversight. Limiting hours (A) may reduce exposure time but does not protect traffic from interception or tampering. Home routers (C) are inconsistent and not under enterprise control, so they do not meet assurance needs.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.iso.org/standard/27001"
@@ -264,7 +264,7 @@ questions:
       - "D. Block all traffic from countries with the highest attack volume"
     answerIndex: 2
     explanation: >-
-      Redundancy across providers and DDoS-capable infrastructure improves availability and reduces single points of failure. Disabling DNSSEC (B) may reduce validation overhead but weakens integrity protections and is not a resilience strategy. A single on-prem DNS server (C) increases fragility and is easier to overwhelm.
+      Redundancy across providers and DDoS-capable infrastructure improves availability and reduces single points of failure. Disabling DNSSEC (A) may reduce validation overhead but weakens integrity protections and is not a resilience strategy. A single on-prem DNS server (B) increases fragility and is easier to overwhelm.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.iso.org/standard/27001"
@@ -281,7 +281,7 @@ questions:
       - "D. Grant role-based access aligned to job duties and require approvals for any exceptions"
     answerIndex: 3
     explanation: >-
-      Role-based access supports least privilege and consistent provisioning aligned to business duties, reducing excess access risk. Cloning from a senior employee (C) commonly propagates accumulated privileges and creates segregation-of-duties issues. Relying on monitoring (D) is detective and does not prevent unauthorized actions.
+      Role-based access supports least privilege and consistent provisioning aligned to business duties, reducing excess access risk. Cloning from a senior employee (B) commonly propagates accumulated privileges and creates segregation-of-duties issues. Relying on monitoring (C) is detective and does not prevent unauthorized actions.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.isc2.org/certifications/cissp"
@@ -298,7 +298,7 @@ questions:
       - "D. Keep MFA for email and implement adaptive controls (trusted devices, phishing-resistant factors) to reduce friction"
     answerIndex: 3
     explanation: >-
-      Email is a high-value target, and phishing-resistant or adaptive MFA can maintain strong assurance while improving usability. Trusting a group (B) is not a security control and increases organizational risk because executives are often targeted. Longer passwords and training (C, D) do not provide the same protection against credential replay and phishing.
+      Email is a high-value target, and phishing-resistant or adaptive MFA can maintain strong assurance while improving usability. Trusting a group (A) is not a security control and increases organizational risk because executives are often targeted. Longer passwords and training (B, C) do not provide the same protection against credential replay and phishing.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.nist.gov/identity-access-management"
@@ -332,7 +332,7 @@ questions:
       - "D. Keep permanent roles but rotate passwords more frequently"
     answerIndex: 2
     explanation: >-
-      Just-in-time privileged access reduces exposure from standing privileges and improves traceability through approvals and centralized audit logs. Policies (B) are important but do not provide technical enforcement or detailed accountability. Shared accounts (C) directly reduce accountability and typically violate audit requirements.
+      Just-in-time privileged access reduces exposure from standing privileges and improves traceability through approvals and centralized audit logs. Policies (A) are important but do not provide technical enforcement or detailed accountability. Shared accounts (B) directly reduce accountability and typically violate audit requirements.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.iso.org/standard/27001"
@@ -349,7 +349,7 @@ questions:
       - "D. The last penetration test report"
     answerIndex: 2
     explanation: >-
-      Review records provide objective evidence of control operation and effectiveness, including accountability and remediation actions. A statement (B) is not sufficient assurance because it is not independently verifiable. Pen test results (D) can support overall security but do not prove periodic access review execution.
+      Review records provide objective evidence of control operation and effectiveness, including accountability and remediation actions. A statement (A) is not sufficient assurance because it is not independently verifiable. Pen test results (D) can support overall security but do not prove periodic access review execution.
     refs:
       - "https://www.iso.org/standard/27001"
       - "https://csrc.nist.gov/publications/"
@@ -366,7 +366,7 @@ questions:
       - "D. Ignore findings that do not have public exploits"
     answerIndex: 1
     explanation: >-
-      Risk-based prioritization combines technical severity with business context, improving outcomes and resource allocation. CVSS alone (B) is incomplete because it may not reflect real exposure or asset importance. Ignoring non-public exploits (D) is risky because exploitability can change and attackers may have private capabilities.
+      Risk-based prioritization combines technical severity with business context, improving outcomes and resource allocation. CVSS alone (A) is incomplete because it may not reflect real exposure or asset importance. Ignoring non-public exploits (D) is risky because exploitability can change and attackers may have private capabilities.
     refs:
       - "https://nvd.nist.gov/"
       - "https://csrc.nist.gov/publications/"
@@ -383,7 +383,7 @@ questions:
       - "D. Negotiate scope and timing to reduce operational risk, and use a staged approach (test in pre-prod, limited prod validation)"
     answerIndex: 3
     explanation: >-
-      A staged approach balances assurance with availability by reducing disruption while still providing meaningful findings. Full production testing (B) can create unacceptable operational risk and may violate change control processes. A scan-only approach (D) does not provide the same depth as a controlled penetration test and may miss logic issues.
+      A staged approach balances assurance with availability by reducing disruption while still providing meaningful findings. Full production testing (A) can create unacceptable operational risk and may violate change control processes. A scan-only approach (C) does not provide the same depth as a controlled penetration test and may miss logic issues.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.iso.org/standard/27001"
@@ -417,7 +417,7 @@ questions:
       - "D. Disable encryption to make logs easier to access"
     answerIndex: 2
     explanation: >-
-      Logging requirements and centralized collection with health monitoring address both governance and operational assurance that telemetry is complete and reliable. Buying a SIEM (B) without defining sources, retention, and onboarding processes often recreates the same gaps. Disabling encryption (D) weakens confidentiality and is not required to achieve log visibility.
+      Logging requirements and centralized collection with health monitoring address both governance and operational assurance that telemetry is complete and reliable. Buying a SIEM (A) without defining sources, retention, and onboarding processes often recreates the same gaps. Disabling encryption (D) weakens confidentiality and is not required to achieve log visibility.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.iso.org/standard/27001"
@@ -434,7 +434,7 @@ questions:
       - "D. Remove the RPO requirement to reduce cost"
     answerIndex: 1
     explanation: >-
-      RPO is the maximum acceptable data loss window, and nightly backups imply up to ~24 hours of loss, which fails a 15-minute RPO. Restore speed affects RTO, not the amount of data lost, making (B) incorrect. Changing requirements (D) is a business decision that must be justified by risk acceptance, not convenience.
+      RPO is the maximum acceptable data loss window, and nightly backups imply up to ~24 hours of loss, which fails a 15-minute RPO. Restore speed affects RTO, not the amount of data lost, making (A) incorrect. Changing requirements (D) is a business decision that must be justified by risk acceptance, not convenience.
     refs:
       - "https://csrc.nist.gov/publications/"
       - "https://www.iso.org/standard/27001"
@@ -468,7 +468,7 @@ questions:
       - "D. Require developers to sign a policy acknowledging secure coding"
     answerIndex: 1
     explanation: >-
-      Security requirements influence architecture and design, and addressing them early reduces rework and prevents predictable risk. Treating security as only testing (B) is incorrect because many controls are design decisions, not test artifacts. Policy sign-offs (D) do not replace technical and process controls.
+      Security requirements influence architecture and design, and addressing them early reduces rework and prevents predictable risk. Treating security as only testing (A) is incorrect because many controls are design decisions, not test artifacts. Policy sign-offs (D) do not replace technical and process controls.
     refs:
       - "https://owasp.org/"
       - "https://csrc.nist.gov/publications/"
@@ -485,7 +485,7 @@ questions:
       - "D. Establish a software supply chain policy with approved sources, dependency review, and continuous monitoring for vulnerabilities"
     answerIndex: 3
     explanation: >-
-      A supply chain program sets governance for acquisition and maintenance and enables ongoing visibility into dependency risk. Banning all open source (B) is typically impractical and can increase cost without eliminating risk. Annual testing (D) is too infrequent to manage continuously changing dependency vulnerabilities.
+      A supply chain program sets governance for acquisition and maintenance and enables ongoing visibility into dependency risk. Banning all open source (A) is typically impractical and can increase cost without eliminating risk. Annual testing (C) is too infrequent to manage continuously changing dependency vulnerabilities.
     refs:
       - "https://nvd.nist.gov/"
       - "https://owasp.org/"
@@ -502,7 +502,7 @@ questions:
       - "D. Rely solely on rate limiting after incidents occur"
     answerIndex: 1
     explanation: >-
-      Abuse cases translate attacker behavior into concrete requirements and testable acceptance criteria, enabling preventive controls like auth strength, throttling, and monitoring. Assuming trust (B) ignores the likelihood of compromised partner credentials and automated attacks. Rate limiting alone (D) is helpful but incomplete if authentication and authorization are weak.
+      Abuse cases translate attacker behavior into concrete requirements and testable acceptance criteria, enabling preventive controls like auth strength, throttling, and monitoring. Assuming trust (A) ignores the likelihood of compromised partner credentials and automated attacks. Rate limiting alone (D) is helpful but incomplete if authentication and authorization are weak.
     refs:
       - "https://owasp.org/"
       - "https://csrc.nist.gov/publications/"
@@ -519,7 +519,7 @@ questions:
       - "D. Freeze releases until security staffing increases"
     answerIndex: 1
     explanation: >-
-      Automated checks with clear thresholds preserve consistent assurance while supporting delivery speed, and exception handling keeps governance intact. Relying only on monitoring (B) is reactive and allows preventable issues into production. Email-based approvals (C) do not scale and often lack auditable, consistent decision criteria.
+      Automated checks with clear thresholds preserve consistent assurance while supporting delivery speed, and exception handling keeps governance intact. Relying only on monitoring (A) is reactive and allows preventable issues into production. Email-based approvals (C) do not scale and often lack auditable, consistent decision criteria.
     refs:
       - "https://owasp.org/"
       - "https://www.iso.org/standard/27001"
@@ -572,7 +572,7 @@ questions:
       - "D. Risk mitigation"
     answerIndex: 1
     explanation: >-
-      When management formally acknowledges a risk and decides not to implement controls because the cost outweighs the benefit, this is risk acceptance. Risk avoidance (B) would eliminate the activity entirely. Risk transference (C) shifts impact to a third party such as insurance.
+      When management formally acknowledges a risk and decides not to implement controls because the cost outweighs the benefit, this is risk acceptance. Risk avoidance (A) would eliminate the activity entirely. Risk transference (C) shifts impact to a third party such as insurance.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-39/final"
@@ -589,7 +589,7 @@ questions:
       - "D. The end users whose data is collected"
     answerIndex: 1
     explanation: >-
-      The data controller is the entity that determines the purposes and means of processing personal data. The cloud provider (B) is the data processor. The supervisory authority (C) enforces compliance but does not control data. Data subjects (D) are the individuals whose data is processed.
+      The data controller is the entity that determines the purposes and means of processing personal data. The cloud provider (A) is the data processor. The supervisory authority (C) enforces compliance but does not control data. Data subjects (D) are the individuals whose data is processed.
     refs:
       - "https://gdpr.eu/"
       - "https://www.isc2.org/certifications/cissp"
@@ -606,7 +606,7 @@ questions:
       - "D. Post about it on social media to raise awareness"
     answerIndex: 1
     explanation: >-
-      The ISC2 Code of Ethics requires members to act honorably and report unethical behavior through proper channels. Private confrontation (B) does not ensure accountability. Ignoring it (C) violates the duty to protect society and the profession.
+      The ISC2 Code of Ethics requires members to act honorably and report unethical behavior through proper channels. Private confrontation (A) does not ensure accountability. Ignoring it (C) violates the duty to protect society and the profession.
     refs:
       - "https://www.isc2.org/ethics"
       - "https://www.isc2.org/certifications/cissp"
@@ -640,7 +640,7 @@ questions:
       - "D. Simulated phishing campaigns with immediate feedback and targeted training for those who fail"
     answerIndex: 3
     explanation: >-
-      Simulated phishing with immediate feedback creates a measurable, behavior-changing learning loop. Annual presentations (B) typically have low retention and do not address individual weaknesses. Passive methods like email distribution (C) and intranet posts (D) lack engagement and accountability.
+      Simulated phishing with immediate feedback creates a measurable, behavior-changing learning loop. Annual presentations (A) typically have low retention and do not address individual weaknesses. Passive methods like email distribution (B) and intranet posts (C) lack engagement and accountability.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-50/final"
@@ -657,7 +657,7 @@ questions:
       - "D. The help desk technician"
     answerIndex: 1
     explanation: >-
-      Data owners, typically business managers or executives, classify data based on its value, sensitivity, and regulatory requirements. Database administrators (B) are custodians who implement technical controls. SOC analysts (C) monitor for threats but do not determine classification levels.
+      Data owners, typically business managers or executives, classify data based on its value, sensitivity, and regulatory requirements. Database administrators (A) are custodians who implement technical controls. SOC analysts (C) monitor for threats but do not determine classification levels.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-60/vol-1-rev-1/final"
@@ -674,7 +674,7 @@ questions:
       - "D. Map controls from NIST CSF to both GLBA and HIPAA requirements using a common control framework"
     answerIndex: 3
     explanation: >-
-      NIST CSF provides a flexible, industry-agnostic framework that can map to multiple regulatory requirements including GLBA and HIPAA. Using only HIPAA (B) ignores financial-specific requirements. PCI DSS (C) addresses payment card data, not all financial or health regulations. Separate programs (D) create inefficiency and inconsistency.
+      NIST CSF provides a flexible, industry-agnostic framework that can map to multiple regulatory requirements including GLBA and HIPAA. Using only HIPAA (A) ignores financial-specific requirements. PCI DSS (B) addresses payment card data, not all financial or health regulations. Separate programs (C) create inefficiency and inconsistency.
     refs:
       - "https://www.nist.gov/cyberframework"
       - "https://www.isc2.org/certifications/cissp"
@@ -709,7 +709,7 @@ questions:
       - "D. Unauthorized disclosure could cause exceptionally grave damage"
     answerIndex: 2
     explanation: >-
-      In government classification, 'Secret' means unauthorized disclosure could cause serious damage to national security. 'Top Secret' (D) indicates exceptionally grave damage. 'Unclassified' or public documents (B) have no expected damage from disclosure.
+      In government classification, 'Secret' means unauthorized disclosure could cause serious damage to national security. 'Top Secret' (D) indicates exceptionally grave damage. 'Unclassified' or public documents (A) have no expected damage from disclosure.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://www.archives.gov/isoo"
@@ -743,7 +743,7 @@ questions:
       - "D. Use the cloud provider's key management with provider-managed keys exclusively"
     answerIndex: 2
     explanation: >-
-      Client-side encryption with customer-managed keys ensures the cloud provider cannot access plaintext data, providing the strongest protection for PHI. Default server-side encryption (B) means the provider holds the keys. Encrypting only in transit (C) leaves stored data exposed to insider threats or breaches at the provider.
+      Client-side encryption with customer-managed keys ensures the cloud provider cannot access plaintext data, providing the strongest protection for PHI. Default server-side encryption (A) means the provider holds the keys. Encrypting only in transit (B) leaves stored data exposed to insider threats or breaches at the provider.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-144/final"
@@ -777,7 +777,7 @@ questions:
       - "D. Endpoint DLP that monitors and controls file transfers at the workstation level"
     answerIndex: 3
     explanation: >-
-      Endpoint DLP monitors all data egress points on the workstation including web uploads, USB transfers, and cloud sync clients. Strengthening email rules (B) or mail server DLP (C) only addresses email channels. Policy reminders (D) are a compensating awareness control but do not technically prevent unauthorized transfers.
+      Endpoint DLP monitors all data egress points on the workstation including web uploads, USB transfers, and cloud sync clients. Strengthening email rules (A) or mail server DLP (B) only addresses email channels. Policy reminders (C) are a compensating awareness control but do not technically prevent unauthorized transfers.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"
@@ -794,7 +794,7 @@ questions:
       - "D. Allow collection only if users explicitly consent"
     answerIndex: 2
     explanation: >-
-      Data minimization dictates that only data necessary for the specific purpose should be collected. SSNs are not needed for a loyalty program. While consent (D) is important, collecting unnecessary sensitive data creates risk regardless of consent. Encrypting unnecessary data (C) still creates a liability if breached.
+      Data minimization dictates that only data necessary for the specific purpose should be collected. SSNs are not needed for a loyalty program. While consent (D) is important, collecting unnecessary sensitive data creates risk regardless of consent. Encrypting unnecessary data (B) still creates a liability if breached.
     refs:
       - "https://gdpr.eu/article-5-how-to-process-personal-data/"
       - "https://www.isc2.org/certifications/cissp"
@@ -811,7 +811,7 @@ questions:
       - "D. Identify and classify the devices, then segment them from critical network resources"
     answerIndex: 3
     explanation: >-
-      Identification and classification are prerequisites to applying appropriate controls. Immediate disconnection (B) may disrupt legitimate business operations. Most IoT devices cannot run endpoint protection (C). Adding them to existing VLANs (D) without assessment could expose critical systems to unmanaged risk.
+      Identification and classification are prerequisites to applying appropriate controls. Immediate disconnection (A) may disrupt legitimate business operations. Most IoT devices cannot run endpoint protection (B). Adding them to existing VLANs (C) without assessment could expose critical systems to unmanaged risk.
     refs:
       - "https://csrc.nist.gov/publications/detail/sp/800-183/final"
       - "https://www.isc2.org/certifications/cissp"
@@ -828,7 +828,7 @@ questions:
       - "D. Defining data retention policies"
     answerIndex: 2
     explanation: >-
-      Data custodians are responsible for the day-to-day technical protection of data, including backups, access control implementation, and encryption. Classification (B) and access approval (C) are data owner responsibilities. Retention policies (D) are set by management with legal input.
+      Data custodians are responsible for the day-to-day technical protection of data, including backups, access control implementation, and encryption. Classification (A) and access approval (B) are data owner responsibilities. Retention policies (D) are set by management with legal input.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-18/rev-1/final"
@@ -897,7 +897,7 @@ questions:
       - "D. It creates a single point of failure with no defense in depth"
     answerIndex: 3
     explanation: >-
-      Relying on a single control violates defense in depth. If that firewall is bypassed or misconfigured, there are no additional layers to detect or prevent threats. Cost (B) is not the primary security concern. Modern NGFWs can inspect encrypted traffic with TLS inspection (C). Performance impact (D) is a consideration but not the primary security issue.
+      Relying on a single control violates defense in depth. If that firewall is bypassed or misconfigured, there are no additional layers to detect or prevent threats. Cost (A) is not the primary security concern. Modern NGFWs can inspect encrypted traffic with TLS inspection (B). Performance impact (C) is a consideration but not the primary security issue.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-41/rev-1/final"
@@ -914,7 +914,7 @@ questions:
       - "D. Pre-computed rainbow table attacks can quickly reverse the hashes"
     answerIndex: 3
     explanation: >-
-      MD5 without salt is vulnerable to rainbow table attacks where pre-computed hash-to-plaintext mappings enable rapid password recovery. MD5 is a hash function not encryption, so it cannot be 'decrypted' (C). The hash length (B) and storage (D) are not the primary security concerns — the lack of collision resistance and salting are.
+      MD5 without salt is vulnerable to rainbow table attacks where pre-computed hash-to-plaintext mappings enable rapid password recovery. MD5 is a hash function not encryption, so it cannot be 'decrypted' (B). The hash length (A) and storage (C) are not the primary security concerns — the lack of collision resistance and salting are.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-132/final"
@@ -931,7 +931,7 @@ questions:
       - "D. Never trust, always verify — authenticate and authorize every access request regardless of network location"
     answerIndex: 3
     explanation: >-
-      Zero Trust eliminates implicit trust based on network location. Every access request must be authenticated, authorized, and continuously validated. Trusting internal users (B) is the traditional perimeter model that Zero Trust replaces. VPNs (C) and boundary firewalls (D) are perimeter-based controls.
+      Zero Trust eliminates implicit trust based on network location. Every access request must be authenticated, authorized, and continuously validated. Trusting internal users (A) is the traditional perimeter model that Zero Trust replaces. VPNs (B) and boundary firewalls (C) are perimeter-based controls.
     refs:
       - "https://csrc.nist.gov/publications/detail/sp/800-207/final"
       - "https://www.isc2.org/certifications/cissp"
@@ -948,7 +948,7 @@ questions:
       - "D. A backup power generator"
     answerIndex: 1
     explanation: >-
-      Visible cameras and warning signs deter potential intruders by making them aware they will be observed. A mantrap (B) is a preventive control. Alarms (C) are detective controls. Backup generators (D) are compensating/recovery controls for availability.
+      Visible cameras and warning signs deter potential intruders by making them aware they will be observed. A mantrap (A) is a preventive control. Alarms (C) are detective controls. Backup generators (D) are compensating/recovery controls for availability.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-116/rev-1/final"
@@ -965,7 +965,7 @@ questions:
       - "D. Encrypt all network communications automatically"
     answerIndex: 2
     explanation: >-
-      A TPM is a hardware security module that securely stores cryptographic keys, certificates, and platform configuration registers (PCRs) for integrity measurement. It does not filter network traffic (B), replace antivirus (C), or automatically encrypt network communications (D).
+      A TPM is a hardware security module that securely stores cryptographic keys, certificates, and platform configuration registers (PCRs) for integrity measurement. It does not filter network traffic (A), replace antivirus (B), or automatically encrypt network communications (D).
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-155/draft"
@@ -982,7 +982,7 @@ questions:
       - "D. Proximity to natural hazards, crime rates, and utility redundancy"
     answerIndex: 3
     explanation: >-
-      Site selection must consider natural disaster risk (flood zones, earthquake faults), local crime statistics, and availability of redundant utilities (power, connectivity). Executive convenience (B), parking (C), and real estate cost (D) are not primary security considerations.
+      Site selection must consider natural disaster risk (flood zones, earthquake faults), local crime statistics, and availability of redundant utilities (power, connectivity). Executive convenience (A), parking (B), and real estate cost (C) are not primary security considerations.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"
@@ -1017,7 +1017,7 @@ questions:
       - "D. Layer 3 — Network"
     answerIndex: 3
     explanation: >-
-      Routers operate at Layer 3 (Network) of the OSI model, making forwarding decisions based on IP addresses. Switches operate at Layer 2 (B). Transport layer (C) deals with TCP/UDP segments. Application layer (D) handles protocols like HTTP and SMTP.
+      Routers operate at Layer 3 (Network) of the OSI model, making forwarding decisions based on IP addresses. Switches operate at Layer 2 (A). Transport layer (B) deals with TCP/UDP segments. Application layer (C) handles protocols like HTTP and SMTP.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/"
@@ -1085,7 +1085,7 @@ questions:
       - "D. To replace DNS with a more modern protocol"
     answerIndex: 2
     explanation: >-
-      DNSSEC adds digital signatures to DNS records, allowing resolvers to verify that responses are authentic and unmodified. DNSSEC does not encrypt queries (B) — DNS over HTTPS (DoH) or DNS over TLS (DoT) provide encryption. It does not improve speed (C) and is an extension to DNS, not a replacement (D).
+      DNSSEC adds digital signatures to DNS records, allowing resolvers to verify that responses are authentic and unmodified. DNSSEC does not encrypt queries (A) — DNS over HTTPS (DoH) or DNS over TLS (DoT) provide encryption. It does not improve speed (B) and is an extension to DNS, not a replacement (D).
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-81/rev-2/final"
@@ -1102,7 +1102,7 @@ questions:
       - "D. Simplifying network management by reducing the number of VLANs"
     answerIndex: 1
     explanation: >-
-      Microsegmentation creates fine-grained security zones around individual workloads or applications, preventing attackers from moving laterally after initial compromise. Firewalls (B) are still needed for perimeter and macro-level controls. Bandwidth improvement (C) is a side effect, not the primary purpose. Microsegmentation often increases complexity (D), not simplicity.
+      Microsegmentation creates fine-grained security zones around individual workloads or applications, preventing attackers from moving laterally after initial compromise. Firewalls (A) are still needed for perimeter and macro-level controls. Bandwidth improvement (C) is a side effect, not the primary purpose. Microsegmentation often increases complexity (D), not simplicity.
     refs:
       - "https://csrc.nist.gov/publications/detail/sp/800-207/final"
       - "https://www.isc2.org/certifications/cissp"
@@ -1170,7 +1170,7 @@ questions:
       - "D. SPF, DKIM, and DMARC working together"
     answerIndex: 3
     explanation: >-
-      SPF validates sending servers, DKIM provides cryptographic message signing, and DMARC enforces alignment policies between the two. Together they provide comprehensive anti-spoofing protection. TLS (B) encrypts transport but doesn't prevent spoofing. S/MIME (C) provides end-to-end encryption and signing but is not typically deployed organization-wide. POP3S (D) secures mailbox access but not message authenticity.
+      SPF validates sending servers, DKIM provides cryptographic message signing, and DMARC enforces alignment policies between the two. Together they provide comprehensive anti-spoofing protection. TLS (A) encrypts transport but doesn't prevent spoofing. S/MIME (B) provides end-to-end encryption and signing but is not typically deployed organization-wide. POP3S (C) secures mailbox access but not message authenticity.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-177/rev-1/final"
@@ -1188,7 +1188,7 @@ questions:
       - "D. Something you are (biometric)"
     answerIndex: 3
     explanation: >-
-      Fingerprint scans are biometric authentication, categorized as 'something you are.' Smart cards and tokens (B) are 'something you have.' Passwords and PINs (C) are 'something you know.' GPS-based authentication (D) is 'somewhere you are.'
+      Fingerprint scans are biometric authentication, categorized as 'something you are.' Smart cards and tokens (A) are 'something you have.' Passwords and PINs (B) are 'something you know.' GPS-based authentication (C) is 'somewhere you are.'
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-63/3/final"
@@ -1222,7 +1222,7 @@ questions:
       - "D. At the organization's Identity Provider (IdP)"
     answerIndex: 3
     explanation: >-
-      In SAML federation, the Identity Provider (IdP) authenticates users and issues assertions to the Service Provider (SP). The SP relies on the IdP's assertion rather than authenticating users directly. There is no shared authentication server (C). SAML still requires authentication — it just centralizes where it happens (D).
+      In SAML federation, the Identity Provider (IdP) authenticates users and issues assertions to the Service Provider (SP). The SP relies on the IdP's assertion rather than authenticating users directly. There is no shared authentication server (B). SAML still requires authentication — it just centralizes where it happens (C).
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-63c/final"
@@ -1239,7 +1239,7 @@ questions:
       - "D. Control, monitor, and audit the use of privileged accounts and credentials"
     answerIndex: 3
     explanation: >-
-      PAM solutions secure privileged credentials in vaults, enforce just-in-time access, record sessions, and provide audit trails for administrative actions. Password resets (B) are a help desk function. PAM complements MFA rather than replacing it (C). Onboarding/offboarding (D) is handled by identity governance solutions.
+      PAM solutions secure privileged credentials in vaults, enforce just-in-time access, record sessions, and provide audit trails for administrative actions. Password resets (A) are a help desk function. PAM complements MFA rather than replacing it (B). Onboarding/offboarding (C) is handled by identity governance solutions.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"
@@ -1256,7 +1256,7 @@ questions:
       - "D. Allowing anonymous access with activity logging"
     answerIndex: 2
     explanation: >-
-      Individual accountability requires unique, identifiable user accounts so that every action can be traced to a specific person. Shared accounts (B) prevent attribution of specific actions. Role-based access without individual logins (C) and anonymous access (D) both undermine accountability.
+      Individual accountability requires unique, identifiable user accounts so that every action can be traced to a specific person. Shared accounts (A) prevent attribution of specific actions. Role-based access without individual logins (B) and anonymous access (D) both undermine accountability.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"
@@ -1307,7 +1307,7 @@ questions:
       - "D. Permissions should be granted permanently to avoid repeated access requests"
     answerIndex: 2
     explanation: >-
-      Least privilege limits user permissions to the absolute minimum needed for their role, reducing the blast radius of compromised accounts. Admin access for troubleshooting (B) violates least privilege. Equal access (C) ignores separation of duties and need-to-know. Permanent grants (D) prevent timely revocation when roles change.
+      Least privilege limits user permissions to the absolute minimum needed for their role, reducing the blast radius of compromised accounts. Admin access for troubleshooting (A) violates least privilege. Equal access (B) ignores separation of duties and need-to-know. Permanent grants (D) prevent timely revocation when roles change.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"
@@ -1325,7 +1325,7 @@ questions:
       - "D. False positive"
     answerIndex: 3
     explanation: >-
-      A false positive occurs when a scanner incorrectly identifies a vulnerability that does not actually exist. A false negative (B) is when a real vulnerability is missed. A true positive (C) correctly identifies a real vulnerability. A true negative (D) correctly reports no vulnerability.
+      A false positive occurs when a scanner incorrectly identifies a vulnerability that does not actually exist. A false negative (A) is when a real vulnerability is missed. A true positive (B) correctly identifies a real vulnerability. A true negative (C) correctly reports no vulnerability.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-115/final"
@@ -1376,7 +1376,7 @@ questions:
       - "D. Fuzz testing"
     answerIndex: 1
     explanation: >-
-      SAST analyzes source code, bytecode, or binary code without execution, finding vulnerabilities like SQL injection patterns and buffer overflows. DAST (B) tests running applications. Penetration testing (C) tests deployed systems. Fuzz testing (D) sends random inputs to running applications.
+      SAST analyzes source code, bytecode, or binary code without execution, finding vulnerabilities like SQL injection patterns and buffer overflows. DAST (A) tests running applications. Penetration testing (C) tests deployed systems. Fuzz testing (D) sends random inputs to running applications.
     refs:
       - "https://owasp.org/www-community/Source_Code_Analysis_Tools"
       - "https://www.isc2.org/certifications/cissp"
@@ -1410,7 +1410,7 @@ questions:
       - "D. Vulnerability scanning provides too many results to be useful"
     answerIndex: 2
     explanation: >-
-      Only scanning internet-facing systems ignores internal threats, insider risks, and lateral movement paths that attackers use after initial compromise. Quarterly scanning (B) is often considered the minimum, not too frequent. Firewalls (C) do not eliminate the need for scanning. Scan results (D) are manageable with proper prioritization.
+      Only scanning internet-facing systems ignores internal threats, insider risks, and lateral movement paths that attackers use after initial compromise. Quarterly scanning (A) is often considered the minimum, not too frequent. Firewalls (B) do not eliminate the need for scanning. Scan results (D) are manageable with proper prioritization.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-115/final"
@@ -1427,7 +1427,7 @@ questions:
       - "D. To detect anomalies, policy violations, and indicators of compromise"
     answerIndex: 3
     explanation: >-
-      Security log review identifies anomalous behavior, unauthorized access attempts, policy violations, and signs of active compromise. Performance monitoring (B) and backup verification (C) are operational functions. While logs support compliance (D), their primary security purpose is threat detection and investigation.
+      Security log review identifies anomalous behavior, unauthorized access attempts, policy violations, and signs of active compromise. Performance monitoring (A) and backup verification (B) are operational functions. While logs support compliance (C), their primary security purpose is threat detection and investigation.
     refs:
       - "https://csrc.nist.gov/publications/detail/sp/800-92/final"
       - "https://www.isc2.org/certifications/cissp"
@@ -1444,7 +1444,7 @@ questions:
       - "D. Offering the highest bounties in the industry to attract researchers"
     answerIndex: 2
     explanation: >-
-      A bug bounty program generates findings that must be triaged and remediated. Without a mature vulnerability management process, reports pile up and researchers lose trust. Systems can never be 'fully patched' (B). Internal-only programs (C) are not public bug bounties. Bounty amounts (D) matter less than organizational readiness to act on findings.
+      A bug bounty program generates findings that must be triaged and remediated. Without a mature vulnerability management process, reports pile up and researchers lose trust. Systems can never be 'fully patched' (A). Internal-only programs (B) are not public bug bounties. Bounty amounts (D) matter less than organizational readiness to act on findings.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"
@@ -1479,7 +1479,7 @@ questions:
       - "D. Take a screenshot and then reboot the server to collect clean-state data"
     answerIndex: 2
     explanation: >-
-      The order of volatility dictates collecting the most volatile evidence first. RAM contents disappear when power is lost, so memory must be captured before anything else. Network state and running processes are also volatile. Disk data (B) is non-volatile and should be collected last. Rebooting (D) destroys volatile evidence.
+      The order of volatility dictates collecting the most volatile evidence first. RAM contents disappear when power is lost, so memory must be captured before anything else. Network state and running processes are also volatile. Disk data (A) is non-volatile and should be collected last. Rebooting (D) destroys volatile evidence.
     refs:
       - "https://csrc.nist.gov/publications/detail/sp/800-86/final"
       - "https://www.isc2.org/certifications/cissp"
@@ -1496,7 +1496,7 @@ questions:
       - "D. The warm site requires 6+ months to procure and set up equipment"
     answerIndex: 2
     explanation: >-
-      A warm site has pre-installed hardware and network connectivity but typically needs current data to be restored from backups and systems to be configured. A hot site (B) is immediately operational. A cold site (C) has basic facilities but no equipment. Equipment procurement delays (D) describe a cold site scenario.
+      A warm site has pre-installed hardware and network connectivity but typically needs current data to be restored from backups and systems to be configured. A hot site (A) is immediately operational. A cold site (B) has basic facilities but no equipment. Equipment procurement delays (D) describe a cold site scenario.
     refs:
       - "https://csrc.nist.gov/publications/detail/sp/800-34/rev-1/final"
       - "https://www.isc2.org/certifications/cissp"
@@ -1513,7 +1513,7 @@ questions:
       - "D. A routine maintenance window change"
     answerIndex: 2
     explanation: >-
-      A change deployed without following the change management process, regardless of urgency, is unauthorized. Even emergency changes (C) require expedited approval through defined procedures. Standard changes (B) have pre-approved, low-risk procedures. Routine maintenance (D) follows scheduled processes.
+      A change deployed without following the change management process, regardless of urgency, is unauthorized. Even emergency changes (B) require expedited approval through defined procedures. Standard changes (A) have pre-approved, low-risk procedures. Routine maintenance (D) follows scheduled processes.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"
@@ -1530,7 +1530,7 @@ questions:
       - "D. Test patches in production to see if they cause issues"
     answerIndex: 2
     explanation: >-
-      Effective patch management starts with a complete asset inventory to identify what needs patching. Applying all patches immediately (B) without testing risks service disruption. Waiting for automatic updates (C) is passive and unreliable. Testing in production (D) risks outages — patches should be tested in a staging environment first.
+      Effective patch management starts with a complete asset inventory to identify what needs patching. Applying all patches immediately (A) without testing risks service disruption. Waiting for automatic updates (B) is passive and unreliable. Testing in production (D) risks outages — patches should be tested in a staging environment first.
     refs:
       - "https://csrc.nist.gov/publications/detail/sp/800-40/rev-4/final"
       - "https://www.isc2.org/certifications/cissp"
@@ -1547,7 +1547,7 @@ questions:
       - "D. SIEM replaces the need for human security analysts"
     answerIndex: 2
     explanation: >-
-      SIEM correlation connects related events across sources to detect complex attack chains. A firewall block + IDS alert + endpoint file modification together tell a story that no single source reveals. SIEM does not replace individual tools (B) or analysts (D). Correlation adds context but does not reduce stored events (C).
+      SIEM correlation connects related events across sources to detect complex attack chains. A firewall block + IDS alert + endpoint file modification together tell a story that no single source reveals. SIEM does not replace individual tools (A) or analysts (D). Correlation adds context but does not reduce stored events (B).
     refs:
       - "https://csrc.nist.gov/publications/detail/sp/800-92/final"
       - "https://www.isc2.org/certifications/cissp"
@@ -1581,7 +1581,7 @@ questions:
       - "D. It reduces the number of accounts that need to be created"
     answerIndex: 2
     explanation: >-
-      Separation of duties ensures no single person can initiate and complete a critical action, reducing the risk of fraud, errors, and abuse. It does not necessarily speed up processes (B). It is a general security principle in many frameworks, not just HIPAA (C). It does not reduce account volume (D).
+      Separation of duties ensures no single person can initiate and complete a critical action, reducing the risk of fraud, errors, and abuse. It does not necessarily speed up processes (A). It is a general security principle in many frameworks, not just HIPAA (B). It does not reduce account volume (D).
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"
@@ -1599,7 +1599,7 @@ questions:
       - "D. Buffer overflow"
     answerIndex: 1
     explanation: >-
-      Directly concatenating user input into SQL queries allows attackers to inject malicious SQL commands. XSS (B) involves injecting scripts into web pages. CSRF (C) tricks authenticated users into making unintended requests. Buffer overflows (D) occur when data exceeds allocated memory bounds.
+      Directly concatenating user input into SQL queries allows attackers to inject malicious SQL commands. XSS (A) involves injecting scripts into web pages. CSRF (C) tricks authenticated users into making unintended requests. Buffer overflows (D) occur when data exceeds allocated memory bounds.
     refs:
       - "https://owasp.org/www-community/attacks/SQL_Injection"
       - "https://www.isc2.org/certifications/cissp"
@@ -1616,7 +1616,7 @@ questions:
       - "D. Information Disclosure"
     answerIndex: 2
     explanation: >-
-      In STRIDE, Repudiation is the threat of a user denying they performed an action, countered by logging and digital signatures. Spoofing (B) involves impersonating another entity. Tampering (C) is unauthorized modification of data. Information Disclosure (D) is unauthorized access to data.
+      In STRIDE, Repudiation is the threat of a user denying they performed an action, countered by logging and digital signatures. Spoofing (A) involves impersonating another entity. Tampering (B) is unauthorized modification of data. Information Disclosure (D) is unauthorized access to data.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://owasp.org/www-community/Threat_Modeling"
@@ -1633,7 +1633,7 @@ questions:
       - "D. Regression testing"
     answerIndex: 1
     explanation: >-
-      White-box testing provides the tester with complete access to source code, architecture, and documentation. Black-box (B) provides no internal knowledge. Gray-box (C) provides partial information. Regression testing (D) verifies that changes have not broken existing functionality, regardless of knowledge level.
+      White-box testing provides the tester with complete access to source code, architecture, and documentation. Black-box (A) provides no internal knowledge. Gray-box (C) provides partial information. Regression testing (D) verifies that changes have not broken existing functionality, regardless of knowledge level.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-115/final"
@@ -1650,7 +1650,7 @@ questions:
       - "D. Separation of duties — developers should not deploy to production"
     answerIndex: 2
     explanation: >-
-      Detailed error messages in production reveal internal architecture, enabling reconnaissance for targeted attacks. Applications should fail securely by returning generic error messages to users while logging details internally. This is an information disclosure issue, not a privilege (C) or deployment process (D) problem.
+      Detailed error messages in production reveal internal architecture, enabling reconnaissance for targeted attacks. Applications should fail securely by returning generic error messages to users while logging details internally. This is an information disclosure issue, not a privilege (B) or deployment process (D) problem.
     refs:
       - "https://owasp.org/www-project-web-security-testing-guide/"
       - "https://www.isc2.org/certifications/cissp"
@@ -1667,7 +1667,7 @@ questions:
       - "D. Software composition analysis (SCA) with continuous monitoring of dependencies for known vulnerabilities"
     answerIndex: 3
     explanation: >-
-      SCA tools automatically inventory dependencies and cross-reference them against vulnerability databases, providing continuous monitoring. Avoiding all open source (B) is impractical and does not eliminate supply chain risk from proprietary vendors. Blind trust (C) is the opposite of secure supply chain practice. Manual review of all code (D) is impractical at scale.
+      SCA tools automatically inventory dependencies and cross-reference them against vulnerability databases, providing continuous monitoring. Avoiding all open source (A) is impractical and does not eliminate supply chain risk from proprietary vendors. Blind trust (B) is the opposite of secure supply chain practice. Manual review of all code (C) is impractical at scale.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-218/final"
@@ -1701,7 +1701,7 @@ questions:
       - "D. Level 5 — Optimizing"
     answerIndex: 2
     explanation: >-
-      CMMI Level 3 (Defined) means processes are documented, standardized, and consistent across the organization. Level 1 (B) is ad hoc and unpredictable. Level 2 (C) has managed processes at the project level but not standardized. Level 5 (D) focuses on continuous process optimization.
+      CMMI Level 3 (Defined) means processes are documented, standardized, and consistent across the organization. Level 1 (A) is ad hoc and unpredictable. Level 2 (B) has managed processes at the project level but not standardized. Level 5 (D) focuses on continuous process optimization.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://cmmiinstitute.com/"
@@ -1718,7 +1718,7 @@ questions:
       - "D. Brute force attack"
     answerIndex: 2
     explanation: >-
-      Data poisoning involves manipulating training data to corrupt the model's behavior, introducing biased or incorrect outputs. Model inversion (B) extracts sensitive training data from a deployed model. DoS (C) disrupts availability. Brute force (D) systematically tries all possible inputs to find valid credentials or keys.
+      Data poisoning involves manipulating training data to corrupt the model's behavior, introducing biased or incorrect outputs. Model inversion (A) extracts sensitive training data from a deployed model. DoS (B) disrupts availability. Brute force (D) systematically tries all possible inputs to find valid credentials or keys.
     refs:
       - "https://www.isc2.org/certifications/cissp"
       - "https://csrc.nist.gov/publications/detail/sp/800-218/final"
