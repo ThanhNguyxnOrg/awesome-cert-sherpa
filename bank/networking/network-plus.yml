@@ -368,7 +368,7 @@ questions:
       - "C. Disable STP on all VLANs"
       - "D. Force access mode and disable trunk negotiation on edge ports"
     answerIndex: 3
-    explanation: "Setting user ports to access mode and disabling trunk negotiation (e.g., disabling DTP) prevents an attacker from forming an unintended trunk and reduces VLAN hopping risk. Dynamic routing does not affect Layer 2 trunk negotiation, so A is wrong. Disabling STP increases the risk of Layer 2 loops and outages, making D both unsafe and unrelated to the core mitigation."
+    explanation: "Setting user ports to access mode and disabling trunk negotiation (e.g., disabling DTP) prevents an attacker from forming an unintended trunk and reduces VLAN hopping risk. Dynamic routing does not affect Layer 2 trunk negotiation, so A is wrong. Disabling STP increases the risk of Layer 2 loops and outages, making C both unsafe and unrelated to the core mitigation."
     refs:
       - "https://en.wikipedia.org/wiki/VLAN_hopping"
       - "https://en.wikipedia.org/wiki/IEEE_802.1Q"
@@ -400,7 +400,7 @@ questions:
       - "C. Convert all static routes to dynamic routes"
       - "D. Mark and queue voice with DSCP EF and enforce QoS policies at the WAN edge"
     answerIndex: 3
-    explanation: "Voice quality during congestion improves when voice packets are marked (commonly DSCP EF) and placed into priority queues on congested interfaces like the WAN edge. STP priority affects Layer 2 path selection Dnd does not solve WAN queuing problems, so A is wrong. Changing routing protocols does not directly provide traffic prioritization under congestion, making D incorrect."
+    explanation: "Voice quality during congestion improves when voice packets are marked (commonly DSCP EF) and placed into priority queues on congested interfaces like the WAN edge. STP priority affects Layer 2 path selection and does not solve WAN queuing problems, so A is wrong. Changing routing protocols (C) does not directly provide traffic prioritization under congestion, making C incorrect."
     refs:
       - "https://en.wikipedia.org/wiki/Differentiated_services"
     author: "ThanhNguyxn"
